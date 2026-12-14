@@ -61,8 +61,10 @@ function serve(root) {
 /* ---------------- runs inside the page ---------------- */
 function probe(t) {
   const tl = window.__timelines.main;
+  const RT = document.querySelector("[data-hl-root]") || document.getElementById("root");
   tl.seek(t, false);
-  const VW = 1080, VH = 1920, PAD = 16;
+  const VW = +(RT && RT.dataset.width) || 1080, VH = +(RT && RT.dataset.height) || 1920, PAD = 16;
+  const WIDE = VW > VH, SZ = WIDE ? [96, VW - 96, 54, VH - 54] : [80, 1000, 250, 1560];
   const isEl = (n) => n && n.nodeType === 1;
   const up = (e) => (e.parentNode && e.parentNode.nodeType === 1 ? e.parentNode : null);
   const inter = (a, b) => { const x = Math.max(a.x, b.x), y = Math.max(a.y, b.y), r = Math.min(a.r, b.r), bt = Math.min(a.b, b.b);
@@ -180,7 +182,7 @@ function probe(t) {
       else if (hitNear) issues.push({ sev: "warn", code: "label-near-stroke", what: `"${x.s.slice(0, 28)}" (${x.key}) < ${PAD}px from ${sh.id}` });
     }
     if (x.px < 30) issues.push({ sev: "warn", code: "small-text", what: `"${x.s.slice(0, 28)}" (${x.key}) ${x.px}px` });
-    if (x.seen.x < 80 || x.seen.r > 1000 || x.seen.y < 250 || x.seen.b > 1560)
+    if (x.seen.x < SZ[0] || x.seen.r > SZ[1] || x.seen.y < SZ[2] || x.seen.b > SZ[3])
       issues.push({ sev: "warn", code: "safe-zone", what: `"${x.s.slice(0, 28)}" (${x.key}) at x ${Math.round(x.seen.x)}–${Math.round(x.seen.r)}, y ${Math.round(x.seen.y)}–${Math.round(x.seen.b)}` });
   }
   const bigShapes = shapes.filter((s) => area(s.box) > 1500);
@@ -202,7 +204,8 @@ const pw = loadPlaywright();
 const srv = await serve(proj);
 const port = srv.address().port;
 const browser = await pw.chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required", "--mute-audio"] });
-const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+const DIM = (() => { const h = fs.readFileSync(path.join(proj, "index.html"), "utf8"); const w = h.match(/data-hl-root[^>]*data-width="(\d+)"/), hh = h.match(/data-hl-root[^>]*data-height="(\d+)"/); return { width: w ? +w[1] : 1080, height: hh ? +hh[1] : 1920 }; })();
+const page = await browser.newPage({ viewport: DIM });
 const errs = [];
 if (process.env.QA_DEBUG) { page.on("console", (m) => console.log("console:", m.text())); page.on("requestfailed", (r) => console.log("failed:", r.url())); page.on("response", (r) => console.log(r.status(), r.url())); }
 page.on("pageerror", (e) => errs.push(String(e)));
@@ -217,6 +220,10 @@ try {
 }
 const dur = await page.evaluate(() => window.HL_TOTAL || window.__timelines.main.duration());
 const cues = await page.evaluate(() => window.HL_CUES || {});
+// sound-design cues the film pushed to window.HL_SFX ([name, time, gain]) → .qa/sfx.json for tools/mix.py
+const sfxCues = await page.evaluate(() => window.HL_SFX || []);
+fs.mkdirSync(path.join(proj, ".qa"), { recursive: true });
+fs.writeFileSync(path.join(proj, ".qa", "sfx.json"), JSON.stringify(sfxCues));
 await page.evaluate(`window.__probe = ${probe.toString()}`);
 
 const samples = [];

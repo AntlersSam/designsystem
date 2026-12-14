@@ -33,7 +33,11 @@ def fetch(proj, status_file):
     out.mkdir(parents=True, exist_ok=True)
     pending = 0
     for g in status.get("generations", []):
-        key = by_text.get(clean(g.get("prompt", "")))
+        pr = clean(g.get("prompt", ""))
+        key = by_text.get(pr)
+        if not key and len(pr) >= 150:  # the status truncates long prompts (~200 chars): match on the prefix
+            hits = [k for t, k in by_text.items() if t.startswith(pr)]
+            key = hits[0] if len(hits) == 1 else None
         if not key:
             continue
         if g.get("status") != "completed":

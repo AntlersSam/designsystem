@@ -10,3 +10,4 @@ videos/*/out/
 **/assets/fonts/nhg-*
 videos/*/.hyperframes/
 videos/*/.qa/
+videos/*/assets/sfx/takes/music_*.mp3

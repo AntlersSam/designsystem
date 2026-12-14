@@ -1,6 +1,6 @@
 ---
 name: hey-lilie-motion
-description: Make Hey Lilie educational motion-design videos (Instagram Reels / TikTok / Shorts, 9:16) for physiotherapists and health professionals — clinical mechanisms (pelvic floor, continence, pressure, prolapse, pain), anatomy explainers and study breakdowns ("décryptage d'étude"), in the house style of the "Fuites urinaires à l'effort" film — hook, centred titles, one living schema that changes state, movements instead of cuts, ElevenLabs Perle voice. Rendered with HyperFrames (HTML + GSAP), checked frame by frame with the bundled QA. Use whenever a Hey Lilie video, reel, motion design, animated schema, explainer or "décryptage" is requested, when several topics must be produced in a batch, or when an existing film must be re-timed, re-voiced, fixed or restyled.
+description: Make Hey Lilie educational motion-design videos (Instagram Reels / TikTok / Shorts 9:16, and YouTube 16:9 long format) for physiotherapists and health professionals — clinical mechanisms (pelvic floor, continence, pressure, prolapse, pain), anatomy explainers and study breakdowns ("décryptage d'étude"), in the house style of the "Fuites urinaires à l'effort" film — hook, centred titles, one living schema that changes state, movements instead of cuts, ElevenLabs Perle voice. Rendered with HyperFrames (HTML + GSAP), checked frame by frame with the bundled QA. Use whenever a Hey Lilie video, reel, motion design, animated schema, explainer or "décryptage" is requested, when several topics must be produced in a batch, or when an existing film must be re-timed, re-voiced, fixed or restyled.
 ---
 
 # Hey Lilie — motion explainers
@@ -112,6 +112,7 @@ limit). Paper `#fcfbfe` + 4.5 % grain.
 | `tools/build.py` | word cues, audio tags, CSS, duration → `index.html` |
 | `tools/qa.mjs` | frame-by-frame animation QA (overlaps, labels on strokes, blank frames, dwell, safe zone, size, static) |
 | `tools/schema-sheet.mjs` | one PNG with a schema in several states |
+| `tools/mix.py` | final audio: voice + looped music bed ducked under the voice + sound cues from `window.HL_SFX` (dumped by `qa.mjs` to `.qa/sfx.json`), −16 LUFS, muxed into the rendered video |
 | `vendor/` | GSAP 3.15 + CustomEase, SplitText, DrawSVGPlugin |
 
 Helpers take **absolute** times on the one paused root timeline:
@@ -149,6 +150,26 @@ minute). Check streams and loudness (`volumedetect`, max ≈ −4 dB), extract a
 contact strip of the final file, then send it. Commit the project (fonts and
 `.qa/` stay ignored).
 
+## 16:9 (YouTube, long format)
+
+Same grammar, wider frame — reference film: `videos/vessie-hyperactive`.
+- Root `data-width="1920" data-height="1080"`, and in the film's own `<style>`:
+  `html, body { width: 1920px; height: 1080px; }` (the kit CSS is 9:16).
+  `qa.mjs` reads the root size: safe zone 96–1824 × 54–1026.
+- Layout: chrome (chapter left, mark right) at y 54; title slot y 104–260
+  (kicker 30 px, title 74 px); schema window `#view` y 290–1010 with a
+  1600 × 720 `#cam`. Long films keep **one world of boards side by side** and
+  pan between them (`go(i, t)`: the board becomes visible, the world slides,
+  the previous board is hidden after the move) — the camera rewinds to a board
+  already seen instead of rebuilding it.
+- `iris` / `takeover` default to the 9:16 centre: pass `{ x: 960, y: … }`.
+- Chapters: the split-flap label carries the chapter list announced in the plan.
+- Sound design: push cues with `sfx(name, t, gain)` into `window.HL_SFX`
+  (whoosh on moves, pop on list items, marker on highlights, plus topic sounds);
+  generate them once with the full ElevenLabs connector (`eleven_text_to_sound_v3`,
+  music `eleven_music_v2_5`), keep the picks in `assets/sfx/<name>.mp3`, then
+  `python3 $K/mix.py <proj> <render.mp4> -o <final.mp4>` after the render.
+
 ## Fonts
 
 Neue Haas Grotesk Display 55 Roman + 65 Medium (licensed, never committed):
@@ -170,5 +191,14 @@ never synthesise one. Without the files, Inter Tight stands in.
   `window.__timelines["main"]` last.
 - A zoomed camera pushes side labels out of the safe zone and onto captions:
   swap them for a label under the structure, pull back before a caption.
+- `HL` helpers given an array join it as one selector when its FIRST item is a
+  string: put elements first (`[svgGroup, "#a .it"]`), never a string then an element.
+- SplitText masks clip glyphs whose line-height is below the font's content
+  area (Inter Tight ≈ 1.21 em): keep masked text at `line-height ≥ 1.22`, or
+  every title reads as "never fully readable" in `qa.mjs`.
+- `.nbox` limit notes placed in screen space: switch the box on (`autoAlpha`)
+  with `H.note`, off after `H.noteOut` — `note()` only animates its children.
+- ElevenLabs downloads come from `elevenlabsusercontent.com`: the host must be
+  in the environment's network allowlist.
 - `check` samples sparsely — `qa.mjs` samples every 0.2 s; trust it, then look
   at its snapshots.

@@ -1,0 +1,156 @@
+{
+  "title": "Vessie hyperactive : par quoi commencer ?",
+  "format": "YouTube 16:9, 1920×1080",
+  "audience": "kinésithérapeutes et sages-femmes",
+  "question": "Votre patiente a une vessie hyperactive : par quoi commencer, au cabinet ?",
+  "answer": "Un calendrier mictionnel pour mesurer, une rééducation vésicale par paliers pour allonger les intervalles, l'électrostimulation en appui, le tout réévalué sur le calendrier.",
+  "sources": [
+    "Galliac Alanbari S. Rééducation périnéale féminine. 2e éd. Dunod ; 2026. Chap. 9, p. 184-190 (terminologie ICS citée de seconde main, protocole, repères hydriques)",
+    "Funada S, et al. Bladder training for treating overactive bladder in adults. Cochrane Database Syst Rev. 2023;10:CD013571",
+    "Matias MMP, et al. Braz J Phys Ther. 2026;30(1):101541",
+    "Rocha AK, et al. Braz J Phys Ther. 2024;28(4):101102",
+    "Stewart F, et al. Electrical stimulation with non-implanted electrodes for OAB. Cochrane Database Syst Rev. 2016;12:CD010098",
+    "Vaca-Benavides DA, et al. Age Ageing. 2025;54(7):afaf203",
+    "Yildiz N, et al. Int Urogynecol J. 2025;36(12):2379-88",
+    "Leonardo K, et al. Neurourol Urodyn. 2022;41(6):1258-69",
+    "Park J, et al. Int Neurourol J. 2023;27(1):23-35 ; Turmel N, et al. Prog Urol. 2017;27(7):395-401",
+    "Ha B, et al. Urogynecology. 2025;31(4):454-64"
+  ],
+  "voice": {
+    "engine": "file",
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "UaGvaD7NWzU5mJNoUqoY",
+    "name": "Perle"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "vo": [
+        "Trois levers par nuit. Les toilettes repérées partout. Et parfois, la fuite… avant d'arriver.",
+        "Votre patiente a une vessie hyperactive. Par quoi commencer, au cabinet ?"
+      ],
+      "breath": 0.8
+    },
+    {
+      "id": "plan",
+      "vo": ["Au programme : les définitions, ce qu'il faut éliminer, le calendrier mictionnel, la rééducation vésicale, puis ce que disent les preuves sur l'électrostimulation."],
+      "breath": 0.7
+    },
+    {
+      "id": "vessie",
+      "vo": [
+        "Commençons par la vessie. Pendant le remplissage, le détrusor, le muscle de la vessie, reste relâché. Et le sphincter reste fermé.",
+        "Le besoin monte progressivement. On urine quand on l'a décidé."
+      ]
+    },
+    {
+      "id": "urgence",
+      "vo": [
+        "L'urgenturie, c'est autre chose : un désir soudain, impérieux, difficile à différer.",
+        "Quand elle s'accompagne, en général, de mictions trop fréquentes et de levers nocturnes, on parle de syndrome d'hyperactivité vésicale. Avec ou sans fuite."
+      ]
+    },
+    {
+      "id": "detrusor",
+      "vo": [
+        "Ce diagnostic est clinique. Le bilan urodynamique, lui, peut montrer une hyperactivité détrusorienne : des contractions involontaires du détrusor pendant le remplissage.",
+        "Le syndrome l'évoque, sans lui être spécifique : d'autres troubles du bas appareil urinaire donnent les mêmes symptômes."
+      ],
+      "breath": 0.8
+    },
+    {
+      "id": "eliminer",
+      "vo": [
+        "Avant de rééduquer, on élimine une cause organique : une bandelette urinaire au cabinet, et un E.C.B.U. prescrit par le médecin si elle est douteuse.",
+        "On recherche aussi une cause vésicale, comme une cystite ou une tumeur, une cause gynécologique, et une cause neurologique : sclérose en plaques, A.V.C."
+      ],
+      "breath": 0.8
+    },
+    {
+      "id": "calendrier",
+      "vo": [
+        "Ensuite, l'outil de départ : le calendrier mictionnel. Deux à quatre jours de vingt-quatre heures, nuit comprise. Dans les essais récents : trois jours.",
+        "La patiente note l'heure et le volume de chaque miction, chaque urgence cotée de zéro à trois, chaque fuite et sa circonstance, et tout ce qu'elle boit."
+      ]
+    },
+    {
+      "id": "courbe",
+      "vo": [
+        "Mis bout à bout, le remplissage de la vessie dessine une courbe. Ici, une miction toutes les heures, à petit volume.",
+        "Vous en tirez quatre repères : le nombre de mictions par vingt-quatre heures, le volume moyen et maximal, les apports, et ce qui déclenche l'urgence : la clé dans la serrure, le bruit de l'eau, le froid.",
+        "Et les mictions de précaution, avant de sortir, au cas où. Ce sont les premières habitudes à corriger."
+      ],
+      "breath": 0.8
+    },
+    {
+      "id": "preuves",
+      "vo": [
+        "La rééducation vésicale est-elle efficace ? La revue Cochrane de Funada, en deux mille vingt-trois, réunit quinze essais et plus de deux mille participants.",
+        "Face aux anticholinergiques, elle pourrait guérir ou améliorer plus souvent, avec moins d'effets indésirables. Mais la certitude est faible.",
+        "Face à l'entraînement périnéal, pas de différence nette. Un essai récent suggère que les associer fait mieux que chacun seul : à confirmer.",
+        "Peu de preuves ne veut pas dire inefficace : elle ne coûte rien, sans effet indésirable rapporté, et elle structure toute la prise en charge."
+      ],
+      "breath": 0.8
+    },
+    {
+      "id": "paliers",
+      "vo": [
+        "Concrètement, on part de l'intervalle actuel de la patiente : par exemple, toutes les deux heures.",
+        "Puis on allonge par paliers : dix à quinze minutes de plus, on consolide, et on recommence.",
+        "L'objectif : environ trois heures entre deux mictions, soit cinq à sept par jour, selon ce qu'elle boit."
+      ]
+    },
+    {
+      "id": "differer",
+      "vo": [
+        "Quand l'urgence arrive, elle apprend à la différer : s'arrêter, s'asseoir si possible, relâcher le corps.",
+        "Quelques contractions périnéales rapides, qui freinent le détrusor. Respirer profondément, se distraire, et se répéter : je peux attendre.",
+        "Le calendrier est refait régulièrement. Aucune étude ne donne de délai de normalisation : fixez plutôt des objectifs mesurables."
+      ],
+      "breath": 0.8
+    },
+    {
+      "id": "electro",
+      "vo": [
+        "Et l'électrostimulation ? Non implantée, elle améliore probablement les symptômes, face au placebo, à l'entraînement périnéal seul et aux médicaments. Certitude modérée.",
+        "Mais la revue regroupe toutes les électrodes : elle ne dit pas quels paramètres choisir."
+      ]
+    },
+    {
+      "id": "tibial",
+      "vo": [
+        "La stimulation transcutanée du nerf tibial postérieur se fait avec des électrodes derrière la malléole interne.",
+        "Elle pourrait réduire les fuites d'environ un épisode par jour, à dix hertz. Les protocoles tournent autour de trente minutes, sur douze semaines, souvent à domicile.",
+        "Dans un petit essai, l'ajouter à la rééducation vésicale a fait passer les répondeuses de trente-cinq à quatre-vingt-dix pour cent, en six semaines. Un essai, à confirmer."
+      ],
+      "breath": 0.8
+    },
+    {
+      "id": "conseils",
+      "vo": [
+        "Le biofeedback ajouté à l'entraînement périnéal n'a pas montré de bénéfice dans l'hyperactivité vésicale. Il reste un outil pour apprendre la contraction.",
+        "Côté alimentation, réduire la caféine est le seul levier testé dans des essais, petits. Les listes d'aliments irritants ne reposent pas sur des données cohérentes.",
+        "Et on ne restreint pas les boissons à l'excès : environ un litre et demi par jour, réparti, à adapter à la chaleur et à l'activité."
+      ],
+      "breath": 0.8
+    },
+    {
+      "id": "alerte",
+      "vo": [
+        "Réorientez vers le médecin en cas d'hématurie, d'infections répétées, de dysurie, de vidange incomplète, de signes neurologiques ou de douleur pelvienne.",
+        "Ou si rien ne bouge malgré une rééducation bien conduite. Médicaments, toxine botulique et neuromodulation implantée relèvent de sa décision."
+      ],
+      "breath": 0.9
+    },
+    {
+      "id": "retenir",
+      "vo": ["À retenir : un calendrier mictionnel pour mesurer, une rééducation vésicale par paliers pour allonger les intervalles, et l'électrostimulation en appui. Le tout, réévalué sur le calendrier."],
+      "breath": 0.8
+    },
+    {
+      "id": "cta",
+      "vo": ["Pour aller plus loin, retrouvez la formation « Rééducation périnéale féminine : les essentiels », sur Hé Lilie."]
+    }
+  ]
+}

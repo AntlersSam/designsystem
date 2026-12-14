@@ -156,11 +156,12 @@ window.HL = (() => {
     const items = arr(".chapter span");
     const cur = items.findIndex((el) => el.dataset.on === "1");
     if (cur >= 0) {
-      tl.to(items[cur], { yPercent: -110, duration: 0.5, ease: "hl.in" }, t);
-      tl.set(items[cur], { autoAlpha: 0 }, t + 0.5);
+      tl.to(items[cur], { yPercent: -110, duration: 0.4, ease: "hl.in" }, t);
+      tl.set(items[cur], { autoAlpha: 0 }, t + 0.4);
     }
-    tl.set(items[i], { autoAlpha: 1 }, t + 0.15);
-    tl.fromTo(items[i], { yPercent: 110 }, { yPercent: 0, duration: 0.7, ease: "hl.text", immediateRender: false }, t + 0.15);
+    // the next label rolls in once the previous one has left (no two labels on screen at once)
+    tl.set(items[i], { autoAlpha: 1 }, t + 0.4);
+    tl.fromTo(items[i], { yPercent: 110 }, { yPercent: 0, duration: 0.7, ease: "hl.text", immediateRender: false }, t + 0.4);
     items.forEach((el) => (el.dataset.on = "0"));
     items[i].dataset.on = "1";
   }
