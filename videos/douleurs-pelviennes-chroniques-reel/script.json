@@ -7,7 +7,7 @@
     "Talasz H, et al. Phase-locked parallel movement of diaphragm and pelvic floor during breathing and coughing — a dynamic MRI investigation in healthy females. Int Urogynecol J. 2011;22(1):61-8. doi:10.1007/s00192-010-1240-z."
   ],
   "voice": {
-    "engine": "placeholder",
+    "engine": "file",
     "provider": "elevenlabs",
     "model": "eleven_v4",
     "voice_id": "UaGvaD7NWzU5mJNoUqoY",
