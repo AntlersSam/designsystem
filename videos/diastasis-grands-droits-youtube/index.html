@@ -242,6 +242,7 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
       #dy-ehs { left: 1060px; top: 20px; width: 540px; display: flex; flex-direction: column; gap: 26px; }
       #dy-bil { left: 0; top: 590px; width: 1600px; }
       #dy-bil .rule { display: block; height: 3px; background: var(--ink); transform-origin: 0 50%; margin-bottom: 18px; }
+      .sg { display: inline-block; }
       #dy-bil p { font-family: "HL Text"; font-weight: 400; font-size: 40px; line-height: 1.25; color: var(--ink-2); }
 
       /* board 4 · the 2023 trial */
@@ -484,12 +485,12 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
               <div class="it v"><b>Image du corps</b></div>
               <div class="it v"><b>Instabilité du tronc</b></div>
             </div>
-            <div class="ab" id="dy-bil"><i class="rule"></i><p>Fuites, lombalgie&nbsp;: <span class="hl" id="dy-m">un bilan pour elles-mêmes</span>, sans tout attribuer à l'écart</p></div>
+            <div class="ab" id="dy-bil"><i class="rule"></i><p>Fuites, lombalgie&nbsp;: <span class="hl" id="dy-m">un bilan pour elles-mêmes</span><span class="sg" id="dy-sg">, sans tout attribuer à l'écart</span></p></div>
           </div>
 
           <!-- 4 · the 2023 trial -->
           <div class="board" id="b-es" style="left:6400px">
-            <div class="ab" id="es-head"><span class="nm">Gluppe et al., 2023</span><span class="src">J Physiother · évaluateur en aveugle</span></div>
+            <div class="ab" id="es-head"><span class="nm">Gluppe et al., 2023</span><span class="src" id="es-src">J Physiother · évaluateur en aveugle</span></div>
             <div class="ab" id="es-n"><span class="big" id="es-nn">70</span><span class="cap" id="es-cap" style="color:var(--ink-2)">femmes avec un diastasis · 6 à 12 mois post-partum</span></div>
             <svg id="es-svg" viewBox="0 0 1600 720" width="1600" height="720"></svg>
             <div class="grp" id="es-ga" style="left:40px"><b class="v">Exercices</b><i>à domicile</i></div>
@@ -508,7 +509,7 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
             <div class="ab cap" id="me-lb">Écart de départ, exemple&nbsp;: 30&nbsp;mm</div>
             <div class="mrow" id="mr-1" style="top:380px"><b>Benjamin et al., 2023</b><em>−4,3&nbsp;mm</em><i>6 essais · certitude modérée</i></div>
             <div class="mrow" id="mr-2" style="top:450px"><b>Beamish et al., 2025</b><em>−3,5 à −5,2&nbsp;mm</em><i>certitude faible à modérée</i></div>
-            <div class="mrow" id="mr-3" style="top:520px"><b>Lyons et al., 2026</b><em class="g">transverse</em><i>pas d'effet significatif</i></div>
+            <div class="mrow" id="mr-3" style="top:520px"><b>Lyons et al., 2026</b><em class="g">transverse</em><i class="a">pas d'effet significatif</i></div>
           </div>
 
         </div></div></div>
@@ -699,9 +700,9 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         const lbRL = P.label("rectusL"), lbRR = P.label("rectusR"), lbLA = P.label("linea");
         const lbOB = P.label("obl"), lbTR = P.label("transverse", "Transverse", { color: VIOLET });
         const ann = mk(svg, "g", { id: "pw-ann" });
-        const t2cm = txt(ann, 500, 194, "> 2 cm", { size: 52, color: DEEP });
-        const t1cm = txt(ann, 500, 194, "≈ 1 cm de moins", { size: 46, color: VIOLET });
-        const tEq = txt(ann, 500, 194, "Écart inchangé", { size: 46, color: INK2 });
+        const t2cm = txt(ann, 500, 182, "> 2 cm", { size: 52, color: DEEP });
+        const t1cm = txt(ann, 500, 182, "≈ 1 cm de moins", { size: 46, color: VIOLET });
+        const tEq = txt(ann, 500, 182, "Écart inchangé", { size: 46, color: INK2 });
         const fing = mk(ann, "g", { id: "pw-fing", fill: "#ffffff", stroke: INK2, "stroke-width": 5 });
         mk(fing, "rect", { x: 451, y: 168, width: 46, height: 98, rx: 23 });
         mk(fing, "rect", { x: 503, y: 168, width: 46, height: 98, rx: 23 });
@@ -745,6 +746,7 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         const n28 = txt(nm, MM(28), 226, "28", { size: 46, color: VIOLET });
         const nThr = mk(nm, "path", { d: `M${MM(20)} 170 L${MM(20)} 380`, stroke: DEEP, "stroke-width": 6, "stroke-linecap": "round", fill: "none" });
         const nThrL = txt(nm, MM(20), 150, "Seuil EHS : > 2 cm", { size: 40, color: DEEP });
+        const nHab = txt(nm, MM(28) + 30, 316, "valeurs habituelles", { size: 36, color: VIOLET, anchor: "start" });
 
         /* =================== the 2023 trial: 70 sheets =================== */
         const es = $("#es-svg");
@@ -758,7 +760,7 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         const mBar = mk(me, "rect", { x: 100, y: 120, width: 30 * PX, height: 80, rx: 6, fill: SOFT, stroke: VIOLET, "stroke-width": 4 });
         const mCut = mk(me, "rect", { x: 100 + 26 * PX, y: 120, width: 4 * PX, height: 80, rx: 6, fill: "#f6f8fb", stroke: VIOLET, "stroke-width": 4, "stroke-dasharray": "8 10" });
         const mTicks = [0, 10, 20, 30].map((v) => { const g = mk(me, "g"); mk(g, "path", { d: `M${100 + v * PX} 214 L${100 + v * PX} 236`, stroke: INK3, "stroke-width": 3 }); txt(g, 100 + v * PX, 274, v === 30 ? "30 mm" : String(v), { size: 32, color: INK3, weight: 400 }); return g; });
-        const mLab = txt(me, 100 + 28 * PX, 96, "− 3 à 5 mm", { size: 46, color: VIOLET });
+        const mLab = txt(me, 100 + 28 * PX, 84, "− 3 à 5 mm", { size: 46, color: VIOLET });
 
         /* ---------- initial states ---------- */
         gsap.set("#cam", { x: 300 });
@@ -766,7 +768,7 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         gsap.set("#art", { clipPath: `circle(0px at ${IX}px ${IY}px)` });
         gsap.set("#ring", { left: IX - 350, top: IY - 350 });
         gsap.set(["#ring", "#chrome .mark", "#chrome .chapter span", ".side .it", ".side .dots", ".side svg", ".nbox", ".cap", ".spill",
-          t2cm, t1cm, tEq, fing, route, rtG, ".rnote > *", "#nm-top .pill", nAxis, ...nTicks, nBand, n17, n28, nThr, nThrL,
+          t2cm, t1cm, tEq, fing, route, rtG, ".rnote > *", "#nm-top .pill", nAxis, ...nTicks, nBand, n17, n28, nThr, nThrL, nHab,
           ".fr-row", "#fr-cap .pill", ".dy", "#dy-rev > *", "#dy-ve .it", "#dy-ehs .it", "#dy-bil",
           "#es-head", "#es-n", "#es-cap", ...sheets, ".grp", "#es-res .it", mBar, mCut, ...mTicks, mLab, ".mrow", "#hk-p1", "#hk-p2",
           gLine, gUmb, gUmbL, gX, gA, gB], { autoAlpha: 0 });
@@ -886,6 +888,7 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         const tHb = cue(N, 2, "habituelles");
         tl.to(nBand, { attr: { fill: VIOLET }, duration: 0.35, ease: "hl.mark", yoyo: true, repeat: 1 }, tHb);
         TM("t-seuil", tHb);
+        IN(nHab, tHb + 0.2, { y: 10 });
 
         /* =================== FRÉQUENCE (board 2) =================== */
         const F = "ch1-frequence", f0 = start(F);
@@ -1006,6 +1009,8 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         IN("#dy-bil", tEv);
         tl.fromTo("#dy-bil .rule", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "hl.mark" }, tEv);
         M("#dy-m", cue(V, 2, "elles-mêmes"));
+        gsap.set("#dy-sg", { autoAlpha: 0 });
+        H.enter("#dy-sg", cue(V, 2, "compte") - 0.3, { y: 0, x: -12 });
         TM("t-ve3", cue(V, 2, "compte"));
 
         /* =================== CH 03 · ÉCHOGRAPHIE (board 0) =================== */
@@ -1079,7 +1084,7 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
 
         /* =================== ESSAI (board 4, then back to the wall) =================== */
         const ES = "ch3-essai", s0 = start(ES);
-        OUT("#sp-inc", s0 - 0.6);
+        OUT("#sp-inc", s0 + 0.5);
         go(4, s0 - 0.6);
         T("t-es1", s0);
         tl.to(lbTR, { autoAlpha: 0, duration: 0.2 }, s0 + 0.8);
@@ -1087,6 +1092,8 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         S.set({ curl: 0, kink: 0 }, s0 + 0.8);
         P.reset(tl, s0 + 0.8, { d: 0.05 });
         IN("#es-head", cue(ES, 0, "question"));
+        gsap.set("#es-src", { autoAlpha: 0 });
+        H.enter("#es-src", cue(ES, 0, "semaines"), { y: 0, x: -12 });
         const tCu = cue(ES, 0, "curl-ups");
         tl.set(sheets, { autoAlpha: 1 }, tCu);
         tl.fromTo(sheets, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "hl.out", stagger: H.scatter(0.8), immediateRender: false }, tCu);
@@ -1155,9 +1162,10 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         const q2 = start(ME, 2);
         T("t-me3", q2);
         IN("#mr-3", cue(ME, 2, "transverse"));
+        gsap.set("#mr-3 i", { autoAlpha: 0 });
+        H.enter("#mr-3 i", cue(ME, 2, "significatif") - 0.2, { y: 0, x: -12 });
         TM("t-me3", cue(ME, 2, "significatif"));
-        tl.to("#mr-3 i", { color: DEEP, duration: 0.4, ease: "hl.mark" }, cue(ME, 2, "significatif"));
-        NOTE("#nt-me", cue(ME, 3, "limite"));
+                NOTE("#nt-me", cue(ME, 3, "limite"));
         H.fade(["#mr-1", "#mr-2"], cue(ME, 3, "seuil"), 0.4);
 
         /* =================== OBJECTIF (board 0) =================== */

@@ -318,7 +318,7 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
       <div id="hook" class="layer">
         <div id="hk-pill"><span class="pill vs" id="hk-p1">Depuis quelques mois</span></div>
         <div id="hk-stack">
-          <span class="ml"><span>52 ans, trois enfants.</span></span>
+          <span class="ml"><span><span class="hl" id="hk-age">52 ans</span>, trois enfants.</span></span>
           <span class="ml"><span>Une <span class="hl" id="hk-bv">boule vaginale</span></span></span>
           <span class="ml"><span>qui s'aggrave <span class="a">le soir</span>.</span></span>
         </div>
@@ -423,7 +423,7 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
             <div class="side" id="sd-reed">
               <div class="it h0"><b class="v">Rééducation</b><i>en première intention</i></div>
               <div class="it h0"><b>Prolapsus modéré</b></div>
-              <span class="pill vs h0">Grade C · faible niveau de preuve</span>
+              <span class="pill vs h0">Grade C</span>
             </div>
             <div class="side" id="sd-ass">
               <div class="it h0"><b class="v">Rééducation</b><i>soutien actif</i></div>
@@ -527,9 +527,9 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
 
           <!-- 6 · around the two supports -->
           <div class="board" id="b-hd" style="left:9600px">
-            <div class="lrow h0" id="hd-1" style="top:0"><div class="c1">Associées<small>mesures hygiéno-diététiques</small></div><div class="c2"><span class="sg">Poids,</span><span class="sg">transit,</span><span class="sg"><span class="hl" id="hd-1m">port de charges</span></span></div></div>
+            <div class="lrow h0" id="hd-1" style="top:0"><div class="c1">Associées<small id="hd-1s">mesures hygiéno-diététiques</small></div><div class="c2"><span class="sg">Poids,</span><span class="sg">transit,</span><span class="sg"><span class="hl" id="hd-1m">port de charges</span></span></div></div>
             <div class="lrow h0" id="hd-2" style="top:200px"><div class="c1">Non recommandés<small>dans le prolapsus</small></div><div class="c2"><span class="sg st">Électrostimulation à domicile<i class="st-bar"></i></span><span class="sg st">Laser<i class="st-bar"></i></span><span class="sg st">Radiofréquence<i class="st-bar"></i></span></div></div>
-            <div class="lrow h0" id="hd-3" style="top:400px"><div class="c1">Post-partum<small>CNGOF, 2015 · grade C</small></div><div class="c2"><span class="sg"><span class="hl" id="hd-3m">Rééducation non recommandée</span></span><span class="sg">pour traiter</span><span class="sg">ou prévenir un prolapsus</span></div></div>
+            <div class="lrow h0" id="hd-3" style="top:400px"><div class="c1">Post-partum<small><span id="hd-3a">CNGOF, 2015</span><span id="hd-3b"> · grade C</span></small></div><div class="c2"><span class="sg"><span class="hl" id="hd-3m">Rééducation non recommandée</span></span><span class="sg">pour traiter</span><span class="sg">ou prévenir un prolapsus</span></div></div>
           </div>
 
           <!-- 7 · PEOPLE 2022 -->
@@ -541,7 +541,9 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
             <div class="grp h0" id="pe-gb" style="left:440px; top:540px"><b>Chirurgie</b></div>
             <div class="res" id="pe-res">
               <div class="it h0" id="pe-79"><span class="big">79</span><i>passent du pessaire à la chirurgie<br>en deux ans · 23,6&nbsp;%</i></div>
-              <div id="pe-bars">
+            </div>
+            <div class="res" id="pe-bars">
+              <div>
                 <div class="bar-l h0">Amélioration à deux ans · chirurgie</div>
                 <div class="bar" id="bar-pe1"><i style="width:503px; background: var(--ink-2)"></i><b class="h0" style="left:523px">84&nbsp;%</b></div>
                 <div class="bar-l h0">Pessaire</div>
@@ -556,9 +558,9 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
         <!-- Limite footnotes (screen space) -->
         <div class="nbox" id="nt-pq" style="left:200px; width:800px; top:660px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Le stade décrit l'anatomie, pas la gêne&nbsp;; les symptômes y sont souvent mal corrélés.</p></div>
         <div class="nbox" id="nt-pp" style="left:1020px; width:740px; top:700px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Écart modeste&nbsp;; environ un tiers sans questionnaire à un an.</p></div>
-        <div class="nbox" id="nt-ch" style="left:1020px; width:740px; top:700px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Un seul essai, patientes non aveugles&nbsp;; certitude modérée.</p></div>
+        <div class="nbox" id="nt-ch" style="left:1020px; width:740px; top:700px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t"><span class="hl" id="ntc-1">Un seul essai</span>, à <span class="hl" id="ntc-2">Hong Kong</span>&nbsp;; patientes <span class="hl" id="ntc-3">non aveugles</span>.</p></div>
         <div class="nbox" id="nt-hd" style="left:160px; width:1600px; top:880px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Selon l'argumentaire de la recommandation, peu de données solides.</p></div>
-        <div class="nbox" id="nt-pe" style="left:1020px; width:740px; top:760px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Cohorte&nbsp;: ce n'était pas un essai randomisé.</p></div>
+        <div class="nbox" id="nt-pe" style="left:1020px; width:740px; top:720px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Cohorte&nbsp;: ce n'était pas un essai randomisé.</p></div>
       </div>
 
       <!-- ===== takeover: à retenir + end card ===== -->
@@ -806,7 +808,8 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 7.243, "words": [{"w": "Elle", 
         /* =================== HOOK =================== */
         // frame 0 = thumbnail: the first line is already there
         sfx("hit", 0.25, 0.45);
-        IN("#hk-p1", cue("hook", 0, "mois"), { y: 16 });
+        M("#hk-age", cue("hook", 0, "cinquante"));
+        IN("#hk-p1", cue("hook", 0, "depuis"), { y: 16 });
         H.rise("#hk-stack .ml:nth-child(2) > span", cue("hook", 0, "sensation")); sfx("pop", cue("hook", 0, "sensation"), 0.5);
         M("#hk-bv", cue("hook", 0, "boule"));
         H.rise("#hk-stack .ml:nth-child(3) > span", cue("hook", 0, "s'aggrave")); sfx("pulse", cue("hook", 0, "soir"), 0.6);
@@ -908,7 +911,7 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 7.243, "words": [{"w": "Elle", 
         T("t-pq", q0);
         const tHy = cue("popq", 0, "l'hymen");
         S.to({ hymen: 1 }, tHy - 0.2, 0.6, "hl.mark");
-        CAM(toBoard(G0.hymen), 1.6, tHy - 0.6, 1.3);
+        CAM(toBoard(G0.hymen), 1.6, Math.min(cue("popq", 0, "pop-q") - 0.3, tHy - 1.2), 2.2);
         IN(lbHy, tHy + 0.2, { y: 10 });
         M("#t-pq .hl", tHy + 0.2);
         const q1 = start("popq", 1);
@@ -952,6 +955,7 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 7.243, "words": [{"w": "Elle", 
         tl.to("#pv", { opacity: 0, duration: 0.5, ease: "hl.mark" }, q6 - 0.3);
         NOTE("#nt-pq", cue("popq", 6, "limite"));
         M("#t-lim .hl", cue("popq", 6, "gêne"));
+        tl.to(bands, { attr: { fill: SOFT }, duration: 0.5, ease: "hl.mark" }, cue("popq", 6, "symptômes"));
         tl.fromTo(marker, { scale: 1 }, { scale: 1.5, duration: 0.3, ease: "hl.out", yoyo: true, repeat: 1, immediateRender: false }, cue("popq", 6, "corrélés")); sfx("pulse", cue("popq", 6, "corrélés"), 0.5);
         const q7 = start("popq", 7);
         T("t-sym", q7);
@@ -1067,13 +1071,13 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 7.243, "words": [{"w": "Elle", 
         // modéré = stade < 3: the ruler comes back
         const m2 = start("mecanisme", 2);
         T("t-mod", m2);
-        H.exit(["#sd-reed .it", "#sd-reed .pill"], m2 - 0.45, { y: -12 });
-        H.exit(lbFl, m2 - 0.45, { y: 0 });
-        tl.set(bands, { attr: { fill: TINT }, autoAlpha: 1 }, m2 - 0.5);
-        tl.set(marker, { autoAlpha: 0 }, m2 - 0.5);
-        tl.to("#pv", { opacity: 0.3, duration: 0.6, ease: "hl.mark" }, m2 - 0.3);
-        tl.to([rG, rLine], { autoAlpha: 1, duration: 0.6, ease: "hl.mark" }, m2 - 0.2);
-        IN("#rg-ae", cue("mecanisme", 2, "accord"));
+        H.exit(["#sd-reed .it", "#sd-reed .pill"], m2 + 0.05, { y: -12 });
+        H.exit(lbFl, m2 + 0.05, { y: 0 });
+        tl.set(bands, { attr: { fill: TINT }, autoAlpha: 1 }, m2);
+        tl.set(marker, { autoAlpha: 0 }, m2);
+        tl.to("#pv", { opacity: 0.3, duration: 0.6, ease: "hl.mark" }, m2 + 0.2);
+        tl.to([rG, rLine], { autoAlpha: 1, duration: 0.6, ease: "hl.mark" }, m2 + 0.45);
+        IN("#rg-ae", Math.max(cue("mecanisme", 2, "accord"), m2 + 0.6));
         tl.to([bands[0], bands[1]], { attr: { fill: VIOLET }, duration: 0.5, ease: "hl.mark", stagger: 0.15 }, cue("mecanisme", 2, "modéré"));
         sfx("marker", cue("mecanisme", 2, "modéré"), 0.4);
         tl.to([sLab[2], sLab[3]], { opacity: 0.3, duration: 0.5, ease: "hl.mark" }, cue("mecanisme", 2, "inférieur"));
@@ -1190,6 +1194,9 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 7.243, "words": [{"w": "Elle", 
         const s3 = start("association", 3);
         T("t-ch3", s3);
         NOTE("#nt-ch", cue("association", 3, "limite"));
+        M("#ntc-1", cue("association", 3, "seul") + 0.3);
+        M("#ntc-2", cue("association", 3, "hong"));
+        M("#ntc-3", cue("association", 3, "savaient"));
         M("#t-ch3 .hl", cue("association", 3, "modérée"));
 
         /* =================== AUTOUR (board 6) =================== */
@@ -1198,8 +1205,11 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 7.243, "words": [{"w": "Elle", 
         go(6, u0 - 0.55);
         T("t-hd", u0);
         tl.set("#hd-1", { autoAlpha: 1 }, u0 + 0.2);
+        tl.fromTo("#hd-1", { borderBottomColor: "rgba(229,231,235,0)" }, { borderBottomColor: "rgba(229,231,235,1)", duration: 0.6, ease: "hl.mark", immediateRender: false }, u0 + 0.6);
         gsap.set(["#b-hd .c1", "#b-hd .sg"], { autoAlpha: 0 });
-        IN("#hd-1 .c1", u0 + 0.2);
+        gsap.set("#hd-1s", { autoAlpha: 0 });
+        IN("#hd-1 .c1", cue("autour", 0, "associe"));
+        IN("#hd-1s", cue("autour", 0, "mesures"), { y: 10 });
         IN("#hd-1 .sg:nth-child(1)", cue("autour", 0, "poids"), { y: 14 });
         IN("#hd-1 .sg:nth-child(2)", cue("autour", 0, "transit"), { y: 14 });
         IN("#hd-1 .sg:nth-child(3)", cue("autour", 0, "port"), { y: 14 });
@@ -1225,7 +1235,10 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 7.243, "words": [{"w": "Elle", 
         T("t-ppo", u3);
         H.fade(["#hd-1", "#hd-2"], u3, 0.3);
         tl.set("#hd-3", { autoAlpha: 1 }, u3);
+        gsap.set(["#hd-3a", "#hd-3b"], { autoAlpha: 0 });
         IN("#hd-3 .c1", cue("autour", 3, "post-partum"));
+        IN("#hd-3a", cue("autour", 3, "collège"), { y: 8 });
+        IN("#hd-3b", cue("autour", 3, "français"), { y: 8 });
         IN("#hd-3 .sg:nth-child(1)", cue("autour", 3, "recommandait"), { y: 14 });
         M("#hd-3m", cue("autour", 3, "recommandait") + 0.4);
         IN("#hd-3 .sg:nth-child(2)", cue("autour", 3, "traiter"), { y: 14 });
@@ -1281,12 +1294,13 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 7.243, "words": [{"w": "Elle", 
         M("#t-peo .hl", cue("chirurgie", 1, "quatre"));
         const c2 = start("chirurgie", 2);
         T("t-peo2", c2);
+        H.exit("#pe-79", c2 - 0.4, { y: -12 });
         const tAm = cue("chirurgie", 2, "s'amélioraient");
-        IN("#pe-bars .bar-l:nth-child(1)", tAm, { y: 10 });
+        IN("#pe-bars > div > .bar-l:nth-child(1)", tAm, { y: 10 });
         tl.set("#bar-pe1 i", { autoAlpha: 1 }, tAm + 0.1);
         tl.fromTo("#bar-pe1 i", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "hl.mark", immediateRender: false }, tAm + 0.1);
         tl.to("#bar-pe1 b", { autoAlpha: 1, duration: 0.4 }, tAm + 0.7);
-        IN("#pe-bars .bar-l:nth-child(3)", tAm + 0.4, { y: 10 });
+        IN("#pe-bars > div > .bar-l:nth-child(3)", tAm + 0.4, { y: 10 });
         tl.set("#bar-pe2 i", { autoAlpha: 1 }, tAm + 0.5);
         tl.fromTo("#bar-pe2 i", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "hl.mark", immediateRender: false }, tAm + 0.5);
         tl.to("#bar-pe2 b", { autoAlpha: 1, duration: 0.4 }, tAm + 1.1);
@@ -1317,10 +1331,10 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 7.243, "words": [{"w": "Elle", 
         M("#t-po .hl", cue("periop", 0, "avant"));
         const o1 = start("periop", 1);
         T("t-po2", o1);
-        tl.fromTo(poD, { autoAlpha: 0, scale: 0.4, transformOrigin: "50% 50%" }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "hl.out", stagger: 0.06, immediateRender: false }, cue("periop", 1, "revue")); sfx("pop", cue("periop", 1, "revue"), 0.4);
+        tl.fromTo(poD, { autoAlpha: 0, scale: 0.4, transformOrigin: "50% 50%" }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "hl.out", stagger: 0.06, immediateRender: false }, cue("periop", 1, "consultation")); sfx("pop", cue("periop", 1, "consultation"), 0.4);
         const tNe = cue("periop", 1, "neuf");
         tl.to(poD.slice(0, 9), { attr: { fill: LINE, stroke: LINE }, duration: 0.35, ease: "hl.mark", stagger: 0.06 }, tNe);
-        IN(poTx, cue("periop", 1, "dix"), { y: 10 });
+        IN(poTx, cue("periop", 1, "retrouve"), { y: 10 });
         M("#t-po2 .hl", tNe);
 
         /* =================== ALERTE =================== */
