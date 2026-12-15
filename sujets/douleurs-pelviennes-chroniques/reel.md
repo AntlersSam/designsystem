@@ -4,7 +4,7 @@ Format 9:16, 60 à 90 s. Une ligne = un clip de voix off (Perle). Mécanisme
 unique : le plancher pelvien qui ne descend plus à l'inspiration.
 Schéma : `HLA.caisson` (voir `brief.md` § Schémas).
 
-≈ 217 mots, ≈ 83 s à 2,6 mots/s.
+≈ 1 225 caractères dits, ≈ 183 mots, ≈ 72 s au débit mesuré de Perle (0,059 s/caractère).
 
 ## accroche
 
@@ -13,31 +13,31 @@ Par quoi commencer en rééducation ?
 
 ## tri
 
-Premier réflexe : écarter les drapeaux rouges, comme une fièvre, des saignements inhabituels ou un déficit neurologique.
+D'abord, écarter les drapeaux rouges : fièvre, saignements inhabituels, déficit neurologique.
 
 ## tentation
 
-Ensuite, la tentation serait de renforcer le plancher pelvien, comme pour une fuite à l'effort.
+Ensuite, la tentation serait de renforcer le plancher pelvien.
 Mais chez ces patientes, le plancher pelvien est souvent déjà en garde, contracté sans relâche : c'est l'hypertonie défensive.
 
 ## inspiration
 
-Regardez une inspiration normale : le diaphragme descend, et le plancher pelvien descend avec lui en se relâchant.
+À l'inspiration normale, le diaphragme descend, et le plancher pelvien descend avec lui en se relâchant.
 
 ## en-garde
 
-Chez la patiente douloureuse, le plancher pelvien reste en haut à l'inspiration : il ne descend plus.
-Cette contraction persistante à l'inspiration signe un schéma dysfonctionnel, qui peut entretenir la tension et la douleur.
+Chez la patiente douloureuse, le plancher pelvien reste en haut : il ne descend plus.
+Ce schéma dysfonctionnel peut entretenir la douleur.
 
 ## relacher
 
-On travaille donc d'abord le relâchement : sentir le plancher pelvien descendre à chaque inspiration, en respiration diaphragmatique lente.
+On travaille donc d'abord le relâchement : sentir le plancher pelvien descendre à chaque inspiration.
 Le biofeedback sert ici à apprendre à relâcher, pas à renforcer.
 Et chaque exercice reste sous le seuil douloureux : mieux vaut sous-stimuler que le dépasser.
 
 ## limite
 
-Limite : ce raisonnement repose surtout sur la physiologie et l'expérience clinique, car les essais spécifiques restent peu nombreux.
+Limite : ce raisonnement repose surtout sur la physiologie et l'expérience clinique, les essais restent peu nombreux.
 
 ## a-retenir
 
@@ -46,7 +46,7 @@ Limite : ce raisonnement repose surtout sur la physiologie et l'expérience clin
 
 ## cta
 
-Enregistrez ce réel pour votre prochain bilan, et retrouvez l'article complet sur le site Hey Lilie.
+Enregistrez ce réel, l'article complet est sur le site Hey Lilie.
 
 ---
 
