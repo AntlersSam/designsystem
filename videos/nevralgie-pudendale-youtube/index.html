@@ -1297,7 +1297,7 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 4.526, "words": [{"w": "Un
         NOTE("#nt-fit", cue("indirect", 2, "limite"));
         T("t-fit3", cue("indirect", 2, "autre"));
         M("#t-fit3 .hl", cue("indirect", 2, "diagnostic"));
-        H.fade(["#sp-fit", ...sheets.slice(0, 81), "#st-n"], cue("indirect", 2, "transpose"), 0.3);
+        H.fade([...sheets.slice(0, 81), $("#sp-fit"), $("#st-n")], cue("indirect", 2, "transpose"), 0.3);
 
         /* =================== LEVIERS (back to the hemipelvis) =================== */
         const lv0 = start("leviers");
