@@ -55,7 +55,7 @@ document.fonts.ready.then(() => {
   /* ---------- schemas ---------- */
   // hook: three complete sheets
   const hk = $("#hk-svg");
-  const hkS = [560, 810, 1060].map((x) => CAL.mini(hk, x, 420, { w: 300, h: 400, rows: 9 }).g);
+  const hkS = [400, 790, 1180].map((x) => CAL.mini(hk, x, 400, { w: 340, h: 450, rows: 9 }).g);
   // ch1: the 24 h band
   const sy = $("#sym-svg");
   const band = mk(sy, "g", { id: "band" });
@@ -150,7 +150,7 @@ document.fonts.ready.then(() => {
   H.sink(["#hk-k .ml > span", "#hk-stack .ml > span"], cue("hook", 1, "trois") - 0.55, { stagger: 0.04, d: 0.35 });
   hkS.forEach((g, i) => { H.enter(g, cue("hook", 1, "trois") - 0.1 + i * 0.18, { y: 60 }); sfx("pop", cue("hook", 1, "trois") + i * 0.18, 0.4); });
   // "par où commencer": the three sheets slide apart a little, nothing to hold on to
-  hkS.forEach((g, i) => tl.to(g, { x: (i - 1) * 60, duration: 1.0, ease: "hl.cam" }, cue("hook", 1, "commencer")));
+  hkS.forEach((g, i) => tl.to(g, { x: (i - 1) * 40, y: [16, -10, 22][i], duration: 1.0, ease: "hl.cam" }, cue("hook", 1, "commencer")));
   T("t-hk", start("hook", 2));
   M("#t-hk .hl", cue("hook", 2, "premier"));
 

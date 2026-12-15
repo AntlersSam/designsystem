@@ -36,14 +36,14 @@
         "C'est probablement une coccygodynie, et la tentation est grande de vouloir remettre le coccyx en place.",
         "Face à une coccygodynie, que peut vraiment apporter la thérapie manuelle ?"
       ],
-      "breath": 1.75
+      "breath": 2.75
     },
     {
       "id": "plan",
       "vo": [
         "Pour répondre, cinq étapes : reconnaître la douleur, regarder le coccyx assis, examiner, traiter, puis savoir passer la main."
       ],
-      "breath": 1.75
+      "breath": 2.75
     },
     {
       "id": "douleur",
@@ -61,7 +61,7 @@
         "Dans une série de cinquante-sept femmes en coccygodynie post-partum, l'accouchement avait eu lieu aux forceps dans environ la moitié des cas.",
         "Limite : c'est une série de cas, qui décrit des patientes sans mesurer de risque."
       ],
-      "breath": 1.75
+      "breath": 2.75
     },
     {
       "id": "cliches",
@@ -81,7 +81,7 @@
         "Limite : ces études sont descriptives, et aucune n'a mesuré la précision diagnostique des clichés dynamiques.",
         "Leur prescription relève du médecin ; votre rôle est de lire le compte rendu quand il existe."
       ],
-      "breath": 1.75
+      "breath": 2.75
     },
     {
       "id": "palpation",
@@ -101,7 +101,7 @@
         "Sage-femme, vous êtes souvent la première à repérer cette douleur en post-partum : repérer, informer et orienter fait déjà partie du soin.",
         "Après une chute récente ou un accouchement traumatique, une fracture doit être éliminée par le médecin avant toute technique sur le coccyx."
       ],
-      "breath": 1.75
+      "breath": 2.75
     },
     {
       "id": "education",
@@ -133,7 +133,7 @@
         "Deux revues systématiques de deux mille vingt-cinq concluent à un bénéfice de la kinésithérapie à court terme.",
         "Limite : leurs essais sont petits, hétérogènes, souvent sans aveugle, et aucune revue ne gradue la certitude des preuves."
       ],
-      "breath": 1.75
+      "breath": 2.75
     },
     {
       "id": "reevaluer",
@@ -176,7 +176,7 @@
       "vo": [
         "Rien ne montre que la thérapie manuelle remet le coccyx en place : elle peut soulager, modestement et à court terme, puis il faut savoir réorienter."
       ],
-      "breath": 0.6
+      "breath": 1.5
     },
     {
       "id": "cta",
