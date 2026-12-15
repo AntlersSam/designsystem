@@ -303,6 +303,7 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
       #edu-a .w > span, #edu-a .eq > span { font-family: "HL Display"; font-weight: 500; font-size: 120px; line-height: 1.12; }
       #edu-a .eqb { position: relative; display: inline-block; width: 110px; text-align: center; }
       #edu-a .eqb .ml { position: absolute; left: 0; right: 0; top: 0; }
+      #edu-a .eqb #eq-1 { position: relative; display: block; }
       #edu-a .eqb .ml > span { color: var(--violet); }
       #edu-b { left: 0; top: 340px; width: 1600px; display: flex; flex-direction: column; align-items: center; gap: 30px; }
       #edu-b .row { display: flex; gap: 30px; }
@@ -675,8 +676,7 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
               <div class="src" id="vio-src" style="margin-top:20px">Paras et al., 2009 · méta-analyse · une association, pas une causalité</div>
             </div>
             <div class="ab" id="vio-b">
-              <div class="fl">Jamais un passage obligé</div>
-              <div class="fl">La patiente peut l'arrêter à tout moment</div>
+                            <div class="fl">La patiente peut l'arrêter à tout moment</div>
             </div>
           </div>
 
@@ -741,8 +741,7 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
               <div class="it"><b>Modeste</b><i>essais surtout menés dans la dysménorrhée primaire</i></div>
             </div>
             <div class="ab" id="te-b">
-              <div class="it v"><b>Un complément</b></div>
-              <div class="cr" id="te-b1"><span class="ck"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23" fill="#7a29ff"/><path d="M15 27 L23 35 L38 18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Facilite le travail</div>
+                            <div class="cr" id="te-b1"><span class="ck"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23" fill="#7a29ff"/><path d="M15 27 L23 35 L38 18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Facilite le travail</div>
               <div class="cr g" id="te-b2"><span class="ck"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="22" fill="none" stroke="#999999" stroke-width="4"/><path d="M18 18 L34 34 M34 18 L18 34" stroke="#999999" stroke-width="4" stroke-linecap="round"/></svg></span>Ne le remplace pas</div>
             </div>
             <div class="ab" id="te-c">
@@ -982,14 +981,14 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 4.725, "words": [{"w": "El
         const p0 = start("plan");
         CARD("#cd-id", p0, 2);
         TC("t-plan", p0);
-        const planW = [["plan", 0, "recouvre"], ["plan", 0, "trier"], ["plan", 0, "comment"], ["plan", 1, "bilan"], ["plan", 1, "commencer"], ["plan", 1, "preuves"]];
+        const planW = [["plan", 0, "recouvre"], ["plan", 0, "trier"], ["plan", 0, "comment"], ["plan", 1, "bilan"], ["plan", 1, "commencer"], ["plan", 1, "disent"]];
         $$("#plan-list .row").forEach((r, i) => {
           const t = cue(...planW[i]);
           H.rise(r.querySelectorAll(".ml > span"), t, { stagger: 0.06 });
           sfx("pop", t, 0.35);
         });
         M("#t-plan .hl", cue("plan", 1, "commencer") + 0.3);
-        H.sink("#plan-list .ml > span", end("plan", 1) - 0.1, { stagger: 0.03 });
+        H.sink("#plan-list .ml > span", end("plan", 1) + 0.2, { stagger: 0.03 });
 
         /* =================== CH 1 · DEFINITION =================== */
         const d0 = start("definition");
@@ -1427,19 +1426,18 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 4.725, "words": [{"w": "El
         go("b-vio", k0 - 0.8);
         T("t-vio", k0);
         gsap.set(["#vio-a .ml > span", "#vio-src", "#vio-b .fl"], { autoAlpha: 0 });
-        H.rise("#vio-a .ml:nth-child(1) > span", cue("consentement", 0, "antécédents"));
+        H.rise("#vio-a .ml:nth-child(1) > span", cue("consentement", 0, "associe") - 0.45);
         H.rise("#vio-a .ml:nth-child(2) > span", cue("consentement", 0, "associe") + 0.1);
         M("#t-vio .hl", cue("consentement", 0, "associe"));
         H.rise("#vio-a .ml:nth-child(3) > span", cue("consentement", 0, "diagnostics"));
         H.rise("#vio-a .ml:nth-child(4) > span", cue("consentement", 0, "douleur"));
-        H.enter("#vio-src", cue("consentement", 0, "méta-analyse") + 0.2, { y: 12 });
+        H.enter("#vio-src", cue("consentement", 0, "diagnostics"), { y: 12 });
         const k1 = start("consentement", 1);
         T("t-obl", k1);
         H.sink("#vio-a .ml > span", k1 - 0.45, { stagger: 0.04 });
         H.exit("#vio-src", k1 - 0.45, { y: -12 });
-        H.enter("#vio-b .fl:nth-child(1)", cue("consentement", 1, "jamais"), { y: 18 });
-        M("#t-obl .hl", cue("consentement", 1, "obligé"));
-        H.enter("#vio-b .fl:nth-child(2)", cue("consentement", 1, "patiente"), { y: 18 });
+                M("#t-obl .hl", cue("consentement", 1, "obligé"));
+        H.enter("#vio-b .fl:nth-child(1)", cue("consentement", 1, "patiente") - 0.2, { y: 18 });
 
         /* =================== CH 5 · ÉDUCATION =================== */
         const e0 = start("education");
@@ -1449,7 +1447,7 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 4.725, "words": [{"w": "El
         H.chapter(4, e0 - 1.2);
         gsap.set(["#edu-a .ml > span", "#edu-b .pz", "#edu-b .ml > span", "#edu-src"], { autoAlpha: 0 });
         M("#t-edu .hl", cue("education", 0, "l'éducation"));
-        const tId = cue("education", 0, "l'idée");
+        const tId = cue("education", 0, "douleur") + 0.2;
         H.rise("#edu-a .w:first-child > span", tId - 0.2);
         H.rise("#eq-1 > span", tId);
         H.rise("#edu-a .w:last-child > span", tId + 0.2);
@@ -1588,10 +1586,10 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 4.725, "words": [{"w": "El
         label(sc, 1070, 482, "0", { size: 30, color: C.ink3 }); label(sc, 1570, 482, "10", { size: 30, color: C.ink3 });
         const br2 = mk(sc, "path", { d: "M1295 400 L1395 400", stroke: C.violet, "stroke-width": 14, "stroke-linecap": "round" });
         gsap.set(["#pv-h", "#pv-s", "#pv-eff", "#pv-cert", "#pv-23 > *", "#pv-23 .pz", sc, ...piles], { autoAlpha: 0 });
-        H.enter("#pv-s", cue("endometriose", 0, "méta-analyse"), { y: 12 });
+        H.enter("#pv-s", cue("endometriose", 0, "méta-analyse") + 0.4, { y: 12 });
         M("#t-end .hl", cue("endometriose", 0, "méta-analyse") + 0.4);
         const tHu = cue("endometriose", 0, "huit");
-        H.enter(piles, tHu - 0.2, { y: 30, stagger: 0.08 }); sfx("pop", tHu, 0.4);
+        H.enter(piles, cue("endometriose", 0, "méta-analyse") - 0.1, { y: 30, stagger: 0.08 }); sfx("pop", cue("endometriose", 0, "méta-analyse"), 0.4);
         H.enter("#pv-h", tHu, { y: 16 });
         const n4 = { v: 0 }, n4e = $("#n433");
         tl.fromTo(n4, { v: 0 }, { v: 433, duration: 1.2, ease: "power2.out", onUpdate: () => { n4e.textContent = Math.round(n4.v); }, immediateRender: false }, cue("endometriose", 0, "quatre"));
@@ -1625,8 +1623,8 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 4.725, "words": [{"w": "El
         [[160, 2], [300, 3]].forEach(([x, n]) => { for (let j = 0; j < n; j++) mk(few, "rect", { x, y: 300 - j * 22, width: 90, height: 64, rx: 6, fill: "#fff", stroke: C.line, "stroke-width": 4 }); });
         const fewQ = mk(few, "path", { d: "M450 330 L450 330", stroke: C.hair, "stroke-width": 4 });
         gsap.set([few, "#au-a > *", "#au-b > *", "#te-a > *", "#te-b > *", "#te-c > *", "#te-c .pz"], { autoAlpha: 0 });
-        H.enter(few, cue("autres-tableaux", 0, "essais"), { y: 24 });
-        H.enter("#au-a .it", cue("autres-tableaux", 0, "haute"), { y: 16 });
+        H.enter(few, cue("autres-tableaux", 0, "autres"), { y: 24 });
+        H.enter("#au-a .it", cue("autres-tableaux", 0, "essais"), { y: 16 });
         M("#t-au .hl", cue("autres-tableaux", 0, "peu"));
         const at1 = start("autres-tableaux", 1);
         T("t-cho", at1);
@@ -1638,16 +1636,15 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 4.725, "words": [{"w": "El
         const te0 = start("tens");
         T("t-te", te0);
         H.exit([few, "#au-a", "#au-b > *"], te0 - 0.4, { y: -14, stagger: 0.03 });
-        H.enter("#te-a .kq", cue("tens", 0, "pourrait"), { y: 12 });
-        tl.set("#te-bar", { autoAlpha: 1 }, cue("tens", 0, "soulager"));
-        tl.fromTo("#te-full", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "hl.mark" }, cue("tens", 0, "soulager"));
+        H.enter("#te-a .kq", te0 + 0.3, { y: 12 });
+        tl.set("#te-bar", { autoAlpha: 1 }, te0 + 0.5);
+        tl.fromTo("#te-full", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "hl.mark" }, te0 + 0.5);
         tl.fromTo("#te-eff", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "hl.mark" }, cue("tens", 0, "modestement"));
         M("#t-te .hl", cue("tens", 0, "modestement"));
         H.enter("#te-a .it", cue("tens", 0, "essais"), { y: 16 });
         const te1 = start("tens", 1);
         T("t-cpl", te1);
-        H.enter("#te-b .it", cue("tens", 1, "complément"), { y: 16 });
-        M("#t-cpl .hl", cue("tens", 1, "complément") + 0.2);
+                M("#t-cpl .hl", cue("tens", 1, "complément") + 0.2);
         POP("#te-b1", cue("tens", 1, "facilite"), { y: 14 });
         POP("#te-b2", cue("tens", 1, "ne"), { y: 14 });
         const te2 = start("tens", 2);
