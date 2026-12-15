@@ -16,3 +16,4 @@ videos/*/assets/vo/t*/
 # placeholder voice of films in progress (final takes are committed by the orchestrator)
 videos/*-reel/assets/vo/
 videos/*-youtube/assets/vo/
+__pycache__/
