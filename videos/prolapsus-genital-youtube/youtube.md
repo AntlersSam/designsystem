@@ -13,21 +13,21 @@ Dans cette vidéo, pour kinésithérapeutes et sages-femmes : mesurer la descent
 
 Contenu destiné aux professionnels de santé. Ce n'est pas un avis médical. Les recommandations HAS citées sont de grade C (faible niveau de preuve) ou d'accord d'experts.
 
-📖 L'article complet : https://www.hey-lilie.fr/prolapsus-genital-feminin-guide-kine-rbp-has-2021-reco329/
+L'article complet : https://www.hey-lilie.fr/prolapsus-genital-feminin-guide-kine-rbp-has-2021-reco329/
 Article de Sandrine Galliac Alanbari (pas de relecture indépendante indiquée).
 
 Formation : Pratique à la pose de pessaires (7 h, Paris).
 
 00:00 Une ordonnance de rééducation
-00:22 Au programme
-00:34 Mesurer la descente : les stades POP-Q
-01:47 Le pessaire d'abord : la recommandation HAS 2021 et son niveau de preuve
-02:43 Le plancher qui remonte : l'essai POPPY et ses limites
-03:49 Les deux ensemble : pessaire + rééducation, ce qui n'est pas recommandé
-04:54 Passer la main : chirurgie, rééducation péri-opératoire, complications
-06:00 À retenir
+00:19 Au programme
+00:30 Mesurer la descente : les stades POP-Q
+01:37 Le pessaire d'abord : la recommandation HAS 2021 et son niveau de preuve
+02:25 Le plancher qui remonte : l'essai POPPY et ses limites
+03:24 Les deux ensemble : pessaire + rééducation, ce qui n'est pas recommandé
+04:22 Passer la main : chirurgie, rééducation péri-opératoire, complications
+05:20 À retenir
 
-(Horodatage au début de chaque carton, sur la voix provisoire : à recaler après la voix Perle et `build.py`.)
+(Horodatage au début de chaque carton, calé sur la voix Perle définitive ; durée 5 min 35 s.)
 
 Sources
 - Haute Autorité de Santé. Prolapsus génital de la femme : prise en charge thérapeutique. Recommandation de bonne pratique. Saint-Denis La Plaine : HAS ; mai 2021.
