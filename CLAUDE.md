@@ -47,3 +47,14 @@ Plusieurs sujets à la fois : voir
   casse de phrase.
 - Polices Neue Haas sous licence : jamais committées (`.gitignore`).
 - Les vidéos rendues (`out/`) ne sont pas versionnées.
+
+## Veille du blog
+
+Une tâche programmée scanne chaque lundi le blog Hey Lilie
+(`python3 tools/scan_blog.py`, sitemap des articles). L'index
+`sujets/blog-index.json` garde chaque article et son statut : `catalogue`
+(article existant, non prévu), `nouveau` (trouvé par un scan, texte extrait
+dans `sujets/<slug>/article.md`), `en-cours`, `fait`. Pour un article
+`nouveau`, l'orchestrateur lance `hl-redaction` puis présente le dossier à la
+validation 1 ; un article `en-cours` ou `fait` mis à jour sur le blog est
+signalé, sans rien relancer. Puiser dans le `catalogue` se fait à la demande.
