@@ -299,7 +299,7 @@ window.HLA = (() => {
       // pain halo
       const pc = [(CX.b[0] + CX.mid[0]) / 2 - 4, (CX.b[1] + CX.mid[1]) / 2 + 14];
       for (const e of [painFill, painRing]) { e.setAttribute("cx", pc[0]); e.setAttribute("cy", pc[1]); }
-      painFill.setAttribute("r", 40 + 40 * s.pain); painRing.setAttribute("r", 52 + 34 * s.pain);
+      painFill.setAttribute("r", 40 + 40 * s.pain); painRing.setAttribute("r", 52 + 28 * s.pain);
       parts.pain.style.opacity = Math.min(1, s.pain * 1.4); parts.pain.style.display = s.pain > 0.001 ? "" : "none";
       Object.assign(geom, { scj: [CX.b[0] + 6, CX.b[1] + 4], cxtip: [CX.tip[0] - 2, CX.tip[1] + 6], cxmid: CX.mid,
         icm: [(CX.mid[0] + SP[0]) / 2 - 2, (CX.mid[1] + SP[1]) / 2 + 16], ssl: [(792 + SP[0]) / 2 + 4, (470 + SP[1]) / 2 - 6],

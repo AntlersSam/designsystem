@@ -104,7 +104,7 @@ document.fonts.ready.then(() => {
   gsap.set("#art", { clipPath: "circle(0px at 960px 650px)" });
   gsap.set(["#chrome .mark", "#chrome .chapter span", ".nbox", ".board .ab", ".board .pn", ".badge", "#sym-q .q", "#fia-ok .it", "#cot .sc span", ".jb", ".vb", ".vb-l",
     ".lg span", ".days span", "#pb .it", "#pv .it", "#pf .it", "#pf-x .it", "#er .err", ".pf .ph", ".pf .po", ".pf .pw", "#al-a > *", "#al-b > *", "#al-steps > *",
-    "#sp-items > *", "#cmp-mid .eq", "#plan-ves .ml > span"], { autoAlpha: 0 });
+    "#sp-items > *", "#cmp-mid .eq", "#plan-ves .ml > span", "#hk-k .ml > span", ".bh", ".bt"], { autoAlpha: 0 });
   gsap.set([...hkS, band, G.g, sig, spMini.g, BA.g, BB.g, ...PR.map((p) => p.g), BP.g, BQ.g, fold.g, holes, ...three], { autoAlpha: 0 });
   gsap.set([SH.el, SH.title, SH.ex, ...SH.head, SH.night, SH.hiRow, SH.lost], { autoAlpha: 0 });
   gsap.set(SH.rule, { scaleX: 0 });
@@ -136,17 +136,19 @@ document.fonts.ready.then(() => {
     tl.fromTo(B.rects, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: o.d ?? 0.7, ease: "hl.out", stagger: o.st ?? 0.06, immediateRender: false }, t);
     tl.fromTo(B.baseL, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.6, ease: "hl.mark", immediateRender: false }, t);
     if (B.nightRect) tl.set(B.nightRect, { autoAlpha: 0 }, t);
-    gsap.set([...B.urg, ...B.leaks], { autoAlpha: 0 });
+    if (B.urg.length + B.leaks.length) gsap.set([...B.urg, ...B.leaks], { autoAlpha: 0 });
   };
   const pops = (els, t, st = 0.1) => { tl.fromTo(els, { autoAlpha: 0, scale: 0, transformOrigin: "50% 50%" }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "hl.out", stagger: st, immediateRender: false }, t); sfx("pop", t, 0.35); };
 
   /* =================== HOOK =================== */
   gsap.set("#hk-stack .ml:nth-child(1) > span", { autoAlpha: 1, yPercent: 0 });
   sfx("hit", 0.25, 0.45);
+  H.rise("#hk-k .ml > span", cue("hook", 0, "calendrier")); sfx("pop", cue("hook", 0, "calendrier"), 0.35);
+  tl.to("#hk-pl", { color: "#7a29ff", duration: 0.5, ease: "hl.mark" }, cue("hook", 0, "pliée"));
   H.rise("#hk-stack .ml:nth-child(2) > span", cue("hook", 0, "heures")); sfx("pop", cue("hook", 0, "heures"), 0.5);
   H.rise("#hk-stack .ml:nth-child(3) > span", cue("hook", 0, "aucun")); sfx("drop", cue("hook", 0, "aucun"), 0.7);
-  H.sink("#hk-stack .ml > span", start("hook", 1) - 0.3, { stagger: 0.05, d: 0.4 });
-  hkS.forEach((g, i) => { H.enter(g, cue("hook", 1, "trois") + i * 0.18, { y: 60 }); sfx("pop", cue("hook", 1, "trois") + i * 0.18, 0.4); });
+  H.sink(["#hk-k .ml > span", "#hk-stack .ml > span"], cue("hook", 1, "trois") - 0.55, { stagger: 0.04, d: 0.35 });
+  hkS.forEach((g, i) => { H.enter(g, cue("hook", 1, "trois") - 0.1 + i * 0.18, { y: 60 }); sfx("pop", cue("hook", 1, "trois") + i * 0.18, 0.4); });
   // "par où commencer": the three sheets slide apart a little, nothing to hold on to
   hkS.forEach((g, i) => tl.to(g, { x: (i - 1) * 60, duration: 1.0, ease: "hl.cam" }, cue("hook", 1, "commencer")));
   T("t-hk", start("hook", 2));
@@ -156,16 +158,17 @@ document.fonts.ready.then(() => {
   const p0 = start("plan");
   CARD("#cd-id", p0, 2);
   TC("t-plan", p0);
+  H.exit(hkS, p0 - 1.62, { y: 0, d: 0.3 });
   tl.set("#hook", { autoAlpha: 0 }, p0 - 1.0);
   ["fiable", "consigne", "l'ordre", "quatre", "erreurs", "suivi"].forEach((w, i) => {
     const t = cue("plan", 0, w);
     H.rise($$(`#plan-list .row:nth-child(${i + 1}) .ml > span`), t, { stagger: 0.06 }); sfx("pop", t, 0.4);
   });
   const p1 = start("plan", 1);
-  H.sink("#plan-list .ml > span", p1 - 0.3, { stagger: 0.02 });
+  H.sink("#plan-list .ml > span", p1 + 0.1, { stagger: 0.02 });
   H.rise("#plan-ves .ml > span", cue("plan", 1, "vessie"));
   H.sink("#plan-ves .ml > span", cue("plan", 1, "ici") - 0.45);
-  T("t-plan2", cue("plan", 1, "ici"));
+  T("t-plan2", cue("plan", 1, "calendrier"));
   M("#t-plan2 .hl", cue("plan", 1, "sujet"));
 
   /* =================== CH 1 · UN OUTIL VALIDÉ =================== */
@@ -179,8 +182,8 @@ document.fonts.ready.then(() => {
   M("#t-sym .hl", cue("symptome", 0, "diagnostic"));
   tl.set("#sym-int", { autoAlpha: 1 }, s1);
   gsap.set(["#sym-int b", "#sym-int i"], { autoAlpha: 0 });
-  IN("#sym-int b", cue("symptome", 0, "l'interrogatoire"));
-  IN("#sym-int i", cue("symptome", 0, "fiable") - 0.2);
+  IN("#sym-int b", cue("symptome", 0, "comprendre"));
+  IN("#sym-int i", cue("symptome", 0, "l'interrogatoire"));
   const q1 = start("symptome", 1);
   T("t-q", q1);
   tl.set("#sym-q", { autoAlpha: 1 }, q1);
@@ -219,7 +222,7 @@ document.fonts.ready.then(() => {
   T("t-cot", f2);
   NOTE("#nt-fia", cue("fiabilite", 2, "limite"));
   tl.to("#fia-ok", { opacity: 0.35, duration: 0.5 }, cue("fiabilite", 2, "observateur"));
-  IN("#cot", cue("fiabilite", 2, "cotation") - 0.3);
+  IN("#cot", cue("fiabilite", 2, "d'où") - 0.2);
   pops($$("#cot .sc span"), cue("fiabilite", 2, "cotation"), 0.12);
   tl.to("#cot .sc span", { backgroundColor: "#7a29ff", color: "#ffffff", duration: 0.3, ease: "hl.mark", stagger: 0.18 }, cue("fiabilite", 2, "précise"));
   M("#t-cot .hl", cue("fiabilite", 2, "précise"));
@@ -227,12 +230,13 @@ document.fonts.ready.then(() => {
   // three days
   const j0 = start("troisjours");
   NOTEOUT("#nt-fia", j0 - 0.9);
-  go(2, j0 - 0.5);
+  go(2, j0 - 0.3);
   T("t-3j", j0);
   M("#t-3j .hl", cue("troisjours", 0, "trois"));
   IN("#j-src", cue("troisjours", 0, "anglaise"));
-  ["#jb1", "#jb2", "#jb3", "#jb4"].forEach((s, i) => IN(s, cue("troisjours", 0, "plusieurs") + i * 0.15, { g: 0.3 }));
-  tl.to(["#jb1", "#jb2", "#jb3"], { backgroundColor: "#7a29ff", color: "#ffffff", duration: 0.5, ease: "hl.mark", stagger: 0.1 }, cue("troisjours", 0, "durées"));
+  IN("#j-src2", cue("troisjours", 0, "hommes"));
+  ["#jb1", "#jb2", "#jb3", "#jb4"].forEach((s, i) => IN(s, cue("troisjours", 0, "comparé") + i * 0.15, { g: 0.3 }));
+  tl.to(["#jb1", "#jb2", "#jb3"], { backgroundColor: "#7a29ff", color: "#ffffff", duration: 0.5, ease: "hl.mark", stagger: 0.1 }, cue("troisjours", 0, "durées") + 0.5);
   const j1 = start("troisjours", 1);
   T("t-94", j1);
   tl.to("#jb4", { opacity: 0.4, duration: 0.5 }, j1);
@@ -246,7 +250,7 @@ document.fonts.ready.then(() => {
   M("#t-94 .hl", cue("troisjours", 1, "variance"));
   tl.to("#vbl4", { color: "#7a29ff", duration: 0.4 }, cue("troisjours", 1, "quatre", 2));
   const j2 = start("troisjours", 2);
-  OUT(["#j-src", "#jb1", "#jb2", "#jb3", "#jb4", "#vbl4", "#vbl3", "#vb4", "#vb3", "#v94"], j2 - 0.45, { stagger: 0.02 });
+  OUT(["#j-src", "#j-src2", "#jb1", "#jb2", "#jb3", "#jb4", "#vbl4", "#vbl3", "#vb4", "#vb3", "#v94"], j2 - 0.45, { stagger: 0.02 });
   T("t-pad", j2);
   IN("#pad-a", cue("troisjours", 2, "compte"));
   M("#t-pad .hl", cue("troisjours", 2, "peser"));
@@ -287,20 +291,20 @@ document.fonts.ready.then(() => {
   tl.set(G.g, { autoAlpha: 1 }, cue("colonnes", 0, "millilitres") - 0.2);
   tl.fromTo(G.g, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: "hl.out", immediateRender: false }, cue("colonnes", 0, "millilitres") - 0.2);
   GS.to({ ml: 350 }, cue("colonnes", 0, "verre"), 1.3, "hl.mark");
-  IN("#gl-v", cue("colonnes", 0, "verre"));
+  IN("#gl-v", cue("colonnes", 0, "millilitres"));
   H.count("#gl-n", 350, cue("colonnes", 0, "verre"), { d: 1.3 });
   fill(0, 1, cue("colonnes", 0, "verre") + 1.2);
   const c1 = start("colonnes", 1);
   T("t-urg", c1);
   OUT([G.g, "#gl-v"], c1 - 0.3);
   IN(SH.head[2], cue("colonnes", 1, "urgenturie"));
-  tl.set("#lg-urg", { autoAlpha: 1 }, cue("colonnes", 1, "zéro"));
-  IN($$("#lg-urg span"), cue("colonnes", 1, "zéro"), { stagger: 0.35 });
+  tl.set("#lg-urg", { autoAlpha: 1 }, cue("colonnes", 1, "cotée"));
+  IN($$("#lg-urg span"), cue("colonnes", 1, "cotée"), { stagger: 0.35 });
   fill(0, 2, cue("colonnes", 1, "trois"));
   M("#t-urg .hl", cue("colonnes", 1, "trois"));
   const c2 = start("colonnes", 2);
   T("t-fui", c2);
-  OUT("#lg-urg", c2 - 0.3);
+  OUT("#lg-urg", c2);
   IN(SH.head[3], cue("colonnes", 2, "fuite"));
   fill(0, 3, cue("colonnes", 2, "fuite") + 0.3);
   M("#t-fui .hl", cue("colonnes", 2, "circonstance"));
@@ -319,7 +323,7 @@ document.fonts.ready.then(() => {
   ["verre", "tasse", "bol", "canette"].forEach((w, i) => IN(`#lg-boi span:nth-child(${i + 1})`, cue("colonnes", 3, w) - 0.15));
   const c4 = start("colonnes", 4);
   T("t-rem", c4);
-  OUT("#lg-boi", c4 - 0.3);
+  OUT("#lg-boi", c4);
   IN(SH.head[5], cue("colonnes", 4, "remarques"));
   fill(0, 5, cue("colonnes", 4, "aider")); fill(1, 5, cue("colonnes", 4, "aider") + 0.25);
   tl.set(SH.rows[1].line, { autoAlpha: 1 }, cue("colonnes", 4, "aider"));
@@ -328,7 +332,7 @@ document.fonts.ready.then(() => {
 
   // the first line, with her, in session: push in → read → pull back
   const l0 = start("ligne");
-  OUT("#lg-rem", l0 - 0.3);
+  OUT("#lg-rem", l0 + 0.2);
   T("t-lig", l0);
   const tZ = cue("ligne", 0, "remplissez") - 0.3;
   tl.to("#cam", { scale: 1.2, transformOrigin: `300px ${30 + rowY(0) + 29}px`, duration: 1.3, ease: "hl.cam" }, tZ);
@@ -355,7 +359,7 @@ document.fonts.ready.then(() => {
   IN("#bd1", cue("boissons", 0, "boissons"), { g: 0.5 });
   focus([4], cue("boissons", 0, "boissons"));
   M("#t-b1 .hl", cue("boissons", 0, "boissons"));
-  tl.set(["#pb", "#pb4", "#pv", "#pf", "#pf-x"], { autoAlpha: 1 }, s3);
+  tl.set(["#pb", "#pv", "#pf", "#pf-x"], { autoAlpha: 1 }, s3);
   IN("#pb1", cue("boissons", 0, "litre"));
   tl.set(SH.total.line, { autoAlpha: 1 }, cue("boissons", 0, "litre"));
   fill(7, 0, cue("boissons", 0, "litre") + 0.3); fill(7, 4, cue("boissons", 0, "litre") + 0.4);
@@ -423,19 +427,19 @@ document.fonts.ready.then(() => {
   tint(SH.rows.map((r) => r.cells[1].vars[0]).concat([cell(7, 1).vars[0]]), "#000000", u0, 0);
   focus([2, 3], cue("fuites", 0, "précède"));
   M("#t-f1 .hl", cue("fuites", 0, "précède"));
-  tl.set(SH.hiRow, { top: rowY(3) }, cue("fuites", 0, "toux") - 0.1);
+  tl.set(SH.hiRow, { y: rowY(3) - rowY(0) }, cue("fuites", 0, "toux") - 0.1);
   tl.fromTo(SH.hiRow, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, immediateRender: false }, cue("fuites", 0, "toux"));
   IN("#pf1", cue("fuites", 0, "toux"));
-  tl.to(SH.hiRow, { top: rowY(1), duration: 0.8, ease: "hl.cam" }, cue("fuites", 0, "urgenturie"));
+  tl.to(SH.hiRow, { y: rowY(1) - rowY(0), duration: 0.8, ease: "hl.cam" }, cue("fuites", 0, "urgenturie"));
   IN("#pf2", cue("fuites", 0, "urgenturie"));
   const u1 = start("fuites", 1);
   OUT("#pf .it", u1 - 0.35, { stagger: 0.03 });
   T("t-f2", u1);
-  tl.to(SH.hiRow, { top: rowY(3), duration: 0.8, ease: "hl.cam" }, cue("fuites", 1, "croisée"));
+  tl.to(SH.hiRow, { y: rowY(3) - rowY(0), duration: 0.8, ease: "hl.cam" }, cue("fuites", 1, "croisée"));
   IN("#px1", cue("fuites", 1, "croisée"));
   M("#t-f2 .hl", cue("fuites", 1, "croisée"));
-  tl.to(SH.hiRow, { top: rowY(1), duration: 0.8, ease: "hl.cam" }, cue("fuites", 1, "oriente"));
-  IN("#px2", cue("fuites", 1, "oriente"));
+  tl.to(SH.hiRow, { y: rowY(1) - rowY(0), duration: 0.8, ease: "hl.cam" }, cue("fuites", 1, "urgenturies"));
+  IN("#px2", cue("fuites", 1, "urgenturies"));
 
   /* =================== CH 4 · QUATRE PROFILS =================== */
   const s4 = start("effort");
@@ -471,9 +475,9 @@ document.fonts.ready.then(() => {
   tl.fromTo(small3, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.6, ease: "hl.out", stagger: 0.15, immediateRender: false }, cue("precaution", 0, "précaution"));
   sfx("pop", cue("precaution", 0, "précaution"), 0.4);
   M("#t-p3 .hl", cue("precaution", 0, "précaution"));
-  IN("#pw3", cue("precaution", 0, "envie"));
+  IN("#pw3", cue("precaution", 0, "sans"));
   const r1 = start("precaution", 1);
-  OUT("#pw3", r1 - 0.3);
+  OUT("#pw3", cue("precaution", 1, "signal") - 0.4);
   tl.fromTo(sig, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, immediateRender: false }, cue("precaution", 1, "signal"));
   SG.to({ ml: 140 }, cue("precaution", 1, "volume"), 1.4, "hl.cam");
   sfx("whoosh", cue("precaution", 1, "volume"), 0.3);
@@ -486,10 +490,10 @@ document.fonts.ready.then(() => {
   M("#t-p4 .hl", cue("apports", 0, "excessives"));
   IN("#pw4", cue("apports", 0, "corrige"));
   const a1 = start("apports", 1);
-  tl.fromTo(PR[3].nightRect, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, ease: "hl.mark", immediateRender: false }, cue("apports", 1, "nuit"));
-  tl.to(PR[3].rects.slice(4), { attr: { fill: C.deep }, duration: 0.5, ease: "hl.mark", stagger: 0.1 }, cue("apports", 1, "gros"));
-  sfx("marker", cue("apports", 1, "gros"), 0.4);
-  OUT("#pw4", cue("apports", 1, "évoquent") - 0.3);
+  tl.fromTo(PR[3].nightRect, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, ease: "hl.mark", immediateRender: false }, cue("apports", 1, "mictions"));
+  tl.to(PR[3].rects.slice(4), { attr: { fill: C.deep }, duration: 0.5, ease: "hl.mark", stagger: 0.1 }, cue("apports", 1, "nombreuses"));
+  sfx("marker", cue("apports", 1, "nombreuses"), 0.4);
+  OUT("#pw4", start("apports", 1));
   IN("#po4", cue("apports", 1, "production"));
   const a2 = start("apports", 2);
   T("t-p4b", a2);
@@ -536,9 +540,9 @@ document.fonts.ready.then(() => {
   T("t-e1", e1);
   IN("#er1", cue("remplissage", 1, "mémoire"));
   M("#t-e1 .hl", cue("remplissage", 1, "mémoire"));
-  for (let r = 0; r < 6; r++) swap(r, 0, 1, cue("remplissage", 1, "arrondissent") + r * 0.1);
+  for (let r = 0; r < 6; r++) swap(r, 0, 1, cue("remplissage", 1, "s'arrondissent") + r * 0.1);
   for (let r = 0; r < 6; r++) swap(r, 2, 1, cue("remplissage", 1, "disparaissent") + r * 0.1);
-  sfx("pop", cue("remplissage", 1, "arrondissent"), 0.3); sfx("pop", cue("remplissage", 1, "disparaissent"), 0.3);
+  sfx("pop", cue("remplissage", 1, "s'arrondissent"), 0.3); sfx("pop", cue("remplissage", 1, "disparaissent"), 0.3);
   const e2 = start("remplissage", 2);
   T("t-e2", e2);
   IN("#er2", cue("remplissage", 2, "volumes"));
@@ -562,7 +566,7 @@ document.fonts.ready.then(() => {
   T("t-e5", m1);
   H.strike("#er4 .st", cue("boiremoins", 1, "réduit"));
   sfx("marker", cue("boiremoins", 1, "réduit"), 0.4);
-  tl.to("#er4", { opacity: 0.45, duration: 0.4 }, cue("boiremoins", 1, "infection"));
+  tl.to("#er4", { opacity: 0.45, duration: 0.4 }, cue("boiremoins", 1, "d'infection"));
   IN("#er5", cue("boiremoins", 1, "répartit"));
   for (let r = 0; r < 6; r++) swap(r, 4, 2, cue("boiremoins", 1, "répartit") + r * 0.12);
   swap(7, 4, 2, cue("boiremoins", 1, "régulièrement"));
@@ -583,7 +587,7 @@ document.fonts.ready.then(() => {
   T("t-s2", sp1);
   IN("#sp3", cue("support", 1, "paliers"));
   M("#t-s2 .hl", cue("support", 1, "paliers"));
-  IN("#sp-vid", cue("support", 1, "vidéo"));
+  IN("#sp-vid", cue("support", 1, "détaillé"));
   const k0 = start("comparer");
   OUT([spMini.g, "#sp-items"], k0 - 0.45);
   T("t-c1", k0);
@@ -605,6 +609,8 @@ document.fonts.ready.then(() => {
   M("#t-c3 .hl", cue("comparer", 2, "cycle"));
   tl.to("#cmp-mid", { opacity: 0.35, duration: 0.5 }, cue("comparer", 2, "règles"));
   M("#cyc-hl", cue("comparer", 3, "pensez"));
+  tl.to("#cmp-mid", { opacity: 1, duration: 0.5 }, cue("comparer", 3, "comparant"));
+  tl.to(["#pa-h .k", "#pb-h .k"], { color: "#7a29ff", duration: 0.5, ease: "hl.mark", stagger: 0.15 }, cue("comparer", 3, "calendriers"));
   const k4 = start("comparer", 4);
   T("t-c4", k4);
   tl.to(["#cmp-cyc"], { opacity: 0.35, duration: 0.5 }, k4);
@@ -617,6 +623,7 @@ document.fonts.ready.then(() => {
   OUT(["#cmp-cyc", "#cmp-mid"], lm - 0.4);
   T("t-lim", lm);
   NOTE("#nt-suivi", cue("limite", 0, "limite") + 0.2);
+  tl.to(BQ.rects, { opacity: 0.4, duration: 0.6, ease: "hl.mark", stagger: 0.04 }, cue("limite", 0, "capacité"));
   M("#t-lim .hl", cue("limite", 0, "pilote"));
 
   /* =================== FIN · RETOUR =================== */
@@ -650,7 +657,7 @@ document.fonts.ready.then(() => {
   H.lines("#t-ret .tt", rr + 0.1);
   ["boit", "volume", "précède"].forEach((w, k) => {
     const t = cue("retenir", 1, w) - 0.2, rc = `#ret .rc:nth-child(${k + 1})`;
-    H.enter(`${rc} .n, ${rc} .w`, t, { y: 24, stagger: 0.06 });
+    H.enter(`${rc} .n, ${rc} .w`, cue("retenir", 0, "l'ordre") + k * 0.3, { y: 24, stagger: 0.06 });
     tl.set(`${rc} .ret-rule`, { autoAlpha: 1 }, t + 0.2);
     tl.fromTo(`${rc} .ret-rule`, { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "hl.mark" }, t + 0.2);
     H.enter(`${rc} .d`, t + 0.35, { y: 16 });
@@ -667,7 +674,7 @@ document.fonts.ready.then(() => {
   tl.fromTo("#end-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "hl.mark" }, cue("cta", 0, "modèle"));
   H.rise("#end-f .ml:nth-child(1) > span", cue("cta", 0, "modèle"));
   H.rise("#end-f .ml:nth-child(2) > span", cue("cta", 0, "l'article"));
-  H.rise("#end-f .ml:nth-child(3) > span", cue("cta", 0, "formation"));
+  H.rise("#end-f .ml:nth-child(3) > span", cue("cta", 0, "pratiquer"));
   H.rise("#end-f .ml:nth-child(4) > span", cue("cta", 0, "formation") + 0.15);
   H.rise("#end-f .ml:nth-child(5) > span", cue("cta", 0, "essentiels"));
 

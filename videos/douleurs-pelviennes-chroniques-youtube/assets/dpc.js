@@ -97,7 +97,7 @@ window.DPC = (() => {
     parts.thrLb = label(g, X1 + 50, 0, "Seuil de\ndouleur", { anchor: "start", size: 40, color: C.ink2, id: "sl-thr-lb" });
     parts.yLb = label(g, X0 + 24, 70, "Signal", { anchor: "start", size: 34, color: C.ink3, id: "sl-y-lb" });
     parts.xLb = label(g, X1 + 20, YB + 56, "temps", { anchor: "end", size: 32, color: C.ink3, id: "sl-x-lb" });
-    parts.touchLb = label(g, 850, 0, "effleurement", { size: 34, color: C.ink2, id: "sl-touch-lb" });
+    parts.touchLb = label(g, 850, YB + 56, "effleurement", { size: 34, color: C.ink2, id: "sl-touch-lb" });
     const N = 240;
     const xs = Array.from({ length: N }, (_, i) => X0 + 10 + ((X1 - X0 - 10) * i) / (N - 1));
     // staircase (gradation): 6 steps rising toward, never reaching, the threshold
@@ -125,9 +125,6 @@ window.DPC = (() => {
       cpr.setAttribute("height", Math.max(0, yT));
       parts.thr.setAttribute("d", `M${X0} ${yT} L${X1 + 20} ${yT}`);
       const t = parts.thrLb; t.setAttribute("y", yT - 6); t.querySelectorAll("tspan").forEach((ts, i) => ts.setAttribute("x", X1 + 50));
-      const ty = YB - (s.touch <= 1 ? 60 * s.touch : 60 + 150 * (s.touch - 1)) - 28;
-      parts.touchLb.setAttribute("y", Math.min(YB - 60, ty));
-      parts.touchLb.querySelector("tspan").setAttribute("y", Math.min(YB - 60, ty));
       geom.yT = yT;
     }
     draw();
