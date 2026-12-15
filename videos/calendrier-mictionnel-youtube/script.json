@@ -11,7 +11,7 @@
     "Krhut J, et al. Neurourol Urodyn. 2014;33(5):507-10. doi:10.1002/nau.22436"
   ],
   "voice": {
-    "engine": "placeholder",
+    "engine": "file",
     "provider": "elevenlabs",
     "model": "eleven_v4",
     "voice_id": "UaGvaD7NWzU5mJNoUqoY",
