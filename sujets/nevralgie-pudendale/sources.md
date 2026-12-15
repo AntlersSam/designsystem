@@ -233,6 +233,16 @@ seconde main** pour Labat 2008.
       `sujets/coccygodynie/sources.md`, réf. 21, lui-même fondé sur des
       résumés web ; Légifrance non lu). Chambres à confirmer.
 
+19. Ran J, Lu F, Xu L, Du Y, Liu L, Qi T, et al. Efficacy of ganglion impar
+    block combined with pudendal nerve pulsed radiofrequency for pudendal
+    neuralgia management — a randomized clinical trial. Trials.
+    2024;25(1):316. doi:10.1186/s13063-024-08152-3. PMID 38741220.
+    - Soutient : existence d'un protocole d'ECR interventionnel en cours
+      (84 patients, ChiCTR2200061800) ; seul essai en cours repéré via
+      PubMed. Aucun essai de rééducation chez la femme retrouvé.
+    - Statut : **vérifiée (PMID 38741220, DOI)**, résumé lu (protocole, pas
+      de résultats). Non utilisée dans les textes vidéo.
+
 ## Affirmations de l'article non reprises
 
 - « 1 personne sur 100 000 » : l'article le qualifie lui-même d'estimation
@@ -243,3 +253,10 @@ seconde main** pour Labat 2008.
 - Âge moyen de survenue 50-70 ans (ouvrage) : non utilisé ; Labat 2017
   rapporte un âge moyen de 57 ans dans l'essai.
 - Signe de Tinel (position d'experte) : non utilisé.
+
+## Vérification ClinicalTrials.gov (orchestrateur, 15/12/2026)
+
+Recherche « pudendal neuralgia OR pudendal nerve entrapment » : 25 enregistrements.
+- **NCT00851513** (CHU de Nantes, phase 4, 202 patients, terminé) : infiltrations lidocaïne/corticoïde contre sérum physiologique, évaluation à 3 mois ; essai à l'origine de Labat 2017. Concorde avec les textes.
+- **NCT06872437** (Groupe hospitalier Diaconesses Croix Saint-Simon, phase 3, 60 patients, en recrutement, fin prévue 2029) : infiltration d'anesthésique local contre sérum physiologique. Essai en cours, non cité dans les vidéos.
+- Essais de kinésithérapie enregistrés : deux essais de l'université du Caire (NCT04455659, NCT04509518, TENS ajouté aux exercices, 52 patients chacun, terminés) et une étude d'élastographie (NCT07446556, Comenius University). Aucun essai de rééducation périnéale en recrutement : à dire comme « peu d'essais », pas comme « aucun ».
