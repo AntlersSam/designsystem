@@ -16,7 +16,7 @@
     "Gluppe 2023 : n = 70, répartition par bras non affichée (deux bras dessinés sans effectif par bras)."
   ],
   "voice": {
-    "engine": "placeholder",
+    "engine": "file",
     "provider": "elevenlabs",
     "model": "eleven_v4",
     "voice_id": "UaGvaD7NWzU5mJNoUqoY",

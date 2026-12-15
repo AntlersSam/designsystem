@@ -10,6 +10,7 @@
     <script src="assets/vendor/DrawSVGPlugin.min.js"></script>
     <script src="assets/vendor/hl-motion.js"></script>
     <script src="assets/vendor/hl-anatomy.js"></script>
+    <script src="assets/hl-pelvis-pessaire.js"></script>
     <style>
 /* @hl:css */
 /* Hey Lilie — motion kit (9:16 1080×1920 and 16:9 1920×1080)
@@ -151,62 +152,87 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
 /* /@hl:css */
 
       /* ================================================================
-       * House layout (video 2 "Fuites à l'effort" = reference).
-       * Everything sits on the vertical axis x = 540:
-       *   title slot  y 330 → ~650   (kicker 36 px + title 112 px)
+       * House layout (reference: "Fuites à l'effort"), Hey Lilie DS.
+       * Everything on the axis x = 540:
+       *   title slot  y 330 → ~660   (kicker 36 px + title 112 px)
        *   schema      y 690 → 1470   (#view: one window, the camera moves inside)
-       *   caption     y 1330         (one line, only when the schema is small)
+       * Instagram safe zone: essentials in x 96–984, y 300–1450.
        * ================================================================ */
       .layer { position: absolute; inset: 0; }
       .ttl { position: absolute; left: 90px; right: 90px; top: 330px; display: flex; flex-direction: column; align-items: center; gap: 34px; text-align: center; z-index: 10; }
-      .kk { font-family: "HL Text"; font-weight: 500; font-size: 36px; letter-spacing: 0.1em; line-height: 1.3; text-transform: uppercase; color: var(--violet); }
-      .tt { font-family: "HL Display"; font-weight: 500; font-size: 112px; line-height: 1.1; letter-spacing: -0.018em; word-spacing: 0.06em; color: var(--ink); }
+      .kk { font-family: "HL Text"; font-weight: 500; font-size: 36px; letter-spacing: 0.03em; line-height: 1.3; color: var(--violet); }
+      .tt { font-family: "HL Display"; font-weight: 500; font-size: 112px; line-height: 1.12; letter-spacing: -0.018em; word-spacing: 0.06em; color: var(--ink); }
       .nb { white-space: nowrap; }
 
-      /* hook: full-bleed stack, no logo */
-      #hk-stack { position: absolute; left: 0; right: 0; top: 640px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
-      #hk-stack .ml > span { font-family: "HL Display"; font-weight: 500; font-size: 132px; line-height: 1.12; letter-spacing: -0.025em; word-spacing: 0.06em; }
+      /* hook: full-bleed type, no logo; frame 0 = the thumbnail */
+      .hk { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
+      .hk .ml > span { font-family: "HL Display"; font-weight: 500; font-size: 132px; line-height: 1.14; letter-spacing: -0.02em; word-spacing: 0.06em; color: var(--ink); }
+      .hk .ml > span.v { color: var(--violet); }
+      #hk-a { top: 430px; }
+      #hk-b { top: 960px; }
 
       /* the schema: one window, one camera, one drawing with many states */
       #art { position: absolute; inset: 0; z-index: 5; }
       #view { position: absolute; left: 0; right: 0; top: 690px; height: 780px; overflow: hidden; }
       #cam { position: absolute; left: 40px; top: 10px; width: 1000px; height: 724px; transform-origin: 50% 50%; }
-      #ring { position: absolute; left: 220px; top: 720px; width: 640px; height: 640px; border-radius: 50%; border: 6px solid var(--violet); z-index: 6; }
+      #ring { position: absolute; left: 280px; top: 820px; width: 520px; height: 520px; border-radius: 50%; border: 6px solid var(--violet); z-index: 6; }
+      #schema { overflow: visible; }
       #schema text { font-family: "HL Display"; font-weight: 500; }
 
-      /* one caption line under the schema */
-      #cap { position: absolute; left: 110px; right: 110px; top: 1330px; text-align: center; font-family: "HL Text"; font-weight: 500; font-size: 52px; line-height: 1.3; word-spacing: 0.04em; color: var(--ink-2); z-index: 10; }
+      /* the trial: count, then two bars */
+      #study { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 8; }
+      #study text { font-family: "HL Display"; font-weight: 500; }
+      #lim { position: absolute; left: 120px; right: 120px; top: 1250px; height: 190px; text-align: center; z-index: 9; }
+      #lim .note-k { font-family: "HL Text"; font-size: 34px; }
+      #lim .note-t { font-family: "HL Display"; font-weight: 500; }
 
-      /* takeover: "À retenir" on violet, then the end card */
-      #take { position: absolute; inset: 0; z-index: 30; background: var(--violet); }
-      #take .ttl .kk { color: rgba(255, 255, 255, 0.85); }
-      #take .tt { color: #fff; font-size: 100px; }
-      #ret-art { position: absolute; left: 0; top: 760px; width: 1080px; height: 640px; }
-      #ret-art text { font-family: "HL Display"; font-weight: 500; font-size: 46px; fill: #fff; }
-      #end { position: absolute; left: 0; right: 0; top: 700px; display: flex; flex-direction: column; align-items: center; gap: 70px; text-align: center; }
-      #end-mark { font-family: "HL Display"; font-weight: 500; font-size: 170px; letter-spacing: -0.04em; color: #fff; display: flex; align-items: center; }
-      #end-mark i { display: inline-block; width: 40px; height: 40px; border-radius: 50%; background: #fff; margin: 0 18px; }
-      #end-save { display: flex; flex-direction: column; align-items: center; gap: 30px; }
+      /* takeover: "À retenir" on the DS bold radial, then the end card */
+      #take { position: absolute; inset: 0; z-index: 30; background: var(--violet); overflow: hidden; }
+      .glow { position: absolute; left: -260px; top: 360px; width: 1600px; height: 1600px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #a46dff 0%, #7a29ff 70%); }
+      .rg { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); }
+      .rg.r1 { left: 190px; top: 810px; width: 700px; height: 700px; border-color: rgba(255, 255, 255, 0.3); }
+      .rg.r2 { left: 40px; top: 660px; width: 1000px; height: 1000px; }
+      .rg.r3 { left: -160px; top: 460px; width: 1400px; height: 1400px; border-color: rgba(255, 255, 255, 0.12); }
+      #take .kk { color: rgba(255, 255, 255, 0.85); }
+      #take .tt { color: #fff; font-size: 104px; }
+      #take .st-bar { background: #fff; }
+      #take .ul { --ul: #fff; }
+      .sub { position: absolute; left: 96px; right: 96px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; z-index: 11; }
+      .sub .k > span { font-family: "HL Display"; font-weight: 500; font-size: 68px; line-height: 1.16; color: #fff; }
+      .sub .s > span { font-family: "HL Text"; font-weight: 400; font-size: 52px; line-height: 1.25; color: #fff; }
+      #sub-1 { top: 700px; }
+      #sub-2 { top: 960px; }
+      #end { position: absolute; left: 0; right: 0; top: 520px; display: flex; flex-direction: column; align-items: center; gap: 64px; text-align: center; }
+      #end-mark { color: #fff; }
+      #end-mark svg { display: block; height: 260px; width: auto; }
+      #end-save { display: flex; flex-direction: column; align-items: center; gap: 26px; }
       #end-save svg { width: 80px; height: 80px; }
-      #end-save .ml > span { font-family: "HL Display"; font-weight: 500; font-size: 60px; line-height: 1.2; color: #fff; max-width: 860px; }
+      #end-save .k > span { font-family: "HL Display"; font-weight: 500; font-size: 76px; line-height: 1.14; color: #fff; }
+      #end-save .l > span { font-family: "HL Text"; font-weight: 400; font-size: 46px; line-height: 1.25; color: #fff; max-width: 860px; }
     </style>
   </head>
   <body>
-    <div id="root" data-hl-root data-composition-id="main" data-start="0" data-duration="90.003" data-width="1080" data-height="1920">
+    <div id="root" data-hl-root data-composition-id="main" data-start="0" data-duration="81.871" data-width="1080" data-height="1920">
 
-      <!-- ===== hook: a paradox the viewer recognises, full-bleed type ===== -->
+      <!-- ===== hook: the prescription the viewer recognises, full-bleed type ===== -->
       <div id="hook" class="layer">
-        <div id="hk-stack">
-          <span class="ml"><span>Contracter.</span></span>
-          <span class="ml"><span>Serrer.</span></span>
-          <span class="ml"><span class="v">Remonter.</span></span>
-        </div>
+        <div class="hk" id="hk-a"><span class="ml"><span>Ordonnance&nbsp;:</span></span><span class="ml"><span>rééducation</span></span><span class="ml"><span><span class="hl">périnéale</span></span></span></div>
+        <div class="hk" id="hk-b"><span class="ml"><span class="v">«&nbsp;Boule</span></span><span class="ml"><span class="v">vaginale&nbsp;»</span></span></div>
       </div>
 
       <!-- ===== titles: one slot, swapped on the voice (HL.titles) ===== -->
-      <div class="ttl" id="t-q"><div class="kk"><span class="ml"><span>Et pourtant</span></span></div><h2 class="tt">Que se passe-t-il <span class="hl">vraiment</span>&nbsp;?</h2></div>
-      <div class="ttl" id="t-cut"><div class="kk"><span class="ml"><span>Coupe sagittale</span></span></div><h2 class="tt">Trois orifices, un hamac</h2></div>
-      <div class="ttl" id="t-lift"><div class="kk"><span class="ml"><span>Contraction</span></span></div><h2 class="tt">Le plancher <span class="hl">remonte</span></h2></div>
+      <div class="ttl" id="t-q"><div class="kk"><span class="ml"><span>Prolapsus symptomatique</span></span></div><h2 class="tt">Rééducation <span class="hl">ou</span> pessaire&nbsp;?</h2></div>
+      <div class="ttl" id="t-cut"><div class="kk"><span class="ml"><span>Coupe sagittale, schéma simplifié</span></span></div><h2 class="tt">La paroi <span class="hl">s'affaisse</span></h2></div>
+      <div class="ttl" id="t-stage"><div class="kk"><span class="ml"><span>Cystocèle, stade POP-Q</span></span></div><h2 class="tt">Mesurée depuis <span class="hl">l'hymen</span></h2></div>
+      <div class="ttl" id="t-pes"><div class="kk"><span class="ml"><span>Premier soutien, passif</span></span></div><h2 class="tt">Le pessaire <span class="hl">retient</span></h2></div>
+      <div class="ttl" id="t-has"><div class="kk"><span class="ml"><span>Haute Autorité de santé, 2021</span></span></div><h2 class="tt"><span class="hl">Toute</span> patiente symptomatique</h2></div>
+      <div class="ttl" id="t-age"><h2 class="tt">Tout âge, tout <span class="hl">stade</span></h2></div>
+      <div class="ttl" id="t-floor"><div class="kk"><span class="ml"><span>Second soutien, actif</span></span></div><h2 class="tt">Le plancher <span class="hl">remonte</span></h2></div>
+      <div class="ttl" id="t-first"><div class="kk"><span class="ml"><span>Prolapsus modéré : la rééducation</span></span></div><h2 class="tt">En <span class="hl">première</span> intention</h2></div>
+      <div class="ttl" id="t-both"><div class="kk"><span class="ml"><span>Rééducation + pessaire</span></span></div><h2 class="tt">Les deux, <span class="hl">ensemble</span></h2></div>
+      <div class="ttl" id="t-trial"><div class="kk"><span class="ml"><span>Cheung et al., Obstet Gynecol, 2016</span></span></div><h2 class="tt">Un essai, <span class="hl nb">276 femmes</span></h2></div>
+      <div class="ttl" id="t-better"><div class="kk"><span class="ml"><span>Symptômes à un an</span></span></div><h2 class="tt">Mieux avec <span class="hl nb">les deux</span></h2></div>
+      <div class="ttl" id="t-grade"><div class="kk"><span class="ml"><span>Haute Autorité de santé, 2021</span></span></div><h2 class="tt">Grade C, preuve <span class="hl">faible</span></h2></div>
 
       <!-- ===== the schema (one drawing, many states) ===== -->
       <div id="art">
@@ -215,44 +241,51 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
         </div></div>
         <div id="ring"></div>
       </div>
-      <p id="cap">Schéma simplifié, coupe sagittale.</p>
+
+      <svg id="study" viewBox="0 0 1080 1920"></svg>
+      <div id="lim"><div class="note"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Un seul essai, patientes non aveugles.</p></div></div>
 
       <!-- ===== takeover: à retenir + end card ===== -->
       <section id="take">
-        <div class="ttl" id="t-ret"><div class="kk"><span class="ml"><span>À retenir</span></span></div><h2 class="tt">Une phrase, un message</h2></div>
-        <svg id="ret-art" viewBox="0 0 1080 640"></svg>
+        <div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i>
+        <div class="ttl" id="t-r1"><div class="kk"><span class="ml"><span>À retenir</span></span></div><h2 class="tt"><span class="st">L'un ou l'autre<i class="st-bar"></i></span></h2></div>
+        <div class="ttl" id="t-r2"><div class="kk"><span class="ml"><span>À retenir</span></span></div><h2 class="tt">Les <span class="ul">deux</span> soutiens</h2></div>
+        <div class="sub" id="sub-1"><span class="ml k"><span>Pessaire</span></span><span class="ml s"><span>toute patiente symptomatique</span></span></div>
+        <div class="sub" id="sub-2"><span class="ml k"><span>Rééducation</span></span><span class="ml s"><span>aussi si le prolapsus est modéré</span></span></div>
         <div id="end">
-          <div id="end-mark"><span class="ml"><span>hey</span></span><i></i><span class="ml"><span>lilie</span></span></div>
+          <div id="end-mark"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="hey lilie" viewBox="0 0 270 200" fill="none">
+  <path d="M 97.197 198.107 L 112.592 198.107 L 112.592 132.786 L 97.197 132.786 L 97.197 198.107 Z M 84.05 185.717 C 83.067 186.108 81.102 186.502 78.924 186.502 L 78.091 186.509 C 72.667 186.273 70.238 183.663 70.238 178.135 L 70.238 52.563 C 70.238 34.843 58.399 24.262 38.573 24.262 C 29.259 24.262 21.283 26.601 15.396 30.963 L 15.396 0 L 0 0 L 0 90.019 L 15.396 90.019 L 15.396 55.864 C 15.396 43.695 23.207 36.713 36.825 36.713 C 48.761 36.713 54.817 42.305 54.817 53.338 L 54.817 178.813 C 54.817 191.242 63.282 198.662 77.46 198.662 C 80.568 198.662 83.934 198.162 86.934 197.254 L 89.116 196.595 L 87.924 184.176 L 84.05 185.717 Z M 149.342 82.223 L 143.17 71.549 L 139.789 74.282 C 134.899 78.253 126.262 80.624 116.683 80.624 C 99.998 80.624 97.507 74.712 97.507 71.187 C 97.507 67.86 99.15 65.637 102.681 64.19 C 106.125 62.778 110.541 62.481 113.634 62.481 L 135.684 62.481 L 135.684 50.731 L 113.945 50.731 C 105.132 50.731 100.663 47.982 100.663 42.557 C 100.663 34.371 112.969 33.486 118.259 33.486 C 125.421 33.486 131.825 34.904 137.836 37.818 L 141.284 39.488 L 146.159 28.669 L 143.742 27.341 C 137.279 23.891 127.637 21.833 117.949 21.833 C 108.262 21.833 100.809 23.661 95.146 27.125 C 89.164 30.782 86 35.967 86 42.121 C 86 47.746 88.555 52.66 93.042 55.997 C 86.568 59.373 82.843 64.962 82.843 71.649 C 82.843 78.337 86.131 83.312 92.351 86.985 C 98.213 90.449 106.521 92.277 116.369 92.277 C 129.378 92.277 140.682 89.156 147.399 83.709 L 149.335 82.223 L 149.342 82.223 Z M 176.577 198.107 L 191.972 198.107 L 191.972 132.786 L 176.577 132.786 L 176.577 198.107 Z M 263.832 179.275 L 260.451 182.005 C 255.561 185.976 246.923 188.347 237.345 188.347 C 220.66 188.347 218.168 182.435 218.168 178.91 C 218.168 175.583 219.812 173.36 223.343 171.913 C 226.787 170.501 231.203 170.204 234.296 170.204 L 256.345 170.204 L 256.345 158.454 L 234.606 158.454 C 225.793 158.454 221.325 155.705 221.325 150.28 C 221.325 142.091 233.631 141.209 238.921 141.209 C 246.083 141.209 252.486 142.627 258.497 145.541 L 261.945 147.214 L 266.821 136.392 L 264.404 135.064 C 257.941 131.614 248.298 129.556 238.611 129.556 C 228.924 129.556 221.471 131.384 215.807 134.847 C 209.826 138.505 206.662 143.69 206.662 149.844 C 206.662 155.469 209.217 160.383 213.704 163.72 C 207.23 167.096 203.505 172.685 203.505 179.372 C 203.505 186.06 206.793 191.035 213.013 194.708 C 218.874 198.171 227.183 200 237.031 200 C 250.039 200 261.344 196.876 268.061 191.432 L 270 189.946 L 263.828 179.275 L 263.832 179.275 Z M 163.456 185.717 C 162.474 186.108 160.509 186.502 158.331 186.502 L 157.501 186.509 C 152.077 186.276 149.645 183.663 149.645 178.135 L 149.645 108.088 L 134.249 108.088 L 134.249 178.813 C 134.249 191.242 142.715 198.666 156.892 198.666 C 159.997 198.666 163.363 198.165 166.367 197.257 L 168.559 196.595 L 167.315 184.183 L 163.456 185.717 Z M 226.712 82.773 L 226.712 78.595 L 226.656 78.621 L 226.656 29.628 L 211.657 29.628 L 211.657 59.702 C 211.657 65.44 209.819 70.141 206.348 73.303 C 202.952 76.395 197.953 78.027 191.89 78.027 C 180.552 78.027 174.802 72.67 174.802 62.106 L 174.802 29.628 L 159.803 29.628 L 159.803 62.859 C 159.803 71.627 162.709 78.502 168.44 83.293 C 173.838 87.806 181.646 90.19 191.016 90.19 C 199.134 90.19 206.318 88.013 211.683 84.058 C 211.593 96.693 205.743 102.092 192.17 102.092 C 183.35 102.092 175.269 99.491 170.002 94.952 L 167.424 92.733 L 159.489 103.026 L 161.2 104.525 C 168.085 110.556 179.812 114.158 192.57 114.158 C 215.228 114.158 226.716 103.597 226.716 82.773 L 226.712 82.773 Z" fill="currentColor" fill-rule="nonzero"></path>
+</svg></div>
           <div id="end-save">
             <svg viewBox="0 0 80 80"><path id="bm" d="M22 10 H58 V70 L40 55 L22 70 Z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" /></svg>
-            <span class="ml"><span>Enregistrez cette vidéo pour vos prochaines séances</span></span>
+            <span class="ml k"><span>Enregistrez-le</span></span>
+            <span class="ml l"><span>La recommandation détaillée&nbsp;:</span></span>
+            <span class="ml l"><span>l'article Hey Lilie</span></span>
           </div>
         </div>
       </section>
 
-      <div class="vignette"></div>
-      <div class="grain" id="grain" data-layout-allow-overflow></div>
-
-      <!-- @hl:audio -->
-<audio id="vo-hook-0" src="assets/vo/t1.05/hook_0.wav" data-start="0.3" data-duration="5.317" data-track-index="9"></audio>
-<audio id="vo-hook-1" src="assets/vo/t1.05/hook_1.wav" data-start="5.867" data-duration="5.385" data-track-index="9"></audio>
-<audio id="vo-descente-0" src="assets/vo/t1.05/descente_0.wav" data-start="12.051" data-duration="8.83" data-track-index="9"></audio>
-<audio id="vo-descente-1" src="assets/vo/t1.05/descente_1.wav" data-start="21.131" data-duration="5.14" data-track-index="9"></audio>
-<audio id="vo-pessaire-0" src="assets/vo/t1.05/pessaire_0.wav" data-start="26.871" data-duration="6.178" data-track-index="9"></audio>
-<audio id="vo-pessaire-1" src="assets/vo/t1.05/pessaire_1.wav" data-start="33.299" data-duration="7.406" data-track-index="9"></audio>
-<audio id="vo-plancher-0" src="assets/vo/t1.05/plancher_0.wav" data-start="41.305" data-duration="6.952" data-track-index="9"></audio>
-<audio id="vo-plancher-1" src="assets/vo/t1.05/plancher_1.wav" data-start="48.506" data-duration="8.222" data-track-index="9"></audio>
-<audio id="vo-preuve-0" src="assets/vo/t1.05/preuve_0.wav" data-start="57.428" data-duration="7.848" data-track-index="9"></audio>
-<audio id="vo-preuve-1" src="assets/vo/t1.05/preuve_1.wav" data-start="65.526" data-duration="7.891" data-track-index="9"></audio>
-<audio id="vo-retenir-0" src="assets/vo/t1.05/retenir_0.wav" data-start="74.217" data-duration="8.19" data-track-index="9"></audio>
-<audio id="vo-cta-0" src="assets/vo/t1.05/cta_0.wav" data-start="83.007" data-duration="5.196" data-track-index="9"></audio>
+            <!-- @hl:audio -->
+<audio id="vo-hook-0" src="assets/vo/t1.05/hook_0.wav" data-start="0.3" data-duration="4.808" data-track-index="9"></audio>
+<audio id="vo-hook-1" src="assets/vo/t1.05/hook_1.wav" data-start="5.358" data-duration="4.959" data-track-index="9"></audio>
+<audio id="vo-descente-0" src="assets/vo/t1.05/descente_0.wav" data-start="11.118" data-duration="8.385" data-track-index="9"></audio>
+<audio id="vo-descente-1" src="assets/vo/t1.05/descente_1.wav" data-start="19.753" data-duration="4.42" data-track-index="9"></audio>
+<audio id="vo-pessaire-0" src="assets/vo/t1.05/pessaire_0.wav" data-start="24.773" data-duration="5.717" data-track-index="9"></audio>
+<audio id="vo-pessaire-1" src="assets/vo/t1.05/pessaire_1.wav" data-start="30.74" data-duration="6.324" data-track-index="9"></audio>
+<audio id="vo-plancher-0" src="assets/vo/t1.05/plancher_0.wav" data-start="37.664" data-duration="6.634" data-track-index="9"></audio>
+<audio id="vo-plancher-1" src="assets/vo/t1.05/plancher_1.wav" data-start="44.547" data-duration="7.856" data-track-index="9"></audio>
+<audio id="vo-preuve-0" src="assets/vo/t1.05/preuve_0.wav" data-start="53.103" data-duration="7.013" data-track-index="9"></audio>
+<audio id="vo-preuve-1" src="assets/vo/t1.05/preuve_1.wav" data-start="60.367" data-duration="6.935" data-track-index="9"></audio>
+<audio id="vo-retenir-0" src="assets/vo/t1.05/retenir_0.wav" data-start="68.101" data-duration="6.943" data-track-index="9"></audio>
+<audio id="vo-cta-0" src="assets/vo/t1.05/cta_0.wav" data-start="75.644" data-duration="4.427" data-track-index="9"></audio>
 <!-- /@hl:audio -->
     </div>
 
     <script>
+
 /* @hl:cues */
-window.HL_TOTAL = 90.003;
-window.HL_CUES = {"hook": [{"start": 0.3, "dur": 5.317, "words": [{"w": "Sur", "t": 0.485}, {"w": "l'ordonnance:", "t": 0.679}, {"w": "rééducation", "t": 1.855}, {"w": "périnéale,", "t": 2.366}, {"w": "pour", "t": 3.381}, {"w": "une", "t": 3.592}, {"w": "sensation", "t": 3.76}, {"w": "de", "t": 4.183}, {"w": "boule", "t": 4.309}, {"w": "vaginale.", "t": 4.563}]}, {"start": 5.867, "dur": 5.385, "words": [{"w": "Prolapsus", "t": 6.102}, {"w": "symptomatique:", "t": 6.548}, {"w": "faut-il", "t": 8.059}, {"w": "commencer", "t": 8.363}, {"w": "par", "t": 8.797}, {"w": "la", "t": 8.971}, {"w": "rééducation", "t": 9.101}, {"w": "ou", "t": 9.623}, {"w": "par", "t": 9.753}, {"w": "le", "t": 9.927}, {"w": "pessaire?", "t": 10.057}]}], "descente": [{"start": 12.051, "dur": 8.83, "words": [{"w": "Coupe", "t": 12.224}, {"w": "sagittale,", "t": 12.484}, {"w": "schéma", "t": 13.332}, {"w": "simplifié:", "t": 13.651}, {"w": "à", "t": 14.619}, {"w": "l'effort,", "t": 14.716}, {"w": "la", "t": 15.571}, {"w": "pression", "t": 15.699}, {"w": "abdominale", "t": 16.081}, {"w": "pousse,", "t": 16.548}, {"w": "et", "t": 17.635}, {"w": "la", "t": 17.763}, {"w": "paroi", "t": 17.892}, {"w": "vaginale", "t": 18.149}, {"w": "antérieure", "t": 18.534}, {"w": "s'affaisse", "t": 19.005}, {"w": "avec", "t": 19.433}, {"w": "la", "t": 19.647}, {"w": "vessie.", "t": 19.776}]}, {"start": 21.131, "dur": 5.14, "words": [{"w": "C'est", "t": 21.33}, {"w": "une", "t": 21.557}, {"w": "cystocèle,", "t": 21.738}, {"w": "et", "t": 22.922}, {"w": "son", "t": 23.05}, {"w": "stade", "t": 23.222}, {"w": "se", "t": 23.479}, {"w": "mesure", "t": 23.608}, {"w": "en", "t": 23.908}, {"w": "centimètres", "t": 24.037}, {"w": "par", "t": 24.552}, {"w": "rapport", "t": 24.723}, {"w": "à", "t": 25.066}, {"w": "l'hymen.", "t": 25.152}]}], "pessaire": [{"start": 26.871, "dur": 6.178, "words": [{"w": "Premier", "t": 27.045}, {"w": "soutien,", "t": 27.391}, {"w": "passif:", "t": 28.075}, {"w": "le", "t": 28.896}, {"w": "pessaire,", "t": 29.027}, {"w": "placé", "t": 29.828}, {"w": "dans", "t": 30.084}, {"w": "le", "t": 30.298}, {"w": "vagin,", "t": 30.427}, {"w": "retient", "t": 31.196}, {"w": "la", "t": 31.538}, {"w": "paroi", "t": 31.666}, {"w": "qui", "t": 31.922}, {"w": "descend.", "t": 32.092}]}, {"start": 33.299, "dur": 7.406, "words": [{"w": "La", "t": 33.953}, {"w": "Haute", "t": 34.078}, {"w": "Autorité", "t": 34.329}, {"w": "de", "t": 34.704}, {"w": "santé", "t": 34.83}, {"w": "recommande", "t": 35.08}, {"w": "de", "t": 35.54}, {"w": "le", "t": 35.665}, {"w": "proposer", "t": 35.79}, {"w": "à", "t": 36.166}, {"w": "toute", "t": 36.25}, {"w": "patiente", "t": 36.5}, {"w": "symptomatique,", "t": 36.876}, {"w": "quels", "t": 38.468}, {"w": "que", "t": 38.723}, {"w": "soient", "t": 38.892}, {"w": "son", "t": 39.188}, {"w": "âge", "t": 39.358}, {"w": "et", "t": 39.527}, {"w": "le", "t": 39.654}, {"w": "stade.", "t": 39.781}]}], "plancher": [{"start": 41.305, "dur": 6.952, "words": [{"w": "Second", "t": 41.471}, {"w": "soutien,", "t": 41.778}, {"w": "actif:", "t": 42.456}, {"w": "le", "t": 43.361}, {"w": "plancher", "t": 43.488}, {"w": "pelvien", "t": 43.869}, {"w": "se", "t": 44.208}, {"w": "contracte,", "t": 44.335}, {"w": "remonte,", "t": 45.225}, {"w": "et", "t": 46.07}, {"w": "fait", "t": 46.201}, {"w": "contre-appui", "t": 46.419}, {"w": "sous", "t": 46.944}, {"w": "la", "t": 47.162}, {"w": "vessie.", "t": 47.293}]}, {"start": 48.506, "dur": 8.222, "words": [{"w": "Dans", "t": 48.743}, {"w": "le", "t": 48.957}, {"w": "prolapsus", "t": 49.085}, {"w": "modéré,", "t": 49.514}, {"w": "la", "t": 50.727}, {"w": "Haute", "t": 50.853}, {"w": "Autorité", "t": 51.104}, {"w": "de", "t": 51.481}, {"w": "santé", "t": 51.607}, {"w": "recommande", "t": 51.858}, {"w": "aussi", "t": 52.319}, {"w": "la", "t": 52.57}, {"w": "rééducation", "t": 52.696}, {"w": "en", "t": 53.198}, {"w": "première", "t": 53.324}, {"w": "intention,", "t": 53.701}, {"w": "seule", "t": 55.02}, {"w": "ou", "t": 55.277}, {"w": "avec", "t": 55.406}, {"w": "le", "t": 55.62}, {"w": "pessaire.", "t": 55.749}]}], "preuve": [{"start": 57.428, "dur": 7.848, "words": [{"w": "Dans", "t": 57.835}, {"w": "un", "t": 58.049}, {"w": "essai", "t": 58.178}, {"w": "de", "t": 58.435}, {"w": "deux", "t": 58.563}, {"w": "cent", "t": 58.778}, {"w": "soixante-seize", "t": 58.992}, {"w": "femmes,", "t": 59.592}, {"w": "ajouter", "t": 60.973}, {"w": "un", "t": 61.308}, {"w": "pessaire", "t": 61.433}, {"w": "à", "t": 61.81}, {"w": "la", "t": 61.894}, {"w": "rééducation", "t": 62.02}, {"w": "améliorait", "t": 62.522}, {"w": "davantage", "t": 62.983}, {"w": "les", "t": 63.402}, {"w": "symptômes", "t": 63.569}, {"w": "à", "t": 63.988}, {"w": "un", "t": 64.072}, {"w": "an.", "t": 64.197}]}, {"start": 65.526, "dur": 7.891, "words": [{"w": "Limite:", "t": 65.642}, {"w": "un", "t": 66.47}, {"w": "seul", "t": 66.601}, {"w": "essai,", "t": 66.82}, {"w": "sans", "t": 67.539}, {"w": "aveugle", "t": 67.753}, {"w": "des", "t": 68.094}, {"w": "patientes,", "t": 68.265}, {"w": "et", "t": 69.304}, {"w": "des", "t": 69.43}, {"w": "recommandations", "t": 69.599}, {"w": "de", "t": 70.273}, {"w": "grade", "t": 70.4}, {"w": "cé,", "t": 70.652}, {"w": "donc", "t": 71.426}, {"w": "un", "t": 71.637}, {"w": "faible", "t": 71.763}, {"w": "niveau", "t": 72.059}, {"w": "de", "t": 72.354}, {"w": "preuve.", "t": 72.481}]}], "retenir": [{"start": 74.217, "dur": 8.19, "words": [{"w": "Pas", "t": 74.425}, {"w": "l'un", "t": 74.625}, {"w": "ou", "t": 74.826}, {"w": "l'autre:", "t": 74.976}, {"w": "le", "t": 76.154}, {"w": "pessaire", "t": 76.281}, {"w": "se", "t": 76.661}, {"w": "propose", "t": 76.788}, {"w": "à", "t": 77.126}, {"w": "toute", "t": 77.21}, {"w": "patiente", "t": 77.464}, {"w": "symptomatique,", "t": 77.844}, {"w": "et", "t": 79.358}, {"w": "la", "t": 79.484}, {"w": "rééducation", "t": 79.61}, {"w": "aussi", "t": 80.113}, {"w": "quand", "t": 80.365}, {"w": "le", "t": 80.616}, {"w": "prolapsus", "t": 80.742}, {"w": "est", "t": 81.161}, {"w": "modéré.", "t": 81.329}]}], "cta": [{"start": 83.007, "dur": 5.196, "words": [{"w": "Enregistrez-le,", "t": 83.173}, {"w": "et", "t": 84.571}, {"w": "retrouvez", "t": 84.699}, {"w": "la", "t": 85.124}, {"w": "recommandation", "t": 85.252}, {"w": "détaillée", "t": 85.89}, {"w": "dans", "t": 86.315}, {"w": "l'article", "t": 86.528}, {"w": "Hey", "t": 86.911}, {"w": "Lilie.", "t": 87.081}]}]};
+window.HL_TOTAL = 81.871;
+window.HL_CUES = {"hook": [{"start": 0.3, "dur": 4.808, "words": [{"w": "Sur", "t": 0.3}, {"w": "l'ordonnance:", "t": 0.549}, {"w": "rééducation", "t": 1.598}, {"w": "périnéale,", "t": 2.364}, {"w": "pour", "t": 3.199}, {"w": "une", "t": 3.436}, {"w": "sensation", "t": 3.625}, {"w": "de", "t": 4.098}, {"w": "boule", "t": 4.24}, {"w": "vaginale.", "t": 4.524}]}, {"start": 5.358, "dur": 4.959, "words": [{"w": "Prolapsus", "t": 5.358}, {"w": "symptomatique:", "t": 5.89}, {"w": "faut-il", "t": 6.727}, {"w": "commencer", "t": 7.162}, {"w": "par", "t": 7.783}, {"w": "la", "t": 8.032}, {"w": "rééducation", "t": 8.218}, {"w": "ou", "t": 8.964}, {"w": "par", "t": 9.151}, {"w": "le", "t": 9.4}, {"w": "pessaire?", "t": 9.586}]}], "descente": [{"start": 11.118, "dur": 8.385, "words": [{"w": "Coupe", "t": 11.118}, {"w": "sagittale,", "t": 11.455}, {"w": "schéma", "t": 12.181}, {"w": "simplifié:", "t": 12.56}, {"w": "à", "t": 13.44}, {"w": "l'effort,", "t": 13.538}, {"w": "la", "t": 13.926}, {"w": "pression", "t": 14.072}, {"w": "abdominale", "t": 14.51}, {"w": "pousse,", "t": 15.044}, {"w": "et", "t": 15.482}, {"w": "la", "t": 15.685}, {"w": "paroi", "t": 15.888}, {"w": "vaginale", "t": 16.295}, {"w": "antérieure", "t": 16.905}, {"w": "s'affaisse", "t": 17.651}, {"w": "avec", "t": 18.329}, {"w": "la", "t": 18.668}, {"w": "vessie.", "t": 18.872}]}, {"start": 19.753, "dur": 4.42, "words": [{"w": "C'est", "t": 19.753}, {"w": "une", "t": 20.063}, {"w": "cystocèle,", "t": 20.311}, {"w": "et", "t": 21.117}, {"w": "son", "t": 21.264}, {"w": "stade", "t": 21.46}, {"w": "se", "t": 21.753}, {"w": "mesure", "t": 21.9}, {"w": "en", "t": 22.242}, {"w": "centimètres", "t": 22.389}, {"w": "par", "t": 22.975}, {"w": "rapport", "t": 23.171}, {"w": "à", "t": 23.562}, {"w": "l'hymen.", "t": 23.66}]}], "pessaire": [{"start": 24.773, "dur": 5.717, "words": [{"w": "Premier", "t": 24.773}, {"w": "soutien,", "t": 25.187}, {"w": "passif:", "t": 25.879}, {"w": "le", "t": 26.788}, {"w": "pessaire,", "t": 26.98}, {"w": "placé", "t": 27.788}, {"w": "dans", "t": 28.098}, {"w": "le", "t": 28.355}, {"w": "vagin,", "t": 28.51}, {"w": "retient", "t": 28.819}, {"w": "la", "t": 29.231}, {"w": "paroi", "t": 29.386}, {"w": "qui", "t": 29.695}, {"w": "descend.", "t": 29.901}]}, {"start": 30.74, "dur": 6.324, "words": [{"w": "La", "t": 30.74}, {"w": "Haute", "t": 30.896}, {"w": "Autorité", "t": 31.209}, {"w": "de", "t": 31.678}, {"w": "santé", "t": 31.835}, {"w": "recommande", "t": 32.148}, {"w": "de", "t": 32.721}, {"w": "le", "t": 32.877}, {"w": "proposer", "t": 33.034}, {"w": "à", "t": 33.503}, {"w": "toute", "t": 33.607}, {"w": "patiente", "t": 33.92}, {"w": "symptomatique,", "t": 34.389}, {"w": "quels", "t": 35.242}, {"w": "que", "t": 35.515}, {"w": "soient", "t": 35.698}, {"w": "son", "t": 36.017}, {"w": "âge", "t": 36.2}, {"w": "et", "t": 36.382}, {"w": "le", "t": 36.519}, {"w": "stade.", "t": 36.656}]}], "plancher": [{"start": 37.664, "dur": 6.634, "words": [{"w": "Second", "t": 37.664}, {"w": "soutien,", "t": 38.06}, {"w": "actif:", "t": 38.707}, {"w": "le", "t": 39.626}, {"w": "plancher", "t": 39.791}, {"w": "pelvien", "t": 40.286}, {"w": "se", "t": 40.726}, {"w": "contracte,", "t": 40.891}, {"w": "remonte,", "t": 41.608}, {"w": "et", "t": 42.391}, {"w": "fait", "t": 42.542}, {"w": "contre-appui", "t": 42.793}, {"w": "sous", "t": 43.395}, {"w": "la", "t": 43.646}, {"w": "vessie.", "t": 43.796}]}, {"start": 44.547, "dur": 7.856, "words": [{"w": "Dans", "t": 44.547}, {"w": "le", "t": 44.819}, {"w": "prolapsus", "t": 44.982}, {"w": "modéré,", "t": 45.525}, {"w": "la", "t": 45.905}, {"w": "Haute", "t": 46.068}, {"w": "Autorité", "t": 46.394}, {"w": "de", "t": 46.883}, {"w": "santé", "t": 47.046}, {"w": "recommande", "t": 47.372}, {"w": "aussi", "t": 47.97}, {"w": "la", "t": 48.295}, {"w": "rééducation", "t": 48.458}, {"w": "en", "t": 49.11}, {"w": "première", "t": 49.273}, {"w": "intention,", "t": 49.762}, {"w": "seule", "t": 50.6}, {"w": "ou", "t": 50.979}, {"w": "avec", "t": 51.168}, {"w": "le", "t": 51.484}, {"w": "pessaire.", "t": 51.673}]}], "preuve": [{"start": 53.103, "dur": 7.013, "words": [{"w": "Dans", "t": 53.103}, {"w": "un", "t": 53.331}, {"w": "essai", "t": 53.467}, {"w": "de", "t": 53.741}, {"w": "deux", "t": 53.877}, {"w": "cent", "t": 54.105}, {"w": "soixante-seize", "t": 54.333}, {"w": "femmes,", "t": 54.971}, {"w": "ajouter", "t": 55.446}, {"w": "un", "t": 55.901}, {"w": "pessaire", "t": 56.071}, {"w": "à", "t": 56.582}, {"w": "la", "t": 56.696}, {"w": "rééducation", "t": 56.867}, {"w": "améliorait", "t": 57.549}, {"w": "davantage", "t": 58.174}, {"w": "les", "t": 58.742}, {"w": "symptômes", "t": 58.969}, {"w": "à", "t": 59.538}, {"w": "un", "t": 59.651}, {"w": "an.", "t": 59.822}]}, {"start": 60.367, "dur": 6.935, "words": [{"w": "Limite:", "t": 60.367}, {"w": "un", "t": 61.174}, {"w": "seul", "t": 61.32}, {"w": "essai,", "t": 61.563}, {"w": "sans", "t": 62.012}, {"w": "aveugle", "t": 62.267}, {"w": "des", "t": 62.673}, {"w": "patientes,", "t": 62.877}, {"w": "et", "t": 63.385}, {"w": "des", "t": 63.538}, {"w": "recommandations", "t": 63.741}, {"w": "de", "t": 64.555}, {"w": "grade", "t": 64.707}, {"w": "cé,", "t": 65.012}, {"w": "donc", "t": 65.335}, {"w": "un", "t": 65.615}, {"w": "faible", "t": 65.784}, {"w": "niveau", "t": 66.176}, {"w": "de", "t": 66.568}, {"w": "preuve.", "t": 66.736}]}], "retenir": [{"start": 68.101, "dur": 6.943, "words": [{"w": "Pas", "t": 68.101}, {"w": "l'un", "t": 68.307}, {"w": "ou", "t": 68.514}, {"w": "l'autre:", "t": 68.669}, {"w": "le", "t": 69.274}, {"w": "pessaire", "t": 69.427}, {"w": "se", "t": 69.888}, {"w": "propose", "t": 70.042}, {"w": "à", "t": 70.451}, {"w": "toute", "t": 70.554}, {"w": "patiente", "t": 70.861}, {"w": "symptomatique,", "t": 71.322}, {"w": "et", "t": 72.24}, {"w": "la", "t": 72.386}, {"w": "rééducation", "t": 72.533}, {"w": "aussi", "t": 73.118}, {"w": "quand", "t": 73.411}, {"w": "le", "t": 73.704}, {"w": "prolapsus", "t": 73.85}, {"w": "est", "t": 74.338}, {"w": "modéré.", "t": 74.533}]}], "cta": [{"start": 75.644, "dur": 4.427, "words": [{"w": "Enregistrez-le,", "t": 75.644}, {"w": "et", "t": 76.709}, {"w": "retrouvez", "t": 76.857}, {"w": "la", "t": 77.35}, {"w": "recommandation", "t": 77.498}, {"w": "détaillée", "t": 78.238}, {"w": "dans", "t": 78.731}, {"w": "l'article", "t": 78.978}, {"w": "Hey", "t": 79.421}, {"w": "Lilie.", "t": 79.619}]}]};
 /* /@hl:cues */
     </script>
     <script>
@@ -263,80 +296,210 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 5.317, "words": [{"w": "Sur", "
         const { cue, start, end } = H;
         const $ = (s) => document.querySelector(s);
         const title = H.titles();
+        const DEEP = "#290a5c", VIOLET = "#7a29ff", LINE = "#c4bfd3";
 
         /* ---------- the schema: build once, drive by state ---------- */
-        const P = HLA.pelvis($("#schema"));
-        const S = H.state(P.s, P.draw);           // S.to({ lift: 1 }, t, d, ease)
-        const lb = { floor: P.label("floor"), bladder: P.label("bladder"), rectum: P.label("rectum"), vagina: P.label("vagina") };
+        const P = HLA.pelvis($("#schema"));          // local wrap: + pessary, press, up, hymen, gauge, sag
+        const S = H.state(P.s, P.draw);
+        const lb = {
+          bladder: P.label("bladder"),
+          vagina: P.label("vagina", "Vagin", { at: [300, 982] }),
+          cysto: P.label("bladder", "Cystocèle", { at: [236, 778], anchor: "end", color: DEEP, to: "bulge", size: 44 }),
+          hymen: P.label("vagina", "Hymen", { at: [212, 889], anchor: "end", size: 44 }),
+          pes: P.label("vagina", "Pessaire", { at: [560, 986], anchor: "middle", color: VIOLET, to: "pessary", size: 46 }),
+          floor: P.label("floor", "Plancher pelvien", { at: [600, 986], anchor: "middle", color: VIOLET, to: "floorP", size: 46 }),
+        };
+
+        /* camera: frame unit point u of the schema at screen (540, ty), zoom s */
+        const K = 1000 / 1160;
+        const camTo = (u, s, ty = 1080) => {
+          const X1 = 40 + (u[0] + 60) * K, Y1 = 700 + (u[1] - 150) * K;
+          return { scale: s, x: -s * (X1 - 540), y: ty - 1062 - s * (Y1 - 1062) };
+        };
+        const OPEN = camTo([440, 720], 1.25), OV = camTo([500, 610], 1.05), HY = camTo([380, 800], 1.35), PS = camTo([450, 700], 1.2);
+        const IX = 540, IY = 1080;
 
         /* ---------- initial states ---------- */
-        gsap.set("#art", { clipPath: "circle(0px at 540px 1040px)" });
-        gsap.set(["#ring", "#cap", P.part("knot")], { autoAlpha: 0 });
-        H.grain("#grain", HL_TOTAL);
+        gsap.set("#art", { clipPath: `circle(0px at ${IX}px ${IY}px)` });
+        gsap.set("#cam", OPEN);
+        gsap.set(["#ring", P.part("wall")], { autoAlpha: 0 });
+        gsap.set(["#study", "#lim"], { autoAlpha: 0 });
+        gsap.set("#hk-b .ml > span", { autoAlpha: 0 });
 
         /* =================== HOOK =================== */
-        // frame 0 is the thumbnail: the first line is already there, the rest lands on the voice
-        gsap.set("#hk-stack .ml:nth-child(1) > span", { autoAlpha: 1, yPercent: 0 });
-        H.rise("#hk-stack .ml:nth-child(2) > span", cue("hook", 0, "serrer"));
-        H.rise("#hk-stack .ml:nth-child(3) > span", cue("hook", 0, "remonter"));
-        const tQ = cue("hook", 0, "que") - 0.2;
-        H.sink("#hk-stack .ml > span", tQ - 0.45, { stagger: 0.05, d: 0.4 });
+        // frame 0 is the thumbnail: the prescription is already there
+        gsap.set("#hk-a .ml > span", { autoAlpha: 1, yPercent: 0 });
+        H.rise("#hk-b .ml > span", cue("hook", 0, "sensation"));
+        H.mark("#hk-a .hl", cue("hook", 0, "rééducation"));
+        const tQ = end("hook", 0) + 0.25;          // the question lands before 6 s
+        H.sink(["#hk-a .ml > span", "#hk-b .ml > span"], tQ - 0.45, { stagger: 0.04, d: 0.4 });
         title("t-q", tQ);
-        H.mark("#t-q .hl", cue("hook", 0, "vraiment"));
-        // dive: an iris opens on the schema
-        tl.set("#ring", { autoAlpha: 1 }, end("hook") - 0.6);
-        tl.fromTo("#ring", { scale: 0 }, { scale: 1, duration: 1.2, ease: "hl.cam" }, end("hook") - 0.6);
-        H.iris("#art", end("hook") - 0.6, { to: 320 });
+        H.mark("#t-q .hl", cue("hook", 1, "ou"));
+        // a first look inside while the question is asked
+        const tI = cue("hook", 1, "symptomatique");
+        tl.set("#ring", { autoAlpha: 1 }, tI);
+        tl.fromTo("#ring", { scale: 0 }, { scale: 1, duration: 1.2, ease: "hl.cam" }, tI);
+        H.iris("#art", tI, { to: 260, x: IX, y: IY });
+        P.focus(tl, ["vagina", "bladder"], cue("hook", 1, "commencer"), { dim: 0.8 });
+        tl.to("#cam", { scale: OPEN.scale * 1.12, x: OPEN.x * 1.12, y: OPEN.y * 1.12 + 2, duration: 1.4, ease: "hl.cam" }, cue("hook", 1, "rééducation"));
 
-        /* =================== COUPE =================== */
-        const c0 = start("coupe");
-        H.iris("#art", c0 - 0.5, { from: 320, to: 1400, d: 1.3 });
-        tl.to("#ring", { scale: 3.5, autoAlpha: 0, duration: 1.1, ease: "hl.cam" }, c0 - 0.5);
-        title("t-cut", c0);
-        H.draw(P.part("floor"), cue("coupe", 0, "hamac"), { d: 1.0 });
-        H.enter(P.part("knot"), cue("coupe", 0, "hamac") + 0.8, { y: 0, scale: 0.4 });
-        H.enter(lb.floor, cue("coupe", 0, "hamac") + 0.2, { y: 12 });
-        H.enter(lb.bladder, cue("coupe", 0, "vessie"), { y: 12 });
-        H.enter(lb.vagina, cue("coupe", 0, "vagin"), { y: 12 });
-        H.enter(lb.rectum, cue("coupe", 0, "rectum"), { y: 12 });
+        /* =================== DESCENTE =================== */
+        const d0 = start("descente");
+        H.iris("#art", d0 - 0.5, { from: 260, to: 1400, d: 1.3, x: IX, y: IY });
+        tl.to("#ring", { scale: 3.5, autoAlpha: 0, duration: 1.1, ease: "hl.cam" }, d0 - 0.5);
+        tl.to("#cam", { ...OV, duration: 1.4, ease: "hl.cam" }, d0 - 0.5);     // pull back: the whole cut
+        title("t-cut", d0);
+        P.reset(tl, d0);
+        H.enter(lb.bladder, cue("descente", 0, "sagittale"), { y: 12 });
+        H.enter(lb.vagina, cue("descente", 0, "simplifié"), { y: 12 });
+        S.to({ press: 1 }, cue("descente", 0, "pression"), 0.9, "hl.out");
+        S.to({ lift: -1 }, cue("descente", 0, "pousse"), 1.0, "hl.cam");
+        tl.to(P.part("vagina"), { attr: { stroke: "#e2d4f5" }, duration: 0.5, ease: "hl.mark" }, cue("descente", 0, "paroi"));
+        const tSag = cue("descente", 0, "s'affaisse");
+        S.to({ cysto: 1, sag: 1 }, tSag, 1.2, "hl.cam");
+        tl.to(P.part("bladder"), { attr: { stroke: DEEP }, duration: 0.6, ease: "hl.mark" }, tSag + 0.3);
+        H.mark("#t-cut .hl", tSag);
 
-        /* =================== CONTRACTION =================== */
-        const k0 = start("contraction");
-        title("t-lift", k0 - 0.1);
-        // labels in the side columns would leave the safe zone during the dolly: swap for one under the floor
-        H.exit([lb.bladder, lb.vagina, lb.rectum, lb.floor], k0 - 0.3, { y: -10 });
-        const lbF = P.label("floor", "Plancher pelvien", { at: [480, 950], anchor: "middle", to: "floor" });
-        P.focus(tl, ["floor", "knot", "body"], k0);
-        tl.to("#cam", { scale: 1.25, y: -120, duration: 1.4, ease: "hl.cam" }, k0 - 0.2);   // dolly onto the floor
-        H.enter(lbF, k0 + 1.0, { y: 12 });
-        S.to({ lift: 1 }, cue("contraction", 0, "remonte"), 1.0, "hl.cam");
-        H.mark("#t-lift .hl", cue("contraction", 0, "remonte"));
-        S.to({ lift: 0 }, cue("contraction", 0, "relâche"), 1.2, "hl.mark");
-        // pull back before the caption comes in: a caption only sits under a small schema
-        const tR = cue("contraction", 0, "relâche");
-        H.exit(lbF, tR - 0.3, { y: 10 });
-        tl.to("#cam", { scale: 1, y: -60, duration: 1.2, ease: "hl.cam" }, tR - 0.2);
-        tl.set("#cap", { autoAlpha: 1 }, tR + 0.6);
-        H.lines("#cap", tR + 0.6);
+        // the stage: push-in on the introitus, the hymen is the reference
+        const s0 = start("descente", 1);
+        title("t-stage", s0);
+        H.exit([lb.bladder, lb.vagina], s0 - 0.45, { y: -10 });
+        tl.to("#cam", { ...HY, duration: 1.4, ease: "hl.cam" }, s0 - 0.2);
+        H.enter(lb.cysto, cue("descente", 1, "cystocèle"), { y: 12 });
+        S.to({ hymen: 1 }, cue("descente", 1, "mesure"), 0.6, "hl.mark");
+        S.to({ gauge: 1 }, cue("descente", 1, "centimètres"), 0.9, "hl.cam");
+        H.enter(lb.hymen, cue("descente", 1, "l'hymen"), { y: 12 });
+        H.mark("#t-stage .hl", cue("descente", 1, "l'hymen"));
+
+        /* =================== PESSAIRE =================== */
+        const p0 = start("pessaire");
+        title("t-pes", p0);
+        H.exit([lb.cysto, lb.hymen], p0 - 0.45, { y: -10 });
+        S.to({ hymen: 0, gauge: 0 }, p0 - 0.45, 0.5, "hl.in");
+        tl.to("#cam", { ...PS, duration: 1.4, ease: "hl.cam" }, p0 - 0.2);
+        tl.to(P.part("vagina"), { attr: { stroke: "#f2f0f7" }, duration: 0.6, ease: "hl.mark" }, p0);
+        const tP = cue("pessaire", 0, "pessaire");
+        S.to({ pessary: 1 }, tP, 0.9, "hl.out");
+        H.enter(lb.pes, tP + 0.3, { y: 12 });
+        const tR = cue("pessaire", 0, "retient");
+        S.to({ cysto: 0.3, sag: 0 }, tR, 1.1, "hl.cam");
+        tl.to(P.part("bladder"), { attr: { stroke: LINE }, duration: 0.6, ease: "hl.mark" }, tR + 0.4);
+        H.mark("#t-pes .hl", tR);
+
+        const h0 = start("pessaire", 1);
+        title("t-has", h0);
+        tl.to("#cam", { ...OV, duration: 1.4, ease: "hl.cam" }, h0 + 0.4);
+        H.mark("#t-has .hl", cue("pessaire", 1, "toute"));
+        title("t-age", cue("pessaire", 1, "quels"));
+        H.mark("#t-age .hl", cue("pessaire", 1, "stade"));
+
+        /* =================== PLANCHER =================== */
+        const f0 = start("plancher");
+        title("t-floor", f0);
+        H.exit(lb.pes, f0 - 0.4, { y: -10 });
+        // rewind: same shot, the pessary is taken out, the wall sags again
+        const tRw = cue("plancher", 0, "second");
+        S.to({ pessary: 0, cysto: 1, sag: 1 }, tRw, 0.7, "power3.inOut");
+        tl.to(P.part("bladder"), { attr: { stroke: DEEP }, duration: 0.4, ease: "hl.mark" }, tRw + 0.2);
+        const tC = cue("plancher", 0, "contracte");
+        tl.to(P.part("floor"), { attr: { "stroke-width": 24 }, duration: 0.5, ease: "hl.mark" }, tC);
+        H.enter(lb.floor, tC, { y: 12 });
+        const tUp = cue("plancher", 0, "remonte");
+        S.to({ lift: 1, cysto: 0.25, sag: 0 }, tUp, 1.1, "hl.cam");
+        tl.to(P.part("bladder"), { attr: { stroke: LINE }, duration: 0.6, ease: "hl.mark" }, tUp + 0.4);
+        H.mark("#t-floor .hl", tUp);
+        S.to({ up: 1 }, cue("plancher", 0, "contre-appui"), 0.8, "hl.out");
+
+        const m0 = start("plancher", 1);
+        title("t-first", m0);
+        const tRe = cue("plancher", 1, "rééducation");
+        S.to({ lift: 0.35 }, tRe - 0.5, 0.5, "hl.mark");           // a contraction, again: training
+        S.to({ lift: 1 }, tRe + 0.05, 0.7, "hl.cam");
+        H.mark("#t-first .hl", cue("plancher", 1, "première"));
+        title("t-both", cue("plancher", 1, "seule") - 0.3);
+        const tB = cue("plancher", 1, "pessaire");
+        S.to({ pessary: 1, up: 0 }, tB - 0.2, 0.9, "hl.out");
+        H.mark("#t-both .hl", tB + 0.3);
+
+        /* =================== PREUVE =================== */
+        const NSV = "http://www.w3.org/2000/svg";
+        const sv = $("#study");
+        const mk = (tag, a, parent = sv) => { const e = document.createElementNS(NSV, tag); for (const k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; };
+        const txt = (x, y, s, size, fill, w = 500) => { const t = mk("text", { x, y, "text-anchor": "middle", "font-size": size, fill, "font-weight": w }); t.textContent = s; return t; };
+        const num = txt(540, 1000, "0", 220, VIOLET);
+        const fem = txt(540, 1090, "femmes", 60, "#262023", 400);
+        // symptom improvement at one year (POPDI change, Cheung 2016: −4,7 vs −29,7): bar heights proportional
+        const BASE = 1090, HMAX = 330;
+        const base = mk("path", { d: `M170 ${BASE} L910 ${BASE}`, stroke: "#262023", "stroke-width": 4, "stroke-linecap": "round", fill: "none" });
+        const barL = mk("rect", { x: 250, y: BASE - HMAX * 4.7 / 29.7, width: 220, height: HMAX * 4.7 / 29.7, fill: "#ababab" });
+        const barR = mk("rect", { x: 610, y: BASE - HMAX, width: 220, height: HMAX, fill: VIOLET });
+        const lab = (x, rows, fill) => { const t = mk("text", { x, y: BASE + 64, "text-anchor": "middle", "font-size": 42, fill }); rows.forEach((r, i) => { const s = mk("tspan", { x, dy: i ? 48 : 0 }, t); s.textContent = r; }); return t; };
+        const labL = lab(360, ["Rééducation", "seule"], "#262023"), labR = lab(720, ["Rééducation", "+ pessaire"], VIOLET);
+        gsap.set([num, fem, labL, labR], { autoAlpha: 0 });
+        gsap.set(base, { drawSVG: "0%", autoAlpha: 0 });
+        gsap.set([barL, barR], { scaleY: 0, transformOrigin: "50% 100%" });
+
+        const q0 = start("preuve");
+        // the schema steps back and leaves the frame: the trial comes forward
+        tl.to("#cam", { scale: 0.75, x: OV.x, y: OV.y - 60, duration: 1.2, ease: "hl.cam" }, q0 - 0.5);
+        tl.to("#art", { autoAlpha: 0, duration: 0.7, ease: "hl.in" }, q0 - 0.3);
+        H.exit(lb.floor, q0 - 0.5, { y: -10 });
+        title("t-trial", q0);
+        tl.set("#study", { autoAlpha: 1 }, q0);
+        const tN = cue("preuve", 0, "deux");
+        H.enter([num, fem], tN, { y: 20, stagger: 0.1 });
+        H.count(num, 276, tN, { d: 1.2 });
+        H.mark("#t-trial .hl", cue("preuve", 0, "femmes"));
+        const tA = cue("preuve", 0, "ajouter");
+        H.exit([num, fem], tA - 0.4, { y: -16, stagger: 0.04 });
+        tl.set(base, { autoAlpha: 1 }, tA);
+        H.draw(base, tA, { d: 0.8 });
+        H.enter(labR, cue("preuve", 0, "pessaire"), { y: 14 });
+        H.enter(labL, cue("preuve", 0, "rééducation"), { y: 14 });
+        const tAm = cue("preuve", 0, "améliorait");
+        title("t-better", tAm);
+        tl.to(barL, { scaleY: 1, duration: 0.8, ease: "hl.out" }, tAm + 0.1);
+        tl.to(barR, { scaleY: 1, duration: 1.3, ease: "hl.out" }, tAm + 0.3);
+        H.mark("#t-better .hl", cue("preuve", 0, "symptômes"));
+
+        const l0 = start("preuve", 1);
+        tl.set("#lim", { autoAlpha: 1 }, l0);
+        H.note("#lim", cue("preuve", 1, "limite"));
+        title("t-grade", cue("preuve", 1, "recommandations"));
+        H.mark("#t-grade .hl", cue("preuve", 1, "faible"));
 
         /* =================== À RETENIR =================== */
         const r0 = start("retenir");
-        H.linesOut("#cap", r0 - 1.0);
-        H.takeover("#take", r0 - 1.0);
+        H.takeover("#take", r0 - 1.0, { x: 720, y: 930 });
+        tl.fromTo("#take .glow", { scale: 0.7 }, { scale: 1, duration: 1.6, ease: "hl.out" }, r0 - 1.0);
+        tl.fromTo("#take .rg", { scale: 0.55, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.6, ease: "hl.out", stagger: 0.08 }, r0 - 0.9);
         // once the violet covers the frame, everything underneath is switched off
-        tl.set(["#t-lift", "#art", "#cap", lbF], { autoAlpha: 0 }, r0 + 0.35);
-        H.rise("#t-ret .kk .ml > span", r0);
-        H.lines("#t-ret .tt", r0 + 0.1);
+        tl.set(["#t-grade", "#art", "#study", "#lim"], { autoAlpha: 0 }, r0 + 0.35);
+        title(null, r0 - 0.5);
+        H.rise("#t-r1 .kk .ml > span", r0 - 0.4);
+        H.lines("#t-r1 .tt", r0 - 0.3);
+        H.strike("#t-r1 .st", cue("retenir", 0, "l'autre"));
+        const tPe = cue("retenir", 0, "pessaire");
+        H.linesOut("#t-r1 .tt", tPe - 0.45);
+        tl.set("#t-r1", { autoAlpha: 0 }, tPe);
+        // same kicker stays: only the title changes
+        gsap.set("#t-r2 .kk .ml > span", { autoAlpha: 0 });
+        tl.set("#t-r2 .kk .ml > span", { autoAlpha: 1, yPercent: 0 }, tPe);
+        H.lines("#t-r2 .tt", tPe);
+        H.rise("#sub-1 .ml > span", tPe + 0.3, { stagger: 0.1 });
+        H.rise("#sub-2 .ml > span", cue("retenir", 0, "rééducation"), { stagger: 0.1 });
+        H.under("#t-r2 .ul", cue("retenir", 0, "aussi"));
 
         /* =================== END CARD =================== */
         const e0 = start("cta");
-        H.sink("#t-ret .kk .ml > span", e0 - 0.6);
-        H.linesOut("#t-ret .tt", e0 - 0.6);
-        H.rise("#end-mark .ml > span", e0 - 0.1, { stagger: 0.1 });
-        tl.fromTo("#end-mark i", { scale: 0 }, { scale: 1, duration: 0.6, ease: "hl.out" }, e0 + 0.15);
+        H.sink("#t-r2 .kk .ml > span", e0 - 0.6);
+        H.linesOut("#t-r2 .tt", e0 - 0.6);
+        H.sink(["#sub-1 .ml > span", "#sub-2 .ml > span"], e0 - 0.6, { stagger: 0.04 });
+        H.enter("#end-mark", e0 - 0.05, { y: 40 });
         H.draw("#bm", cue("cta", 0, "enregistrez"), { d: 0.8 });
-        H.rise("#end-save .ml > span", cue("cta", 0, "enregistrez") + 0.1);
-        H.idle("#end-save svg", cue("cta", 0, "enregistrez") + 0.9, HL_TOTAL, { amp: -6, period: 2.4 });
+        H.rise("#end-save .k > span", cue("cta", 0, "enregistrez") + 0.1);
+        H.rise("#end-save .l:nth-of-type(2) > span", cue("cta", 0, "recommandation"));
+        H.rise("#end-save .l:nth-of-type(3) > span", cue("cta", 0, "l'article"));
 
         window.__timelines["main"] = tl;
       });

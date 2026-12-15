@@ -18,7 +18,7 @@
     "Schéma simplifié : HLA.pelvis, copie locale assets/hl-pelvis-pessaire.js (pièce pessary, flèche de poussée, flèche de contre-appui) ; aucun dessin de la pose."
   ],
   "voice": {
-    "engine": "placeholder",
+    "engine": "file",
     "provider": "elevenlabs",
     "model": "eleven_v4",
     "voice_id": "UaGvaD7NWzU5mJNoUqoY",
