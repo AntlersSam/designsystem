@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Calendrier mictionnel : que lire en premier ? — Hey Lilie</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/vendor/CustomEase.min.js"></script>
+    <script src="assets/vendor/SplitText.min.js"></script>
+    <script src="assets/vendor/DrawSVGPlugin.min.js"></script>
+    <script src="assets/vendor/hl-motion.js"></script>
+    <script src="assets/hl-calendrier.js"></script>
+    <style>
+/* @hl:css */
+/* Hey Lilie — motion kit (9:16 1080×1920 and 16:9 1920×1080)
+ * Tokens and type follow the Hey Lilie Design System (Claude Design):
+ *   one typeface, Neue Haas Grotesk Display, 55 Roman (400) + 65 Medium (500), nothing bolder;
+ *   sentence case everywhere (no uppercase labels), display tracking ~0, labels +0.02–0.03em;
+ *   violet #7A29FF on off-white #F6F8FB, deep #290A5C, soft #D2BAF7, tint #EDE8F7;
+ *   no other accent colour, no film grain.
+ * build.py inlines this file into index.html and rewrites the @font-face
+ * block when the Neue Haas files are present. Until then Inter Tight stands in.
+ */
+
+/* @hl-fonts:start */
+@font-face { font-family: "HL Display"; font-weight: 400; src: url("assets/fonts/nhg-display-55.otf") format("opentype"); }
+@font-face { font-family: "HL Display"; font-weight: 500 800; src: url("assets/fonts/nhg-display-65.otf") format("opentype"); }
+@font-face { font-family: "HL Text"; font-weight: 400; src: url("assets/fonts/nhg-display-55.otf") format("opentype"); }
+@font-face { font-family: "HL Text"; font-weight: 500 800; src: url("assets/fonts/nhg-display-65.otf") format("opentype"); }
+/* @hl-fonts:end */
+
+:root {
+  /* brand — Hey Lilie Design System tokens (tokens.css) */
+  --violet: #7a29ff;          /* --hl-purple */
+  --violet-700: #6a1fe5;      /* pressed purple */
+  --violet-500: #a46dff;      /* --hl-purple-bright */
+  --violet-300: #d2baf7;      /* --hl-purple-soft */
+  --violet-200: #d2baf7;
+  --violet-100: #ede8f7;      /* --hl-purple-tint */
+  --deep: #290a5c;            /* --hl-purple-deep */
+  --marker: #d2baf7;          /* highlighter behind ink: purple-soft */
+  --ink: #000000;             /* --hl-ink */
+  --ink-2: #262023;           /* --hl-graphite */
+  --ink-3: #999999;           /* --hl-grey-700 (fg-muted) */
+  --line: #ababab;            /* --hl-grey-500, strokes and rules */
+  --hair: #e5e7eb;            /* --hl-grey-300, table hairlines */
+  --paper: #f6f8fb;           /* --hl-grey-50, slide ground */
+  --alert: #7a29ff;           /* the DS has no warning hue: limits speak in violet */
+  --alert-line: #7a29ff;
+  --ok: #16a34a;
+  --no: #ef4444;
+
+  /* 9:16 grid — essentials stay inside x 90–940, y 285–1450 */
+  --m-left: 96px;
+  --m-right: 140px;
+  --safe-top: 300px;
+  --safe-bottom: 470px;
+
+  /* type scale for a phone held at arm's length */
+  --t-hero: 136px;
+  --t-h1: 104px;
+  --t-h2: 80px;
+  --t-lead: 52px;
+  --t-label: 40px;
+  --t-small: 34px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+body { font-family: "HL Text", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--paper); }
+
+/* ---------- world & camera ---------- */
+.world { position: absolute; left: 0; top: 0; width: 1080px; will-change: transform; }
+.frame { position: relative; width: 1080px; height: 1920px; }
+.safe { position: absolute; left: var(--m-left); right: var(--m-right); top: var(--safe-top); bottom: var(--safe-bottom); }
+
+/* ---------- texture: paper grain, jittered at 12 fps by HL.grain ---------- */
+.grain { position: absolute; inset: -120px; pointer-events: none; z-index: 50; opacity: 0.045; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 320px 320px; }
+.vignette { position: absolute; inset: 0; pointer-events: none; z-index: 49;
+  background: radial-gradient(120% 80% at 50% 45%, rgba(255,255,255,0) 60%, rgba(122,41,255,0.035) 100%); }
+
+/* ---------- chrome: brand mark + chapter (outside the world, never moves) ----------
+ * .chrome-bg is a paper band the world scrolls under, so moving text never
+ * collides with the brand mark during camera moves. */
+.chrome-bg { position: absolute; left: 0; right: 0; top: 0; height: 410px; z-index: 39; pointer-events: none;
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper) 76%, rgba(246, 248, 251, 0) 100%); }
+.chrome { position: absolute; left: var(--m-left); right: var(--m-right); top: 300px; z-index: 40;
+  display: flex; justify-content: space-between; align-items: baseline; }
+.mark { color: var(--ink); display: flex; align-items: center; }
+.mark svg { display: block; height: 52px; width: auto; }
+.mark i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--violet); margin: 0 5px; }
+.chapter { position: relative; height: 40px; overflow: hidden; min-width: 360px; text-align: right; }
+.chapter span { position: absolute; right: 0; top: 0; display: block; white-space: nowrap; font-family: "HL Text"; font-weight: 500;
+  font-size: 30px; letter-spacing: 0.02em; color: var(--ink-2); }
+.chapter b { color: var(--violet); font-weight: 500; margin-right: 12px; }
+
+/* ---------- type ---------- */
+.hero, .h1, .h2 { font-family: "HL Display"; font-weight: 500; color: var(--ink); }
+.hero { font-size: var(--t-hero); line-height: 1.12; letter-spacing: -0.01em; }
+.h1 { font-size: var(--t-h1); line-height: 1.12; letter-spacing: -0.005em; }
+.h2 { font-size: var(--t-h2); line-height: 1.12; letter-spacing: 0; }
+.lead { font-size: var(--t-lead); line-height: 1.2; font-weight: 400; color: var(--ink-2); letter-spacing: 0.005em; }
+.label { font-size: var(--t-label); line-height: 1.2; font-weight: 500; color: var(--ink); letter-spacing: 0.01em; }
+.small { font-size: var(--t-small); line-height: 1.3; font-weight: 400; color: var(--ink-2); letter-spacing: 0.01em; }
+.kicker { font-size: 30px; font-weight: 500; letter-spacing: 0.03em; color: var(--violet); }
+.v { color: var(--violet); }
+.dim { color: var(--ink-3); }
+
+/* masked line reveal — HL.lines wraps each line itself; this is for hand-built lines */
+.ml { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.ml > span { display: block; }
+
+/* highlighter & underline are BACKGROUNDS of an inline span, so they follow the
+ * text across line breaks (box-decoration-break: clone) and sit behind the ink.
+ *   <span class="hl">mot clé</span>     <span class="ul">mot clé</span>
+ * HL.mark / HL.under grow background-size from 0% to 100% — never set it in CSS.
+ * Keep them above the descender (≤ 88%): SplitText's line masks clip below it. */
+.hl, .ul { background-repeat: no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hl { background-image: linear-gradient(var(--marker), var(--marker)); background-position: 0 85%; background-size: 0% 62%;
+  padding: 0 0.05em; margin: 0 -0.05em; }
+.ul { background-image: linear-gradient(var(--ul, var(--violet)), var(--ul, var(--violet))); background-position: 0 86%; background-size: 0% 0.075em; }
+/* keeps a word and its asterisk together: <span class="nw">mot<sup class="ast">*</sup></span> */
+.nw { white-space: nowrap; }
+
+/* strike: <span class="st">mot<i class="st-bar"></i></span> */
+.st { position: relative; display: inline-block; }
+.st-bar { position: absolute; left: -0.04em; right: -0.04em; top: 52%; height: 0.09em; border-radius: 0.05em;
+  background: var(--ink); transform-origin: 0 50%; display: block; }
+
+/* ---------- the "Limite" footnote device (same every time) ----------
+ * <sup class="ast">*</sup> after the claim + .note at the bottom of the safe area */
+.ast { display: inline-block; color: var(--alert-line); font-weight: 500; font-size: 0.7em; vertical-align: super; line-height: 0; margin-left: 0.04em; }
+.note { position: absolute; left: 0; right: 0; bottom: 0; }
+.note-rule { display: block; height: 3px; width: 100%; background: var(--violet); transform-origin: 0 50%; margin-bottom: 26px; }
+.note-k { display: block; overflow: hidden; font-size: 30px; line-height: 1.2; font-weight: 500; letter-spacing: 0.03em; color: var(--violet); margin-bottom: 10px; }
+.note-k > span { display: block; }
+.note-t { font-size: 46px; line-height: 1.2; font-weight: 400; color: var(--ink); letter-spacing: 0.01em; }
+
+/* ---------- drawings ---------- */
+svg.draw { overflow: visible; }
+svg.draw .ink { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+svg.draw .ink-v { fill: none; stroke: var(--violet); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+svg.draw .ink-l { fill: none; stroke: var(--line); stroke-width: 4; stroke-linecap: round; }
+svg.draw .arc { fill: none; stroke-width: 36; }
+svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke-linecap: round; }
+.tag { position: absolute; font-size: var(--t-label); font-weight: 500; color: var(--ink); white-space: nowrap; letter-spacing: 0.01em; }
+
+/* /@hl:css */
+
+      /* ================================================================
+       * Réel 9:16 — house layout (reference: videos/fuites-effort).
+       *   title slot  y 330 → ≤ 657  (kicker 36 px + title 112 px, 2 lines max)
+       *   schema      y 690 → 1450   (#view: the calendar sheet + bladder gauge)
+       *   caption     y 1335         (one line, only when the schema is not zoomed)
+       * Nothing below 1450 (Instagram caption and buttons).
+       * ================================================================ */
+      .layer { position: absolute; inset: 0; }
+      .ttl { position: absolute; left: 90px; right: 90px; top: 330px; display: flex; flex-direction: column; align-items: center; gap: 34px; text-align: center; z-index: 10; }
+      .kk { font-family: "HL Text"; font-weight: 500; font-size: 36px; letter-spacing: 0.02em; line-height: 1.3; color: var(--violet); }
+      .tt { font-family: "HL Display"; font-weight: 500; font-size: 112px; line-height: 1.12; letter-spacing: -0.018em; word-spacing: 0.06em; color: var(--ink); }
+      .nb { white-space: nowrap; }
+
+      /* hook: full-bleed stack, frame 0 = thumbnail */
+      #hk-stack { position: absolute; left: 0; right: 0; top: 560px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+      #hk-stack .big > span { font-family: "HL Display"; font-weight: 500; font-size: 132px; line-height: 1.12; letter-spacing: -0.025em; word-spacing: 0.06em; }
+      #hk-stack .big .v { color: var(--violet); }
+      #hk-stack .sub { margin-top: 40px; }
+      #hk-stack .sub > span { font-family: "HL Text"; font-weight: 500; font-size: 54px; line-height: 1.25; color: var(--ink-2); }
+
+      /* the schema: one window, one camera, one drawing with many states */
+      #art { position: absolute; inset: 0; z-index: 5; }
+      #view { position: absolute; left: 0; right: 0; top: 690px; height: 760px; overflow: hidden; }
+      #cam { position: absolute; left: 40px; top: 0; width: 1000px; height: 760px; transform-origin: 50% 50%; }
+      #schema text { font-family: "HL Display"; font-weight: 500; }
+
+      /* one caption line under the schema */
+      .cap { position: absolute; left: 96px; right: 96px; top: 1335px; text-align: center; font-family: "HL Text"; font-weight: 500; font-size: 44px; line-height: 1.3; word-spacing: 0.04em; color: var(--ink-2); z-index: 10; }
+
+      /* takeover: "À retenir" on the DS bold gradient, then the end card */
+      #take { position: absolute; inset: 0; z-index: 30; background: radial-gradient(circle at 50% 46%, #a46dff 0%, #7a29ff 62%); }
+      #take .rg { position: absolute; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 50%; }
+      #take .rg.r1 { left: 140px; top: 560px; width: 800px; height: 800px; }
+      #take .rg.r2 { left: -60px; top: 360px; width: 1200px; height: 1200px; }
+      #take .kk { color: rgba(255, 255, 255, 0.85); }
+      #take .tt { color: #fff; font-size: 104px; --ul: #fff; }
+      #ret-list { position: absolute; left: 96px; right: 96px; top: 760px; display: flex; flex-direction: column; gap: 46px; }
+      #ret-list .it { display: flex; align-items: baseline; gap: 30px; }
+      #ret-list .n { flex: none; width: 70px; font-family: "HL Display"; font-weight: 500; font-size: 84px; line-height: 1.1; color: rgba(255, 255, 255, 0.7); }
+      #ret-list .w { font-family: "HL Display"; font-weight: 500; font-size: 58px; line-height: 1.15; color: #fff; }
+      #ret-list .ml { padding-bottom: 0.12em; margin-bottom: -0.12em; }
+      #end { position: absolute; left: 0; right: 0; top: 520px; display: flex; flex-direction: column; align-items: center; gap: 64px; text-align: center; }
+      #end-mark { font-family: "HL Display"; font-weight: 500; font-size: 170px; letter-spacing: -0.04em; color: #fff; display: flex; align-items: center; }
+      #end-mark i { display: inline-block; width: 40px; height: 40px; border-radius: 50%; background: #fff; margin: 0 18px; }
+      #end-art .ml > span { font-family: "HL Display"; font-weight: 500; font-size: 56px; line-height: 1.2; color: #fff; }
+      #end-art { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+      #end-save { display: flex; flex-direction: column; align-items: center; gap: 26px; }
+      #end-save svg { width: 80px; height: 80px; }
+      #end-save .ml > span { font-family: "HL Display"; font-weight: 500; font-size: 60px; line-height: 1.2; color: #fff; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-hl-root data-composition-id="main" data-start="0" data-duration="93.373" data-width="1080" data-height="1920">
+
+      <!-- ===== hook: frame 0 already shows the first line (thumbnail) ===== -->
+      <div id="hook" class="layer">
+        <div id="hk-stack">
+          <span class="ml big"><span><span class="v">Huit</span> mictions</span></span>
+          <span class="ml big"><span>par jour.</span></span>
+          <span class="ml sub"><span>sur le calendrier mictionnel</span></span>
+        </div>
+      </div>
+
+      <!-- ===== titles: one slot, swapped on the voice (HL.titles) ===== -->
+      <div class="ttl" id="t-q"><div class="kk"><span class="ml"><span>Calendrier mictionnel</span></span></div><h2 class="tt">Que lire en <span class="nb"><span class="hl">premier</span>&nbsp;?</span></h2></div>
+      <div class="ttl" id="t-n0"><div class="kk"><span class="ml"><span>Vessie hyperactive ou boissons&nbsp;?</span></span></div><h2 class="tt">Le nombre <span class="hl">seul</span> ne tranche pas</h2></div>
+      <div class="ttl" id="t-n1"><div class="kk"><span class="ml"><span>Le repère du livre, par jour</span></span></div><h2 class="tt"><span class="nb">≈ 1,5 L</span> pour <span class="hl nb">5 à 7</span> mictions</h2></div>
+      <div class="ttl" id="t-a0"><div class="kk"><span class="ml"><span>Calendrier 1</span></span></div><h2 class="tt">Elle boit <span class="hl">beaucoup</span></h2></div>
+      <div class="ttl" id="t-a1"><div class="kk"><span class="ml"><span>Calendrier 1</span></span></div><h2 class="tt"><span class="hl">Gros volumes</span>, sans urgenturie</h2></div>
+      <div class="ttl" id="t-a2"><div class="kk"><span class="ml"><span>Calendrier 1</span></span></div><h2 class="tt">D'abord, corriger les <span class="hl">boissons</span></h2></div>
+      <div class="ttl" id="t-b0"><div class="kk"><span class="ml"><span>Calendrier 2</span></span></div><h2 class="tt">Boissons dans le <span class="hl">repère</span></h2></div>
+      <div class="ttl" id="t-b1"><div class="kk"><span class="ml"><span>Calendrier 2</span></span></div><h2 class="tt">Petits volumes, <span class="hl nb">urgenturie forte</span></h2></div>
+      <div class="ttl" id="t-b2"><div class="kk"><span class="ml"><span>Calendrier 2</span></span></div><h2 class="tt">Signal <span class="hl">avant</span> d'être pleine</h2></div>
+      <div class="ttl" id="t-b3"><div class="kk"><span class="ml"><span>Orientation</span></span></div><h2 class="tt">Hyperactivité <span class="hl">vésicale</span></h2></div>
+      <div class="ttl" id="t-lim"><div class="kk"><span class="ml"><span>Limite</span></span></div><h2 class="tt">Il oriente, sans <span class="hl">diagnostic</span></h2></div>
+
+      <!-- ===== the schema: calendar sheet + bladder gauge (assets/hl-calendrier.js) ===== -->
+      <div id="art">
+        <div id="view"><div id="cam">
+          <svg id="schema" viewBox="0 0 1000 760" width="1000" height="760"></svg>
+        </div></div>
+      </div>
+      <p class="cap" id="cap-a">Thé, café&nbsp;: excitants vésicaux selon le livre</p>
+      <p class="cap" id="cap-src">S. Galliac Alanbari, Dunod, 2026</p>
+      <p class="cap" id="cap-lim">Hématurie, infection&nbsp;: avis médical</p>
+
+      <!-- ===== takeover: à retenir + end card ===== -->
+      <section id="take">
+        <i class="rg r2" data-layout-allow-overflow></i><i class="rg r1"></i>
+        <div class="ttl" id="t-ret"><div class="kk"><span class="ml"><span>À retenir</span></span></div><h2 class="tt">Lisez <span class="ul">dans l'ordre</span></h2></div>
+        <div id="ret-list">
+          <div class="it" id="ri-1"><span class="ml n"><span>1</span></span><span class="ml w"><span>Ce qu'elle boit</span></span></div>
+          <div class="it" id="ri-2"><span class="ml n"><span>2</span></span><span class="ml w"><span>Le volume de chaque miction</span></span></div>
+          <div class="it" id="ri-3"><span class="ml n"><span>3</span></span><span class="ml w"><span>Ce qui précède chaque fuite</span></span></div>
+        </div>
+        <div id="end">
+          <div id="end-mark"><span class="ml"><span>hey</span></span><i></i><span class="ml"><span>lilie</span></span></div>
+          <div id="end-art">
+            <span class="ml"><span>Modèle de feuille et consigne</span></span>
+            <span class="ml"><span>dans l'article Hey Lilie</span></span>
+          </div>
+          <div id="end-save">
+            <svg viewBox="0 0 80 80"><path id="bm" d="M22 10 H58 V70 L40 55 L22 70 Z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" /></svg>
+            <span class="ml"><span>Enregistrez ce réel</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- @hl:audio -->
+<audio id="vo-hook-0" src="assets/vo/t1.05/hook_0.wav" data-start="0.3" data-duration="4.588" data-track-index="9"></audio>
+<audio id="vo-hook-1" src="assets/vo/t1.05/hook_1.wav" data-start="5.138" data-duration="1.671" data-track-index="9"></audio>
+<audio id="vo-nombre-0" src="assets/vo/t1.05/nombre_0.wav" data-start="7.359" data-duration="7.563" data-track-index="9"></audio>
+<audio id="vo-nombre-1" src="assets/vo/t1.05/nombre_1.wav" data-start="15.173" data-duration="7.748" data-track-index="9"></audio>
+<audio id="vo-cala-0" src="assets/vo/t1.05/cala_0.wav" data-start="23.421" data-duration="7.57" data-track-index="9"></audio>
+<audio id="vo-cala-1" src="assets/vo/t1.05/cala_1.wav" data-start="31.241" data-duration="6.632" data-track-index="9"></audio>
+<audio id="vo-cala-2" src="assets/vo/t1.05/cala_2.wav" data-start="38.123" data-duration="4.925" data-track-index="9"></audio>
+<audio id="vo-calb-0" src="assets/vo/t1.05/calb_0.wav" data-start="43.647" data-duration="5.262" data-track-index="9"></audio>
+<audio id="vo-calb-1" src="assets/vo/t1.05/calb_1.wav" data-start="49.16" data-duration="7.062" data-track-index="9"></audio>
+<audio id="vo-calb-2" src="assets/vo/t1.05/calb_2.wav" data-start="56.472" data-duration="6.71" data-track-index="9"></audio>
+<audio id="vo-limite-0" src="assets/vo/t1.05/limite_0.wav" data-start="63.682" data-duration="8.134" data-track-index="9"></audio>
+<audio id="vo-retenir-0" src="assets/vo/t1.05/retenir_0.wav" data-start="72.616" data-duration="3.893" data-track-index="9"></audio>
+<audio id="vo-retenir-1" src="assets/vo/t1.05/retenir_1.wav" data-start="76.759" data-duration="6.344" data-track-index="9"></audio>
+<audio id="vo-cta-0" src="assets/vo/t1.05/cta_0.wav" data-start="83.703" data-duration="7.87" data-track-index="9"></audio>
+<!-- /@hl:audio -->
+    </div>
+
+    <script>
+/* @hl:cues */
+window.HL_TOTAL = 93.373;
+window.HL_CUES = {"hook": [{"start": 0.3, "dur": 4.588, "words": [{"w": "Huit", "t": 0.523}, {"w": "mictions", "t": 0.737}, {"w": "par", "t": 1.121}, {"w": "jour,", "t": 1.291}, {"w": "sur", "t": 2.174}, {"w": "le", "t": 2.342}, {"w": "calendrier", "t": 2.469}, {"w": "mictionnel", "t": 2.933}, {"w": "de", "t": 3.396}, {"w": "votre", "t": 3.523}, {"w": "patiente.", "t": 3.776}]}, {"start": 5.138, "dur": 1.671, "words": [{"w": "Que", "t": 5.347}, {"w": "lire", "t": 5.527}, {"w": "en", "t": 5.751}, {"w": "premier?", "t": 5.886}]}], "nombre": [{"start": 7.359, "dur": 7.563, "words": [{"w": "Vessie", "t": 7.55}, {"w": "hyperactive,", "t": 7.854}, {"w": "ou", "t": 8.935}, {"w": "simplement", "t": 9.066}, {"w": "beaucoup", "t": 9.544}, {"w": "de", "t": 9.934}, {"w": "boissons?", "t": 10.065}, {"w": "Le", "t": 11.278}, {"w": "nombre", "t": 11.406}, {"w": "de", "t": 11.705}, {"w": "mictions,", "t": 11.833}, {"w": "seul,", "t": 12.583}, {"w": "ne", "t": 13.218}, {"w": "permet", "t": 13.346}, {"w": "pas", "t": 13.645}, {"w": "de", "t": 13.815}, {"w": "trancher.", "t": 13.943}]}, {"start": 15.173, "dur": 7.748, "words": [{"w": "Le", "t": 15.578}, {"w": "repère", "t": 15.905}, {"w": "du", "t": 16.667}, {"w": "livre:", "t": 16.993}, {"w": "environ", "t": 18.609}, {"w": "un", "t": 18.947}, {"w": "litre", "t": 19.073}, {"w": "et", "t": 19.327}, {"w": "demi", "t": 19.453}, {"w": "de", "t": 19.665}, {"w": "boissons", "t": 19.791}, {"w": "par", "t": 20.171}, {"w": "jour,", "t": 20.34}, {"w": "pour", "t": 21.219}, {"w": "cinq", "t": 21.432}, {"w": "à", "t": 21.645}, {"w": "sept", "t": 21.73}, {"w": "mictions.", "t": 21.943}]}], "cala": [{"start": 23.421, "dur": 7.57, "words": [{"w": "Premier", "t": 23.62}, {"w": "calendrier:", "t": 23.984}, {"w": "elle", "t": 25.057}, {"w": "boit", "t": 25.275}, {"w": "beaucoup,", "t": 25.492}, {"w": "surtout", "t": 26.374}, {"w": "du", "t": 26.714}, {"w": "thé", "t": 26.841}, {"w": "et", "t": 27.011}, {"w": "du", "t": 27.138}, {"w": "café,", "t": 27.265}, {"w": "que", "t": 28.179}, {"w": "le", "t": 28.347}, {"w": "livre", "t": 28.474}, {"w": "classe", "t": 28.727}, {"w": "parmi", "t": 29.022}, {"w": "les", "t": 29.275}, {"w": "excitants", "t": 29.444}, {"w": "vésicaux.", "t": 29.866}]}, {"start": 31.241, "dur": 6.632, "words": [{"w": "La", "t": 31.483}, {"w": "vessie", "t": 31.612}, {"w": "se", "t": 31.912}, {"w": "remplit", "t": 32.041}, {"w": "vite,", "t": 32.384}, {"w": "mais", "t": 33.171}, {"w": "elle", "t": 33.383}, {"w": "se", "t": 33.595}, {"w": "vide", "t": 33.722}, {"w": "à", "t": 33.934}, {"w": "gros", "t": 34.018}, {"w": "volume,", "t": 34.23}, {"w": "sans", "t": 35.044}, {"w": "urgenturie:", "t": 35.273}, {"w": "elle", "t": 36.357}, {"w": "fait", "t": 36.573}, {"w": "son", "t": 36.789}, {"w": "travail.", "t": 36.962}]}, {"start": 38.123, "dur": 4.925, "words": [{"w": "Ici,", "t": 38.123}, {"w": "on", "t": 38.855}, {"w": "corrige", "t": 39.197}, {"w": "d'abord", "t": 40.108}, {"w": "les", "t": 40.906}, {"w": "boissons.", "t": 41.361}]}], "calb": [{"start": 43.647, "dur": 5.262, "words": [{"w": "Second", "t": 43.842}, {"w": "calendrier:", "t": 44.16}, {"w": "les", "t": 45.268}, {"w": "mêmes", "t": 45.44}, {"w": "huit", "t": 45.698}, {"w": "mictions,", "t": 45.912}, {"w": "mais", "t": 46.862}, {"w": "des", "t": 47.075}, {"w": "boissons", "t": 47.245}, {"w": "dans", "t": 47.629}, {"w": "le", "t": 47.842}, {"w": "repère.", "t": 47.97}]}, {"start": 49.16, "dur": 7.062, "words": [{"w": "Chaque", "t": 49.472}, {"w": "miction", "t": 49.768}, {"w": "est", "t": 50.107}, {"w": "de", "t": 50.276}, {"w": "petit", "t": 50.403}, {"w": "volume,", "t": 50.657}, {"w": "souvent", "t": 51.648}, {"w": "précédée", "t": 51.994}, {"w": "d'une", "t": 52.384}, {"w": "urgenturie", "t": 52.6}, {"w": "forte,", "t": 53.076}, {"w": "parfois", "t": 54.039}, {"w": "d'une", "t": 54.387}, {"w": "fuite", "t": 54.604}, {"w": "par", "t": 54.865}, {"w": "impériosité.", "t": 55.039}]}, {"start": 56.472, "dur": 6.71, "words": [{"w": "La", "t": 56.901}, {"w": "vessie", "t": 57.032}, {"w": "donne", "t": 57.337}, {"w": "le", "t": 57.599}, {"w": "signal", "t": 57.73}, {"w": "bien", "t": 58.035}, {"w": "avant", "t": 58.253}, {"w": "d'être", "t": 58.515}, {"w": "pleine:", "t": 58.777}, {"w": "c'est", "t": 60.13}, {"w": "une", "t": 60.344}, {"w": "orientation", "t": 60.515}, {"w": "vers", "t": 61.029}, {"w": "une", "t": 61.243}, {"w": "hyperactivité", "t": 61.414}, {"w": "vésicale.", "t": 62.013}]}], "limite": [{"start": 63.682, "dur": 8.134, "words": [{"w": "Le", "t": 63.969}, {"w": "calendrier", "t": 64.097}, {"w": "mictionnel", "t": 64.566}, {"w": "oriente,", "t": 65.036}, {"w": "il", "t": 65.989}, {"w": "ne", "t": 66.121}, {"w": "pose", "t": 66.253}, {"w": "pas", "t": 66.474}, {"w": "le", "t": 66.65}, {"w": "diagnostic:", "t": 66.782}, {"w": "une", "t": 68.225}, {"w": "hématurie", "t": 68.396}, {"w": "ou", "t": 68.823}, {"w": "des", "t": 68.951}, {"w": "signes", "t": 69.122}, {"w": "d'infection", "t": 69.422}, {"w": "imposent", "t": 69.892}, {"w": "un", "t": 70.277}, {"w": "avis", "t": 70.405}, {"w": "médical.", "t": 70.619}]}], "retenir": [{"start": 72.616, "dur": 3.893, "words": [{"w": "À", "t": 72.752}, {"w": "retenir:", "t": 72.848}, {"w": "lisez", "t": 73.93}, {"w": "le", "t": 74.19}, {"w": "calendrier", "t": 74.319}, {"w": "mictionnel", "t": 74.795}, {"w": "dans", "t": 75.27}, {"w": "l'ordre.", "t": 75.486}]}, {"start": 76.759, "dur": 6.344, "words": [{"w": "D'abord", "t": 77.039}, {"w": "ce", "t": 77.345}, {"w": "que", "t": 77.476}, {"w": "la", "t": 77.65}, {"w": "patiente", "t": 77.781}, {"w": "boit,", "t": 78.174}, {"w": "puis", "t": 79.031}, {"w": "le", "t": 79.243}, {"w": "volume", "t": 79.37}, {"w": "de", "t": 79.667}, {"w": "chaque", "t": 79.794}, {"w": "miction,", "t": 80.091}, {"w": "puis", "t": 81.062}, {"w": "ce", "t": 81.273}, {"w": "qui", "t": 81.4}, {"w": "précède", "t": 81.569}, {"w": "chaque", "t": 81.907}, {"w": "fuite.", "t": 82.203}]}], "cta": [{"start": 83.703, "dur": 7.87, "words": [{"w": "Le", "t": 84.333}, {"w": "modèle", "t": 84.492}, {"w": "de", "t": 84.863}, {"w": "feuille", "t": 85.022}, {"w": "et", "t": 85.447}, {"w": "la", "t": 85.606}, {"w": "consigne", "t": 85.765}, {"w": "sont", "t": 86.242}, {"w": "dans", "t": 86.507}, {"w": "l'article", "t": 86.773}, {"w": "Hé", "t": 87.25}, {"w": "Lilie:", "t": 87.409}, {"w": "enregistrez", "t": 88.907}, {"w": "ce", "t": 89.414}, {"w": "réel", "t": 89.54}, {"w": "pour", "t": 89.751}, {"w": "votre", "t": 89.962}, {"w": "prochain", "t": 90.216}, {"w": "bilan.", "t": 90.596}]}]};
+/* /@hl:cues */
+    </script>
+    <script>
+      document.fonts.ready.then(() => {
+        const tl = gsap.timeline({ paused: true });
+        const H = HL;
+        H.use(tl);
+        const { cue, start, end } = H;
+        const $ = (s) => document.querySelector(s);
+        const title = H.titles();
+
+        /* ---------- the schema: build once, drive by state ---------- */
+        const K = HLC.sheet($("#schema"));
+        const P = K.P, R = P.rows, C = K.C;
+        const S = H.state(K.s, K.draw);                    // S.to({ lv, al }, t, d, ease)
+        const BAR = K.G.barMax;
+        // example data (fictional, flagged "Exemple" on screen)
+        const A = { drinks: ["2 cafés", "thé", "2 thés", "café", "thé", "2 cafés", "thé", "2 thés"], vol: [0.9, 0.95, 0.8, 0.9, 1.0, 0.85, 0.9, 0.95] };
+        const B = { drinks: ["eau", "", "café", "eau", "", "eau", "thé", ""], vol: [0.28, 0.22, 0.3, 0.25, 0.32, 0.24, 0.3, 0.26],
+                    urg: [3, 2, 3, 3, 2, 3, 3, 2], leak: [2, 5] };
+        R.forEach((r, i) => { r.drinkA.textContent = A.drinks[i]; r.drinkB.textContent = B.drinks[i]; });
+        const drinksA = R.map((r) => r.drinkA), drinksB = R.map((r) => r.drinkB).filter((e) => e.textContent);
+        const marks = R.map((r) => r.mark), bars = R.map((r) => r.bar), drops = B.leak.map((i) => R[i].drop);
+        const allDots = R.flatMap((r) => r.dots);
+        const heads = P.heads;
+        const headFocus = (on, t) => {   // focused column header violet, the rest grey
+          Object.entries(heads).forEach(([k, el]) => tl.to(el, { fill: on.includes(k) ? C.violet : "#262023", duration: 0.5, ease: "hl.mark" }, t));
+        };
+
+        /* ---------- initial states ---------- */
+        gsap.set(["#cal-sheet", "#cal-gauge", ".cap", P.band, P.bandLabel, P.frameB, P.ex, P.count, P.full.g, P.signal.g, P.gap, ...drinksA, ...drinksB, ...marks, ...allDots, ...R.map((r) => r.drop)], { autoAlpha: 0 });
+        gsap.set("#end-save svg", { autoAlpha: 0 });
+        gsap.set(bars, { attr: { width: 0 } });
+
+        /* =================== HOOK (0 – 6 s) =================== */
+        // frame 0 = thumbnail: "Huit mictions / par jour." already on screen
+        gsap.set("#hk-stack .big > span", { autoAlpha: 1, yPercent: 0 });
+        H.rise("#hk-stack .sub > span", cue("hook", 0, "calendrier"));
+        const tQ = cue("hook", 1, "que") - 0.45;
+        H.sink("#hk-stack .ml > span", tQ - 0.5, { stagger: 0.05, d: 0.4 });
+        title("t-q", tQ);
+        H.mark("#t-q .hl", cue("hook", 1, "premier"));
+        // dolly: the sheet rises into frame and draws itself
+        tl.set("#cal-sheet", { autoAlpha: 1 }, tQ - 0.1);
+        tl.fromTo("#cam", { y: 260, scale: 0.92 }, { y: 0, scale: 1, duration: 1.4, ease: "hl.cam", immediateRender: false }, tQ - 0.1);
+        tl.fromTo("#cal-sheet", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "hl.mark", immediateRender: false }, tQ - 0.1);
+        H.draw(P.paper, tQ, { d: 1.1 });
+        tl.fromTo(P.seps, { attr: { width: 0 } }, { attr: { width: K.G.sx1 - K.G.sx0 - 28 }, duration: 0.7, ease: "hl.mark", stagger: 0.05 }, tQ + 0.3);
+        H.enter("#cal-gauge", tQ + 0.5, { y: 30 });
+
+        /* =================== NOMBRE =================== */
+        const n0 = start("nombre");
+        title("t-n0", cue("nombre", 0, "hyperactive"));
+        // two hypotheses = two parts of the schema
+        tl.to(P.wall, { strokeWidth: 8, duration: 0.4, ease: "hl.mark", yoyo: true, repeat: 1 }, cue("nombre", 0, "vessie"));
+        headFocus(["boissons"], cue("nombre", 0, "boissons"));
+        // the count: eight mictions, nothing else known
+        headFocus(["volume"], cue("nombre", 0, "nombre"));
+        H.enter(marks, cue("nombre", 0, "nombre"), { y: 0, scale: 0.3, stagger: 0.08, d: 0.5 });
+        H.enter(P.count, cue("nombre", 0, "nombre"), { y: 14 });
+        H.count("#cal-n", 8, cue("nombre", 0, "nombre"), { from: 0, d: 0.9 });
+        H.enter(P.ex, cue("nombre", 0, "mictions") + 0.3, { y: 14 });
+        H.mark("#t-n0 .hl", cue("nombre", 0, "seul"));
+        // the book's benchmark
+        const n1 = start("nombre", 1);
+        title("t-n1", n1 - 0.1);
+        headFocus(["boissons"], cue("nombre", 1, "litre"));
+        H.draw(P.frameB, cue("nombre", 1, "litre"), { d: 0.9 });
+        tl.set(P.frameB, { stroke: C.violet }, n1 - 0.2);
+        tl.set(P.frameB, { autoAlpha: 1 }, cue("nombre", 1, "litre"));
+        tl.fromTo(P.band, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, ease: "hl.mark", immediateRender: false }, cue("nombre", 1, "cinq"));
+        H.enter(P.bandLabel, cue("nombre", 1, "cinq") + 0.15, { y: 12 });
+        H.mark("#t-n1 .hl", cue("nombre", 1, "cinq"));
+        tl.set("#cap-src", { autoAlpha: 1 }, cue("nombre", 1, "livre"));
+        H.lines("#cap-src", cue("nombre", 1, "livre"));
+        H.linesOut("#cap-src", start("cala") - 0.7);
+        tl.to(R[7].mark, { fill: C.deep, duration: 0.5, ease: "hl.mark" }, cue("nombre", 1, "mictions") + 0.2);
+
+        /* =================== CALENDRIER 1 =================== */
+        const a0 = start("cala");
+        title("t-a0", a0 - 0.1);
+        H.exit([P.band, P.bandLabel, P.frameB], a0 - 0.4, { y: 0 });
+        tl.to(R[7].mark, { fill: "#999", duration: 0.4, ease: "hl.mark" }, a0 - 0.4);
+        tl.set(P.frameB, { stroke: C.deep }, a0 + 0.2);
+        headFocus(["boissons"], cue("cala", 0, "boit"));
+        H.enter(drinksA, cue("cala", 0, "boit"), { y: 0, x: -16, stagger: 0.09, d: 0.5 });
+        H.mark("#t-a0 .hl", cue("cala", 0, "beaucoup"));
+        tl.set(P.frameB, { autoAlpha: 1 }, cue("cala", 0, "excitants"));
+        H.draw(P.frameB, cue("cala", 0, "excitants"), { d: 0.9 });
+        tl.set("#cap-a", { autoAlpha: 1 }, cue("cala", 0, "thé"));
+        H.lines("#cap-a", cue("cala", 0, "thé"));
+
+        const a1 = start("cala", 1);
+        H.linesOut("#cap-a", a1 - 0.6);
+        title("t-a1", a1 - 0.1);
+        H.exit(P.frameB, a1 - 0.3, { y: 0 });
+        headFocus(["volume"], a1);
+        H.mark("#t-a1 .hl", cue("cala", 1, "gros"));
+        // the bladder fills fast and empties at a large volume: the bar = the level reached
+        const tF = cue("cala", 1, "remplit"), tV = cue("cala", 1, "vide");
+        S.to({ lv: A.vol[0] }, tF, Math.min(1.0, tV - tF - 0.05), "hl.mark");
+        S.to({ lv: 0 }, tV, 0.55, "power2.in");
+        tl.to(bars[0], { attr: { width: A.vol[0] * BAR }, duration: 0.55, ease: "hl.out" }, tV);
+        tl.to(marks[0], { autoAlpha: 0, duration: 0.3 }, tV);
+        // the seven other mictions, the same way, faster
+        let tc = tV + 0.7;
+        for (let i = 1; i < 8; i++) {
+          S.to({ lv: A.vol[i] }, tc, 0.2, "power1.inOut");
+          S.to({ lv: 0 }, tc + 0.2, 0.2, "power2.in");
+          tl.to(bars[i], { attr: { width: A.vol[i] * BAR }, duration: 0.35, ease: "hl.out" }, tc + 0.2);
+          tl.to(marks[i], { autoAlpha: 0, duration: 0.2 }, tc + 0.2);
+          tc += 0.42;
+        }
+        // sans urgenturie: the 0-to-3 scale stays empty on every row
+        headFocus(["volume", "urg"], cue("cala", 1, "sans"));
+        H.enter(allDots, cue("cala", 1, "sans"), { y: 0, scale: 0.4, stagger: 0.02, d: 0.4 });
+
+        // "on corrige d'abord les boissons": the drinks column is where to act
+        const a2 = start("cala", 2);
+        title("t-a2", a2 - 0.1);
+        headFocus(["boissons"], a2);
+        tl.to([...bars, ...allDots], { opacity: 0.3, duration: 0.5, ease: "hl.mark" }, cue("cala", 2, "corrige"));
+        tl.set(P.frameB, { stroke: C.violet }, a2 - 0.2);
+        tl.set(P.frameB, { autoAlpha: 1 }, cue("cala", 2, "corrige"));
+        H.draw(P.frameB, cue("cala", 2, "corrige"), { d: 0.9 });
+        H.mark("#t-a2 .hl", cue("cala", 2, "boissons"));
+        // the bladder steps back: drinks come first
+        tl.to("#cal-gauge", { opacity: 0.3, duration: 0.6, ease: "hl.mark" }, cue("cala", 2, "boissons") + 0.6);
+        tl.to("#cal-gauge", { opacity: 1, duration: 0.5, ease: "hl.mark" }, start("calb") - 0.7);
+
+        /* =================== CALENDRIER 2 — rewind: same sheet, one variable changed =================== */
+        const b0 = start("calb");
+        const tRw = b0 - 0.75;
+        tl.to(bars, { attr: { width: 0 }, duration: 0.6, ease: "power3.inOut", stagger: 0.02 }, tRw);
+        H.exit([...drinksA, P.frameB], tRw, { y: 0, stagger: 0.02, d: 0.4 });
+        H.exit(allDots, tRw, { y: 0, stagger: 0, d: 0.35 });
+        tl.set([...bars, ...allDots], { opacity: 1 }, tRw + 0.7);
+        tl.set(marks, { autoAlpha: 1 }, tRw + 0.45);
+        title("t-b0", b0 - 0.1);
+        headFocus([], b0);
+        tl.to("#cal-n", { fill: C.violet, duration: 0.4, ease: "hl.mark" }, cue("calb", 0, "mêmes"));
+        tl.to("#cal-n", { fill: C.ink, duration: 0.4, ease: "hl.mark" }, cue("calb", 0, "boissons") + 0.6);
+        headFocus(["boissons"], cue("calb", 0, "boissons"));
+        H.enter(drinksB, cue("calb", 0, "boissons"), { y: 0, x: -16, stagger: 0.09, d: 0.5 });
+        tl.set(P.frameB, { stroke: C.violet }, b0);
+        tl.set(P.frameB, { autoAlpha: 1 }, cue("calb", 0, "repère"));
+        H.draw(P.frameB, cue("calb", 0, "repère"), { d: 0.9 });
+        H.mark("#t-b0 .hl", cue("calb", 0, "repère"));
+
+        // small volumes, each preceded by a strong urgency
+        const b1 = start("calb", 1);
+        title("t-b1", b1 - 0.1);
+        H.exit(P.frameB, b1 - 0.3, { y: 0 });
+        headFocus(["volume"], b1);
+        tl.set(allDots, { autoAlpha: 1 }, b1);
+        tl.fromTo(allDots, { scale: 0.4, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "hl.out", stagger: 0.02, immediateRender: false }, b1);
+        const fillDots = (i, t) => R[i].dots.slice(0, B.urg[i]).forEach((d, k) =>
+          tl.to(d, { fill: C.deep, stroke: C.deep, duration: 0.2, ease: "hl.mark" }, t + k * 0.05));
+        const tM = cue("calb", 1, "miction"), tPv = cue("calb", 1, "volume");
+        S.to({ lv: B.vol[0] }, tM, 0.6, "hl.mark");
+        S.to({ al: 1 }, tM + 0.4, 0.3, "hl.mark");
+        const tE = Math.max(tPv, tM + 0.75);
+        S.to({ lv: 0, al: 0 }, tE, 0.45, "power2.in");
+        tl.to(bars[0], { attr: { width: B.vol[0] * BAR }, duration: 0.45, ease: "hl.out" }, tE);
+        tl.to(marks[0], { autoAlpha: 0, duration: 0.3 }, tE);
+        const tU = cue("calb", 1, "urgenturie");
+        headFocus(["volume", "urg"], cue("calb", 1, "souvent"));
+        fillDots(0, cue("calb", 1, "souvent"));
+        H.mark("#t-b1 .hl", tU);
+        let tb = cue("calb", 1, "souvent") + 0.3;
+        for (let i = 1; i < 8; i++) {
+          S.to({ lv: B.vol[i], al: 1 }, tb, 0.18, "power1.inOut");
+          S.to({ lv: 0, al: 0 }, tb + 0.18, 0.18, "power2.in");
+          tl.to(bars[i], { attr: { width: B.vol[i] * BAR }, duration: 0.3, ease: "hl.out" }, tb + 0.18);
+          tl.to(marks[i], { autoAlpha: 0, duration: 0.2 }, tb + 0.18);
+          fillDots(i, tb + 0.05);
+          tb += 0.38;
+        }
+        headFocus(["volume", "urg", "fuite"], cue("calb", 1, "fuite"));
+        H.enter(drops, cue("calb", 1, "fuite"), { y: -14, stagger: 0.15, d: 0.5 });
+
+        // push-in on the gauge: the signal comes long before "full"
+        const b2 = start("calb", 2);
+        title("t-b2", b2 - 0.1);
+        const tPush = b2 - 0.3;
+        tl.to("#cam", { scale: 1.55, x: -581, y: 108, duration: 1.4, ease: "hl.cam" }, tPush);
+        tl.to("#cal-sheet", { autoAlpha: 0, duration: 0.5, ease: "hl.mark" }, tPush);
+        H.exit(P.gLabel, tPush, { y: 0, d: 0.3 });
+        const tSig = cue("calb", 2, "signal");
+        S.to({ lv: 0.28, al: 0 }, Math.max(tPush + 0.6, tSig - 0.9), 0.8, "hl.mark");
+        S.to({ al: 1 }, tSig, 0.35, "hl.mark");
+        H.enter(P.signal.g, tSig, { x: -20, y: 0 });
+        const tFull = cue("calb", 2, "pleine");
+        H.enter(P.full.g, tFull, { x: -20, y: 0 });
+        tl.set(P.gap, { autoAlpha: 1 }, tFull + 0.3);
+        H.draw(P.gap, tFull + 0.3, { d: 0.7 });
+        H.mark("#t-b2 .hl", cue("calb", 2, "avant"));
+        // orientation: pull back to the whole sheet
+        const tO = cue("calb", 2, "orientation");
+        title("t-b3", tO - 0.05);
+        H.mark("#t-b3 .hl", cue("calb", 2, "vésicale"));
+        H.exit([P.signal.g, P.full.g, P.gap], tO + 0.6, { y: 0, d: 0.35 });
+        tl.to("#cam", { scale: 1, x: 0, y: 0, duration: 1.3, ease: "hl.cam" }, tO + 0.7);
+        tl.to("#cal-sheet", { autoAlpha: 1, duration: 0.6, ease: "hl.mark" }, tO + 1.5);
+        tl.to(P.gLabel, { autoAlpha: 1, duration: 0.5, ease: "hl.out" }, tO + 1.6);
+        S.to({ lv: 0, al: 0 }, tO + 0.8, 0.9, "hl.mark");
+
+        /* =================== LIMITE =================== */
+        const l0 = start("limite");
+        title("t-lim", l0 - 0.1);
+        H.mark("#t-lim .hl", cue("limite", 0, "diagnostic"));
+        headFocus([], l0);
+        tl.to(["#cal-sheet", "#cal-gauge"], { opacity: 0.4, duration: 0.6, ease: "hl.mark" }, cue("limite", 0, "pose"));
+        tl.set("#cap-lim", { autoAlpha: 1 }, cue("limite", 0, "hématurie"));
+        H.lines("#cap-lim", cue("limite", 0, "hématurie"));
+
+        /* =================== À RETENIR — takeover from the sheet =================== */
+        const r0 = start("retenir");
+        H.linesOut("#cap-lim", r0 - 1.2);
+        title(null, r0 - 0.6);
+        H.takeover("#take", r0 - 1.0, { x: 470, y: 1010 });
+        tl.set(["#t-lim", "#art", ".cap"], { autoAlpha: 0 }, r0 + 0.35);
+        H.rise("#t-ret .kk .ml > span", r0);
+        H.lines("#t-ret .tt", r0 + 0.25);
+        H.under("#t-ret .ul", cue("retenir", 0, "l'ordre"));
+        H.rise("#ret-list .n > span", cue("retenir", 0, "l'ordre") + 0.3, { stagger: 0.15 });   // the order: 1, 2, 3
+        [["ri-1", "boit"], ["ri-2", "volume"], ["ri-3", "précède"]].forEach(([id, w]) => {
+          const t = cue("retenir", 1, w) - 0.15;
+          H.rise(`#${id} .w > span`, t);
+        });
+        // the order: what she drinks first (the takeaway stays readable until the end card)
+
+        /* =================== END CARD =================== */
+        const e0 = start("cta");
+        H.sink("#t-ret .kk .ml > span", e0 - 0.7);
+        H.linesOut("#t-ret .tt", e0 - 0.7);
+        H.sink("#ret-list .ml > span", e0 - 0.35, { stagger: 0.03 });
+        H.rise("#end-mark .ml > span", e0 - 0.1, { stagger: 0.1 });
+        tl.fromTo("#end-mark i", { scale: 0 }, { scale: 1, duration: 0.6, ease: "hl.out" }, e0 + 0.15);
+        H.rise("#end-art .ml:nth-child(1) > span", cue("cta", 0, "modèle"));
+        H.rise("#end-art .ml:nth-child(2) > span", cue("cta", 0, "l'article"));
+        tl.set("#end-save svg", { autoAlpha: 1 }, cue("cta", 0, "enregistrez"));
+        H.draw("#bm", cue("cta", 0, "enregistrez"), { d: 0.8 });
+        H.rise("#end-save .ml > span", cue("cta", 0, "enregistrez") + 0.1);
+
+        if (window.HL_WARN && window.HL_WARN.length) console.warn(window.HL_WARN.join("\n"));
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+      });
+    </script>
+  </body>
+</html>

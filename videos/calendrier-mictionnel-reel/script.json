@@ -1,0 +1,81 @@
+{
+  "title": "Calendrier mictionnel : que lire en premier ?",
+  "audience": "kinésithérapeutes et sages-femmes",
+  "format": "réel 9:16 (Instagram, TikTok, Shorts)",
+  "question": "Face au calendrier mictionnel de votre patiente, que lire en premier ?",
+  "takeaway": "Lisez le calendrier mictionnel dans l'ordre : d'abord ce que la patiente boit, puis le volume de chaque miction, puis ce qui précède chaque fuite.",
+  "text_source": "sujets/calendrier-mictionnel/reel.md (validé) ; décisions : sujets/calendrier-mictionnel/decisions.md",
+  "sources": [
+    "Galliac Alanbari S. Rééducation périnéale féminine. 2e éd. Paris : Dunod ; 2026. Chapitre 9, fiche « Calendrier mictionnel » (cité d'après l'article Hey Lilie).",
+    "Galliac Alanbari S. Calendrier mictionnel : modèle, remplissage et interprétation en rééducation. Hey Lilie. https://www.hey-lilie.fr/calendrier-mictionnel-modele-remplissage-et-interpretation-en-reeducation/"
+  ],
+  "notes": [
+    "Les deux calendriers (huit mictions) sont des exemples fictifs : mention « Exemple » à l'écran.",
+    "Volumes dessinés en barres, sans valeur en ml : aucun chiffre inventé à l'écran."
+  ],
+  "voice": {
+    "engine": "placeholder",
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "UaGvaD7NWzU5mJNoUqoY",
+    "name": "Perle",
+    "tempo": 1.05
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "vo": [
+        "Huit mictions par jour, sur le calendrier mictionnel de votre patiente.",
+        "Que lire en premier ?"
+      ],
+      "breath": 0.55
+    },
+    {
+      "id": "nombre",
+      "vo": [
+        "Vessie hyperactive, ou simplement beaucoup de boissons ? Le nombre de mictions, seul, ne permet pas de trancher.",
+        "Le repère du livre : environ un litre et demi de boissons par jour, pour cinq à sept mictions."
+      ],
+      "breath": 0.5
+    },
+    {
+      "id": "cala",
+      "vo": [
+        "Premier calendrier : elle boit beaucoup, surtout du thé et du café, que le livre classe parmi les excitants vésicaux.",
+        "La vessie se remplit vite, mais elle se vide à gros volume, sans urgenturie : elle fait son travail.",
+        "Ici, on corrige d'abord les boissons."
+      ],
+      "breath": 0.6
+    },
+    {
+      "id": "calb",
+      "vo": [
+        "Second calendrier : les mêmes huit mictions, mais des boissons dans le repère.",
+        "Chaque miction est de petit volume, souvent précédée d'une urgenturie forte, parfois d'une fuite par impériosité.",
+        "La vessie donne le signal bien avant d'être pleine : c'est une orientation vers une hyperactivité vésicale."
+      ],
+      "breath": 0.5
+    },
+    {
+      "id": "limite",
+      "vo": [
+        "Le calendrier mictionnel oriente, il ne pose pas le diagnostic : une hématurie ou des signes d'infection imposent un avis médical."
+      ],
+      "breath": 0.8
+    },
+    {
+      "id": "retenir",
+      "vo": [
+        "À retenir : lisez le calendrier mictionnel dans l'ordre.",
+        "D'abord ce que la patiente boit, puis le volume de chaque miction, puis ce qui précède chaque fuite."
+      ],
+      "breath": 0.6
+    },
+    {
+      "id": "cta",
+      "vo": [
+        "Le modèle de feuille et la consigne sont dans l'article Hé Lilie : enregistrez ce réel pour votre prochain bilan."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Coccygodynie : que peut la thérapie manuelle ? — Hey Lilie</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/vendor/CustomEase.min.js"></script>
+    <script src="assets/vendor/SplitText.min.js"></script>
+    <script src="assets/vendor/DrawSVGPlugin.min.js"></script>
+    <script src="assets/vendor/hl-motion.js"></script>
+    <script src="assets/vendor/hl-anatomy.js"></script>
+    <script src="assets/hl-pelvis-coccyx.js"></script>
+    <style>
+/* @hl:css */
+/* Hey Lilie — motion kit (9:16 1080×1920 and 16:9 1920×1080)
+ * Tokens and type follow the Hey Lilie Design System (Claude Design):
+ *   one typeface, Neue Haas Grotesk Display, 55 Roman (400) + 65 Medium (500), nothing bolder;
+ *   sentence case everywhere (no uppercase labels), display tracking ~0, labels +0.02–0.03em;
+ *   violet #7A29FF on off-white #F6F8FB, deep #290A5C, soft #D2BAF7, tint #EDE8F7;
+ *   no other accent colour, no film grain.
+ * build.py inlines this file into index.html and rewrites the @font-face
+ * block when the Neue Haas files are present. Until then Inter Tight stands in.
+ */
+
+/* @hl-fonts:start */
+@font-face { font-family: "HL Display"; font-weight: 400; src: url("assets/fonts/nhg-display-55.otf") format("opentype"); }
+@font-face { font-family: "HL Display"; font-weight: 500 800; src: url("assets/fonts/nhg-display-65.otf") format("opentype"); }
+@font-face { font-family: "HL Text"; font-weight: 400; src: url("assets/fonts/nhg-display-55.otf") format("opentype"); }
+@font-face { font-family: "HL Text"; font-weight: 500 800; src: url("assets/fonts/nhg-display-65.otf") format("opentype"); }
+/* @hl-fonts:end */
+
+:root {
+  /* brand — Hey Lilie Design System tokens (tokens.css) */
+  --violet: #7a29ff;          /* --hl-purple */
+  --violet-700: #6a1fe5;      /* pressed purple */
+  --violet-500: #a46dff;      /* --hl-purple-bright */
+  --violet-300: #d2baf7;      /* --hl-purple-soft */
+  --violet-200: #d2baf7;
+  --violet-100: #ede8f7;      /* --hl-purple-tint */
+  --deep: #290a5c;            /* --hl-purple-deep */
+  --marker: #d2baf7;          /* highlighter behind ink: purple-soft */
+  --ink: #000000;             /* --hl-ink */
+  --ink-2: #262023;           /* --hl-graphite */
+  --ink-3: #999999;           /* --hl-grey-700 (fg-muted) */
+  --line: #ababab;            /* --hl-grey-500, strokes and rules */
+  --hair: #e5e7eb;            /* --hl-grey-300, table hairlines */
+  --paper: #f6f8fb;           /* --hl-grey-50, slide ground */
+  --alert: #7a29ff;           /* the DS has no warning hue: limits speak in violet */
+  --alert-line: #7a29ff;
+  --ok: #16a34a;
+  --no: #ef4444;
+
+  /* 9:16 grid — essentials stay inside x 90–940, y 285–1450 */
+  --m-left: 96px;
+  --m-right: 140px;
+  --safe-top: 300px;
+  --safe-bottom: 470px;
+
+  /* type scale for a phone held at arm's length */
+  --t-hero: 136px;
+  --t-h1: 104px;
+  --t-h2: 80px;
+  --t-lead: 52px;
+  --t-label: 40px;
+  --t-small: 34px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+body { font-family: "HL Text", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--paper); }
+
+/* ---------- world & camera ---------- */
+.world { position: absolute; left: 0; top: 0; width: 1080px; will-change: transform; }
+.frame { position: relative; width: 1080px; height: 1920px; }
+.safe { position: absolute; left: var(--m-left); right: var(--m-right); top: var(--safe-top); bottom: var(--safe-bottom); }
+
+/* ---------- texture: paper grain, jittered at 12 fps by HL.grain ---------- */
+.grain { position: absolute; inset: -120px; pointer-events: none; z-index: 50; opacity: 0.045; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 320px 320px; }
+.vignette { position: absolute; inset: 0; pointer-events: none; z-index: 49;
+  background: radial-gradient(120% 80% at 50% 45%, rgba(255,255,255,0) 60%, rgba(122,41,255,0.035) 100%); }
+
+/* ---------- chrome: brand mark + chapter (outside the world, never moves) ----------
+ * .chrome-bg is a paper band the world scrolls under, so moving text never
+ * collides with the brand mark during camera moves. */
+.chrome-bg { position: absolute; left: 0; right: 0; top: 0; height: 410px; z-index: 39; pointer-events: none;
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper) 76%, rgba(246, 248, 251, 0) 100%); }
+.chrome { position: absolute; left: var(--m-left); right: var(--m-right); top: 300px; z-index: 40;
+  display: flex; justify-content: space-between; align-items: baseline; }
+.mark { color: var(--ink); display: flex; align-items: center; }
+.mark svg { display: block; height: 52px; width: auto; }
+.mark i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--violet); margin: 0 5px; }
+.chapter { position: relative; height: 40px; overflow: hidden; min-width: 360px; text-align: right; }
+.chapter span { position: absolute; right: 0; top: 0; display: block; white-space: nowrap; font-family: "HL Text"; font-weight: 500;
+  font-size: 30px; letter-spacing: 0.02em; color: var(--ink-2); }
+.chapter b { color: var(--violet); font-weight: 500; margin-right: 12px; }
+
+/* ---------- type ---------- */
+.hero, .h1, .h2 { font-family: "HL Display"; font-weight: 500; color: var(--ink); }
+.hero { font-size: var(--t-hero); line-height: 1.12; letter-spacing: -0.01em; }
+.h1 { font-size: var(--t-h1); line-height: 1.12; letter-spacing: -0.005em; }
+.h2 { font-size: var(--t-h2); line-height: 1.12; letter-spacing: 0; }
+.lead { font-size: var(--t-lead); line-height: 1.2; font-weight: 400; color: var(--ink-2); letter-spacing: 0.005em; }
+.label { font-size: var(--t-label); line-height: 1.2; font-weight: 500; color: var(--ink); letter-spacing: 0.01em; }
+.small { font-size: var(--t-small); line-height: 1.3; font-weight: 400; color: var(--ink-2); letter-spacing: 0.01em; }
+.kicker { font-size: 30px; font-weight: 500; letter-spacing: 0.03em; color: var(--violet); }
+.v { color: var(--violet); }
+.dim { color: var(--ink-3); }
+
+/* masked line reveal — HL.lines wraps each line itself; this is for hand-built lines */
+.ml { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.ml > span { display: block; }
+
+/* highlighter & underline are BACKGROUNDS of an inline span, so they follow the
+ * text across line breaks (box-decoration-break: clone) and sit behind the ink.
+ *   <span class="hl">mot clé</span>     <span class="ul">mot clé</span>
+ * HL.mark / HL.under grow background-size from 0% to 100% — never set it in CSS.
+ * Keep them above the descender (≤ 88%): SplitText's line masks clip below it. */
+.hl, .ul { background-repeat: no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hl { background-image: linear-gradient(var(--marker), var(--marker)); background-position: 0 85%; background-size: 0% 62%;
+  padding: 0 0.05em; margin: 0 -0.05em; }
+.ul { background-image: linear-gradient(var(--ul, var(--violet)), var(--ul, var(--violet))); background-position: 0 86%; background-size: 0% 0.075em; }
+/* keeps a word and its asterisk together: <span class="nw">mot<sup class="ast">*</sup></span> */
+.nw { white-space: nowrap; }
+
+/* strike: <span class="st">mot<i class="st-bar"></i></span> */
+.st { position: relative; display: inline-block; }
+.st-bar { position: absolute; left: -0.04em; right: -0.04em; top: 52%; height: 0.09em; border-radius: 0.05em;
+  background: var(--ink); transform-origin: 0 50%; display: block; }
+
+/* ---------- the "Limite" footnote device (same every time) ----------
+ * <sup class="ast">*</sup> after the claim + .note at the bottom of the safe area */
+.ast { display: inline-block; color: var(--alert-line); font-weight: 500; font-size: 0.7em; vertical-align: super; line-height: 0; margin-left: 0.04em; }
+.note { position: absolute; left: 0; right: 0; bottom: 0; }
+.note-rule { display: block; height: 3px; width: 100%; background: var(--violet); transform-origin: 0 50%; margin-bottom: 26px; }
+.note-k { display: block; overflow: hidden; font-size: 30px; line-height: 1.2; font-weight: 500; letter-spacing: 0.03em; color: var(--violet); margin-bottom: 10px; }
+.note-k > span { display: block; }
+.note-t { font-size: 46px; line-height: 1.2; font-weight: 400; color: var(--ink); letter-spacing: 0.01em; }
+
+/* ---------- drawings ---------- */
+svg.draw { overflow: visible; }
+svg.draw .ink { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+svg.draw .ink-v { fill: none; stroke: var(--violet); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+svg.draw .ink-l { fill: none; stroke: var(--line); stroke-width: 4; stroke-linecap: round; }
+svg.draw .arc { fill: none; stroke-width: 36; }
+svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke-linecap: round; }
+.tag { position: absolute; font-size: var(--t-label); font-weight: 500; color: var(--ink); white-space: nowrap; letter-spacing: 0.01em; }
+
+/* /@hl:css */
+
+      /* ================================================================
+       * House layout (reference: "Fuites à l'effort"), Hey Lilie DS.
+       * Everything on the axis x = 540:
+       *   title slot  y 330 → ~660   (kicker 36 px + title 112 px)
+       *   schema      y 690 → 1470   (#view: one window, the camera moves inside)
+       * Instagram safe zone: essentials in x 96–984, y 300–1450.
+       * ================================================================ */
+      .layer { position: absolute; inset: 0; }
+      .ttl { position: absolute; left: 90px; right: 90px; top: 330px; display: flex; flex-direction: column; align-items: center; gap: 34px; text-align: center; z-index: 10; }
+      .kk { font-family: "HL Text"; font-weight: 500; font-size: 36px; letter-spacing: 0.03em; line-height: 1.3; color: var(--violet); }
+      .tt { font-family: "HL Display"; font-weight: 500; font-size: 112px; line-height: 1.12; letter-spacing: -0.018em; word-spacing: 0.06em; color: var(--ink); }
+      .nb { white-space: nowrap; }
+
+      /* hook: full-bleed type, no logo; frame 0 = the thumbnail */
+      .hk { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
+      .hk .ml > span { font-family: "HL Display"; font-weight: 500; font-size: 132px; line-height: 1.14; letter-spacing: -0.02em; word-spacing: 0.06em; color: var(--ink); }
+      .hk .ml > span.v { color: var(--violet); }
+      #hk-a, #hk-b { top: 700px; }
+      #hk-c { top: 1020px; }
+
+      /* the schema: one window, one camera, one drawing with many states */
+      #art { position: absolute; inset: 0; z-index: 5; }
+      #view { position: absolute; left: 0; right: 0; top: 690px; height: 780px; overflow: hidden; }
+      #cam { position: absolute; left: 40px; top: 10px; width: 1000px; height: 724px; transform-origin: 50% 50%; }
+      #ring { position: absolute; left: 295px; top: 700px; width: 520px; height: 520px; border-radius: 50%; border: 6px solid var(--violet); z-index: 6; }
+      #schema { overflow: visible; }
+      #schema text { font-family: "HL Display"; font-weight: 500; }
+
+      /* "cliché dynamique": a viewfinder over the coccyx + its pill */
+      #vf { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 7; pointer-events: none; }
+      .pill { position: absolute; display: inline-flex; align-items: center; height: 64px; padding: 0 32px; border-radius: 9999px; background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.06); font-family: "HL Text"; font-weight: 500; font-size: 36px; letter-spacing: 0.02em; color: var(--ink); white-space: nowrap; z-index: 8; }
+      .pill b { font-weight: 500; color: var(--violet); margin-left: 0.3em; }
+      #pl-up, #pl-sit, #pl-up2 { top: 1378px; left: 50%; margin-left: -170px; width: 340px; justify-content: center; }
+
+      /* before the gesture: three conditions */
+      #list { position: absolute; left: 96px; right: 96px; top: 860px; display: flex; flex-direction: column; align-items: center; gap: 64px; text-align: center; z-index: 9; }
+      #list .it { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+      #list .n > span { font-family: "HL Text"; font-weight: 500; font-size: 36px; letter-spacing: 0.03em; color: var(--violet); }
+      #list .w > span { font-family: "HL Display"; font-weight: 500; font-size: 76px; line-height: 1.14; color: var(--ink); }
+      #list .s > span { font-family: "HL Text"; font-weight: 400; font-size: 40px; line-height: 1.2; color: var(--ink-2); }
+
+      /* the trial: 2 × 51 patients */
+      #study { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 8; }
+      #study text { font-family: "HL Display"; font-weight: 500; }
+      #lim { position: absolute; left: 150px; right: 150px; top: 1300px; height: 150px; text-align: center; z-index: 9; }
+      #lim .note-k { font-family: "HL Text"; font-size: 34px; }
+      #lim .note-t { font-family: "HL Display"; font-weight: 500; }
+
+      /* takeover: "À retenir" on the DS bold radial, then the end card */
+      #take { position: absolute; inset: 0; z-index: 30; background: var(--violet); overflow: hidden; }
+      .glow { position: absolute; left: -260px; top: 360px; width: 1600px; height: 1600px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #a46dff 0%, #7a29ff 70%); }
+      .rg { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); }
+      .rg.r1 { left: 190px; top: 810px; width: 700px; height: 700px; border-color: rgba(255, 255, 255, 0.3); }
+      .rg.r2 { left: 40px; top: 660px; width: 1000px; height: 1000px; }
+      .rg.r3 { left: -160px; top: 460px; width: 1400px; height: 1400px; border-color: rgba(255, 255, 255, 0.12); }
+      #take .kk { color: rgba(255, 255, 255, 0.85); }
+      #take .tt { color: #fff; font-size: 104px; }
+      #take .st-bar { background: #fff; }
+      #take .ul { --ul: #fff; }
+      .sub { position: absolute; left: 96px; right: 96px; top: 760px; text-align: center; z-index: 11; }
+      .sub .ml > span { font-family: "HL Display"; font-weight: 400; font-size: 60px; line-height: 1.2; color: #fff; }
+      #end { position: absolute; left: 0; right: 0; top: 520px; display: flex; flex-direction: column; align-items: center; gap: 64px; text-align: center; }
+      #end-mark { color: #fff; }
+      #end-mark svg { display: block; height: 260px; width: auto; }
+      #end-save { display: flex; flex-direction: column; align-items: center; gap: 26px; }
+      #end-save svg { width: 80px; height: 80px; }
+      #end-save .k > span { font-family: "HL Display"; font-weight: 500; font-size: 76px; line-height: 1.14; color: #fff; }
+      #end-save .l > span { font-family: "HL Text"; font-weight: 400; font-size: 46px; line-height: 1.25; color: #fff; max-width: 860px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-hl-root data-composition-id="main" data-start="0" data-duration="84.826" data-width="1080" data-height="1920">
+
+      <!-- ===== hook: the patient the viewer recognises, full-bleed type ===== -->
+      <div id="hook" class="layer">
+        <div class="hk" id="hk-a"><span class="ml"><span>3 mois après</span></span><span class="ml"><span class="v">un forceps.</span></span></div>
+        <div class="hk" id="hk-b"><span class="ml"><span>Assise sur</span></span><span class="ml"><span>une fesse,</span></span></div>
+        <div class="hk" id="hk-c"><span class="ml"><span>elle grimace</span></span><span class="ml"><span class="v">au relever.</span></span></div>
+      </div>
+
+      <!-- ===== titles: one slot, swapped on the voice (HL.titles) ===== -->
+      <div class="ttl" id="t-q"><div class="kk"><span class="ml"><span>Coccygodynie</span></span></div><h2 class="tt">Que peut <span class="hl">vraiment</span> la main&nbsp;?</h2></div>
+      <div class="ttl" id="t-up"><div class="kk"><span class="ml"><span>Debout, schéma simplifié</span></span></div><h2 class="tt">Dans <span class="hl">l'axe</span> du sacrum</h2></div>
+      <div class="ttl" id="t-xr"><div class="kk"><span class="ml"><span>Clichés dynamiques, sur prescription</span></span></div><h2 class="tt">Debout, puis <span class="hl">assis</span></h2></div>
+      <div class="ttl" id="t-sit"><div class="kk"><span class="ml"><span>Maigne et al., Spine, 1994 et 1996</span></span></div><h2 class="tt">Assis, il glisse <span class="hl nb">en arrière</span></h2></div>
+      <div class="ttl" id="t-back"><div class="kk"><span class="ml"><span>Au relever</span></span></div><h2 class="tt">Il revient <span class="hl">seul</span></h2></div>
+      <div class="ttl" id="t-hand"><div class="kk"><span class="ml"><span>Thérapie manuelle</span></span></div><h2 class="tt">La main vise le <span class="hl">releveur</span></h2></div>
+      <div class="ttl" id="t-pre"><div class="kk"><span class="ml"><span>Geste intrarectal</span></span></div><h2 class="tt">Avant le <span class="hl">geste</span></h2></div>
+      <div class="ttl" id="t-trial"><div class="kk"><span class="ml"><span>Maigne et al., Spine, 2006</span></span></div><h2 class="tt">L'essai de <span class="hl">référence</span></h2></div>
+      <div class="ttl" id="t-q1"><div class="kk"><span class="ml"><span>À un mois</span></span></div><h2 class="tt">Questionnaires <span class="hl">améliorés</span></h2></div>
+      <div class="ttl" id="t-res"><div class="kk"><span class="ml"><span>Bons résultats</span></span></div><h2 class="tt">Différence <span class="hl">non significative</span></h2></div>
+      <div class="ttl" id="t-mod"><div class="kk"><span class="ml"><span>Essai ouvert, n = 102</span></span></div><h2 class="tt">Un effet <span class="hl">modeste</span></h2></div>
+
+      <!-- ===== the schema (one drawing, many states) ===== -->
+      <div id="art">
+        <div id="view"><div id="cam">
+          <svg id="schema" viewBox="-60 150 1160 840" width="1000" height="724"></svg>
+        </div></div>
+        <div id="ring"></div>
+      </div>
+      <svg id="vf" viewBox="0 0 1080 1920">
+        <g fill="none" stroke="#262023" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path class="vc" d="M290 805 L290 735 L360 735" />
+          <path class="vc" d="M720 735 L790 735 L790 805" />
+          <path class="vc" d="M790 1290 L790 1360 L720 1360" />
+          <path class="vc" d="M360 1360 L290 1360 L290 1290" />
+        </g>
+      </svg>
+      <div class="pill" id="pl-up">Cliché <b>debout</b></div>
+      <div class="pill" id="pl-sit">Cliché <b>assis</b></div>
+      <div class="pill" id="pl-up2">Cliché <b>debout</b></div>
+
+      <div id="list">
+        <div class="it" id="li-2"><span class="ml n"><span>1</span></span><span class="ml w"><span>Consentement éclairé</span></span></div>
+        <div class="it" id="li-3"><span class="ml n"><span>2</span></span><span class="ml w"><span>Prescription médicale</span></span><span class="ml s"><span>pour le kiné</span></span></div>
+      </div>
+
+      <svg id="study" viewBox="0 0 1080 1920"></svg>
+      <div id="lim"><div class="note"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Essai ouvert, sans placebo.</p></div></div>
+
+      <!-- ===== takeover: à retenir + end card ===== -->
+      <section id="take">
+        <div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i>
+        <div class="ttl" id="t-r1"><div class="kk"><span class="ml"><span>À retenir</span></span></div><h2 class="tt"><span class="st">Remettre en place<i class="st-bar"></i></span></h2></div>
+        <div class="sub" id="sub-1"><span class="ml"><span>Rien ne le montre.</span></span></div>
+        <div class="ttl" id="t-r2"><div class="kk"><span class="ml"><span>À retenir</span></span></div><h2 class="tt">Soulager, puis <span class="ul">réorienter</span></h2></div>
+        <div class="sub" id="sub-2"><span class="ml"><span>Modestement, à court terme.</span></span></div>
+        <div id="end">
+          <div id="end-mark"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="hey lilie" viewBox="0 0 270 200" fill="none">
+  <path d="M 97.197 198.107 L 112.592 198.107 L 112.592 132.786 L 97.197 132.786 L 97.197 198.107 Z M 84.05 185.717 C 83.067 186.108 81.102 186.502 78.924 186.502 L 78.091 186.509 C 72.667 186.273 70.238 183.663 70.238 178.135 L 70.238 52.563 C 70.238 34.843 58.399 24.262 38.573 24.262 C 29.259 24.262 21.283 26.601 15.396 30.963 L 15.396 0 L 0 0 L 0 90.019 L 15.396 90.019 L 15.396 55.864 C 15.396 43.695 23.207 36.713 36.825 36.713 C 48.761 36.713 54.817 42.305 54.817 53.338 L 54.817 178.813 C 54.817 191.242 63.282 198.662 77.46 198.662 C 80.568 198.662 83.934 198.162 86.934 197.254 L 89.116 196.595 L 87.924 184.176 L 84.05 185.717 Z M 149.342 82.223 L 143.17 71.549 L 139.789 74.282 C 134.899 78.253 126.262 80.624 116.683 80.624 C 99.998 80.624 97.507 74.712 97.507 71.187 C 97.507 67.86 99.15 65.637 102.681 64.19 C 106.125 62.778 110.541 62.481 113.634 62.481 L 135.684 62.481 L 135.684 50.731 L 113.945 50.731 C 105.132 50.731 100.663 47.982 100.663 42.557 C 100.663 34.371 112.969 33.486 118.259 33.486 C 125.421 33.486 131.825 34.904 137.836 37.818 L 141.284 39.488 L 146.159 28.669 L 143.742 27.341 C 137.279 23.891 127.637 21.833 117.949 21.833 C 108.262 21.833 100.809 23.661 95.146 27.125 C 89.164 30.782 86 35.967 86 42.121 C 86 47.746 88.555 52.66 93.042 55.997 C 86.568 59.373 82.843 64.962 82.843 71.649 C 82.843 78.337 86.131 83.312 92.351 86.985 C 98.213 90.449 106.521 92.277 116.369 92.277 C 129.378 92.277 140.682 89.156 147.399 83.709 L 149.335 82.223 L 149.342 82.223 Z M 176.577 198.107 L 191.972 198.107 L 191.972 132.786 L 176.577 132.786 L 176.577 198.107 Z M 263.832 179.275 L 260.451 182.005 C 255.561 185.976 246.923 188.347 237.345 188.347 C 220.66 188.347 218.168 182.435 218.168 178.91 C 218.168 175.583 219.812 173.36 223.343 171.913 C 226.787 170.501 231.203 170.204 234.296 170.204 L 256.345 170.204 L 256.345 158.454 L 234.606 158.454 C 225.793 158.454 221.325 155.705 221.325 150.28 C 221.325 142.091 233.631 141.209 238.921 141.209 C 246.083 141.209 252.486 142.627 258.497 145.541 L 261.945 147.214 L 266.821 136.392 L 264.404 135.064 C 257.941 131.614 248.298 129.556 238.611 129.556 C 228.924 129.556 221.471 131.384 215.807 134.847 C 209.826 138.505 206.662 143.69 206.662 149.844 C 206.662 155.469 209.217 160.383 213.704 163.72 C 207.23 167.096 203.505 172.685 203.505 179.372 C 203.505 186.06 206.793 191.035 213.013 194.708 C 218.874 198.171 227.183 200 237.031 200 C 250.039 200 261.344 196.876 268.061 191.432 L 270 189.946 L 263.828 179.275 L 263.832 179.275 Z M 163.456 185.717 C 162.474 186.108 160.509 186.502 158.331 186.502 L 157.501 186.509 C 152.077 186.276 149.645 183.663 149.645 178.135 L 149.645 108.088 L 134.249 108.088 L 134.249 178.813 C 134.249 191.242 142.715 198.666 156.892 198.666 C 159.997 198.666 163.363 198.165 166.367 197.257 L 168.559 196.595 L 167.315 184.183 L 163.456 185.717 Z M 226.712 82.773 L 226.712 78.595 L 226.656 78.621 L 226.656 29.628 L 211.657 29.628 L 211.657 59.702 C 211.657 65.44 209.819 70.141 206.348 73.303 C 202.952 76.395 197.953 78.027 191.89 78.027 C 180.552 78.027 174.802 72.67 174.802 62.106 L 174.802 29.628 L 159.803 29.628 L 159.803 62.859 C 159.803 71.627 162.709 78.502 168.44 83.293 C 173.838 87.806 181.646 90.19 191.016 90.19 C 199.134 90.19 206.318 88.013 211.683 84.058 C 211.593 96.693 205.743 102.092 192.17 102.092 C 183.35 102.092 175.269 99.491 170.002 94.952 L 167.424 92.733 L 159.489 103.026 L 161.2 104.525 C 168.085 110.556 179.812 114.158 192.57 114.158 C 215.228 114.158 226.716 103.597 226.716 82.773 L 226.712 82.773 Z" fill="currentColor" fill-rule="nonzero"></path>
+</svg></div>
+          <div id="end-save">
+            <svg viewBox="0 0 80 80"><path id="bm" d="M22 10 H58 V70 L40 55 L22 70 Z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" /></svg>
+            <span class="ml k"><span>Enregistrez-le</span></span>
+            <span class="ml l"><span>Les drapeaux rouges :</span></span>
+            <span class="ml l"><span>l'article Hey Lilie</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- @hl:audio -->
+<audio id="vo-hook-0" src="assets/vo/t1.05/hook_0.wav" data-start="0.3" data-duration="5.25" data-track-index="9"></audio>
+<audio id="vo-hook-1" src="assets/vo/t1.05/hook_1.wav" data-start="5.8" data-duration="4.754" data-track-index="9"></audio>
+<audio id="vo-debout-0" src="assets/vo/t1.05/debout_0.wav" data-start="11.354" data-duration="4.963" data-track-index="9"></audio>
+<audio id="vo-debout-1" src="assets/vo/t1.05/debout_1.wav" data-start="16.568" data-duration="5.681" data-track-index="9"></audio>
+<audio id="vo-assis-0" src="assets/vo/t1.05/assis_0.wav" data-start="22.749" data-duration="4.655" data-track-index="9"></audio>
+<audio id="vo-assis-1" src="assets/vo/t1.05/assis_1.wav" data-start="27.654" data-duration="5.096" data-track-index="9"></audio>
+<audio id="vo-main-0" src="assets/vo/t1.05/main_0.wav" data-start="33.45" data-duration="4.82" data-track-index="9"></audio>
+<audio id="vo-main-1" src="assets/vo/t1.05/main_1.wav" data-start="38.521" data-duration="5.968" data-track-index="9"></audio>
+<audio id="vo-preuve-0" src="assets/vo/t1.05/preuve_0.wav" data-start="45.089" data-duration="7.626" data-track-index="9"></audio>
+<audio id="vo-preuve-1" src="assets/vo/t1.05/preuve_1.wav" data-start="52.965" data-duration="7.908" data-track-index="9"></audio>
+<audio id="vo-preuve-2" src="assets/vo/t1.05/preuve_2.wav" data-start="61.123" data-duration="6.466" data-track-index="9"></audio>
+<audio id="vo-retenir-0" src="assets/vo/t1.05/retenir_0.wav" data-start="68.389" data-duration="9.283" data-track-index="9"></audio>
+<audio id="vo-cta-0" src="assets/vo/t1.05/cta_0.wav" data-start="78.272" data-duration="4.754" data-track-index="9"></audio>
+<!-- /@hl:audio -->
+    </div>
+
+    <script>
+/* @hl:cues */
+window.HL_TOTAL = 84.826;
+window.HL_CUES = {"hook": [{"start": 0.3, "dur": 5.25, "words": [{"w": "Trois", "t": 0.556}, {"w": "mois", "t": 0.811}, {"w": "après", "t": 1.024}, {"w": "un", "t": 1.279}, {"w": "forceps,", "t": 1.407}, {"w": "elle", "t": 2.496}, {"w": "s'assoit", "t": 2.711}, {"w": "sur", "t": 3.055}, {"w": "une", "t": 3.227}, {"w": "fesse", "t": 3.398}, {"w": "et", "t": 3.656}, {"w": "grimace", "t": 3.785}, {"w": "en", "t": 4.128}, {"w": "se", "t": 4.257}, {"w": "relevant.", "t": 4.386}]}, {"start": 5.8, "dur": 4.754, "words": [{"w": "Face", "t": 6.029}, {"w": "à", "t": 6.243}, {"w": "une", "t": 6.328}, {"w": "coccygodynie,", "t": 6.499}, {"w": "que", "t": 7.743}, {"w": "peut", "t": 7.915}, {"w": "vraiment", "t": 8.13}, {"w": "apporter", "t": 8.517}, {"w": "la", "t": 8.904}, {"w": "thérapie", "t": 9.033}, {"w": "manuelle?", "t": 9.42}]}], "debout": [{"start": 11.354, "dur": 4.963, "words": [{"w": "Debout,", "t": 11.466}, {"w": "le", "t": 12.218}, {"w": "coccyx", "t": 12.346}, {"w": "prolonge", "t": 12.643}, {"w": "le", "t": 13.025}, {"w": "sacrum,", "t": 13.153}, {"w": "et", "t": 14.088}, {"w": "le", "t": 14.221}, {"w": "releveur", "t": 14.355}, {"w": "de", "t": 14.754}, {"w": "l'anus", "t": 14.888}, {"w": "s'y", "t": 15.154}, {"w": "attache.", "t": 15.288}]}, {"start": 16.568, "dur": 5.681, "words": [{"w": "Les", "t": 16.791}, {"w": "clichés", "t": 16.963}, {"w": "dynamiques,", "t": 17.307}, {"w": "prescrits", "t": 18.287}, {"w": "par", "t": 18.714}, {"w": "le", "t": 18.885}, {"w": "médecin,", "t": 19.013}, {"w": "comparent", "t": 19.968}, {"w": "le", "t": 20.39}, {"w": "coccyx", "t": 20.516}, {"w": "debout", "t": 20.812}, {"w": "puis", "t": 21.107}, {"w": "assis.", "t": 21.318}]}], "assis": [{"start": 22.749, "dur": 4.655, "words": [{"w": "Assise,", "t": 22.86}, {"w": "il", "t": 23.608}, {"w": "peut", "t": 23.739}, {"w": "glisser", "t": 23.959}, {"w": "en", "t": 24.31}, {"w": "arrière:", "t": 24.441}, {"w": "c'est", "t": 25.5}, {"w": "la", "t": 25.721}, {"w": "luxation", "t": 25.853}, {"w": "postérieure.", "t": 26.25}]}, {"start": 27.654, "dur": 5.096, "words": [{"w": "Debout,", "t": 27.766}, {"w": "il", "t": 28.592}, {"w": "revient", "t": 28.725}, {"w": "le", "t": 29.08}, {"w": "plus", "t": 29.214}, {"w": "souvent", "t": 29.436}, {"w": "de", "t": 29.791}, {"w": "lui-même:", "t": 29.924}, {"w": "la", "t": 31.048}, {"w": "luxation", "t": 31.175}, {"w": "est", "t": 31.555}, {"w": "dynamique.", "t": 31.724}]}], "main": [{"start": 33.45, "dur": 4.82, "words": [{"w": "La", "t": 34.066}, {"w": "thérapie", "t": 34.193}, {"w": "manuelle", "t": 34.572}, {"w": "vise", "t": 34.952}, {"w": "donc", "t": 35.163}, {"w": "la", "t": 35.374}, {"w": "douleur", "t": 35.501}, {"w": "et", "t": 35.838}, {"w": "la", "t": 35.965}, {"w": "tension", "t": 36.091}, {"w": "du", "t": 36.429}, {"w": "releveur", "t": 36.555}, {"w": "de", "t": 36.935}, {"w": "l'anus.", "t": 37.061}]}, {"start": 38.521, "dur": 5.968, "words": [{"w": "Le", "t": 38.765}, {"w": "geste", "t": 38.899}, {"w": "est", "t": 39.166}, {"w": "intrarectal:", "t": 39.345}, {"w": "consentement", "t": 40.509}, {"w": "éclairé,", "t": 41.068}, {"w": "et", "t": 41.845}, {"w": "pour", "t": 41.974}, {"w": "le", "t": 42.189}, {"w": "kiné,", "t": 42.318}, {"w": "prescription", "t": 42.978}, {"w": "médicale.", "t": 43.537}]}], "preuve": [{"start": 45.089, "dur": 7.626, "words": [{"w": "L'essai", "t": 45.854}, {"w": "de", "t": 46.15}, {"w": "référence", "t": 46.277}, {"w": "compare", "t": 46.7}, {"w": "trois", "t": 47.039}, {"w": "séances", "t": 47.293}, {"w": "de", "t": 47.632}, {"w": "manipulation", "t": 47.759}, {"w": "intrarectale", "t": 48.309}, {"w": "à", "t": 48.86}, {"w": "une", "t": 48.945}, {"w": "physiothérapie", "t": 49.114}, {"w": "externe,", "t": 49.749}, {"w": "chez", "t": 51.11}, {"w": "cent", "t": 51.324}, {"w": "deux", "t": 51.537}, {"w": "patients.", "t": 51.751}]}, {"start": 52.965, "dur": 7.908, "words": [{"w": "À", "t": 53.097}, {"w": "un", "t": 53.184}, {"w": "mois,", "t": 53.316}, {"w": "les", "t": 54.09}, {"w": "questionnaires", "t": 54.267}, {"w": "s'améliorent", "t": 54.928}, {"w": "davantage;", "t": 55.457}, {"w": "la", "t": 56.646}, {"w": "part", "t": 56.774}, {"w": "de", "t": 56.988}, {"w": "bons", "t": 57.116}, {"w": "résultats,", "t": 57.33}, {"w": "elle,", "t": 58.146}, {"w": "ne", "t": 58.827}, {"w": "diffère", "t": 58.954}, {"w": "pas", "t": 59.295}, {"w": "significativement.", "t": 59.466}]}, {"start": 61.123, "dur": 6.466, "words": [{"w": "Essai", "t": 61.277}, {"w": "ouvert,", "t": 61.54}, {"w": "sans", "t": 62.211}, {"w": "placebo:", "t": 62.447}, {"w": "effet", "t": 63.326}, {"w": "modeste,", "t": 63.588}, {"w": "meilleur", "t": 64.589}, {"w": "sur", "t": 64.968}, {"w": "un", "t": 65.136}, {"w": "coccyx", "t": 65.263}, {"w": "stable", "t": 65.557}, {"w": "et", "t": 65.852}, {"w": "une", "t": 65.978}, {"w": "douleur", "t": 66.147}, {"w": "récente.", "t": 66.483}]}], "retenir": [{"start": 68.389, "dur": 9.283, "words": [{"w": "Rien", "t": 68.922}, {"w": "ne", "t": 69.134}, {"w": "montre", "t": 69.262}, {"w": "que", "t": 69.56}, {"w": "la", "t": 69.73}, {"w": "thérapie", "t": 69.857}, {"w": "manuelle", "t": 70.24}, {"w": "remet", "t": 70.623}, {"w": "le", "t": 70.879}, {"w": "coccyx", "t": 71.006}, {"w": "en", "t": 71.304}, {"w": "place:", "t": 71.432}, {"w": "elle", "t": 72.571}, {"w": "peut", "t": 72.787}, {"w": "soulager,", "t": 73.003}, {"w": "modestement", "t": 73.899}, {"w": "et", "t": 74.408}, {"w": "à", "t": 74.535}, {"w": "court", "t": 74.62}, {"w": "terme,", "t": 74.875}, {"w": "puis", "t": 75.721}, {"w": "il", "t": 75.934}, {"w": "faut", "t": 76.062}, {"w": "savoir", "t": 76.276}, {"w": "réorienter.", "t": 76.575}]}], "cta": [{"start": 78.272, "dur": 4.754, "words": [{"w": "Enregistrez-le,", "t": 78.438}, {"w": "et", "t": 79.775}, {"w": "retrouvez", "t": 79.904}, {"w": "les", "t": 80.332}, {"w": "drapeaux", "t": 80.503}, {"w": "rouges", "t": 80.888}, {"w": "dans", "t": 81.188}, {"w": "l'article", "t": 81.402}, {"w": "Hey", "t": 81.787}, {"w": "Lilie.", "t": 81.958}]}]};
+/* /@hl:cues */
+    </script>
+    <script>
+      document.fonts.ready.then(() => {
+        const tl = gsap.timeline({ paused: true });
+        const H = HL;
+        H.use(tl);
+        const { cue, start, end } = H;
+        const $ = (s) => document.querySelector(s);
+        const title = H.titles();
+        const DEEP = "#290a5c", VIOLET = "#7a29ff";
+
+        /* ---------- the schema: build once, drive by state ---------- */
+        const P = HLA.pelvis($("#schema"));
+        const S = H.state(P.s, P.draw);
+        const lb = {
+          coccyx: P.label("coccyx", "Coccyx", { at: [850, 650], anchor: "start", to: "coccyx", size: 44 }),
+          sacrum: P.label("sacrum", "Sacrum", { at: [850, 420], anchor: "start", to: "sacrum", size: 44 }),
+          floor: P.label("floor", "Releveur de l'anus", { at: [520, 935], anchor: "middle", color: VIOLET, to: "levator" }),
+          lux: P.label("coccyx", "Luxation\npostérieure", { at: [880, 724], anchor: "start", color: DEEP, size: 40 }),
+          dyn: P.label("coccyx", "Luxation\ndynamique", { at: [880, 724], anchor: "start", color: VIOLET, size: 40 }),
+          lev: P.label("floor", "Releveur de l'anus", { at: [520, 935], anchor: "middle", color: VIOLET, to: "levator" }),
+        };
+
+        /* ---------- initial states ---------- */
+        const IX = 555, IY = 960;                 // the coccyx, framed by the push-in shot
+        gsap.set("#art", { clipPath: `circle(0px at ${IX}px ${IY}px)` });
+        gsap.set("#cam", { scale: 1.3, x: -249, y: -185 });
+        gsap.set(["#ring", P.part("wall"), P.part("knot")], { autoAlpha: 0 });
+        gsap.set(["#vf", "#pl-up", "#pl-sit", "#pl-up2", "#list", "#study", "#lim"], { autoAlpha: 0 });
+        gsap.set("#vf .vc", { drawSVG: "0%" });
+        gsap.set(["#hk-b .ml > span", "#hk-c .ml > span"], { autoAlpha: 0 });
+
+        /* =================== HOOK =================== */
+        // frame 0 is the thumbnail: the first line is already there
+        gsap.set("#hk-a .ml > span", { autoAlpha: 1, yPercent: 0 });
+        const tB = cue("hook", 0, "s'assoit");
+        H.sink("#hk-a .ml > span", tB - 0.5, { d: 0.4 });
+        H.rise("#hk-b .ml > span", tB);
+        H.rise("#hk-c .ml > span", cue("hook", 0, "grimace"));
+        const tQ = end("hook", 0) + 0.2;           // the question lands before 6 s
+        H.sink(["#hk-b .ml > span", "#hk-c .ml > span"], tQ - 0.45, { stagger: 0.04, d: 0.4 });
+        title("t-q", tQ);
+        H.mark("#t-q .hl", cue("hook", 1, "vraiment"));
+        // dive: an iris opens on the cut
+        // a first look at the coccyx while the question is asked
+        const tI = cue("hook", 1, "coccygodynie");
+        tl.set("#ring", { autoAlpha: 1 }, tI);
+        tl.fromTo("#ring", { scale: 0 }, { scale: 1, duration: 1.2, ease: "hl.cam" }, tI);
+        H.iris("#art", tI, { to: 260, x: IX, y: IY });
+        P.focus(tl, ["coccyx"], tI + 0.6, { dim: 0.75 });
+
+        /* =================== DEBOUT =================== */
+        const d0 = start("debout");
+        H.iris("#art", d0 - 0.5, { from: 260, to: 1400, d: 1.3, x: IX, y: IY });
+        tl.to("#ring", { scale: 3.5, autoAlpha: 0, duration: 1.1, ease: "hl.cam" }, d0 - 0.5);
+        tl.to("#cam", { scale: 1.1, x: -40, y: -40, duration: 1.4, ease: "hl.cam" }, d0 - 0.5);   // pull back: the whole cut
+        title("t-up", d0);
+        H.enter(lb.coccyx, cue("debout", 0, "coccyx"), { y: 12 });
+        H.mark("#t-up .hl", cue("debout", 0, "prolonge"));
+        H.enter(lb.sacrum, cue("debout", 0, "sacrum"), { y: 12 });
+        tl.to(P.part("sacrum"), { attr: { stroke: "#d2baf7" }, opacity: 1, duration: 0.6, ease: "hl.mark" }, cue("debout", 0, "sacrum"));
+        H.draw(P.part("floor"), cue("debout", 0, "releveur"), { d: 1.0 });
+        tl.to(P.part("floor"), { opacity: 1, duration: 0.4, ease: "hl.mark" }, cue("debout", 0, "releveur"));
+        H.enter(lb.floor, cue("debout", 0, "releveur") + 0.2, { y: 12 });
+
+        // clichés dynamiques: push-in on the coccyx, a viewfinder frames it
+        const x0 = start("debout", 1);
+        title("t-xr", x0);
+        H.exit([lb.sacrum, lb.floor, lb.coccyx], x0 - 0.4, { y: -10 });
+        tl.to("#cam", { scale: 1.3, x: -249, y: -185, duration: 1.4, ease: "hl.cam" }, x0 - 0.2);
+        tl.set("#vf", { autoAlpha: 1 }, cue("debout", 1, "clichés"));
+        H.draw("#vf .vc", cue("debout", 1, "clichés") + 0.3, { d: 0.7, stagger: 0.08 });
+        H.enter("#pl-up", cue("debout", 1, "debout"), { y: 16 });
+        H.mark("#t-xr .hl", cue("debout", 1, "assis"));
+
+        /* =================== ASSIS =================== */
+        const a0 = start("assis");
+        title("t-sit", a0 - 0.1);
+        const tSit = cue("assis", 0, "assise");
+        S.to({ sit: 1 }, tSit, 1.3, "hl.cam");
+        H.exit("#pl-up", tSit, { y: -12 });
+        H.enter("#pl-sit", tSit + 0.4, { y: 16 });
+        const tG = cue("assis", 0, "glisser");
+        S.to({ push: 1 }, tG - 0.5, 0.6, "hl.out");
+        S.to({ coccyx: 1 }, tG, 1.0, "hl.cam");
+        tl.to(P.part("coccyx"), { attr: { stroke: DEEP }, duration: 0.6, ease: "hl.mark" }, tG);
+        S.to({ pain: 1 }, tG + 0.3, 0.8, "hl.out");
+        H.mark("#t-sit .hl", cue("assis", 0, "arrière"));
+        H.enter(lb.lux, cue("assis", 0, "luxation"), { y: 12 });
+
+        const b0 = start("assis", 1);
+        title("t-back", b0 - 0.1);
+        const tUp = cue("assis", 1, "debout");
+        S.to({ push: 0 }, tUp - 0.2, 0.5, "hl.in");
+        S.to({ sit: 0 }, tUp, 1.3, "hl.cam");
+        H.exit("#pl-sit", tUp, { y: -12 });
+        H.enter("#pl-up2", tUp + 0.4, { y: 16 });
+        const tR = cue("assis", 1, "revient");
+        S.to({ coccyx: 0 }, tR, 1.1, "hl.cam");
+        tl.to(P.part("coccyx"), { attr: { stroke: VIOLET }, duration: 0.6, ease: "hl.mark" }, tR + 0.4);
+        S.to({ pain: 0.35 }, tR + 0.3, 0.8, "hl.mark");
+        H.mark("#t-back .hl", cue("assis", 1, "lui-même"));
+        const tD = cue("assis", 1, "dynamique");
+        H.exit(lb.lux, tD - 0.5, { y: -8 });
+        H.enter(lb.dyn, tD, { y: 12 });
+
+        /* =================== MAIN =================== */
+        const m0 = start("main");
+        // pull back onto the whole hammock: frame and pill leave first
+        H.exit([lb.dyn, "#pl-up2"], m0 - 0.5, { y: -10 });
+        tl.to("#vf .vc", { drawSVG: "0%", duration: 0.5, ease: "hl.in", stagger: 0.05 }, m0 - 0.5);
+        tl.set("#vf", { autoAlpha: 0 }, m0 + 0.2);
+        title("t-hand", m0);
+        tl.to("#cam", { scale: 1.1, x: -40, y: -40, duration: 1.4, ease: "hl.cam" }, m0 - 0.2);   // back to the opening shot
+        P.focus(tl, ["floor", "coccyx"], m0 + 0.4, { dim: 0.6 });
+        const tPain = cue("main", 0, "douleur");
+        S.to({ pain: 1 }, tPain, 0.7, "hl.out");
+        const tT = cue("main", 0, "tension");
+        tl.to(P.part("floor"), { attr: { stroke: DEEP, "stroke-width": 22 }, duration: 0.6, ease: "hl.mark" }, tT);
+        H.enter(lb.lev, cue("main", 0, "releveur"), { y: 12 });
+        H.mark("#t-hand .hl", cue("main", 0, "releveur"));
+        const tRel = end("main", 0) - 0.3;
+        tl.to(P.part("floor"), { attr: { stroke: VIOLET, "stroke-width": 16 }, duration: 1.0, ease: "hl.mark" }, tRel);
+        S.to({ pain: 0.4 }, tRel, 1.0, "hl.mark");
+
+        // the gesture is said, not drawn: the schema steps aside for three conditions
+        const g0 = start("main", 1);
+        title("t-pre", g0);
+        H.exit(lb.lev, g0 - 0.4, { y: -10 });
+        tl.to("#art", { autoAlpha: 0, duration: 0.6, ease: "hl.in" }, g0 - 0.2);
+        tl.set("#list", { autoAlpha: 1 }, g0);
+        H.mark("#t-pre .hl", cue("main", 1, "intrarectal"));
+        const li = (i, t) => H.rise(`#li-${i} .ml > span`, t, { stagger: 0.08 });
+        li(2, cue("main", 1, "consentement"));
+        li(3, cue("main", 1, "prescription"));
+
+        /* =================== PREUVE =================== */
+        const NSV = "http://www.w3.org/2000/svg";
+        const sv = $("#study");
+        const mk = (tag, a, parent = sv) => { const e = document.createElementNS(NSV, tag); for (const k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; };
+        // two groups of 51 patients: 6 columns × 9 rows (the last row holds 3)
+        const grid = (cx, fill) => {
+          const g = mk("g", {});
+          const dots = [];
+          for (let i = 0; i < 51; i++) {
+            const c = i % 6, r = Math.floor(i / 6);
+            const x = cx - 2.5 * 40 + c * 40 + (r === 8 ? 40 : 0), y = 860 + r * 40;
+            dots.push(mk("circle", { cx: x, cy: y, r: 14, fill }, g));
+          }
+          return { g, dots };
+        };
+        const GL = grid(330, "#d2baf7"), GR = grid(750, "#e5e7eb");
+        const txt = (x, y, s, size, fill, w = 500) => { const t = mk("text", { x, y, "text-anchor": "middle", "font-size": size, fill, "font-weight": w }); t.textContent = s; return t; };
+        const lab = (x, rows, fill) => { const t = mk("text", { x, y: 1250, "text-anchor": "middle", "font-size": 40, fill }); rows.forEach((r, i) => { const s = mk("tspan", { x, dy: i ? 46 : 0 }, t); s.textContent = r; }); return t; };
+        const labL = lab(330, ["Manipulation", "intrarectale"], VIOLET), labR = lab(750, ["Physiothérapie", "externe"], "#262023");
+        const nL = txt(330, 800, "n = 51", 44, "#262023"), nR = txt(750, 800, "n = 51", 44, "#262023");
+        // questionnaires: arrows over each group
+        const arw = (x, len, col) => { const g = mk("g", { stroke: col, "stroke-width": 10, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" });
+          mk("path", { d: `M${x} 800 L${x} ${800 - len}` }, g); mk("path", { d: `M${x - 20} ${822 - len} L${x} ${800 - len} L${x + 20} ${822 - len}` }, g); return g; };
+        const aL = arw(200, 100, VIOLET), aR = arw(880, 46, "#ababab");
+        const pq = txt(540, 1040, "p = 0,02 à 0,03", 38, "#262023", 400);
+        // good results: lit dots + percentages
+        const pctL = txt(330, 800, "36 %", 64, VIOLET), pctR = txt(750, 800, "20 %", 64, "#262023");
+        const ns = txt(540, 1000, "n.s.", 52, "#262023"), when1 = txt(540, 1056, "1 mois", 38, "#262023", 400);
+        gsap.set([labL, labR, nL, nR, aL, aR, pq, pctL, pctR, ns, when1], { autoAlpha: 0 });
+        gsap.set([...GL.dots, ...GR.dots], { autoAlpha: 0 });
+
+        const p0 = start("preuve");
+        title("t-trial", p0 + 0.45);
+        H.exit(["#li-2", "#li-3"], p0 + 0.1, { y: -16, stagger: 0.05 });
+        tl.set("#list", { autoAlpha: 0 }, p0 + 0.8);
+        tl.set("#study", { autoAlpha: 1 }, p0);
+        const tM = cue("preuve", 0, "manipulation");
+        tl.fromTo(GL.dots, { autoAlpha: 0, scale: 0, transformOrigin: "50% 50%" }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: "hl.out", stagger: H.scatter(0.7) }, cue("preuve", 0, "trois"));
+        H.enter(labL, tM, { y: 14 });
+        const tP = cue("preuve", 0, "physiothérapie");
+        tl.fromTo(GR.dots, { autoAlpha: 0, scale: 0, transformOrigin: "50% 50%" }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: "hl.out", stagger: H.scatter(0.7, 41) }, tP);
+        H.enter(labR, tP + 0.2, { y: 14 });
+        const tN = cue("preuve", 0, "cent");
+        H.enter([nL, nR], tN, { y: 12, stagger: 0.1 });
+        H.mark("#t-trial .hl", cue("preuve", 0, "référence"));
+
+        const q0 = start("preuve", 1);
+        title("t-q1", q0 - 0.1);
+        const tQn = cue("preuve", 1, "questionnaires");
+        H.exit([nL, nR], tQn - 0.4, { y: -10 });
+        H.draw(aL.querySelectorAll("path"), tQn, { d: 0.7, stagger: 0.35 });
+        H.draw(aR.querySelectorAll("path"), tQn + 0.15, { d: 0.5, stagger: 0.3 });
+        tl.set([aL, aR], { autoAlpha: 1 }, tQn);
+        H.enter(pq, cue("preuve", 1, "s'améliorent"), { y: 12 });
+        H.mark("#t-q1 .hl", cue("preuve", 1, "s'améliorent"));
+
+        const r0 = cue("preuve", 1, "la", 1);
+        title("t-res", r0);
+        H.exit([aL, aR, pq], r0 - 0.4, { y: -10 });
+        const lit = (dots, n, col, t) => tl.to(dots.slice(0, n), { attr: { fill: col }, duration: 0.5, ease: "hl.mark", stagger: 0.02 }, t);
+                const tBR = cue("preuve", 1, "bons");
+        lit(GL.dots, 18, VIOLET, tBR); lit(GR.dots, 10, "#262023", tBR);
+        H.enter([pctL, pctR], tBR + 0.2, { y: 12, stagger: 0.1 });
+        H.enter([ns, when1], cue("preuve", 1, "diffère"), { y: 12, stagger: 0.1 });
+        H.mark("#t-res .hl", cue("preuve", 1, "significativement"));
+
+        const o0 = start("preuve", 2);
+        H.exit([labL, labR], o0 - 0.4, { y: -8 });
+        tl.set("#lim", { autoAlpha: 1 }, o0);
+        H.note("#lim", cue("preuve", 2, "essai"));
+        title("t-mod", cue("preuve", 2, "effet") - 0.1);
+        H.mark("#t-mod .hl", cue("preuve", 2, "modeste"));
+
+        /* =================== À RETENIR =================== */
+        const t0 = start("retenir");
+        H.takeover("#take", t0 - 1.0, { x: 330, y: 1020 });
+        tl.fromTo("#take .glow", { scale: 0.7 }, { scale: 1, duration: 1.6, ease: "hl.out" }, t0 - 1.0);
+        tl.fromTo("#take .rg", { scale: 0.55, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.6, ease: "hl.out", stagger: 0.08 }, t0 - 0.9);
+        // once the violet covers the frame, everything underneath is switched off
+        const under = ["#t-mod", "#art", "#study", "#lim"];
+        tl.set(under, { autoAlpha: 0 }, t0 + 0.35);
+        title(null, t0 + 0.2);
+        H.rise("#t-r1 .kk .ml > span", t0 + 0.1);
+        H.lines("#t-r1 .tt", t0 + 0.3);
+        H.rise("#sub-1 .ml > span", cue("retenir", 0, "montre"));
+        H.strike("#t-r1 .st", cue("retenir", 0, "place"));
+        const tS = cue("retenir", 0, "soulager");
+        H.linesOut("#t-r1 .tt", tS - 0.45);
+        H.sink("#sub-1 .ml > span", tS - 0.45);
+        tl.set("#t-r1", { autoAlpha: 0 }, tS);
+        // same kicker stays: only the title changes
+        tl.set("#t-r2 .kk .ml > span", { autoAlpha: 1, yPercent: 0 }, tS);
+        gsap.set("#t-r2 .kk .ml > span", { autoAlpha: 0 });
+        H.lines("#t-r2 .tt", tS);
+        H.rise("#sub-2 .ml > span", cue("retenir", 0, "modestement"));
+        H.under("#t-r2 .ul", cue("retenir", 0, "réorienter"));
+
+        /* =================== END CARD =================== */
+        const e0 = start("cta");
+        H.sink("#t-r2 .kk .ml > span", e0 - 0.6);
+        H.linesOut("#t-r2 .tt", e0 - 0.6);
+        H.sink("#sub-2 .ml > span", e0 - 0.6);
+        H.enter("#end-mark", e0 - 0.05, { y: 40 });
+        H.draw("#bm", cue("cta", 0, "enregistrez"), { d: 0.8 });
+        H.rise("#end-save .k > span", cue("cta", 0, "enregistrez") + 0.1);
+        H.rise("#end-save .l:nth-of-type(2) > span", cue("cta", 0, "drapeaux"));
+        H.rise("#end-save .l:nth-of-type(3) > span", cue("cta", 0, "l'article"));
+
+        window.__timelines["main"] = tl;
+      });
+    </script>
+  </body>
+</html>

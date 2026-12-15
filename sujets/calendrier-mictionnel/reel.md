@@ -14,13 +14,13 @@ Que lire en premier ?
 ## nombre
 
 Vessie hyperactive, ou simplement beaucoup de boissons ? Le nombre de mictions, seul, ne permet pas de trancher.
-Le repère du livre de Sandrine Galliac Alanbari : environ un litre et demi de boissons par jour, pour cinq à sept mictions.
+Le repère du livre : environ un litre et demi de boissons par jour, pour cinq à sept mictions.
 
 ## calendrier-a
 
 Premier calendrier : elle boit beaucoup, surtout du thé et du café, que le livre classe parmi les excitants vésicaux.
 La vessie se remplit vite, mais elle se vide à gros volume, sans urgenturie : elle fait son travail.
-Ici, on corrige d'abord les boissons, avant de rééduquer quoi que ce soit.
+Ici, on corrige d'abord les boissons.
 
 ## calendrier-b
 
@@ -39,4 +39,4 @@ D'abord ce que la patiente boit, puis le volume de chaque miction, puis ce qui p
 
 ## cta
 
-Le modèle de feuille et la consigne de remplissage sont dans l'article Hey Lilie : enregistrez ce réel pour votre prochain bilan.
+Le modèle de feuille et la consigne sont dans l'article Hey Lilie : enregistrez ce réel pour votre prochain bilan.

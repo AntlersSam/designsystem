@@ -1,0 +1,189 @@
+{
+  "title": "Coccygodynie : que peut vraiment la thérapie manuelle ?",
+  "format": "YouTube 16:9, 1920×1080",
+  "audience": "kinésithérapeutes et sages-femmes",
+  "question": "Face à une coccygodynie, que peut vraiment apporter la thérapie manuelle ?",
+  "answer": "Rien ne montre que la thérapie manuelle remet le coccyx en place : elle peut soulager, modestement et à court terme, puis il faut savoir réorienter.",
+  "sources": [
+    "Maigne JY, et al. The treatment of chronic coccydynia with intrarectal manipulation: a randomized controlled study. Spine. 2006;31(18):E621-7",
+    "Maigne JY, Chatellier G. Comparison of three manual coccydynia treatments: a pilot study. Spine. 2001;26(20):E479-83",
+    "Maigne JY, Rusakiewicz F, Diouf M. Postpartum coccydynia: a case series study of 57 women. Eur J Phys Rehabil Med. 2012;48(3):387-92",
+    "Maigne JY, Tamalet B. Standardized radiologic protocol for the study of common coccygodynia. Spine. 1996;21(22):2588-93",
+    "Maigne JY, Guedj S, Straus C. Idiopathic coccygodynia: lateral roentgenograms in the sitting position. Spine. 1994;19(8):930-4",
+    "Sidiq M, et al. Arch Physiother. 2025;15:77-89",
+    "Blanco-Diaz M, et al. BMC Musculoskelet Disord. 2025;26(1):514",
+    "Charrière S, et al. Eur Spine J. 2021;30(10):3009-18",
+    "Jevotovsky DS, et al. Reg Anesth Pain Med. 2026;51(5):512-23",
+    "Andersen GØ, et al. Global Spine J. 2022;12(7):1611-23 ; Karadimas EJ, et al. Eur Spine J. 2011;20(5):698-705",
+    "Riant T, Graur C. Rev Prat. 2025;75(4):405-7",
+    "Conseil d'État, 4 août 2023, n° 467213",
+    "Galliac Alanbari S. Rééducation périnéale féminine. 2e éd. Dunod ; 2026"
+  ],
+  "voice": {
+    "engine": "placeholder",
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "UaGvaD7NWzU5mJNoUqoY",
+    "name": "Perle",
+    "tempo": 1.08
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "vo": [
+        "Trois mois après un accouchement aux forceps, une patiente vient vous voir pour sa rééducation périnéale.",
+        "Elle s'assoit de biais, sur une fesse, et grimace chaque fois qu'elle se relève.",
+        "C'est probablement une coccygodynie, et la tentation est grande de vouloir remettre le coccyx en place.",
+        "Face à une coccygodynie, que peut vraiment apporter la thérapie manuelle ?"
+      ],
+      "breath": 1.75
+    },
+    {
+      "id": "plan",
+      "vo": [
+        "Pour répondre, cinq étapes : reconnaître la douleur, regarder le coccyx assis, examiner, traiter, puis savoir passer la main."
+      ],
+      "breath": 1.75
+    },
+    {
+      "id": "douleur",
+      "vo": [
+        "La coccygodynie est une douleur profonde du coccyx, déclenchée par la position assise.",
+        "Le signe qui doit vous alerter, c'est la douleur au relever, quand la patiente passe d'assise à debout.",
+        "Elle peut irradier vers les fesses ou le périnée ; latéralisée ou en brûlure, elle doit faire penser au nerf pudendal ou au rachis lombaire."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "causes",
+      "vo": [
+        "Cherchez toujours le facteur déclenchant : une chute sur les fesses, un accouchement, plus rarement une cause iatrogène ou tumorale.",
+        "Dans une série de cinquante-sept femmes en coccygodynie post-partum, l'accouchement avait eu lieu aux forceps dans environ la moitié des cas.",
+        "Limite : c'est une série de cas, qui décrit des patientes sans mesurer de risque."
+      ],
+      "breath": 1.75
+    },
+    {
+      "id": "cliches",
+      "vo": [
+        "Pour comprendre la lésion, il faut voir le coccyx là où il fait mal : assis.",
+        "Les clichés dynamiques comparent deux radiographies de profil, l'une debout, l'autre assise, en position douloureuse.",
+        "Si le coccyx fléchit de plus de vingt-cinq degrés en position assise, on parle d'hypermobilité.",
+        "S'il glisse de plus d'un quart de sa longueur, on parle de luxation, le plus souvent postérieure.",
+        "Dans le protocole qui a fixé ces seuils, l'une ou l'autre concernait près d'un patient sur deux."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "dynamique",
+      "vo": [
+        "Point clé : cette luxation n'apparaît qu'en position assise, et elle se réduit d'elle-même quand la patiente quitte l'assise.",
+        "Limite : ces études sont descriptives, et aucune n'a mesuré la précision diagnostique des clichés dynamiques.",
+        "Leur prescription relève du médecin ; votre rôle est de lire le compte rendu quand il existe."
+      ],
+      "breath": 1.75
+    },
+    {
+      "id": "palpation",
+      "vo": [
+        "Le bilan commence par l'extérieur : la pointe du coccyx, puis l'articulation sacro-coccygienne, dont vous appréciez la mobilité.",
+        "Puis, par voie endocavitaire, le releveur de l'anus : son tonus, et une éventuelle contracture douloureuse.",
+        "Vous recherchez aussi la sensibilité du muscle ischio-coccygien et du ligament sacro-épineux.",
+        "Le contexte psychologique fait partie du bilan, ne serait-ce que pour choisir le type de traitement."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "cadre",
+      "vo": [
+        "Ce toucher pelvien ne se fait jamais sans information claire et consentement libre et éclairé, que la patiente peut retirer à tout moment.",
+        "Pour le kiné, le Conseil d'État a jugé en deux mille vingt-trois que le toucher pelvien suppose une prescription médicale.",
+        "Sage-femme, vous êtes souvent la première à repérer cette douleur en post-partum : repérer, informer et orienter fait déjà partie du soin.",
+        "Après une chute récente ou un accouchement traumatique, une fracture doit être éliminée par le médecin avant toute technique sur le coccyx."
+      ],
+      "breath": 1.75
+    },
+    {
+      "id": "education",
+      "vo": [
+        "Le premier traitement ne demande pas les mains : c'est l'éducation, dès la première séance.",
+        "S'asseoir sur les ischions, avec un coussin découpé à l'arrière qui laisse le coccyx dans le vide.",
+        "Se relever en avançant le buste, limiter les assises prolongées, et prévenir la constipation.",
+        "Limite : aucun essai n'a évalué le coussin, c'est un conseil d'experts fondé sur la biomécanique."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "essai",
+      "vo": [
+        "Pour la main, l'essai de référence date de deux mille six.",
+        "Cent deux patients en coccygodynie chronique ont reçu soit trois séances de manipulation intrarectale, soit une physiothérapie externe à faible puissance.",
+        "La manipulation mobilisait le coccyx, puis massait et étirait le releveur de l'anus, guidée par les clichés dynamiques.",
+        "À un mois, les questionnaires de douleur et de retentissement s'amélioraient davantage dans le groupe manipulation.",
+        "Les bons résultats passaient de vingt à trente-six pour cent, un écart non significatif, comme à six mois.",
+        "Limite : l'essai est ouvert, et le groupe témoin ne reçoit pas un placebo crédible.",
+        "Les auteurs concluent à une efficacité modeste, meilleure sur un coccyx stable, une douleur récente et d'origine traumatique."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "autres",
+      "vo": [
+        "Dans un essai pilote sans groupe témoin, massage ou étirement du releveur de l'anus, ou mobilisation, satisfaisaient environ un patient sur quatre à six mois.",
+        "Deux revues systématiques de deux mille vingt-cinq concluent à un bénéfice de la kinésithérapie à court terme.",
+        "Limite : leurs essais sont petits, hétérogènes, souvent sans aveugle, et aucune revue ne gradue la certitude des preuves."
+      ],
+      "breath": 1.75
+    },
+    {
+      "id": "reevaluer",
+      "vo": [
+        "L'essai portait sur trois séances : sans amélioration nette après quelques séances, Sandrine Galliac Alanbari conseille de réorienter.",
+        "Dans une cohorte hospitalière de cent quinze adultes, l'évolution restait défavorable chez la moitié d'entre eux à trois ans.",
+        "Ce risque augmentait avec l'ancienneté de la douleur : passer la main tôt n'est pas un échec."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "alerte",
+      "vo": [
+        "Certains signes imposent d'orienter vers le médecin sans attendre.",
+        "Une douleur sans traumatisme ni accouchement, progressive, nocturne ou au repos, ou un antécédent de cancer, surtout pelvien.",
+        "Une fièvre, une altération de l'état général, ou une rougeur, une chaleur, une plaie au-dessus du sacrum.",
+        "Des troubles urinaires, digestifs ou gynécologiques associés, du sang dans les selles, un changement du transit.",
+        "Un déficit neurologique, ou une masse pelvienne nouvellement perçue."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "relais",
+      "vo": [
+        "Le relais médical existe : infiltration de corticoïde, bloc du ganglion impar, dont la certitude des preuves est très faible.",
+        "En dernier recours, la coccygectomie donne de bons résultats dans des séries rétrospectives, au prix de complications surtout infectieuses."
+      ],
+      "breath": 1.0
+    },
+    {
+      "id": "retour",
+      "vo": [
+        "Revenons à notre patiente qui s'assoit sur une fesse.",
+        "Vous pouvez repérer sa coccygodynie, l'examiner avec son accord, la soulager un temps, et l'orienter au bon moment."
+      ],
+      "breath": 1.0
+    },
+    {
+      "id": "retenir",
+      "vo": [
+        "Rien ne montre que la thérapie manuelle remet le coccyx en place : elle peut soulager, modestement et à court terme, puis il faut savoir réorienter."
+      ],
+      "breath": 0.6
+    },
+    {
+      "id": "cta",
+      "vo": [
+        "Le bilan complet et les références sont dans l'article, en lien sous la vidéo."
+      ],
+      "breath": 0.45
+    }
+  ]
+}

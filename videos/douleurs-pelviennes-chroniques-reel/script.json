@@ -1,0 +1,87 @@
+{
+  "title": "Douleur pelvienne chronique : par quoi commencer ?",
+  "audience": "kinésithérapeutes et sages-femmes",
+  "question": "Douleur pelvienne chronique : par quoi commencer en rééducation ?",
+  "sources": [
+    "Galliac Alanbari S. Rééducation périnéale féminine. 2e éd. Paris : Dunod ; 2026. Chapitre 12, Douleurs pelviennes chroniques.",
+    "Talasz H, et al. Phase-locked parallel movement of diaphragm and pelvic floor during breathing and coughing — a dynamic MRI investigation in healthy females. Int Urogynecol J. 2011;22(1):61-8. doi:10.1007/s00192-010-1240-z."
+  ],
+  "voice": {
+    "engine": "placeholder",
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "UaGvaD7NWzU5mJNoUqoY",
+    "name": "Perle",
+    "tempo": 1.05
+  },
+  "scenes": [
+    {
+      "id": "accroche",
+      "vo": [
+        "Une douleur pelvienne chronique, présente depuis plus de six mois.",
+        "Par quoi commencer en rééducation ?"
+      ],
+      "breath": 0.7
+    },
+    {
+      "id": "tri",
+      "vo": [
+        "D'abord, écarter les drapeaux rouges : fièvre, saignements inhabituels, déficit neurologique."
+      ],
+      "breath": 0.8
+    },
+    {
+      "id": "tentation",
+      "vo": [
+        "Ensuite, la tentation serait de renforcer le plancher pelvien.",
+        "Mais chez ces patientes, le plancher pelvien est souvent déjà en garde, contracté sans relâche : c'est l'hypertonie défensive."
+      ],
+      "breath": 0.7
+    },
+    {
+      "id": "inspiration",
+      "vo": [
+        "À l'inspiration normale, le diaphragme descend, et le plancher pelvien descend avec lui en se relâchant."
+      ],
+      "breath": 0.6
+    },
+    {
+      "id": "en-garde",
+      "vo": [
+        "Chez la patiente douloureuse, le plancher pelvien reste en haut : il ne descend plus.",
+        "Ce schéma dysfonctionnel peut entretenir la douleur."
+      ],
+      "breath": 0.7
+    },
+    {
+      "id": "relacher",
+      "vo": [
+        "On travaille donc d'abord le relâchement : sentir le plancher pelvien descendre à chaque inspiration.",
+        "Le biofeedback sert ici à apprendre à relâcher, pas à renforcer.",
+        "Et chaque exercice reste sous le seuil douloureux : mieux vaut sous-stimuler que le dépasser."
+      ],
+      "breath": 0.6
+    },
+    {
+      "id": "limite",
+      "vo": [
+        "Limite : ce raisonnement repose surtout sur la physiologie et l'expérience clinique, les essais restent peu nombreux."
+      ],
+      "breath": 0.9
+    },
+    {
+      "id": "a-retenir",
+      "vo": [
+        "À retenir : on commence par la douleur, pas par le muscle.",
+        "Écarter les drapeaux rouges, puis apprendre au plancher pelvien à se relâcher, avant tout renforcement."
+      ],
+      "breath": 0.7
+    },
+    {
+      "id": "cta",
+      "vo": [
+        "Enregistrez ce réel, l'article complet est sur le site Hey Lilie."
+      ]
+    }
+  ]
+}
