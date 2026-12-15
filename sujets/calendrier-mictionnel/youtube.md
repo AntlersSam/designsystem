@@ -153,7 +153,7 @@ D'abord ce que la patiente boit, puis le volume de chaque miction, puis ce qui p
 
 ## cta
 
-Le modèle de feuille est dans l'article Hé Lilie. Et pour pratiquer le bilan urinaire, retrouvez la formation « Rééducation périnéale féminine : les essentiels ».
+Le modèle de feuille est dans l'article Hey Lilie. Et pour pratiquer le bilan urinaire, retrouvez la formation « Rééducation périnéale féminine : les essentiels ».
 
 ---
 

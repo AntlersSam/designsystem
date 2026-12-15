@@ -147,11 +147,11 @@ La vidéo publiée contient deux scènes sur le calendrier (`calendrier`,
 
 ## CTA
 
-- Réel : « Le modèle de feuille et la consigne sont dans l'article Hé Lilie :
+- Réel : « Le modèle de feuille et la consigne sont dans l'article Hey Lilie :
   enregistrez ce réel pour votre prochain bilan. »
 - YouTube : article (modèle de feuille) + formation « Rééducation périnéale
   féminine : les essentiels » (28 h, niveau 1).
-- Prononciation : « Hé Lilie » dans la voix, comme dans la vidéo vessie
+- Prononciation : « Hey Lilie » dans la voix, comme dans la vidéo vessie
   hyperactive.
 
 ## Questions ouvertes pour l'utilisateur

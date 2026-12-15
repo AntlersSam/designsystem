@@ -39,4 +39,4 @@ D'abord ce que la patiente boit, puis le volume de chaque miction, puis ce qui p
 
 ## cta
 
-Le modèle de feuille et la consigne de remplissage sont dans l'article Hé Lilie : enregistrez ce réel pour votre prochain bilan.
+Le modèle de feuille et la consigne de remplissage sont dans l'article Hey Lilie : enregistrez ce réel pour votre prochain bilan.

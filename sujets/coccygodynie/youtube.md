@@ -118,7 +118,6 @@ Rien ne montre que la thérapie manuelle remet le coccyx en place : elle peut so
 
 ## cta
 
-Pour apprendre ces gestes sur des cas cliniques, la formation Hey Lilie en thérapie manuelle des dysfonctions abdomino-lombo-pelviennes vous attend.
 Le bilan complet et les références sont dans l'article, en lien sous la vidéo.
 
 ---
