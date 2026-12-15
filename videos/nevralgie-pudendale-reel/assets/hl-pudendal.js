@@ -270,7 +270,7 @@
       ar(arB, [750, 470], [706, 432]);
       arrows.setAttribute("opacity", clamp(pi * 3).toFixed(3));
       // seat + push under the tuberosity
-      seat.setAttribute("y", lerp(790, 644, seatK).toFixed(1));
+      seat.setAttribute("y", lerp(790, 634, seatK).toFixed(1));
       seatG.setAttribute("opacity", clamp(seatK * 4).toFixed(3));
       // trigger points
       tp.forEach(({ ring, dot }, i) => {

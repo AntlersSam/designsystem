@@ -45,9 +45,10 @@
     const P = (id, a) => mk(g, "path", { id: `${p}-${id}`, "stroke-linecap": "round", "stroke-linejoin": "round", ...a });
     const parts = {};
     parts.viscera = mk(g, "g", { id: `${p}-viscera` });
-    const visBody = mk(parts.viscera, "path", { fill: COL.organ, stroke: COL.organLine, "stroke-width": 4 });
+    const visBody = mk(parts.viscera, "path", { fill: COL.organ, stroke: "none" });
+    const visEdge = mk(parts.viscera, "path", { fill: "none", stroke: COL.organLine, "stroke-width": 4 });
     const loops = [[300, 560, 58], [430, 640, 52], [610, 590, 60], [800, 640, 42], [200, 680, 44], [850, 540, 34]]
-      .map(([cx, cy, r]) => mk(parts.viscera, "circle", { cx, cy, r, fill: "none", stroke: COL.organLine, "stroke-width": 3, opacity: 0.55 }));
+      .map(([cx, cy, r]) => mk(parts.viscera, "circle", { cx, cy, r, fill: "#e9e6f0", stroke: "none" }));
     parts.fat = P("fat", { fill: COL.fat, stroke: "none" });
     parts.skin = P("skin", { fill: "none", stroke: COL.skin, "stroke-width": 7 });
     parts.transverse = P("transverse", { fill: COL.muscle, stroke: COL.muscleLine, "stroke-width": 3 });
@@ -82,14 +83,14 @@
     };
     const s = { gap: 0, curl: 0, kink: 0, draw: 0, dome: 0, strength: 0, probe: 0, cal: 0, ird: 0, ...(o.state || {}) };
     const geom = {};
-    const X0 = 500, U = 480, W = 190;
-    const yc = (u) => 338 + 0.00042 * u * u;              // mid-depth of the wall
+    const X0 = 500, U = 480, W = 205;
+    const yc = (u) => 372 + 0.00042 * u * u;              // mid-depth of the wall
     const live = [];
 
     function draw() {
       const h = Math.max(8, 15 + 37 * s.gap - 15 * s.curl * Math.max(s.gap, 0.4) + 11 * s.draw);   // half inter-recti distance
-      const R = 30 * (1 + 0.28 * s.strength + 0.22 * s.curl);    // rectus half-thickness
-      const lt = lerp(22, 9, Math.min(1, s.gap));                // linea thickness
+      const R = 40 * (1 + 0.26 * s.strength + 0.2 * s.curl);    // rectus half-thickness
+      const lt = lerp(26, 10, Math.min(1, s.gap));                // linea thickness
       const bw = h + 26;                                         // width of the midline bump
       const bump = (u) => (Math.abs(u) >= bw ? 0 : Math.cos((Math.PI * u) / (2 * bw)) ** 2);
       const dy = (u) => (-s.dome * 46 + s.kink * 18) * bump(u);
@@ -138,26 +139,27 @@
         }
         el.setAttribute("d", d.join(" "));
       };
-      layer(parts.oblExt, -24, 12, 26);
-      layer(parts.oblInt, 1, 12, 20);
-      layer(parts.transverse, 26, 11 * (1 + 0.35 * s.draw), 14);
+      layer(parts.oblExt, -30, 14, 30);
+      layer(parts.oblInt, 1, 14, 22);
+      layer(parts.transverse, 32, 13 * (1 + 0.35 * s.draw), 14);
       // skin and subcutaneous fat
       const sk = [];
       for (let i = 0; i <= 60; i++) { const u = -U - 20 + ((2 * U + 40) * i) / 60; sk.push([X0 + u, yc(u) - 104 + dyS(u)]); }
       parts.skin.setAttribute("d", poly(sk));
-      const fb = sk.map(([x]) => [x, yc(x - X0) - 20]).reverse();
+      const fb = sk.map(([x]) => [x, yc(x - X0) - 30]).reverse();
       parts.fat.setAttribute("d", poly([...sk, ...fb]) + " Z");
       // viscera below the wall
       const vt = [];
-      for (let i = 0; i <= 40; i++) { const u = -U - 20 + ((2 * U + 40) * i) / 40; vt.push([X0 + u, yc(u) + 58 + Math.max(0, dy(u)) * 0.6]); }
+      for (let i = 0; i <= 40; i++) { const u = -U - 20 + ((2 * U + 40) * i) / 40; vt.push([X0 + u, yc(u) + 70 + Math.max(0, dy(u)) * 0.6]); }
       visBody.setAttribute("d", poly([...vt, [X0 + U + 20, 740], [X0 - U - 20, 740]]) + " Z");
+      visEdge.setAttribute("d", poly(vt));
       // arrows: recti come closer (curl), transversus pulls outward (draw)
       for (const [i, sg] of [[0, -1], [1, 1]]) {
         const x1 = X0 + sg * (h + W * 0.5), y = yc(h + W * 0.5) - R - 30, L = 70 * Math.min(1, s.curl * 1.3);
         pushA[i][0].setAttribute("d", `M${f1(x1)} ${f1(y)} L${f1(x1 - sg * L)} ${f1(y)}`);
         pushA[i][1].setAttribute("d", `M${f1(x1 - sg * L + sg * 16)} ${f1(y - 15)} L${f1(x1 - sg * L)} ${f1(y)} L${f1(x1 - sg * L + sg * 16)} ${f1(y + 15)}`);
         parts.push.style.display = s.curl > 0.02 ? "" : "none";
-        const ux = h + W + 70, yy = yc(ux) + 23 + 40, Lp = 80 * Math.min(1, s.draw * 1.3);
+        const ux = h + W + 70, yy = yc(ux) + 32 + 46, Lp = 80 * Math.min(1, s.draw * 1.3);
         const xa = X0 + sg * ux;
         pullA[i][0].setAttribute("d", `M${f1(xa)} ${f1(yy)} L${f1(xa + sg * Lp)} ${f1(yy)}`);
         pullA[i][1].setAttribute("d", `M${f1(xa + sg * Lp - sg * 16)} ${f1(yy - 15)} L${f1(xa + sg * Lp)} ${f1(yy)} L${f1(xa + sg * Lp - sg * 16)} ${f1(yy + 15)}`);
@@ -189,7 +191,7 @@
       Object.assign(geom, {
         rectR: [X0 + um, yc(um) - R * 0.55], rectL: [X0 - um, yc(um) - R * 0.55],
         lineaBot: [X0, yc(0) + lt / 2 + dy(0) + 4], lineaTop: [X0, yc(0) - lt / 2 + dy(0)], lineaMid: [X0, yc(0) + dy(0)],
-        eo: [X0 - 410, yc(410) - 24], io: [X0 - 400, yc(400) + 1], tra: [X0 - 380, yc(380) + 28], traR: [X0 + 380, yc(380) + 26],
+        eo: [X0 - 410, yc(410) - 30], io: [X0 - 400, yc(400) + 1], tra: [X0 - 380, yc(380) + 34], traR: [X0 + 380, yc(380) + 26],
         skin: [X0, ys0], ird: [X0, yi], h: [h, 0],
       });
       for (const { ln, dot, x0, y0, key } of live) {
@@ -202,9 +204,9 @@
     /* ---------- labels, focus (same machinery as the kit) ---------- */
     const labels = mk(svg, "g", { id: `${p}-labels`, "font-family": "HL Display, sans-serif", "font-weight": 500 });
     const anchors = {
-      rectusL: { at: [300, 172], to: "rectL" }, rectusR: { at: [700, 172], to: "rectR" },
-      linea: { at: [500, 520], to: "lineaBot", color: COL.label },
-      obl: { at: [96, 250], to: "eo" }, transverse: { at: [140, 540], to: "tra" },
+      rectusL: { at: [250, 200], to: "rectL" }, rectusR: { at: [750, 200], to: "rectR" },
+      linea: { at: [500, 170], to: "lineaTop", color: COL.label },
+      obl: { at: [96, 280], to: "eo" }, transverse: { at: [150, 600], to: "tra" },
       viscera: { at: [640, 700], color: COL.labelSoft, size: 36 },
     };
     function label(name, text, o2 = {}) {

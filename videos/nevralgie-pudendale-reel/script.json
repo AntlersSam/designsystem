@@ -12,7 +12,7 @@
     "Galliac Alanbari S. Névralgie pudendale : critères de Nantes et rôle du kiné. Hey Lilie, mis à jour le 27 novembre 2026. https://www.hey-lilie.fr/nevralgie-pudendale-kine/"
   ],
   "voice": {
-    "engine": "placeholder",
+    "engine": "file",
     "provider": "elevenlabs",
     "model": "eleven_v4",
     "voice_id": "UaGvaD7NWzU5mJNoUqoY",

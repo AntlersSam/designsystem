@@ -221,7 +221,7 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
 
       /* board 1 · valeurs habituelles (ruler) */
       #nm-top { left: 100px; top: 40px; display: flex; gap: 40px; align-items: baseline; }
-      #nm-cap { left: 0; width: 1600px; top: 600px; text-align: center; }
+      #nm-cap { left: 0; width: 1600px; top: 500px; text-align: center; }
 
       /* board 2 · fréquence (dots) */
       .fr-row { position: absolute; left: 60px; width: 1500px; height: 140px; display: flex; align-items: center; gap: 40px; }
@@ -399,7 +399,7 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
           <div class="board" id="b-pw" style="left:0">
             <svg id="schema" viewBox="0 0 1000 720" width="1000" height="720"></svg>
             <svg id="ov" viewBox="0 0 1600 720" width="1600" height="720"></svg>
-            <div class="ab cap" id="cap-pw" style="left:1040px; top:676px">Coupe transversale · schéma simplifié</div>
+            <div class="ab cap" id="cap-pw" style="left:40px; top:676px">Coupe transversale · schéma simplifié</div>
 
             <div class="side" id="sd-def">
               <div class="it"><b>Ligne blanche</b><i>raphé fibreux, au milieu</i></div>
@@ -452,8 +452,8 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
           <!-- 1 · valeurs habituelles : la règle -->
           <div class="board" id="b-nm" style="left:1600px">
             <svg id="nm-svg" viewBox="0 0 1600 720" width="1600" height="720"></svg>
-            <div class="ab" id="nm-top"><span class="pill vs" id="nm-p1">Plus large que sans enfant</span><span class="pill" id="nm-p2">84 primipares · échographie</span></div>
-            <div class="ab cap" id="nm-cap">6 mois post-partum · 2&nbsp;cm au-dessus de l'ombilic · 20<sup>e</sup>–80<sup>e</sup> percentiles</div>
+            <div class="ab" id="nm-top"><span class="pill vs" id="nm-p1">Plus large que sans enfant</span><span class="pill" id="nm-p2">84 primipares · échographie</span><span class="pill vs" id="nm-p3">6 mois post-partum</span></div>
+            <div class="ab cap" id="nm-cap">Échographie · 2&nbsp;cm au-dessus de l'ombilic · du 20e au 80e percentile</div>
           </div>
 
           <!-- 2 · fréquence -->
@@ -490,7 +490,7 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
           <!-- 4 · the 2023 trial -->
           <div class="board" id="b-es" style="left:6400px">
             <div class="ab" id="es-head"><span class="nm">Gluppe et al., 2023</span><span class="src">J Physiother · évaluateur en aveugle</span></div>
-            <div class="ab" id="es-n"><span class="big" id="es-nn">70</span><span class="cap" style="color:var(--ink-2)">femmes avec un diastasis · 6 à 12 mois post-partum</span></div>
+            <div class="ab" id="es-n"><span class="big" id="es-nn">70</span><span class="cap" id="es-cap" style="color:var(--ink-2)">femmes avec un diastasis · 6 à 12 mois post-partum</span></div>
             <svg id="es-svg" viewBox="0 0 1600 720" width="1600" height="720"></svg>
             <div class="grp" id="es-ga" style="left:40px"><b class="v">Exercices</b><i>à domicile</i></div>
             <div class="grp" id="es-gb" style="left:440px"><b class="g">Aucune intervention</b><i>groupe contrôle</i></div>
@@ -699,13 +699,13 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         const lbRL = P.label("rectusL"), lbRR = P.label("rectusR"), lbLA = P.label("linea");
         const lbOB = P.label("obl"), lbTR = P.label("transverse", "Transverse", { color: VIOLET });
         const ann = mk(svg, "g", { id: "pw-ann" });
-        const t2cm = txt(ann, 500, 160, "> 2 cm", { size: 52, color: DEEP });
-        const t1cm = txt(ann, 500, 160, "≈ 1 cm de moins", { size: 46, color: VIOLET });
-        const tEq = txt(ann, 500, 160, "Écart inchangé", { size: 46, color: INK2 });
+        const t2cm = txt(ann, 500, 194, "> 2 cm", { size: 52, color: DEEP });
+        const t1cm = txt(ann, 500, 194, "≈ 1 cm de moins", { size: 46, color: VIOLET });
+        const tEq = txt(ann, 500, 194, "Écart inchangé", { size: 46, color: INK2 });
         const fing = mk(ann, "g", { id: "pw-fing", fill: "#ffffff", stroke: INK2, "stroke-width": 5 });
-        mk(fing, "rect", { x: 451, y: 132, width: 46, height: 98, rx: 23 });
-        mk(fing, "rect", { x: 503, y: 132, width: 46, height: 98, rx: 23 });
-        const LIN = [500, 338];                                  // the linea alba, board coordinates
+        mk(fing, "rect", { x: 451, y: 168, width: 46, height: 98, rx: 23 });
+        mk(fing, "rect", { x: 503, y: 168, width: 46, height: 98, rx: 23 });
+        const LIN = [500, 372];                                  // the linea alba, board coordinates
 
         // the return-to-sport pathway, morphed out of the skin line
         const ov = $("#ov");
@@ -722,7 +722,7 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         const arc2 = mk(rtG, "path", { d: `M1460 376 C 1460 250, 1390 200, 1290 200`, fill: "none", stroke: DEEP, "stroke-width": 6, "stroke-dasharray": "4 16", "stroke-linecap": "round" });
         const arc2L = txt(rtG, 1180, 160, "Gêne persistante → chirurgien", { size: 40, color: DEEP });
         const st = RX.map((x) => mk(rtG, "circle", { cx: x, cy: RY, r: 22, fill: "#ffffff", stroke: VIOLET, "stroke-width": 6 }));
-        const stL = ["Respiration\net contrôle", "Renforcement\nglobal", "Relevés de tête,\ncurl-ups", "Course", "Réévaluation"].map((s, i) => txt(rtG, RX[i], RY + 76, s, { size: 38 }));
+        const stL = ["Respiration\net contrôle", "Renforcement\nglobal", "Relevés de tête,\ncurl-ups", "Course", "Réévaluation"].map((s, i) => txt(rtG, RX[i], RY + 104, s, { size: 38 }));
         const dot = mk(rtG, "circle", { cx: RX[0], cy: RY, r: 38, fill: "none", stroke: VIOLET, "stroke-width": 5 });
 
         /* =================== gauge: measuring landmarks =================== */
@@ -738,13 +738,13 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         /* =================== ruler: usual values after a first pregnancy =================== */
         const nm = $("#nm-svg");
         const MM = (v) => 100 + v * 35;                          // 0–40 mm → x 100–1500
-        const nAxis = mk(nm, "path", { d: `M${MM(0)} 420 L${MM(40)} 420`, stroke: INK2, "stroke-width": 5, "stroke-linecap": "round", fill: "none" });
-        const nTicks = [0, 10, 20, 30, 40].map((v) => { const g = mk(nm, "g"); mk(g, "path", { d: `M${MM(v)} 406 L${MM(v)} 434`, stroke: INK2, "stroke-width": 4 }); txt(g, MM(v), 484, v === 40 ? "40 mm" : String(v), { size: 34, color: INK3, weight: 400 }); return g; });
-        const nBand = mk(nm, "rect", { x: MM(17), y: 320, width: MM(28) - MM(17), height: 86, rx: 8, fill: SOFT, stroke: VIOLET, "stroke-width": 4 });
-        const n17 = txt(nm, MM(17), 296, "17", { size: 46, color: VIOLET });
-        const n28 = txt(nm, MM(28), 296, "28", { size: 46, color: VIOLET });
-        const nThr = mk(nm, "path", { d: `M${MM(20)} 200 L${MM(20)} 440`, stroke: DEEP, "stroke-width": 6, "stroke-linecap": "round", fill: "none" });
-        const nThrL = txt(nm, MM(20), 176, "Seuil EHS : > 2 cm", { size: 40, color: DEEP });
+        const nAxis = mk(nm, "path", { d: `M${MM(0)} 360 L${MM(40)} 360`, stroke: INK2, "stroke-width": 5, "stroke-linecap": "round", fill: "none" });
+        const nTicks = [0, 10, 20, 30, 40].map((v) => { const g = mk(nm, "g"); mk(g, "path", { d: `M${MM(v)} 346 L${MM(v)} 374`, stroke: INK2, "stroke-width": 4 }); txt(g, MM(v), 424, v === 40 ? "40 mm" : String(v), { size: 34, color: INK3, weight: 400 }); return g; });
+        const nBand = mk(nm, "rect", { x: MM(17), y: 260, width: MM(28) - MM(17), height: 86, rx: 8, fill: SOFT, stroke: VIOLET, "stroke-width": 4 });
+        const n17 = txt(nm, MM(17), 226, "17", { size: 46, color: VIOLET });
+        const n28 = txt(nm, MM(28), 226, "28", { size: 46, color: VIOLET });
+        const nThr = mk(nm, "path", { d: `M${MM(20)} 170 L${MM(20)} 380`, stroke: DEEP, "stroke-width": 6, "stroke-linecap": "round", fill: "none" });
+        const nThrL = txt(nm, MM(20), 150, "Seuil EHS : > 2 cm", { size: 40, color: DEEP });
 
         /* =================== the 2023 trial: 70 sheets =================== */
         const es = $("#es-svg");
@@ -768,7 +768,7 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         gsap.set(["#ring", "#chrome .mark", "#chrome .chapter span", ".side .it", ".side .dots", ".side svg", ".nbox", ".cap", ".spill",
           t2cm, t1cm, tEq, fing, route, rtG, ".rnote > *", "#nm-top .pill", nAxis, ...nTicks, nBand, n17, n28, nThr, nThrL,
           ".fr-row", "#fr-cap .pill", ".dy", "#dy-rev > *", "#dy-ve .it", "#dy-ehs .it", "#dy-bil",
-          "#es-head", "#es-n", ...sheets, ".grp", "#es-res .it", mBar, mCut, ...mTicks, mLab, ".mrow", "#hk-p1", "#hk-p2",
+          "#es-head", "#es-n", "#es-cap", ...sheets, ".grp", "#es-res .it", mBar, mCut, ...mTicks, mLab, ".mrow", "#hk-p1", "#hk-p2",
           gLine, gUmb, gUmbL, gX, gA, gB], { autoAlpha: 0 });
 
         /* =================== OUVERTURE =================== */
@@ -853,7 +853,7 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         TM("t-ehs", tDx + 0.1);
         const d3 = start(D, 3);
         CAMBACK(d3 - 0.35, 1.3);
-        NOTE("#nt-def", cue(D, 3, "limite"));
+        NOTE("#nt-def", max(cue(D, 3, "limite"), d3 + 1.0));
         H.fade(t2cm, cue(D, 3, "faible"), 0.35);
 
         /* =================== NORMES (board 1) =================== */
@@ -869,6 +869,7 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         const n1 = start(N, 1);
         T("t-mota", n1);
         IN("#nm-p2", cue(N, 1, "quatre-vingt"));
+        IN("#nm-p3", cue(N, 1, "six"));
         const t17 = cue(N, 1, "dix-sept");
         tl.set(nBand, { autoAlpha: 1 }, t17);
         tl.fromTo(nBand, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 1.0, ease: "hl.cam", immediateRender: false }, t17);
@@ -908,6 +909,7 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
 
         /* =================== MESURE (board 0) =================== */
         const MS = "ch1-mesure", m0 = start(MS);
+        tl.set([lbRL, lbRR], { autoAlpha: 0 }, n0 + 1.0);
         go(0, m0 - 0.6);
         S.set({ ird: 0 }, m0 - 0.6);
         tl.set(t2cm, { autoAlpha: 0 }, m0 - 0.6);
@@ -1047,8 +1049,8 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         const e3 = start(E, 3);
         CAMBACK(e3 - 0.35, 1.3);
         OUT("#sp-sous", e3 - 0.3);
-        H.enter(["#cap-pw", lbRL, lbRR], e3 + 0.6, { y: 0 });
-        NOTE("#nt-ec", cue(E, 3, "limite"));
+        H.enter([lbRL, lbRR, "#cap-pw"], e3 + 0.6, { y: 0 });
+        NOTE("#nt-ec", max(cue(E, 3, "limite"), e3 + 1.0));
         S.to({ draw: 0 }, cue(E, 3, "pendant"), 0.9, "hl.cam");
         P.focus(tl, ["linea", "rectusL", "rectusR"], cue(E, 3, "pendant"));
         S.to({ ird: 0 }, cue(E, 3, "semaines"), 0.4, "hl.mark");
@@ -1094,6 +1096,7 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         T("t-es2", s1);
         const t70 = cue(ES, 1, "soixante-dix");
         IN("#es-n", t70); H.count("#es-nn", 70, t70, { d: 1.0 });
+        IN("#es-cap", cue(ES, 1, "mois"), { y: 10 });
         TM("t-es2", t70 + 0.2);
         const tRe = cue(ES, 1, "réparties");
         shA.forEach((e, k) => tl.to(e, { attr: { x: 40 + (k % 7) * 50, y: 200 + Math.floor(k / 7) * 48 }, stroke: VIOLET, duration: 1.2, ease: "hl.cam" }, tRe + H.scatter(0.35)(k)));
@@ -1112,7 +1115,6 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         const s3 = start(ES, 3);
         go(0, s3 - 0.6);
         T("t-es4", s3);
-        tl.set(["#cap-pw", lbRL, lbRR], { autoAlpha: 1 }, s3 - 0.6);
         S.to({ ird: 1 }, cue(ES, 3, "l'écart"), 0.5, "hl.mark");
         IN("#sd-es .it:nth-child(1)", cue(ES, 3, "augmenté"));
         IN(tEq, cue(ES, 3, "diminué"), { y: 10 });
@@ -1301,6 +1303,7 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         T("t-rt2", w1);
         const tMe = cue(RT, 1, "mesurer");
         IN("#sd-rt .it:nth-child(1)", tMe);
+        H.exit([lbRL, lbRR], tMe - 0.3, { y: 0 });
         S.to({ ird: 0 }, tMe, 0.3, "hl.mark");
         S.to({ cal: 1 }, tMe + 0.3, 0.6, "hl.out");
         IN("#sd-rt .it:nth-child(2)", cue(RT, 1, "l'expliquer"));
