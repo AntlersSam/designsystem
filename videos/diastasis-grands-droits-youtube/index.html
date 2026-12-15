@@ -198,7 +198,7 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
       .cap { font-family: "HL Text"; font-weight: 400; font-size: 30px; letter-spacing: 0.01em; color: var(--ink-3); white-space: nowrap; }
 
       /* side column of the living schema (board 0) */
-      .side { position: absolute; left: 1040px; top: 30px; width: 560px; display: flex; flex-direction: column; gap: 30px; }
+      .side { position: absolute; left: 1085px; top: 30px; width: 515px; display: flex; flex-direction: column; gap: 30px; }
       .it { display: flex; flex-direction: column; gap: 6px; }
       .it b { font-family: "HL Display"; font-weight: 500; font-size: 46px; line-height: 1.12; color: var(--ink); }
       .it i { font-style: normal; font-family: "HL Text"; font-weight: 400; font-size: 34px; line-height: 1.25; letter-spacing: 0.01em; color: var(--ink-2); }
@@ -235,7 +235,7 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
       /* board 3 · ce qu'il n'explique pas */
       .dy { position: absolute; left: 0; width: 960px; display: flex; flex-direction: column; gap: 4px; }
       .dy b { font-family: "HL Display"; font-weight: 500; font-size: 58px; line-height: 1.12; color: var(--ink); }
-      .dy b .st-bar { background: var(--deep); height: 0.07em; }
+      .dy b .st-bar { background: var(--deep); height: 0.08em; top: 46%; }
       .dy i { font-style: normal; font-family: "HL Text"; font-weight: 400; font-size: 32px; color: var(--ink-2); }
       #dy-rev { left: 1060px; top: 20px; width: 540px; display: flex; flex-direction: column; gap: 16px; }
       #dy-ve { left: 1060px; top: 20px; width: 540px; display: flex; flex-direction: column; gap: 26px; }
@@ -398,9 +398,9 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
 
           <!-- 0 · the living wall (transverse section), then the return pathway morphed out of its skin line -->
           <div class="board" id="b-pw" style="left:0">
-            <svg id="schema" viewBox="0 0 1000 720" width="1000" height="720"></svg>
+            <svg id="schema" viewBox="70 100 860 619" width="1000" height="720"></svg>
             <svg id="ov" viewBox="0 0 1600 720" width="1600" height="720"></svg>
-            <div class="ab cap" id="cap-pw" style="left:40px; top:676px">Coupe transversale · schéma simplifié</div>
+            <div class="ab cap" id="cap-pw" style="left:40px; top:676px; color:#858585">Coupe transversale · schéma simplifié</div>
 
             <div class="side" id="sd-def">
               <div class="it"><b>Ligne blanche</b><i>raphé fibreux, au milieu</i></div>
@@ -414,12 +414,12 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
             <div class="side" id="sd-ec">
               <div class="it row"><span class="big" id="ec-n">38</span><i>femmes avec un diastasis</i></div>
               <div class="dots" id="ec-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <div class="it"><i>huit exercices, sous la sonde</i></div>
+              <div class="it"><i>huit exercices</i></div>
             </div>
             <div class="side" id="sd-es">
               <div class="it"><b>Écart</b><i>ni augmenté, ni diminué</i></div>
               <div class="it v"><b>Force abdominale <span class="up">↑</span></b></div>
-              <div class="it v"><b>Épaisseur des grands droits <span class="up">↑</span></b></div>
+              <div class="it v"><b>Grands droits plus épais&nbsp;<span class="up">↑</span></b></div>
             </div>
             <div class="side" id="sd-ob1">
               <div class="it"><b class="g"><span class="st">Refermer la ligne blanche<i class="st-bar"></i></span></b><i>à tout prix</i></div>
@@ -520,11 +520,11 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
         <div class="spill" id="sp-inc" style="left:660px; top:935px"><span class="pill vs">Portée clinique inconnue</span></div>
 
         <!-- Limite footnotes (screen space) -->
-        <div class="nbox" id="nt-def" style="left:1200px; width:560px; top:770px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Énoncé de bonne pratique&nbsp;; preuves de faible niveau.</p></div>
-        <div class="nbox" id="nt-mes" style="left:1200px; width:560px; top:770px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Reproductibles, mais discordants avec l'échographie.</p></div>
+        <div class="nbox" id="nt-def" style="left:1245px; width:515px; top:770px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Énoncé de bonne pratique&nbsp;; preuves de faible niveau.</p></div>
+        <div class="nbox" id="nt-mes" style="left:1245px; width:515px; top:770px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Reproductibles, mais discordants avec l'échographie.</p></div>
         <div class="nbox" id="nt-dys" style="left:160px; width:1600px; top:880px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Études de qualité faible, méthodes de mesure très variables.</p></div>
-        <div class="nbox" id="nt-ec" style="left:1200px; width:560px; top:770px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Effets immédiats, pendant l'exercice&nbsp;: pas après un entraînement.</p></div>
-        <div class="nbox" id="nt-es" style="left:1200px; width:560px; top:770px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Un seul essai&nbsp;; aucun effet mesuré sur périnée ni douleurs.</p></div>
+        <div class="nbox" id="nt-ec" style="left:1245px; width:515px; top:770px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Effets immédiats, pendant l'exercice&nbsp;: pas après un entraînement.</p></div>
+        <div class="nbox" id="nt-es" style="left:1245px; width:515px; top:770px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Un seul essai&nbsp;; aucun effet mesuré sur périnée ni douleurs.</p></div>
         <div class="nbox" id="nt-me" style="left:160px; width:1600px; top:880px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Les estimations varient&nbsp;; aucun seuil d'amélioration utile n'est établi.</p></div>
         <div class="nbox" id="nt-rl" style="left:160px; width:1600px; top:880px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Résultats de la chirurgie&nbsp;: surtout des séries sans groupe contrôle.</p></div>
       </div>
@@ -706,12 +706,13 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         const fing = mk(ann, "g", { id: "pw-fing", fill: "#ffffff", stroke: INK2, "stroke-width": 5 });
         mk(fing, "rect", { x: 451, y: 168, width: 46, height: 98, rx: 23 });
         mk(fing, "rect", { x: 503, y: 168, width: 46, height: 98, rx: 23 });
-        const LIN = [500, 372];                                  // the linea alba, board coordinates
+        const KS = 1000 / 860, toB = ([x, y]) => [(x - 70) * KS, (y - 100) * KS];   // #schema viewBox → board pixels
+        const LIN = toB([500, 372]);                             // the linea alba, board coordinates
 
         // the return-to-sport pathway, morphed out of the skin line
         const ov = $("#ov");
         const route = mk(ov, "path", { id: "route", fill: "none", stroke: VIOLET, "stroke-width": 16, "stroke-linecap": "round", "stroke-linejoin": "round" });
-        const SK0 = H.pts.sample(P.part("skin"), 64);
+        const SK0 = H.pts.sample(P.part("skin"), 64).map(toB);
         const RY = 400, RX = [140, 470, 800, 1130, 1460];
         const SK1 = H.pts.line(70, 1530, RY, 64);
         const MR = { a: 0 };
@@ -847,7 +848,7 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         T("t-ehs", d2);
         OUT("#sd-def .it", d2 - 0.4);
         tl.to(lbLA, { autoAlpha: 0, duration: 0.3 }, d2 - 0.4);
-        CAM([500, 300], 1.55, d2 - 0.2, 1.4);
+        CAM(toB([500, 300]), 1.4, d2 - 0.2, 1.4);
         const tE2 = cue(D, 2, "écart");
         S.to({ ird: 1 }, tE2, 0.6, "hl.mark"); sfx("pop", tE2, 0.4);
         const tDx = cue(D, 2, "deux");
@@ -1029,12 +1030,12 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         tl.set("#ec-dots", { autoAlpha: 1 }, tHu);
         tl.fromTo("#ec-dots i", { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "hl.out", stagger: 0.06, immediateRender: false }, tHu);
         sfx("pop", tHu, 0.4);
-        IN("#sd-ec .it:nth-child(3)", tHu + 0.5);
+        IN("#sd-ec .it:nth-child(3)", tHu + 0.1);
         const e1 = start(E, 1);
         T("t-ec2", e1);
-        OUT(["#sd-ec .it", "#ec-dots"], e1 - 0.4);
+        OUT(["#sd-ec .it", "#ec-dots"], e1 - 0.3);
         tl.to(["#cap-pw", lbRL, lbRR], { autoAlpha: 0, duration: 0.3 }, e1 - 0.4);
-        CAM([500, 290], 1.5, e1 - 0.2, 1.4);
+        CAM(toB([500, 290]), 1.35, e1 - 0.2, 1.4);
         S.to({ ird: 1 }, e1 + 0.3, 0.5, "hl.mark");
         S.to({ probe: 0 }, e1 - 0.2, 0.6, "hl.in");
         const tRa2 = cue(E, 1, "rapprochent");
@@ -1065,7 +1066,7 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         NOTEOUT("#nt-ec", u0 - 0.8);
         T("t-nu1", u0);
         tl.to(["#cap-pw", lbRL, lbRR], { autoAlpha: 0, duration: 0.3 }, u0 - 0.3);
-        CAM([500, 320], 1.7, u0 - 0.1, 1.4);
+        CAM(toB([500, 320]), 1.5, u0 - 0.1, 1.4);
         const tSp = cue(U, 0, "rapproche");
         S.to({ curl: 1 }, tSp, 0.9, "hl.cam"); sfx("whoosh", tSp, 0.4);
         const tDf = max(cue(U, 0, "déforme"), tSp + 0.95);
@@ -1075,7 +1076,7 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         T("t-nu2", u1);
         const tTa = cue(U, 1, "transverse");
         P.focus(tl, ["linea", "rectusL", "rectusR", "transverse"], tTa);
-        CAM([500, 330], 1.25, tTa - 0.3, 1.2);
+        CAM(toB([500, 340]), 1.15, tTa - 0.3, 1.2);
         H.enter(lbTR, tTa + 0.5, { y: 10 });
         const tLm = cue(U, 1, "limite");
         S.to({ kink: 0.3 }, tLm, 0.8, "hl.mark");

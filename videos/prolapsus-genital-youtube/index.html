@@ -316,9 +316,9 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
 
       <!-- ===== hook (cold open) ===== -->
       <div id="hook" class="layer">
-        <div id="hk-pill"><span class="pill vs" id="hk-p1">Depuis quelques mois</span></div>
+        <div id="hk-pill"><span class="pill vs" id="hk-p0">Trois enfants</span><span class="pill vs" id="hk-p1">Depuis quelques mois</span></div>
         <div id="hk-stack">
-          <span class="ml"><span><span class="hl" id="hk-age">52 ans</span>, trois enfants.</span></span>
+          <span class="ml"><span><span class="hl" id="hk-age">52 ans</span>.</span></span>
           <span class="ml"><span>Une <span class="hl" id="hk-bv">boule vaginale</span></span></span>
           <span class="ml"><span>qui s'aggrave <span class="a">le soir</span>.</span></span>
         </div>
@@ -518,6 +518,7 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
             <div class="num h0" id="ch-n" style="left:680px; top:150px">276</div>
             <div class="grp h0" id="ch-ga" style="left:40px; top:560px"><b class="g">Rééducation seule</b></div>
             <div class="grp h0" id="ch-gb" style="left:400px; top:560px"><b class="v">Rééducation + pessaire</b></div>
+            <span class="ab pill vs h0" id="ch-hk" style="left:40px; top:650px">Hong Kong · patientes non aveugles</span>
             <div class="res" id="ch-res">
               <div class="it h0"><b>Symptômes et qualité de vie à un an</b></div>
               <div class="it h0"><b class="v">Amélioration plus nette</b><i>avec le pessaire en plus</i></div>
@@ -574,7 +575,7 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
         <div id="end">
           <div id="end-mark"><svg role="img" aria-label="hey lilie" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 200" fill="none">
   <path d="M 97.197 198.107 L 112.592 198.107 L 112.592 132.786 L 97.197 132.786 L 97.197 198.107 Z M 84.05 185.717 C 83.067 186.108 81.102 186.502 78.924 186.502 L 78.091 186.509 C 72.667 186.273 70.238 183.663 70.238 178.135 L 70.238 52.563 C 70.238 34.843 58.399 24.262 38.573 24.262 C 29.259 24.262 21.283 26.601 15.396 30.963 L 15.396 0 L 0 0 L 0 90.019 L 15.396 90.019 L 15.396 55.864 C 15.396 43.695 23.207 36.713 36.825 36.713 C 48.761 36.713 54.817 42.305 54.817 53.338 L 54.817 178.813 C 54.817 191.242 63.282 198.662 77.46 198.662 C 80.568 198.662 83.934 198.162 86.934 197.254 L 89.116 196.595 L 87.924 184.176 L 84.05 185.717 Z M 149.342 82.223 L 143.17 71.549 L 139.789 74.282 C 134.899 78.253 126.262 80.624 116.683 80.624 C 99.998 80.624 97.507 74.712 97.507 71.187 C 97.507 67.86 99.15 65.637 102.681 64.19 C 106.125 62.778 110.541 62.481 113.634 62.481 L 135.684 62.481 L 135.684 50.731 L 113.945 50.731 C 105.132 50.731 100.663 47.982 100.663 42.557 C 100.663 34.371 112.969 33.486 118.259 33.486 C 125.421 33.486 131.825 34.904 137.836 37.818 L 141.284 39.488 L 146.159 28.669 L 143.742 27.341 C 137.279 23.891 127.637 21.833 117.949 21.833 C 108.262 21.833 100.809 23.661 95.146 27.125 C 89.164 30.782 86 35.967 86 42.121 C 86 47.746 88.555 52.66 93.042 55.997 C 86.568 59.373 82.843 64.962 82.843 71.649 C 82.843 78.337 86.131 83.312 92.351 86.985 C 98.213 90.449 106.521 92.277 116.369 92.277 C 129.378 92.277 140.682 89.156 147.399 83.709 L 149.335 82.223 L 149.342 82.223 Z M 176.577 198.107 L 191.972 198.107 L 191.972 132.786 L 176.577 132.786 L 176.577 198.107 Z M 263.832 179.275 L 260.451 182.005 C 255.561 185.976 246.923 188.347 237.345 188.347 C 220.66 188.347 218.168 182.435 218.168 178.91 C 218.168 175.583 219.812 173.36 223.343 171.913 C 226.787 170.501 231.203 170.204 234.296 170.204 L 256.345 170.204 L 256.345 158.454 L 234.606 158.454 C 225.793 158.454 221.325 155.705 221.325 150.28 C 221.325 142.091 233.631 141.209 238.921 141.209 C 246.083 141.209 252.486 142.627 258.497 145.541 L 261.945 147.214 L 266.821 136.392 L 264.404 135.064 C 257.941 131.614 248.298 129.556 238.611 129.556 C 228.924 129.556 221.471 131.384 215.807 134.847 C 209.826 138.505 206.662 143.69 206.662 149.844 C 206.662 155.469 209.217 160.383 213.704 163.72 C 207.23 167.096 203.505 172.685 203.505 179.372 C 203.505 186.06 206.793 191.035 213.013 194.708 C 218.874 198.171 227.183 200 237.031 200 C 250.039 200 261.344 196.876 268.061 191.432 L 270 189.946 L 263.828 179.275 L 263.832 179.275 Z M 163.456 185.717 C 162.474 186.108 160.509 186.502 158.331 186.502 L 157.501 186.509 C 152.077 186.276 149.645 183.663 149.645 178.135 L 149.645 108.088 L 134.249 108.088 L 134.249 178.813 C 134.249 191.242 142.715 198.666 156.892 198.666 C 159.997 198.666 163.363 198.165 166.367 197.257 L 168.559 196.595 L 167.315 184.183 L 163.456 185.717 Z M 226.712 82.773 L 226.712 78.595 L 226.656 78.621 L 226.656 29.628 L 211.657 29.628 L 211.657 59.702 C 211.657 65.44 209.819 70.141 206.348 73.303 C 202.952 76.395 197.953 78.027 191.89 78.027 C 180.552 78.027 174.802 72.67 174.802 62.106 L 174.802 29.628 L 159.803 29.628 L 159.803 62.859 C 159.803 71.627 162.709 78.502 168.44 83.293 C 173.838 87.806 181.646 90.19 191.016 90.19 C 199.134 90.19 206.318 88.013 211.683 84.058 C 211.593 96.693 205.743 102.092 192.17 102.092 C 183.35 102.092 175.269 99.491 170.002 94.952 L 167.424 92.733 L 159.489 103.026 L 161.2 104.525 C 168.085 110.556 179.812 114.158 192.57 114.158 C 215.228 114.158 226.716 103.597 226.716 82.773 L 226.712 82.773 Z" fill="currentColor" fill-rule="nonzero"></path>
-</svg></div
+</svg></div>
           <div id="end-rule"></div>
           <div id="end-f">
             <span class="ml k"><span>En lien sous la vidéo</span></span>
@@ -587,7 +588,7 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
       <!-- ===== chapter cards (Vox act breaks) ===== -->
       <section class="card" id="cd-id"><div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i><div class="cd-in"><div class="cd-logo"><svg role="img" aria-label="hey lilie" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 200" fill="none">
   <path d="M 97.197 198.107 L 112.592 198.107 L 112.592 132.786 L 97.197 132.786 L 97.197 198.107 Z M 84.05 185.717 C 83.067 186.108 81.102 186.502 78.924 186.502 L 78.091 186.509 C 72.667 186.273 70.238 183.663 70.238 178.135 L 70.238 52.563 C 70.238 34.843 58.399 24.262 38.573 24.262 C 29.259 24.262 21.283 26.601 15.396 30.963 L 15.396 0 L 0 0 L 0 90.019 L 15.396 90.019 L 15.396 55.864 C 15.396 43.695 23.207 36.713 36.825 36.713 C 48.761 36.713 54.817 42.305 54.817 53.338 L 54.817 178.813 C 54.817 191.242 63.282 198.662 77.46 198.662 C 80.568 198.662 83.934 198.162 86.934 197.254 L 89.116 196.595 L 87.924 184.176 L 84.05 185.717 Z M 149.342 82.223 L 143.17 71.549 L 139.789 74.282 C 134.899 78.253 126.262 80.624 116.683 80.624 C 99.998 80.624 97.507 74.712 97.507 71.187 C 97.507 67.86 99.15 65.637 102.681 64.19 C 106.125 62.778 110.541 62.481 113.634 62.481 L 135.684 62.481 L 135.684 50.731 L 113.945 50.731 C 105.132 50.731 100.663 47.982 100.663 42.557 C 100.663 34.371 112.969 33.486 118.259 33.486 C 125.421 33.486 131.825 34.904 137.836 37.818 L 141.284 39.488 L 146.159 28.669 L 143.742 27.341 C 137.279 23.891 127.637 21.833 117.949 21.833 C 108.262 21.833 100.809 23.661 95.146 27.125 C 89.164 30.782 86 35.967 86 42.121 C 86 47.746 88.555 52.66 93.042 55.997 C 86.568 59.373 82.843 64.962 82.843 71.649 C 82.843 78.337 86.131 83.312 92.351 86.985 C 98.213 90.449 106.521 92.277 116.369 92.277 C 129.378 92.277 140.682 89.156 147.399 83.709 L 149.335 82.223 L 149.342 82.223 Z M 176.577 198.107 L 191.972 198.107 L 191.972 132.786 L 176.577 132.786 L 176.577 198.107 Z M 263.832 179.275 L 260.451 182.005 C 255.561 185.976 246.923 188.347 237.345 188.347 C 220.66 188.347 218.168 182.435 218.168 178.91 C 218.168 175.583 219.812 173.36 223.343 171.913 C 226.787 170.501 231.203 170.204 234.296 170.204 L 256.345 170.204 L 256.345 158.454 L 234.606 158.454 C 225.793 158.454 221.325 155.705 221.325 150.28 C 221.325 142.091 233.631 141.209 238.921 141.209 C 246.083 141.209 252.486 142.627 258.497 145.541 L 261.945 147.214 L 266.821 136.392 L 264.404 135.064 C 257.941 131.614 248.298 129.556 238.611 129.556 C 228.924 129.556 221.471 131.384 215.807 134.847 C 209.826 138.505 206.662 143.69 206.662 149.844 C 206.662 155.469 209.217 160.383 213.704 163.72 C 207.23 167.096 203.505 172.685 203.505 179.372 C 203.505 186.06 206.793 191.035 213.013 194.708 C 218.874 198.171 227.183 200 237.031 200 C 250.039 200 261.344 196.876 268.061 191.432 L 270 189.946 L 263.828 179.275 L 263.832 179.275 Z M 163.456 185.717 C 162.474 186.108 160.509 186.502 158.331 186.502 L 157.501 186.509 C 152.077 186.276 149.645 183.663 149.645 178.135 L 149.645 108.088 L 134.249 108.088 L 134.249 178.813 C 134.249 191.242 142.715 198.666 156.892 198.666 C 159.997 198.666 163.363 198.165 166.367 197.257 L 168.559 196.595 L 167.315 184.183 L 163.456 185.717 Z M 226.712 82.773 L 226.712 78.595 L 226.656 78.621 L 226.656 29.628 L 211.657 29.628 L 211.657 59.702 C 211.657 65.44 209.819 70.141 206.348 73.303 C 202.952 76.395 197.953 78.027 191.89 78.027 C 180.552 78.027 174.802 72.67 174.802 62.106 L 174.802 29.628 L 159.803 29.628 L 159.803 62.859 C 159.803 71.627 162.709 78.502 168.44 83.293 C 173.838 87.806 181.646 90.19 191.016 90.19 C 199.134 90.19 206.318 88.013 211.683 84.058 C 211.593 96.693 205.743 102.092 192.17 102.092 C 183.35 102.092 175.269 99.491 170.002 94.952 L 167.424 92.733 L 159.489 103.026 L 161.2 104.525 C 168.085 110.556 179.812 114.158 192.57 114.158 C 215.228 114.158 226.716 103.597 226.716 82.773 L 226.712 82.773 Z" fill="currentColor" fill-rule="nonzero"></path>
-</svg></div<span class="pill">Prolapsus génital</span></div></section>
+</svg></div><span class="pill">Prolapsus génital</span></div></section>
       <section class="card" id="cd-01"><div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i><div class="cd-in"><span class="pill">Chapitre 01</span><h2 class="cd-t">Mesurer la descente</h2></div></section>
       <section class="card" id="cd-02"><div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i><div class="cd-in"><span class="pill">Chapitre 02</span><h2 class="cd-t">Le pessaire d'abord</h2></div></section>
       <section class="card" id="cd-03"><div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i><div class="cd-in"><span class="pill">Chapitre 03</span><h2 class="cd-t">Le plancher qui remonte</h2></div></section>
@@ -802,21 +803,22 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 7.243, "words": [{"w": "Elle", 
         gsap.set("#ring", { left: IX - 350, top: IY - 350 });
         gsap.set([".h0", "#ring", "#chrome .mark", "#chrome .chapter span", ".nbox", rLine, rG, rtG, ...ticks, rZero, rUp, rDn, ...sLab, marker, ...bands,
           ...st, ...stL, dot, ...poT, ...poL, ...poD, poTx, al1, al2, alA, al3, ...piles, ppSh, brSh, wiSh, chSh, peSh,
-          "#bar-br1 i", "#bar-br2 i", "#bar-wi i", "#bar-pe1 i", "#bar-pe2 i", "#hk-p1", "#hk-op", "#hk-rule"], { autoAlpha: 0 });
+          "#bar-br1 i", "#bar-br2 i", "#bar-wi i", "#bar-pe1 i", "#bar-pe2 i", "#hk-p0", "#hk-p1", "#hk-op", "#hk-rule"], { autoAlpha: 0 });
         gsap.set(["#hk-stack .ml:nth-child(2) > span", "#hk-stack .ml:nth-child(3) > span"], { autoAlpha: 0 });
 
         /* =================== HOOK =================== */
         // frame 0 = thumbnail: the first line is already there
         sfx("hit", 0.25, 0.45);
         M("#hk-age", cue("hook", 0, "cinquante"));
+        IN("#hk-p0", cue("hook", 0, "trois"), { y: 16 });
         IN("#hk-p1", cue("hook", 0, "depuis"), { y: 16 });
         H.rise("#hk-stack .ml:nth-child(2) > span", cue("hook", 0, "sensation")); sfx("pop", cue("hook", 0, "sensation"), 0.5);
         M("#hk-bv", cue("hook", 0, "boule"));
         H.rise("#hk-stack .ml:nth-child(3) > span", cue("hook", 0, "s'aggrave")); sfx("pulse", cue("hook", 0, "soir"), 0.6);
         const h1 = start("hook", 1);
         H.sink("#hk-stack .ml > span", h1 - 0.5, { stagger: 0.05, d: 0.4 });
-        H.exit("#hk-p1", h1 - 0.5, { y: -12 });
-        IN("#hk-op", cue("hook", 1, "ordonnance"), { y: 16 });
+        H.exit(["#hk-p0", "#hk-p1"], h1 - 0.5, { y: -12 });
+        IN("#hk-op", Math.min(cue("hook", 1, "ordonnance"), h1 - 0.15), { y: 16 });
         tl.set("#hk-rule", { autoAlpha: 1 }, cue("hook", 1, "ligne"));
         tl.fromTo("#hk-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "hl.mark", immediateRender: false }, cue("hook", 1, "ligne"));
         H.rise("#hk-rx > span", cue("hook", 1, "rééducation")); sfx("pop", cue("hook", 1, "rééducation"), 0.5);
@@ -893,10 +895,12 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 7.243, "words": [{"w": "Elle", 
         S.to({ cysto: 0 }, d2 - 0.3, 0.8, "hl.cam");
         const tUt = cue("descente", 2, "l'utérus");
         P.focus(tl, ["uterus", "vagina"], tUt);
+        H.exit(lbBl, Math.max(cue("descente", 2, "glisser"), d2 + 0.55) - 0.35, { y: 0 });
         S.to({ hystero: 1 }, Math.max(cue("descente", 2, "glisser"), d2 + 0.55), 1.2, "hl.cam"); sfx("whoosh", cue("descente", 2, "glisser"), 0.4);
         const tRe = cue("descente", 2, "rectum");
         S.to({ hystero: 0 }, tRe, 0.8, "hl.cam");
         S.to({ recto: 1 }, tRe + 0.2, 1.0, "hl.cam");
+        IN(lbBl, tRe + 0.9, { y: 0 });
         P.focus(tl, ["rectum", "vagina"], tRe);
         IN("#sd-cmp .it:nth-child(2)", cue("descente", 2, "hystéroptose"));
         IN("#sd-cmp .it:nth-child(3)", cue("descente", 2, "rectocèle"));
@@ -1011,7 +1015,7 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 7.243, "words": [{"w": "Elle", 
         go(1, pv0 - 0.55);
         H.exit("#sd-pes .it", pv0 - 0.55, { y: -12 });
         T("t-grc", pv0);
-        IN("#grades .gr", cue("preuve", 0, "grade"), { stagger: 0.1 });
+        IN("#grades .gr", Math.min(cue("preuve", 0, "grade"), pv0 + 0.4), { stagger: 0.1 });
         const tC = cue("preuve", 0, "c", 2);
         tl.to("#gr-c b, #gr-c i", { color: VIOLET, duration: 0.5, ease: "hl.mark" }, tC);
         tl.to("#gr-c", { borderTopColor: VIOLET, duration: 0.5, ease: "hl.mark" }, tC);
@@ -1019,7 +1023,7 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 7.243, "words": [{"w": "Elle", 
         M("#t-grc .hl", tC);
         tl.to("#grades .gr:not(#gr-c)", { opacity: 0.45, duration: 0.5, ease: "hl.mark" }, cue("preuve", 0, "faible"));
         const pv1 = start("preuve", 1);
-        go(2, pv1 - 0.55);
+        go(2, pv1 - 0.3);
         T("t-coc", pv1);
         IN("#co-head", cue("preuve", 1, "cochrane"));
         tl.fromTo(piles, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "hl.out", stagger: 0.12, immediateRender: false }, cue("preuve", 1, "deux")); sfx("pop", cue("preuve", 1, "deux"), 0.4);
@@ -1196,6 +1200,9 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 7.243, "words": [{"w": "Elle", 
         NOTE("#nt-ch", cue("association", 3, "limite"));
         M("#ntc-1", cue("association", 3, "seul") + 0.3);
         M("#ntc-2", cue("association", 3, "hong"));
+        H.fade("#ch-res", cue("association", 3, "seul") + 0.2, 0.3);
+        IN("#ch-hk", cue("association", 3, "hong"));
+        tl.to(chSh, { opacity: 0.55, duration: 0.6, ease: "hl.mark", stagger: 0.002 }, cue("association", 3, "savaient"));
         M("#ntc-3", cue("association", 3, "savaient"));
         M("#t-ch3 .hl", cue("association", 3, "modérée"));
 
@@ -1208,7 +1215,7 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 7.243, "words": [{"w": "Elle", 
         tl.fromTo("#hd-1", { borderBottomColor: "rgba(229,231,235,0)" }, { borderBottomColor: "rgba(229,231,235,1)", duration: 0.6, ease: "hl.mark", immediateRender: false }, u0 + 0.6);
         gsap.set(["#b-hd .c1", "#b-hd .sg"], { autoAlpha: 0 });
         gsap.set("#hd-1s", { autoAlpha: 0 });
-        IN("#hd-1 .c1", cue("autour", 0, "associe"));
+        IN("#hd-1 .c1", cue("autour", 0, "haute"));
         IN("#hd-1s", cue("autour", 0, "mesures"), { y: 10 });
         IN("#hd-1 .sg:nth-child(1)", cue("autour", 0, "poids"), { y: 14 });
         IN("#hd-1 .sg:nth-child(2)", cue("autour", 0, "transit"), { y: 14 });
@@ -1309,10 +1316,10 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 7.243, "words": [{"w": "Elle", 
         NOTE("#nt-pe", cue("chirurgie", 2, "limite"));
         // back to the pathway: gêne persistante → avis chirurgical
         const c3 = start("chirurgie", 3);
-        NOTEOUT("#nt-pe", c3 - 0.6);
-        go(0, c3 - 0.55);
+        NOTEOUT("#nt-pe", c3 + 0.35);
+        go(0, c3 + 0.85);
         T("t-med", c3);
-        const tPs = cue("chirurgie", 3, "persiste");
+        const tPs = Math.max(cue("chirurgie", 3, "persiste"), c3 + 2.1);
         tl.to(dot, { attr: { cx: RTX[1] }, duration: 1.1, ease: "hl.cam" }, tPs);
         tl.to(st[1], { attr: { fill: VIOLET }, duration: 0.4 }, tPs + 0.9); sfx("whoosh", tPs, 0.4);
         const tCh = cue("chirurgie", 3, "chirurgie");

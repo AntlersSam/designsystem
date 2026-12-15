@@ -168,7 +168,7 @@
       // ultrasound probe on the midline
       const ys0 = yc(0) - 104 + dyS(0), off = (1 - s.probe) * 150;
       probeBody.setAttribute("d", `M${X0 - 74} ${f1(ys0 - 4 - off)} L${X0 + 74} ${f1(ys0 - 4 - off)} L${X0 + 60} ${f1(ys0 - 62 - off)} L${X0 + 30} ${f1(ys0 - 120 - off)} L${X0 - 30} ${f1(ys0 - 120 - off)} L${X0 - 60} ${f1(ys0 - 62 - off)} Z`);
-      probeCable.setAttribute("d", `M${X0} ${f1(ys0 - 120 - off)} L${X0} ${f1(ys0 - 190 - off)}`);
+      probeCable.setAttribute("d", `M${X0} ${f1(ys0 - 120 - off)} L${X0} ${f1(ys0 - 160 - off)}`);
       beam.setAttribute("d", `M${X0 - 70} ${f1(ys0)} L${X0 + 70} ${f1(ys0)} L${X0 + 200} ${f1(yc(200) + 60)} L${X0 - 200} ${f1(yc(200) + 60)} Z`);
       parts.probe.style.opacity = Math.min(1, s.probe * 1.5);
       parts.probe.style.display = s.probe > 0.01 ? "" : "none";
@@ -206,7 +206,7 @@
     const anchors = {
       rectusL: { at: [250, 200], to: "rectL" }, rectusR: { at: [750, 200], to: "rectR" },
       linea: { at: [500, 170], to: "lineaTop", color: COL.label },
-      obl: { at: [96, 280], to: "eo" }, transverse: { at: [150, 600], to: "tra" },
+      obl: { at: [160, 280], to: "eo" }, transverse: { at: [150, 600], to: "tra" },
       viscera: { at: [640, 700], color: COL.labelSoft, size: 36 },
     };
     function label(name, text, o2 = {}) {
