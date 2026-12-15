@@ -13,6 +13,7 @@ musique ElevenLabs, rendus, commits).
 | `hl-redaction` | angle, sources vérifiées, textes de voix off des deux formats | `sujets/<slug>/` |
 | `hl-reel` | réel Instagram 9:16, 60 à 90 s (aussi TikTok, Shorts) | `videos/<slug>-reel/` |
 | `hl-youtube` | vidéo YouTube 16:9, 4 à 7 min, structure Vox | `videos/<slug>-youtube/` |
+| `hl-publication` | fiche YouTube, miniature, légende et couverture du réel, liens hey-lilie.fr vérifiés | `sujets/<slug>/publication/` |
 
 Les deux réalisateurs s'appuient sur le skill `hey-lilie-motion` et le design
 system Hey Lilie (Claude Design). Les films déjà faits gardent leur dossier
@@ -33,7 +34,11 @@ system Hey Lilie (Claude Design). Les films déjà faits gardent leur dossier
    ElevenLabs (2 prises par clip, 4 pour l'accroche), `vo.py fetch/pick`,
    `build.py`, QA de nouveau ; musique et effets ; rendu (2 au maximum en
    même temps), `mix.py`, envoi du fichier.
-6. **Commit** film par film sur la branche de travail, PR mise à jour.
+6. **Publication préparée** : lancer `hl-publication` sur le sujet (fiche
+   YouTube, miniatures, légende Instagram, liens). L'orchestrateur dépose
+   vidéos, miniatures et fiches dans le dossier Dropbox `/YouTube/<slug>/`.
+   La mise en ligne reste humaine.
+7. **Commit** film par film sur la branche de travail, PR mise à jour.
 
 Plusieurs sujets à la fois : voir
 `.claude/skills/hey-lilie-motion/references/parallel.md`.

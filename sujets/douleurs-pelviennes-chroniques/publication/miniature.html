@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Miniature YouTube — Douleur pelvienne chronique</title>
+<!-- Variante choisie par le paramètre ?v=a (défaut) ou ?v=b.
+     Polices et logo référencés depuis le film (Neue Haas sous licence : ne pas copier). -->
+<style>
+  @font-face { font-family: "NHG Display"; font-weight: 500;
+    src: url("../../../videos/douleurs-pelviennes-chroniques-youtube/assets/fonts/nhg-display-65.otf"); }
+  @font-face { font-family: "NHG Display"; font-weight: 400;
+    src: url("../../../videos/douleurs-pelviennes-chroniques-youtube/assets/fonts/nhg-display-55.otf"); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; }
+  body { font-family: "NHG Display", sans-serif; font-weight: 500; }
+  .logo { position: absolute; width: 92px; height: 68px; background: currentColor;
+    -webkit-mask: url("../../../videos/douleurs-pelviennes-chroniques-youtube/assets/brand/logo-wordmark.svg") center / contain no-repeat;
+            mask: url("../../../videos/douleurs-pelviennes-chroniques-youtube/assets/brand/logo-wordmark.svg") center / contain no-repeat; }
+
+  /* Variante A : fond papier, schéma du film « Il ne descend plus » */
+  .a { width: 1280px; height: 720px; position: relative; background: #f6f7fc; color: #12101a; }
+  .a .schema { position: absolute; left: 40px; top: 50px; height: 620px; }
+  .a .txt { position: absolute; left: 600px; top: 0; height: 720px; width: 640px;
+    display: flex; flex-direction: column; justify-content: center; }
+  .a h1 { font-size: 124px; line-height: 1.02; letter-spacing: -0.035em; }
+  .a h1 .k { color: #fff; background: #7a29ff; padding: 0 18px 6px; border-radius: 18px;
+    display: inline-block; margin-left: -18px; }
+  .a .logo { right: 44px; bottom: 36px; color: #7a29ff; }
+
+  /* Variante B : dégradé violet avec anneaux, comme les cartons */
+  .b { width: 1280px; height: 720px; position: relative; overflow: hidden; color: #fff;
+    background: radial-gradient(circle at 70% 45%, #8f4dff 0%, #7a29ff 35%, #4b14a8 70%, #290a5c 100%); }
+  .b .ring { position: absolute; border-radius: 50%; border: 2px solid rgba(255,255,255,.16); }
+  .b .txt { position: absolute; left: 80px; top: 0; height: 720px; width: 1120px;
+    display: flex; flex-direction: column; justify-content: center; }
+  .b h1 { font-size: 150px; line-height: 0.98; letter-spacing: -0.035em; }
+  .b h1 .k { color: #7a29ff; background: #fff; padding: 0 20px 8px; border-radius: 20px;
+    display: inline-block; margin-left: -20px; }
+  .b h1 .s { color: rgba(255,255,255,.55); }
+  .b .logo { right: 52px; bottom: 40px; color: #fff; }
+</style>
+</head>
+<body>
+<div class="a" id="a">
+  <img class="schema" src="schema-en-garde.png" alt="">
+  <div class="txt"><h1><span class="k">Relâcher</span><br>avant de<br>renforcer</h1></div>
+  <div class="logo"></div>
+</div>
+<div class="b" id="b" style="display:none">
+  <div class="ring" style="width:900px;height:900px;left:640px;top:-90px"></div>
+  <div class="ring" style="width:1300px;height:1300px;left:440px;top:-290px"></div>
+  <div class="ring" style="width:520px;height:520px;left:830px;top:100px"></div>
+  <div class="txt"><h1>La <span class="k">douleur</span><br><span class="s">avant le</span> muscle</h1></div>
+  <div class="logo"></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get('v') === 'b') {
+    document.getElementById('a').style.display = 'none';
+    document.getElementById('b').style.display = 'block';
+  }
+</script>
+</body>
+</html>
