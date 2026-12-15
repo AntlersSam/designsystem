@@ -355,8 +355,8 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
       <div class="ttl" id="t-cl"><div class="kk"><span class="ml"><span>Clichés dynamiques</span></span></div><h2 class="tt">Voir le coccyx <span class="hl">assis</span></h2></div>
       <div class="ttl" id="t-cl2"><div class="kk"><span class="ml"><span>Clichés dynamiques</span></span></div><h2 class="tt">Deux radiographies <span class="hl">de profil</span></h2></div>
       <div class="ttl" id="t-hyp"><div class="kk"><span class="ml"><span>Hypermobilité</span></span></div><h2 class="tt">Flexion de plus de <span class="hl">25°</span></h2></div>
-      <div class="ttl" id="t-lux"><div class="kk"><span class="ml"><span>Luxation</span></span></div><h2 class="tt">Glissement de plus d'<span class="hl">un quart</span></h2></div>
-      <div class="ttl" id="t-sur2"><div class="kk"><span class="ml"><span>Maigne et Tamalet, 1996</span></span></div><h2 class="tt">Près d'<span class="hl">un patient sur deux</span></h2></div>
+      <div class="ttl" id="t-lux"><div class="kk"><span class="ml"><span>Luxation</span></span></div><h2 class="tt">Glissement de plus <span class="hl">d'un quart</span></h2></div>
+      <div class="ttl" id="t-sur2"><div class="kk"><span class="ml"><span>Maigne et Tamalet, 1996</span></span></div><h2 class="tt">Près <span class="hl">d'un patient sur deux</span></h2></div>
       <div class="ttl" id="t-dyn"><div class="kk"><span class="ml"><span>Point clé</span></span></div><h2 class="tt">Une lésion <span class="hl">dynamique</span></h2></div>
       <div class="ttl" id="t-qui"><div class="kk"><span class="ml"><span>Clichés dynamiques</span></span></div><h2 class="tt">Prescrits par <span class="hl">le médecin</span></h2></div>
       <div class="ttl" id="t-ext"><div class="kk"><span class="ml"><span>Bilan palpatoire</span></span></div><h2 class="tt">D'abord <span class="hl">l'extérieur</span></h2></div>
@@ -367,7 +367,7 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
       <div class="ttl" id="t-kine"><div class="kk"><span class="ml"><span>Kinésithérapeute</span></span></div><h2 class="tt">Sur <span class="hl">prescription</span> médicale</h2></div>
       <div class="ttl" id="t-sf"><div class="kk"><span class="ml"><span>Sage-femme</span></span></div><h2 class="tt">Repérer, informer, <span class="hl">orienter</span></h2></div>
       <div class="ttl" id="t-frac"><div class="kk"><span class="ml"><span>Traumatisme récent</span></span></div><h2 class="tt">Éliminer une <span class="hl">fracture</span></h2></div>
-      <div class="ttl" id="t-edu"><div class="kk"><span class="ml"><span>Premier traitement</span></span></div><h2 class="tt">L'<span class="hl">éducation</span></h2></div>
+      <div class="ttl" id="t-edu"><div class="kk"><span class="ml"><span>Premier traitement</span></span></div><h2 class="tt">D'abord, <span class="hl">l'éducation</span></h2></div>
       <div class="ttl" id="t-cous"><div class="kk"><span class="ml"><span>S'asseoir</span></span></div><h2 class="tt">Un coussin <span class="hl">découpé</span></h2></div>
       <div class="ttl" id="t-quot"><div class="kk"><span class="ml"><span>Au quotidien</span></span></div><h2 class="tt">Se relever <span class="hl">buste en avant</span></h2></div>
       <div class="ttl" id="t-es"><div class="kk"><span class="ml"><span>Ce que vaut la main</span></span></div><h2 class="tt">L'essai de <span class="hl">référence</span></h2></div>
@@ -412,7 +412,7 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
               <div class="it"><b class="g">Plus rarement</b><i>cause iatrogène ou tumorale</i></div>
             </div>
             <div class="side" id="sd-pp">
-              <div class="it"><span class="big" id="pp-n">57</span><i>femmes en coccygodynie post-partum</i></div>
+              <div class="it"><span class="big" id="pp-n">57</span><i>femmes en coccygodynie <span class="nw">post-partum</span></i></div>
               <div class="dots" id="pp-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <div class="it" id="pp-half"><b class="v">≈ la moitié&nbsp;: forceps</b></div>
             </div>
@@ -692,8 +692,8 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 6.287, "words": [{"w": "Trois",
           tl.fromTo(el.querySelectorAll(".rg"), { scale: 0.55, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.3, ease: "hl.out", stagger: 0.07, immediateRender: false }, t + 0.05);
           const logo = el.querySelector(".cd-logo"), ttl = el.querySelector(".cd-t");
           if (logo) H.enter(logo, t + 0.12, { y: 30 });
-          H.enter(el.querySelector(".pill"), t + (logo ? 0.3 : 0.16), { y: 24 });
-          if (ttl) H.lines(ttl, t + 0.24);
+          H.enter(el.querySelector(".pill"), t + (logo ? 0.3 : 0.3), { y: 24 });
+          if (ttl) H.lines(ttl, t + 0.36);
           tl.to(el, { yPercent: -100, duration: 0.42, ease: "power3.in" }, s - 0.5);
           tl.set(el, { autoAlpha: 0 }, s - 0.06);
           // the schema window rests while the card covers it, and fades back as the card leaves
@@ -832,8 +832,8 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 6.287, "words": [{"w": "Trois",
         const p0 = start("plan");
         CARD("#cd-id", p0, 2, false);
         TC("t-plan", p0);
-        tl.set("#art", { autoAlpha: 0 }, p0 - 1.0);
-        tl.set("#cam", { x: 0, y: 0, scale: 1 }, p0 - 1.0);
+        tl.set("#art", { autoAlpha: 0 }, p0 - 1.25);
+        tl.set("#cam", { x: 0, y: 0, scale: 1 }, p0 - 1.25);
         ["reconnaître", "regarder", "examiner", "traiter", "passer"].forEach((w, i) => {
           const t = cue("plan", 0, w);
           H.rise($$("#plan-list .row")[i].querySelectorAll(".ml > span"), t, { stagger: 0.06 });

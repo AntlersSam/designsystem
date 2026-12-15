@@ -193,7 +193,7 @@ window.HLA = (() => {
     /* --- local extension: coccyx mobility, sitting, seat, pain, contracture, lateral structures --- */
     const DEEP = "#290a5c";
     // lateral structures in projection, behind the rectum
-    parts.lat = mk(g, "g", { id: `${p}-lat`, fill: "none", stroke: "#a39db5", "stroke-width": 7, "stroke-linecap": "round", "stroke-dasharray": "2 14" });
+    parts.lat = mk(g, "g", { id: `${p}-lat`, fill: "none", stroke: "#8f88a3", "stroke-width": 8, "stroke-linecap": "round", "stroke-dasharray": "2 13" });
     edge.rectum.before(parts.lat);
     const latIcm = mk(parts.lat, "path", { id: `${p}-icm` });
     const latSsl = mk(parts.lat, "path", { id: `${p}-ssl` });
