@@ -2,7 +2,7 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1080, height=1920" />
+    <meta name="viewport" content="width=1920, height=1080" />
     <title>Diastasis des grands droits — Hey Lilie</title>
     <script src="assets/vendor/gsap.min.js"></script>
     <script src="assets/vendor/CustomEase.min.js"></script>
@@ -10,6 +10,8 @@
     <script src="assets/vendor/DrawSVGPlugin.min.js"></script>
     <script src="assets/vendor/hl-motion.js"></script>
     <script src="assets/vendor/hl-anatomy.js"></script>
+    <!-- local schema: transverse section of the anterior abdominal wall (HLA.paroi), to be merged into the kit -->
+    <script src="assets/paroi.js"></script>
     <style>
 /* @hl:css */
 /* Hey Lilie — motion kit (9:16 1080×1920 and 16:9 1920×1080)
@@ -151,87 +153,412 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
 /* /@hl:css */
 
       /* ================================================================
-       * House layout (video 2 "Fuites à l'effort" = reference).
-       * Everything sits on the vertical axis x = 540:
-       *   title slot  y 330 → ~650   (kicker 36 px + title 112 px)
-       *   schema      y 690 → 1470   (#view: one window, the camera moves inside)
-       *   caption     y 1330         (one line, only when the schema is small)
+       * 16:9 house layout (YouTube, 1920 × 1080) — after videos/vessie-hyperactive
+       *   chrome      y 54            chapter (left) · brand mark (right)
+       *   title slot  y 104 → ~260    kicker 32 px + title 78 px, centred
+       *   schema      y 290 → 1010    #view: one window, the camera pans a world of boards
        * ================================================================ */
+      html, body { width: 1920px; height: 1080px; }
       .layer { position: absolute; inset: 0; }
-      .ttl { position: absolute; left: 90px; right: 90px; top: 330px; display: flex; flex-direction: column; align-items: center; gap: 34px; text-align: center; z-index: 10; }
-      .kk { font-family: "HL Text"; font-weight: 500; font-size: 36px; letter-spacing: 0.1em; line-height: 1.3; text-transform: uppercase; color: var(--violet); }
-      .tt { font-family: "HL Display"; font-weight: 500; font-size: 112px; line-height: 1.1; letter-spacing: -0.018em; word-spacing: 0.06em; color: var(--ink); }
-      .nb { white-space: nowrap; }
+      .ttl { position: absolute; left: 160px; right: 160px; top: 104px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; z-index: 10; }
+      .kk { font-family: "HL Text"; font-weight: 500; font-size: 32px; letter-spacing: 0.03em; line-height: 1.2; color: var(--violet); }
+      .tt { font-family: "HL Display"; font-weight: 500; font-size: 78px; line-height: 1.12; letter-spacing: -0.005em; color: var(--ink); }
+      .a { color: var(--deep); }
+      .g { color: var(--ink-3); }
 
-      /* hook: full-bleed stack, no logo */
-      #hk-stack { position: absolute; left: 0; right: 0; top: 640px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
-      #hk-stack .ml > span { font-family: "HL Display"; font-weight: 500; font-size: 132px; line-height: 1.12; letter-spacing: -0.025em; word-spacing: 0.06em; }
+      /* chrome */
+      .chrome { position: absolute; left: 96px; right: 96px; top: 54px; z-index: 40; display: flex; justify-content: space-between; align-items: center; }
+      .chapter { min-width: 700px; text-align: left; height: 52px; }
+      .chapter span { left: 0; right: auto; height: 52px; line-height: 52px; padding: 0 26px; border-radius: 9999px; background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.06); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); font-size: 30px; color: var(--ink); }
+      .mark svg { height: 54px; }
 
-      /* the schema: one window, one camera, one drawing with many states */
+      /* hook */
+      #hk-pill { position: absolute; left: 0; right: 0; top: 214px; display: flex; justify-content: center; gap: 20px; }
+      #hk-stack { position: absolute; left: 0; right: 0; top: 330px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+      #hk-stack .ml > span { font-family: "HL Display"; font-weight: 500; font-size: 96px; line-height: 1.14; letter-spacing: -0.01em; white-space: nowrap; }
+
+      /* plan */
+      #plan-list { position: absolute; left: 0; right: 0; top: 330px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+      #plan-list .row { width: 980px; display: flex; gap: 40px; align-items: baseline; }
+      #plan-list .ml > span { font-family: "HL Display"; font-weight: 500; font-size: 60px; line-height: 1.14; letter-spacing: 0; }
+      #plan-list .n { width: 90px; flex: none; }
+      #plan-list .n > span { color: var(--violet); font-size: 40px !important; }
+
+      /* the schema window */
       #art { position: absolute; inset: 0; z-index: 5; }
-      #view { position: absolute; left: 0; right: 0; top: 690px; height: 780px; overflow: hidden; }
-      #cam { position: absolute; left: 40px; top: 10px; width: 1000px; height: 724px; transform-origin: 50% 50%; }
-      #ring { position: absolute; left: 220px; top: 720px; width: 640px; height: 640px; border-radius: 50%; border: 6px solid var(--violet); z-index: 6; }
-      #schema text { font-family: "HL Display"; font-weight: 500; }
+      #view { position: absolute; left: 0; right: 0; top: 290px; height: 720px; overflow: hidden; }
+      #cam { position: absolute; left: 160px; top: 0; width: 1600px; height: 720px; }
+      #world { position: absolute; left: 0; top: 0; width: 9600px; height: 720px; }
+      .board { position: absolute; top: 0; width: 1600px; height: 720px; }
+      .board svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      .board text { font-family: "HL Display"; font-weight: 500; }
+      .ab { position: absolute; }
+      #ring { position: absolute; left: 610px; top: 278px; width: 700px; height: 700px; border-radius: 50%; border: 6px solid var(--violet); z-index: 6; }
+      .cap { font-family: "HL Text"; font-weight: 400; font-size: 30px; letter-spacing: 0.01em; color: var(--ink-3); white-space: nowrap; }
 
-      /* one caption line under the schema */
-      #cap { position: absolute; left: 110px; right: 110px; top: 1330px; text-align: center; font-family: "HL Text"; font-weight: 500; font-size: 52px; line-height: 1.3; word-spacing: 0.04em; color: var(--ink-2); z-index: 10; }
+      /* side column of the living schema (board 0) */
+      .side { position: absolute; left: 1040px; top: 30px; width: 560px; display: flex; flex-direction: column; gap: 30px; }
+      .it { display: flex; flex-direction: column; gap: 6px; }
+      .it b { font-family: "HL Display"; font-weight: 500; font-size: 46px; line-height: 1.12; color: var(--ink); }
+      .it i { font-style: normal; font-family: "HL Text"; font-weight: 400; font-size: 34px; line-height: 1.25; letter-spacing: 0.01em; color: var(--ink-2); }
+      .it.v b, .it b.v { color: var(--violet); }
+      .it b.a { color: var(--deep); }
+      .it b.g { color: var(--ink-3); }
+      .it.row { flex-direction: row; align-items: baseline; gap: 18px; }
+      .big { font-family: "HL Display"; font-weight: 500; font-size: 96px; line-height: 1; color: var(--violet); letter-spacing: -0.01em; }
+      .dots { display: flex; gap: 14px; }
+      .dots i { width: 34px; height: 34px; border-radius: 50%; border: 4px solid var(--violet); display: block; }
+      .dots i.f { background: var(--violet); }
+      .pill { display: inline-flex; align-items: center; height: 60px; padding: 0 30px; border-radius: 9999px; background: #fff; color: #000;
+        border: 1px solid rgba(0, 0, 0, 0.06); font-family: "HL Text"; font-weight: 500; font-size: 30px; letter-spacing: 0.02em; white-space: nowrap; }
+      .pill.vs { background: var(--violet-100); color: var(--deep); border: 1px solid rgba(122, 41, 255, 0.18); }
+      .up { color: var(--violet); }
 
-      /* takeover: "À retenir" on violet, then the end card */
-      #take { position: absolute; inset: 0; z-index: 30; background: var(--violet); }
-      #take .ttl .kk { color: rgba(255, 255, 255, 0.85); }
-      #take .tt { color: #fff; font-size: 100px; }
-      #ret-art { position: absolute; left: 0; top: 760px; width: 1080px; height: 640px; }
-      #ret-art text { font-family: "HL Display"; font-weight: 500; font-size: 46px; fill: #fff; }
-      #end { position: absolute; left: 0; right: 0; top: 700px; display: flex; flex-direction: column; align-items: center; gap: 70px; text-align: center; }
-      #end-mark { font-family: "HL Display"; font-weight: 500; font-size: 170px; letter-spacing: -0.04em; color: #fff; display: flex; align-items: center; }
-      #end-mark i { display: inline-block; width: 40px; height: 40px; border-radius: 50%; background: #fff; margin: 0 18px; }
-      #end-save { display: flex; flex-direction: column; align-items: center; gap: 30px; }
-      #end-save svg { width: 80px; height: 80px; }
-      #end-save .ml > span { font-family: "HL Display"; font-weight: 500; font-size: 60px; line-height: 1.2; color: #fff; max-width: 860px; }
+      /* repères de mesure (gauge) */
+      #sd-gauge { gap: 0; }
+      #gauge { width: 560px; height: 430px; }
+
+      /* board 1 · valeurs habituelles (ruler) */
+      #nm-top { left: 100px; top: 40px; display: flex; gap: 40px; align-items: baseline; }
+      #nm-cap { left: 0; width: 1600px; top: 600px; text-align: center; }
+
+      /* board 2 · fréquence (dots) */
+      .fr-row { position: absolute; left: 60px; width: 1500px; height: 140px; display: flex; align-items: center; gap: 40px; }
+      .fr-row .lab { width: 330px; display: flex; flex-direction: column; gap: 4px; }
+      .fr-row .lab b { font-family: "HL Display"; font-weight: 500; font-size: 52px; line-height: 1.1; }
+      .fr-row .lab em { font-style: normal; font-family: "HL Display"; font-weight: 500; font-size: 40px; color: var(--violet); }
+      .fr-dots { display: flex; gap: 30px; }
+      .fr-dots i { width: 78px; height: 78px; border-radius: 50%; border: 5px solid var(--violet); display: block; }
+      #fr-cap { left: 0; width: 1600px; top: 560px; display: flex; justify-content: center; gap: 20px; }
+
+      /* board 3 · ce qu'il n'explique pas */
+      .dy { position: absolute; left: 0; width: 960px; display: flex; flex-direction: column; gap: 4px; }
+      .dy b { font-family: "HL Display"; font-weight: 500; font-size: 58px; line-height: 1.12; color: var(--ink); }
+      .dy b .st-bar { background: var(--deep); height: 0.07em; }
+      .dy i { font-style: normal; font-family: "HL Text"; font-weight: 400; font-size: 32px; color: var(--ink-2); }
+      #dy-rev { left: 1060px; top: 20px; width: 540px; display: flex; flex-direction: column; gap: 16px; }
+      #dy-ve { left: 1060px; top: 20px; width: 540px; display: flex; flex-direction: column; gap: 26px; }
+      #dy-ehs { left: 1060px; top: 20px; width: 540px; display: flex; flex-direction: column; gap: 26px; }
+      #dy-bil { left: 0; top: 590px; width: 1600px; }
+      #dy-bil .rule { display: block; height: 3px; background: var(--ink); transform-origin: 0 50%; margin-bottom: 18px; }
+      #dy-bil p { font-family: "HL Text"; font-weight: 400; font-size: 40px; line-height: 1.25; color: var(--ink-2); }
+
+      /* board 4 · the 2023 trial */
+      #es-head { left: 0; top: 0; display: flex; align-items: baseline; gap: 26px; white-space: nowrap; }
+      #es-head .nm { font-family: "HL Display"; font-weight: 500; font-size: 56px; color: var(--violet); }
+      #es-head .src { font-family: "HL Text"; font-weight: 400; font-size: 34px; color: var(--ink-2); }
+      #es-n { left: 0; top: 96px; display: flex; align-items: baseline; gap: 22px; }
+      #es-n .big { font-size: 80px; }
+      .grp { position: absolute; top: 470px; width: 340px; display: flex; flex-direction: column; gap: 4px; }
+      .grp b { font-family: "HL Display"; font-weight: 500; font-size: 40px; line-height: 1.1; }
+      .grp i { font-style: normal; font-family: "HL Text"; font-size: 30px; color: var(--ink-2); }
+      #es-res { left: 860px; top: 120px; width: 740px; display: flex; flex-direction: column; gap: 26px; }
+
+      /* board 5 · méta-analyses */
+      #me-lb { left: 100px; top: 30px; }
+      .mrow { position: absolute; left: 100px; width: 1400px; display: flex; align-items: baseline; gap: 30px; }
+      .mrow b { font-family: "HL Display"; font-weight: 500; font-size: 42px; width: 520px; flex: none; }
+      .mrow i { font-style: normal; font-family: "HL Text"; font-weight: 400; font-size: 36px; color: var(--ink-2); }
+      .mrow em { font-style: normal; font-family: "HL Display"; font-weight: 500; font-size: 42px; color: var(--violet); width: 330px; flex: none; }
+
+      /* route (board 0, after the morph) */
+      .rnote { position: absolute; left: 100px; width: 1400px; top: 600px; display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; }
+      .rnote .it { align-items: center; text-align: center; }
+      .rnote .it b { font-size: 42px; }
+      .rnote .it i { font-size: 34px; }
+
+      /* screen-space pills over the schema */
+      .spill { position: absolute; z-index: 7; width: 600px; display: flex; justify-content: center; }
+
+      /* the "Limite" footnote, placed per use */
+      .nbox { position: absolute; z-index: 8; }
+      .nbox .note-t { font-size: 38px; }
+
+      /* takeover: à retenir + end card (DS bold radial surface) */
+      #take, .card { position: absolute; inset: 0; background: var(--violet); overflow: hidden; }
+      #take { z-index: 45; }
+      .glow { position: absolute; left: 410px; top: -10px; width: 1100px; height: 1100px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #a46dff 0%, #7a29ff 100%); }
+      .rg { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.18); }
+      .rg.r1 { left: 660px; top: 240px; width: 600px; height: 600px; border-color: rgba(255, 255, 255, 0.25); }
+      .rg.r2 { left: 580px; top: 160px; width: 760px; height: 760px; }
+      .rg.r3 { left: 420px; top: 0; width: 1080px; height: 1080px; border-color: rgba(255, 255, 255, 0.08); }
+      .card { z-index: 60; }
+      .cd-in { position: absolute; left: 160px; right: 160px; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; text-align: center; }
+      .card .pill { border: none; }
+      .cd-t { font-family: "HL Display"; font-weight: 500; font-size: 132px; line-height: 1.12; letter-spacing: -0.01em; color: #fff; }
+      .cd-logo { color: #fff; }
+      .cd-logo svg { display: block; height: 300px; width: auto; }
+      #take .kk { color: rgba(255, 255, 255, 0.85); }
+      #take .tt { color: #fff; }
+      #ret { position: absolute; left: 160px; right: 160px; top: 400px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; }
+      #ret .n { font-family: "HL Display"; font-weight: 500; font-size: 40px; color: rgba(255, 255, 255, 0.75); }
+      #ret .w { font-family: "HL Display"; font-weight: 500; font-size: 72px; line-height: 1.1; color: #fff; letter-spacing: -0.01em; }
+      #ret .d { font-family: "HL Text"; font-weight: 400; font-size: 38px; line-height: 1.25; color: rgba(255, 255, 255, 0.92); }
+      #ret .ret-rule { display: block; height: 4px; background: #fff; transform-origin: 0 50%; margin: 16px 0 22px; }
+      #end { position: absolute; left: 0; right: 0; top: 150px; display: flex; flex-direction: column; align-items: center; gap: 50px; text-align: center; }
+      #end-mark { color: #fff; }
+      #end-mark svg { display: block; height: 240px; width: auto; }
+      #end-f { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+      #end-f .k > span { font-family: "HL Text"; font-weight: 500; font-size: 32px; letter-spacing: 0.03em; color: rgba(255, 255, 255, 0.85); }
+      #end-f .f > span { font-family: "HL Display"; font-weight: 500; font-size: 64px; color: #fff; }
+      #end-f .l > span { font-family: "HL Text"; font-weight: 400; font-size: 38px; color: #fff; }
+      #end-rule { width: 520px; height: 4px; background: #fff; transform-origin: 50% 50%; }
     </style>
   </head>
-  <body>
-    <div id="root" data-hl-root data-composition-id="main" data-start="0" data-duration="413.442" data-width="1080" data-height="1920">
+  <body style="width:1920px; height:1080px">
+    <div id="root" data-hl-root data-composition-id="main" data-start="0" data-duration="413.442" data-width="1920" data-height="1080">
 
-      <!-- ===== hook: a paradox the viewer recognises, full-bleed type ===== -->
+      <!-- ===== chrome ===== -->
+      <div class="chrome" id="chrome">
+        <div class="chapter">
+          <span><b>01</b>Mesurer l'écart</span>
+          <span><b>02</b>Ce qu'il n'explique pas</span>
+          <span><b>03</b>Les grands droits bougent</span>
+          <span><b>04</b>Ce que vaut l'exercice</span>
+          <span><b>05</b>Construire la reprise</span>
+        </div>
+        <div class="mark" id="brand"><svg role="img" aria-label="hey lilie" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 40" fill="none">
+  <path d="M 19.439 39.621 L 22.518 39.621 L 22.518 26.557 L 19.439 26.557 L 19.439 39.621 Z M 16.81 37.143 C 16.613 37.222 16.22 37.3 15.785 37.3 L 15.618 37.302 C 14.533 37.255 14.048 36.733 14.048 35.627 L 14.048 10.513 C 14.048 6.969 11.68 4.852 7.715 4.852 C 5.852 4.852 4.257 5.32 3.079 6.193 L 3.079 0 L 0 0 L 0 18.004 L 3.079 18.004 L 3.079 11.173 C 3.079 8.739 4.641 7.343 7.365 7.343 C 9.752 7.343 10.963 8.461 10.963 10.668 L 10.963 35.763 C 10.963 38.248 12.656 39.732 15.492 39.732 C 16.114 39.732 16.787 39.632 17.387 39.451 L 17.823 39.319 L 17.585 36.835 L 16.81 37.143 Z M 29.868 16.445 L 28.634 14.31 L 27.958 14.856 C 26.98 15.651 25.252 16.125 23.337 16.125 C 20 16.125 19.501 14.942 19.501 14.237 C 19.501 13.572 19.83 13.127 20.536 12.838 C 21.225 12.556 22.108 12.496 22.727 12.496 L 27.137 12.496 L 27.137 10.146 L 22.789 10.146 C 21.026 10.146 20.133 9.596 20.133 8.511 C 20.133 6.874 22.594 6.697 23.652 6.697 C 25.084 6.697 26.365 6.981 27.567 7.564 L 28.257 7.898 L 29.232 5.734 L 28.748 5.468 C 27.456 4.778 25.527 4.367 23.59 4.367 C 21.652 4.367 20.162 4.732 19.029 5.425 C 17.833 6.156 17.2 7.193 17.2 8.424 C 17.2 9.549 17.711 10.532 18.608 11.199 C 17.314 11.875 16.569 12.992 16.569 14.33 C 16.569 15.667 17.226 16.662 18.47 17.397 C 19.643 18.09 21.304 18.455 23.274 18.455 C 25.875 18.455 28.136 17.831 29.48 16.742 L 29.867 16.445 L 29.868 16.445 Z M 35.315 39.621 L 38.394 39.621 L 38.394 26.557 L 35.315 26.557 L 35.315 39.621 Z M 52.766 35.855 L 52.09 36.401 C 51.112 37.195 49.385 37.669 47.469 37.669 C 44.132 37.669 43.634 36.487 43.634 35.782 C 43.634 35.117 43.962 34.672 44.669 34.383 C 45.357 34.1 46.241 34.041 46.859 34.041 L 51.269 34.041 L 51.269 31.691 L 46.921 31.691 C 45.159 31.691 44.265 31.141 44.265 30.056 C 44.265 28.418 46.726 28.242 47.784 28.242 C 49.217 28.242 50.497 28.525 51.699 29.108 L 52.389 29.443 L 53.364 27.278 L 52.881 27.013 C 51.588 26.323 49.66 25.911 47.722 25.911 C 45.785 25.911 44.294 26.277 43.161 26.969 C 41.965 27.701 41.332 28.738 41.332 29.969 C 41.332 31.094 41.843 32.076 42.741 32.744 C 41.446 33.419 40.701 34.537 40.701 35.874 C 40.701 37.212 41.359 38.207 42.603 38.942 C 43.775 39.634 45.437 40 47.406 40 C 50.008 40 52.269 39.375 53.612 38.286 L 54 37.989 L 52.766 35.855 L 52.766 35.855 Z M 32.691 37.143 C 32.495 37.222 32.102 37.3 31.666 37.3 L 31.5 37.302 C 30.415 37.255 29.929 36.733 29.929 35.627 L 29.929 21.618 L 26.85 21.618 L 26.85 35.763 C 26.85 38.248 28.543 39.733 31.378 39.733 C 31.999 39.733 32.673 39.633 33.273 39.451 L 33.712 39.319 L 33.463 36.837 L 32.691 37.143 Z M 45.342 16.555 L 45.342 15.719 L 45.331 15.724 L 45.331 5.926 L 42.331 5.926 L 42.331 11.94 C 42.331 13.088 41.964 14.028 41.27 14.661 C 40.59 15.279 39.591 15.605 38.378 15.605 C 36.11 15.605 34.96 14.534 34.96 12.421 L 34.96 5.926 L 31.961 5.926 L 31.961 12.572 C 31.961 14.325 32.542 15.7 33.688 16.659 C 34.768 17.561 36.329 18.038 38.203 18.038 C 39.827 18.038 41.264 17.603 42.337 16.812 C 42.319 19.339 41.149 20.418 38.434 20.418 C 36.67 20.418 35.054 19.898 34 18.99 L 33.485 18.547 L 31.898 20.605 L 32.24 20.905 C 33.617 22.111 35.962 22.832 38.514 22.832 C 43.046 22.832 45.343 20.719 45.343 16.555 L 45.342 16.555 Z" fill="currentColor" fill-rule="nonzero"></path>
+</svg></div>
+      </div>
+
+      <!-- ===== hook (cold open) ===== -->
       <div id="hook" class="layer">
+        <div id="hk-pill"><span class="pill vs" id="hk-p1">Une patiente de 32 ans</span><span class="pill vs" id="hk-p2">Premier accouchement</span></div>
         <div id="hk-stack">
-          <span class="ml"><span>Contracter.</span></span>
-          <span class="ml"><span>Serrer.</span></span>
-          <span class="ml"><span class="v">Remonter.</span></span>
+          <span class="ml"><span>Quatre mois après l'accouchement.</span></span>
+          <span class="ml"><span>Elle veut reprendre <span class="hl" id="hk-tr">le trail</span>.</span></span>
+          <span class="ml"><span><span class="hl" id="hk-dd">Deux doigts d'écart</span> sur le ventre.</span></span>
+          <span class="ml"><span class="a"><span>Plus d'abdominaux, plus de course&nbsp;?</span></span></span>
         </div>
       </div>
 
-      <!-- ===== titles: one slot, swapped on the voice (HL.titles) ===== -->
-      <div class="ttl" id="t-q"><div class="kk"><span class="ml"><span>Et pourtant</span></span></div><h2 class="tt">Que se passe-t-il <span class="hl">vraiment</span>&nbsp;?</h2></div>
-      <div class="ttl" id="t-cut"><div class="kk"><span class="ml"><span>Coupe sagittale</span></span></div><h2 class="tt">Trois orifices, un hamac</h2></div>
-      <div class="ttl" id="t-lift"><div class="kk"><span class="ml"><span>Contraction</span></span></div><h2 class="tt">Le plancher <span class="hl">remonte</span></h2></div>
-
-      <!-- ===== the schema (one drawing, many states) ===== -->
-      <div id="art">
-        <div id="view"><div id="cam">
-          <svg id="schema" viewBox="-60 150 1160 840" width="1000" height="724"></svg>
-        </div></div>
-        <div id="ring"></div>
+      <!-- ===== plan ===== -->
+      <div id="plan" class="layer">
+        <div id="plan-list">
+          <div class="row"><span class="ml n"><span>01</span></span><span class="ml"><span>Mesurer l'écart</span></span></div>
+          <div class="row"><span class="ml n"><span>02</span></span><span class="ml"><span>Ce qu'il n'explique pas</span></span></div>
+          <div class="row"><span class="ml n"><span>03</span></span><span class="ml"><span>Les grands droits bougent</span></span></div>
+          <div class="row"><span class="ml n"><span>04</span></span><span class="ml"><span>Ce que vaut l'exercice</span></span></div>
+          <div class="row"><span class="ml n"><span>05</span></span><span class="ml"><span>Construire la reprise</span></span></div>
+        </div>
       </div>
-      <p id="cap">Schéma simplifié, coupe sagittale.</p>
+
+      <!-- ===== titles (one slot) ===== -->
+      <div class="ttl" id="t-hk"><div class="kk"><span class="ml"><span>Diastasis des grands droits</span></span></div><h2 class="tt">Faut-il vraiment interdire <span class="hl">les abdominaux</span>&nbsp;?</h2></div>
+      <div class="ttl" id="t-plan"><div class="kk"><span class="ml"><span>Au programme</span></span></div><h2 class="tt">Cinq étapes</h2></div>
+      <div class="ttl" id="t-def"><div class="kk"><span class="ml"><span>Coupe transversale, au-dessus de l'ombilic</span></span></div><h2 class="tt">Deux grands droits, <span class="hl">une ligne blanche</span></h2></div>
+      <div class="ttl" id="t-dia"><div class="kk"><span class="ml"><span>Définition</span></span></div><h2 class="tt">Une ligne blanche qui <span class="hl">s'élargit</span></h2></div>
+      <div class="ttl" id="t-ehs"><div class="kk"><span class="ml"><span>European Hernia Society, 2021</span></span></div><h2 class="tt">Un écart de plus de <span class="hl">2&nbsp;cm</span></h2></div>
+      <div class="ttl" id="t-nor"><div class="kk"><span class="ml"><span>Après une première grossesse</span></span></div><h2 class="tt">Un écart plus large, <span class="hl">habituel</span></h2></div>
+      <div class="ttl" id="t-mota"><div class="kk"><span class="ml"><span>Mota et al., 2018 · 84 primipares</span></span></div><h2 class="tt"><span class="hl">17 à 28&nbsp;mm</span> à six mois</h2></div>
+      <div class="ttl" id="t-seuil"><div class="kk"><span class="ml"><span>Seuil et valeurs habituelles</span></span></div><h2 class="tt">2&nbsp;cm peut rester <span class="hl">habituel</span></h2></div>
+      <div class="ttl" id="t-fr1"><div class="kk"><span class="ml"><span>Sperstad et al., 2016 · 300 primipares</span></span></div><h2 class="tt"><span class="hl">Six sur dix</span> à six semaines</h2></div>
+      <div class="ttl" id="t-fr2"><div class="kk"><span class="ml"><span>À un an</span></span></div><h2 class="tt">Encore <span class="hl">une sur trois</span></h2></div>
+      <div class="ttl" id="t-rep"><div class="kk"><span class="ml"><span>Repérer</span></span></div><h2 class="tt">Examen clinique et <span class="hl">palpation</span></h2></div>
+      <div class="ttl" id="t-mes"><div class="kk"><span class="ml"><span>Mesurer et suivre · European Hernia Society</span></span></div><h2 class="tt">Échographie ou <span class="hl">pied à coulisse</span></h2></div>
+      <div class="ttl" id="t-prat"><div class="kk"><span class="ml"><span>En pratique</span></span></div><h2 class="tt">Toujours <span class="hl">aux mêmes repères</span></h2></div>
+      <div class="ttl" id="t-dy1"><div class="kk"><span class="ml"><span>Bø et al., 2017 · même cohorte</span></span></div><h2 class="tt">Pas plus de <span class="hl">troubles périnéaux</span></h2></div>
+      <div class="ttl" id="t-dy2"><div class="kk"><span class="ml"><span>Sperstad et al., 2016 · à un an</span></span></div><h2 class="tt">Ni plus de <span class="hl">douleurs lombo-pelviennes</span></h2></div>
+      <div class="ttl" id="t-dy3"><div class="kk"><span class="ml"><span>Benjamin et al., 2019 · revue systématique</span></span></div><h2 class="tt"><span class="hl">Douze études</span>, pas de lien</h2></div>
+      <div class="ttl" id="t-ve1"><div class="kk"><span class="ml"><span>Gluppe et al., 2021 · données fragiles</span></span></div><h2 class="tt">Force et douleurs <span class="hl">abdominales</span>&nbsp;?</h2></div>
+      <div class="ttl" id="t-ve2"><div class="kk"><span class="ml"><span>European Hernia Society, 2021</span></span></div><h2 class="tt">Image du corps, <span class="hl">instabilité du tronc</span></h2></div>
+      <div class="ttl" id="t-ve3"><div class="kk"><span class="ml"><span>En pratique</span></span></div><h2 class="tt">Chaque symptôme <span class="hl">pour lui-même</span></h2></div>
+      <div class="ttl" id="t-ec1"><div class="kk"><span class="ml"><span>Gluppe et al., 2020 · échographie</span></span></div><h2 class="tt"><span class="hl">38 femmes</span>, huit exercices</h2></div>
+      <div class="ttl" id="t-ec2"><div class="kk"><span class="ml"><span>Relevé de tête · au-dessus de l'ombilic</span></span></div><h2 class="tt">Les grands droits <span class="hl">se rapprochent</span></h2></div>
+      <div class="ttl" id="t-ec3"><div class="kk"><span class="ml"><span>Rentrer de ventre maximal · sous l'ombilic</span></span></div><h2 class="tt">L'écart <span class="hl">s'élargit</span></h2></div>
+      <div class="ttl" id="t-nu1"><div class="kk"><span class="ml"><span>Lee et Hodges, 2016 · curl-up spontané</span></span></div><h2 class="tt">Rapprochés, mais ligne blanche <span class="hl">déformée</span></h2></div>
+      <div class="ttl" id="t-nu2"><div class="kk"><span class="ml"><span>Activer d'abord le transverse</span></span></div><h2 class="tt">Moins de <span class="hl">déformation</span></h2></div>
+      <div class="ttl" id="t-es1"><div class="kk"><span class="ml"><span>La vraie question</span></span></div><h2 class="tt">Des curl-ups répétés <span class="hl">aggravent-ils</span> l'écart&nbsp;?</h2></div>
+      <div class="ttl" id="t-es2"><div class="kk"><span class="ml"><span>Essai randomisé · 6 à 12 mois post-partum</span></span></div><h2 class="tt"><span class="hl">70 femmes</span>, deux groupes</h2></div>
+      <div class="ttl" id="t-es3"><div class="kk"><span class="ml"><span>12 semaines, 5 jours sur 7</span></span></div><h2 class="tt">Curl-ups contre <span class="hl">aucune intervention</span></h2></div>
+      <div class="ttl" id="t-es4"><div class="kk"><span class="ml"><span>Résultat à 12 semaines</span></span></div><h2 class="tt">Écart inchangé, <span class="hl">force en hausse</span></h2></div>
+      <div class="ttl" id="t-me1"><div class="kk"><span class="ml"><span>Méta-analyses · écart au repos</span></span></div><h2 class="tt"><span class="hl">Quelques millimètres</span></h2></div>
+      <div class="ttl" id="t-me2"><div class="kk"><span class="ml"><span>Benjamin 2023 · Beamish 2025</span></span></div><h2 class="tt"><span class="hl">3 à 5&nbsp;mm</span> de plus que sans exercice</h2></div>
+      <div class="ttl" id="t-me3"><div class="kk"><span class="ml"><span>Lyons et al., 2026 · 3 études</span></span></div><h2 class="tt">Transverse seul&nbsp;: <span class="hl">pas d'effet significatif</span></h2></div>
+      <div class="ttl" id="t-ob1"><div class="kk"><span class="ml"><span>L'objectif</span></span></div><h2 class="tt">La fonction, <span class="hl">pas la fermeture</span></h2></div>
+      <div class="ttl" id="t-ob2"><div class="kk"><span class="ml"><span>En pratique</span></span></div><h2 class="tt">Force, bombement, <span class="hl">symptômes</span></h2></div>
+      <div class="ttl" id="t-p1"><div class="kk"><span class="ml"><span>Position d'expert · Sandrine Galliac Alanbari</span></span></div><h2 class="tt">D'abord, <span class="hl">respiration et contrôle</span></h2></div>
+      <div class="ttl" id="t-p2"><div class="kk"><span class="ml"><span>Ensuite</span></span></div><h2 class="tt">Un renforcement <span class="hl">global</span></h2></div>
+      <div class="ttl" id="t-p3"><div class="kk"><span class="ml"><span>Puis</span></span></div><h2 class="tt">Relevés de tête et <span class="hl">curl-ups</span></h2></div>
+      <div class="ttl" id="t-c1"><div class="kk"><span class="ml"><span>Reprise de la course</span></span></div><h2 class="tt"><span class="hl">Aucun essai</span> dédié</h2></div>
+      <div class="ttl" id="t-c2"><div class="kk"><span class="ml"><span>Consensus international d'experts, 2024</span></span></div><h2 class="tt">Après <span class="hl">3 semaines</span> de repos au moins</h2></div>
+      <div class="ttl" id="t-c3"><div class="kk"><span class="ml"><span>Se guider sur</span></span></div><h2 class="tt">Les symptômes et <span class="hl">la capacité physique</span></h2></div>
+      <div class="ttl" id="t-r1"><div class="kk"><span class="ml"><span>Signal d'alerte</span></span></div><h2 class="tt">Suspicion de hernie&nbsp;: <span class="hl">le médecin</span></h2></div>
+      <div class="ttl" id="t-r2"><div class="kk"><span class="ml"><span>Gêne persistante</span></span></div><h2 class="tt">L'avis <span class="hl">d'un chirurgien</span></h2></div>
+      <div class="ttl" id="t-r3"><div class="kk"><span class="ml"><span>Bracale et al., 2025 · consensus de chirurgiens</span></span></div><h2 class="tt">Plus de 2,5&nbsp;cm pour <span class="hl">envisager</span> l'opération</h2></div>
+      <div class="ttl" id="t-rt1"><div class="kk"><span class="ml"><span>Revenons à notre patiente</span></span></div><h2 class="tt">Reprendre <span class="hl">le trail</span></h2></div>
+      <div class="ttl" id="t-rt2"><div class="kk"><span class="ml"><span>Votre rôle</span></span></div><h2 class="tt">Mesurer, expliquer, <span class="hl">renforcer</span></h2></div>
+
+      <!-- ===== the schema window: one camera, a world of boards ===== -->
+      <div id="art">
+        <div id="view"><div id="cam"><div id="world" data-layout-allow-overflow>
+
+          <!-- 0 · the living wall (transverse section), then the return pathway morphed out of its skin line -->
+          <div class="board" id="b-pw" style="left:0">
+            <svg id="schema" viewBox="0 0 1000 720" width="1000" height="720"></svg>
+            <svg id="ov" viewBox="0 0 1600 720" width="1600" height="720"></svg>
+            <div class="ab cap" id="cap-pw" style="left:1040px; top:676px">Coupe transversale · schéma simplifié</div>
+
+            <div class="side" id="sd-def">
+              <div class="it"><b>Ligne blanche</b><i>raphé fibreux, au milieu</i></div>
+              <div class="it"><b class="a">Diastasis</b><i>elle s'amincit et s'élargit</i></div>
+              <div class="it v"><b>Les grands droits</b><i>s'écartent</i></div>
+            </div>
+            <div class="side" id="sd-rep">
+              <div class="it v"><b>Repérer</b><i>examen clinique, palpation en travers de doigt</i></div>
+            </div>
+            <div class="side" id="sd-gauge"><svg id="gauge" viewBox="0 0 560 430" width="560" height="430"></svg></div>
+            <div class="side" id="sd-ec">
+              <div class="it row"><span class="big" id="ec-n">38</span><i>femmes avec un diastasis</i></div>
+              <div class="dots" id="ec-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="it"><i>huit exercices, sous la sonde</i></div>
+            </div>
+            <div class="side" id="sd-es">
+              <div class="it"><b>Écart</b><i>ni augmenté, ni diminué</i></div>
+              <div class="it v"><b>Force abdominale <span class="up">↑</span></b></div>
+              <div class="it v"><b>Épaisseur des grands droits <span class="up">↑</span></b></div>
+            </div>
+            <div class="side" id="sd-ob1">
+              <div class="it"><b class="g"><span class="st">Refermer la ligne blanche<i class="st-bar"></i></span></b><i>à tout prix</i></div>
+              <div class="it v"><b>Force</b><i>du tronc</i></div>
+              <div class="it v"><b>Contrôle</b><i>du tronc</i></div>
+            </div>
+            <div class="side" id="sd-ob2">
+              <div class="it"><b class="g">Écart</b><i>aux mêmes repères</i></div>
+              <div class="it v"><b>Force</b></div>
+              <div class="it v"><b>Bombement</b><i>à l'effort</i></div>
+              <div class="it v"><b>Symptômes</b></div>
+            </div>
+            <div class="side" id="sd-rt">
+              <div class="it v"><b>Mesurer</b><i>son écart</i></div>
+              <div class="it v"><b>Expliquer</b><i>sans l'alarmer</i></div>
+              <div class="it v"><b>Renforcer</b><i>abdominaux compris</i></div>
+              <div class="it v"><b>Suivre</b><i>ses symptômes</i></div>
+            </div>
+
+            <!-- notes under the pathway (after the morph) -->
+            <div class="rnote" id="rn-p2"><div class="it"><b>Grands droits, obliques, transverse</b><i class="a">sans contraction forcée du transverse</i></div></div>
+            <div class="rnote" id="rn-p3"><div class="it"><i>y compris les curl-ups en rotation</i></div></div>
+            <div class="rnote" id="rn-c1"><div class="it"><b class="a">Aucun essai chez les femmes avec un diastasis</b></div></div>
+            <div class="rnote" id="rn-c2"><span class="pill vs">Au moins 3 semaines de repos</span><span class="pill vs">Reprise individualisée et progressive</span></div>
+            <div class="rnote" id="rn-c3"><span class="pill">Fuites</span><span class="pill">Pesanteur</span><span class="pill">Douleur</span><span class="pill">Bombement de la ligne blanche</span><span class="pill vs">Capacité physique</span></div>
+            <div class="rnote" id="rn-r1"><div class="it"><i>Tuméfaction de la ligne blanche · douleur localisée à l'ombilic</i></div></div>
+            <div class="rnote" id="rn-r2"><span class="pill vs">Décision partagée avec la patiente</span></div>
+            <div class="rnote" id="rn-r3"><span class="pill vs">Seuil&nbsp;: plus de 2,5&nbsp;cm</span><span class="pill vs">Exercice en première intention</span></div>
+          </div>
+
+          <!-- 1 · valeurs habituelles : la règle -->
+          <div class="board" id="b-nm" style="left:1600px">
+            <svg id="nm-svg" viewBox="0 0 1600 720" width="1600" height="720"></svg>
+            <div class="ab" id="nm-top"><span class="pill vs" id="nm-p1">Plus large que sans enfant</span><span class="pill" id="nm-p2">84 primipares · échographie</span></div>
+            <div class="ab cap" id="nm-cap">6 mois post-partum · 2&nbsp;cm au-dessus de l'ombilic · 20<sup>e</sup>–80<sup>e</sup> percentiles</div>
+          </div>
+
+          <!-- 2 · fréquence -->
+          <div class="board" id="b-fr" style="left:3200px">
+            <div class="fr-row" id="fr-r1" style="top:60px"><div class="lab"><b>6 semaines</b><em>60&nbsp;%</em></div><div class="fr-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="fr-row" id="fr-r2" style="top:300px"><div class="lab"><b>12 mois</b><em>32,6&nbsp;%</em></div><div class="fr-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="ab" id="fr-cap"><span class="pill" id="fr-p1">Cohorte norvégienne · 300 primipares</span><span class="pill vs" id="fr-p2">Palpation, en travers de doigt</span></div>
+          </div>
+
+          <!-- 3 · ce qu'il n'explique pas -->
+          <div class="board" id="b-dy" style="left:4800px">
+            <div class="dy" id="dy-1" style="top:10px"><b><span class="st">Périnée plus faible<i class="st-bar"></i></span></b></div>
+            <div class="dy" id="dy-2" style="top:140px"><b><span class="st">Fuites urinaires<i class="st-bar"></i></span></b></div>
+            <div class="dy" id="dy-3" style="top:270px"><b><span class="st">Prolapsus<i class="st-bar"></i></span></b></div>
+            <div class="dy" id="dy-4" style="top:400px"><b><span class="st">Douleurs lombo-pelviennes<i class="st-bar"></i></span></b><i>à un an</i></div>
+            <div class="ab" id="dy-rev">
+              <span class="big" id="dy-n">12</span>
+              <div class="it"><b>études</b><i>2 242 participantes</i></div>
+              <div class="it v"><b>Pas de lien</b><i>douleur lombo-pelvienne, incontinence</i></div>
+            </div>
+            <div class="ab" id="dy-ve">
+              <div class="it"><i>Le diastasis pourrait s'accompagner de</i></div>
+              <div class="it v"><b>Force abdominale plus faible</b></div>
+              <div class="it v"><b>Douleurs abdominales plus fréquentes</b></div>
+            </div>
+            <div class="ab" id="dy-ehs">
+              <div class="it"><i>Symptômes les plus pertinents</i></div>
+              <div class="it v"><b>Image du corps</b></div>
+              <div class="it v"><b>Instabilité du tronc</b></div>
+            </div>
+            <div class="ab" id="dy-bil"><i class="rule"></i><p>Fuites, lombalgie&nbsp;: <span class="hl" id="dy-m">un bilan pour elles-mêmes</span>, sans tout attribuer à l'écart</p></div>
+          </div>
+
+          <!-- 4 · the 2023 trial -->
+          <div class="board" id="b-es" style="left:6400px">
+            <div class="ab" id="es-head"><span class="nm">Gluppe et al., 2023</span><span class="src">J Physiother · évaluateur en aveugle</span></div>
+            <div class="ab" id="es-n"><span class="big" id="es-nn">70</span><span class="cap" style="color:var(--ink-2)">femmes avec un diastasis · 6 à 12 mois post-partum</span></div>
+            <svg id="es-svg" viewBox="0 0 1600 720" width="1600" height="720"></svg>
+            <div class="grp" id="es-ga" style="left:40px"><b class="v">Exercices</b><i>à domicile</i></div>
+            <div class="grp" id="es-gb" style="left:440px"><b class="g">Aucune intervention</b><i>groupe contrôle</i></div>
+            <div class="ab" id="es-res">
+              <div class="it"><b>Relevés de tête</b></div>
+              <div class="it"><b>Curl-ups</b></div>
+              <div class="it"><b>Curl-ups en rotation</b></div>
+              <div class="it v"><b>5 jours sur 7, 12 semaines</b></div>
+            </div>
+          </div>
+
+          <!-- 5 · méta-analyses -->
+          <div class="board" id="b-me" style="left:8000px">
+            <svg id="me-svg" viewBox="0 0 1600 720" width="1600" height="720"></svg>
+            <div class="ab cap" id="me-lb">Écart de départ, exemple&nbsp;: 30&nbsp;mm</div>
+            <div class="mrow" id="mr-1" style="top:380px"><b>Benjamin et al., 2023</b><em>−4,3&nbsp;mm</em><i>6 essais · certitude modérée</i></div>
+            <div class="mrow" id="mr-2" style="top:450px"><b>Beamish et al., 2025</b><em>−3,5 à −5,2&nbsp;mm</em><i>certitude faible à modérée</i></div>
+            <div class="mrow" id="mr-3" style="top:520px"><b>Lyons et al., 2026</b><em class="g">transverse</em><i>pas d'effet significatif</i></div>
+          </div>
+
+        </div></div></div>
+        <div id="ring"></div>
+
+        <!-- screen-space pills over the schema -->
+        <div class="spill" id="sp-sous" style="left:660px; top:935px"><span class="pill vs">Sous l'ombilic</span></div>
+        <div class="spill" id="sp-inc" style="left:660px; top:935px"><span class="pill vs">Portée clinique inconnue</span></div>
+
+        <!-- Limite footnotes (screen space) -->
+        <div class="nbox" id="nt-def" style="left:1200px; width:560px; top:770px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Énoncé de bonne pratique&nbsp;; preuves de faible niveau.</p></div>
+        <div class="nbox" id="nt-mes" style="left:1200px; width:560px; top:770px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Reproductibles, mais discordants avec l'échographie.</p></div>
+        <div class="nbox" id="nt-dys" style="left:160px; width:1600px; top:880px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Études de qualité faible, méthodes de mesure très variables.</p></div>
+        <div class="nbox" id="nt-ec" style="left:1200px; width:560px; top:770px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Effets immédiats, pendant l'exercice&nbsp;: pas après un entraînement.</p></div>
+        <div class="nbox" id="nt-es" style="left:1200px; width:560px; top:770px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Un seul essai&nbsp;; aucun effet mesuré sur périnée ni douleurs.</p></div>
+        <div class="nbox" id="nt-me" style="left:160px; width:1600px; top:880px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Les estimations varient&nbsp;; aucun seuil d'amélioration utile n'est établi.</p></div>
+        <div class="nbox" id="nt-rl" style="left:160px; width:1600px; top:880px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Résultats de la chirurgie&nbsp;: surtout des séries sans groupe contrôle.</p></div>
+      </div>
 
       <!-- ===== takeover: à retenir + end card ===== -->
       <section id="take">
-        <div class="ttl" id="t-ret"><div class="kk"><span class="ml"><span>À retenir</span></span></div><h2 class="tt">Une phrase, un message</h2></div>
-        <svg id="ret-art" viewBox="0 0 1080 640"></svg>
+        <div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i>
+        <div class="ttl" id="t-ret"><div class="kk"><span class="ml"><span>À retenir</span></span></div><h2 class="tt">Rééduquer le tronc, plus que l'écart</h2></div>
+        <div id="ret">
+          <div class="rc"><div class="n">01</div><div class="w">N'interdit pas</div><i class="ret-rule"></i><div class="d">à lui seul, les abdominaux</div></div>
+          <div class="rc"><div class="n">02</div><div class="w">Force et contrôle</div><i class="ret-rule"></i><div class="d">du tronc&nbsp;: ce que l'on rééduque</div></div>
+          <div class="rc"><div class="n">03</div><div class="w">Plus que l'écart</div><i class="ret-rule"></i><div class="d">en centimètres</div></div>
+        </div>
         <div id="end">
-          <div id="end-mark"><span class="ml"><span>hey</span></span><i></i><span class="ml"><span>lilie</span></span></div>
-          <div id="end-save">
-            <svg viewBox="0 0 80 80"><path id="bm" d="M22 10 H58 V70 L40 55 L22 70 Z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" /></svg>
-            <span class="ml"><span>Enregistrez cette vidéo pour vos prochaines séances</span></span>
+          <div id="end-mark"><svg role="img" aria-label="hey lilie" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 200" fill="none">
+  <path d="M 97.197 198.107 L 112.592 198.107 L 112.592 132.786 L 97.197 132.786 L 97.197 198.107 Z M 84.05 185.717 C 83.067 186.108 81.102 186.502 78.924 186.502 L 78.091 186.509 C 72.667 186.273 70.238 183.663 70.238 178.135 L 70.238 52.563 C 70.238 34.843 58.399 24.262 38.573 24.262 C 29.259 24.262 21.283 26.601 15.396 30.963 L 15.396 0 L 0 0 L 0 90.019 L 15.396 90.019 L 15.396 55.864 C 15.396 43.695 23.207 36.713 36.825 36.713 C 48.761 36.713 54.817 42.305 54.817 53.338 L 54.817 178.813 C 54.817 191.242 63.282 198.662 77.46 198.662 C 80.568 198.662 83.934 198.162 86.934 197.254 L 89.116 196.595 L 87.924 184.176 L 84.05 185.717 Z M 149.342 82.223 L 143.17 71.549 L 139.789 74.282 C 134.899 78.253 126.262 80.624 116.683 80.624 C 99.998 80.624 97.507 74.712 97.507 71.187 C 97.507 67.86 99.15 65.637 102.681 64.19 C 106.125 62.778 110.541 62.481 113.634 62.481 L 135.684 62.481 L 135.684 50.731 L 113.945 50.731 C 105.132 50.731 100.663 47.982 100.663 42.557 C 100.663 34.371 112.969 33.486 118.259 33.486 C 125.421 33.486 131.825 34.904 137.836 37.818 L 141.284 39.488 L 146.159 28.669 L 143.742 27.341 C 137.279 23.891 127.637 21.833 117.949 21.833 C 108.262 21.833 100.809 23.661 95.146 27.125 C 89.164 30.782 86 35.967 86 42.121 C 86 47.746 88.555 52.66 93.042 55.997 C 86.568 59.373 82.843 64.962 82.843 71.649 C 82.843 78.337 86.131 83.312 92.351 86.985 C 98.213 90.449 106.521 92.277 116.369 92.277 C 129.378 92.277 140.682 89.156 147.399 83.709 L 149.335 82.223 L 149.342 82.223 Z M 176.577 198.107 L 191.972 198.107 L 191.972 132.786 L 176.577 132.786 L 176.577 198.107 Z M 263.832 179.275 L 260.451 182.005 C 255.561 185.976 246.923 188.347 237.345 188.347 C 220.66 188.347 218.168 182.435 218.168 178.91 C 218.168 175.583 219.812 173.36 223.343 171.913 C 226.787 170.501 231.203 170.204 234.296 170.204 L 256.345 170.204 L 256.345 158.454 L 234.606 158.454 C 225.793 158.454 221.325 155.705 221.325 150.28 C 221.325 142.091 233.631 141.209 238.921 141.209 C 246.083 141.209 252.486 142.627 258.497 145.541 L 261.945 147.214 L 266.821 136.392 L 264.404 135.064 C 257.941 131.614 248.298 129.556 238.611 129.556 C 228.924 129.556 221.471 131.384 215.807 134.847 C 209.826 138.505 206.662 143.69 206.662 149.844 C 206.662 155.469 209.217 160.383 213.704 163.72 C 207.23 167.096 203.505 172.685 203.505 179.372 C 203.505 186.06 206.793 191.035 213.013 194.708 C 218.874 198.171 227.183 200 237.031 200 C 250.039 200 261.344 196.876 268.061 191.432 L 270 189.946 L 263.828 179.275 L 263.832 179.275 Z M 163.456 185.717 C 162.474 186.108 160.509 186.502 158.331 186.502 L 157.501 186.509 C 152.077 186.276 149.645 183.663 149.645 178.135 L 149.645 108.088 L 134.249 108.088 L 134.249 178.813 C 134.249 191.242 142.715 198.666 156.892 198.666 C 159.997 198.666 163.363 198.165 166.367 197.257 L 168.559 196.595 L 167.315 184.183 L 163.456 185.717 Z M 226.712 82.773 L 226.712 78.595 L 226.656 78.621 L 226.656 29.628 L 211.657 29.628 L 211.657 59.702 C 211.657 65.44 209.819 70.141 206.348 73.303 C 202.952 76.395 197.953 78.027 191.89 78.027 C 180.552 78.027 174.802 72.67 174.802 62.106 L 174.802 29.628 L 159.803 29.628 L 159.803 62.859 C 159.803 71.627 162.709 78.502 168.44 83.293 C 173.838 87.806 181.646 90.19 191.016 90.19 C 199.134 90.19 206.318 88.013 211.683 84.058 C 211.593 96.693 205.743 102.092 192.17 102.092 C 183.35 102.092 175.269 99.491 170.002 94.952 L 167.424 92.733 L 159.489 103.026 L 161.2 104.525 C 168.085 110.556 179.812 114.158 192.57 114.158 C 215.228 114.158 226.716 103.597 226.716 82.773 L 226.712 82.773 Z" fill="currentColor" fill-rule="nonzero"></path>
+</svg></div>
+          <div id="end-rule"></div>
+          <div id="end-f">
+            <span class="ml k"><span>En lien sous la vidéo</span></span>
+            <span class="ml f"><span>Formation Sport et Périnée</span></span>
+            <span class="ml l"><span>et l'article complet&nbsp;: bilan, progression, références</span></span>
           </div>
         </div>
       </section>
 
-      <div class="vignette"></div>
-      <div class="grain" id="grain" data-layout-allow-overflow></div>
+      <!-- ===== chapter cards (Vox act breaks) ===== -->
+      <section class="card" id="cd-id"><div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i><div class="cd-in"><div class="cd-logo"><svg role="img" aria-label="hey lilie" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 200" fill="none">
+  <path d="M 97.197 198.107 L 112.592 198.107 L 112.592 132.786 L 97.197 132.786 L 97.197 198.107 Z M 84.05 185.717 C 83.067 186.108 81.102 186.502 78.924 186.502 L 78.091 186.509 C 72.667 186.273 70.238 183.663 70.238 178.135 L 70.238 52.563 C 70.238 34.843 58.399 24.262 38.573 24.262 C 29.259 24.262 21.283 26.601 15.396 30.963 L 15.396 0 L 0 0 L 0 90.019 L 15.396 90.019 L 15.396 55.864 C 15.396 43.695 23.207 36.713 36.825 36.713 C 48.761 36.713 54.817 42.305 54.817 53.338 L 54.817 178.813 C 54.817 191.242 63.282 198.662 77.46 198.662 C 80.568 198.662 83.934 198.162 86.934 197.254 L 89.116 196.595 L 87.924 184.176 L 84.05 185.717 Z M 149.342 82.223 L 143.17 71.549 L 139.789 74.282 C 134.899 78.253 126.262 80.624 116.683 80.624 C 99.998 80.624 97.507 74.712 97.507 71.187 C 97.507 67.86 99.15 65.637 102.681 64.19 C 106.125 62.778 110.541 62.481 113.634 62.481 L 135.684 62.481 L 135.684 50.731 L 113.945 50.731 C 105.132 50.731 100.663 47.982 100.663 42.557 C 100.663 34.371 112.969 33.486 118.259 33.486 C 125.421 33.486 131.825 34.904 137.836 37.818 L 141.284 39.488 L 146.159 28.669 L 143.742 27.341 C 137.279 23.891 127.637 21.833 117.949 21.833 C 108.262 21.833 100.809 23.661 95.146 27.125 C 89.164 30.782 86 35.967 86 42.121 C 86 47.746 88.555 52.66 93.042 55.997 C 86.568 59.373 82.843 64.962 82.843 71.649 C 82.843 78.337 86.131 83.312 92.351 86.985 C 98.213 90.449 106.521 92.277 116.369 92.277 C 129.378 92.277 140.682 89.156 147.399 83.709 L 149.335 82.223 L 149.342 82.223 Z M 176.577 198.107 L 191.972 198.107 L 191.972 132.786 L 176.577 132.786 L 176.577 198.107 Z M 263.832 179.275 L 260.451 182.005 C 255.561 185.976 246.923 188.347 237.345 188.347 C 220.66 188.347 218.168 182.435 218.168 178.91 C 218.168 175.583 219.812 173.36 223.343 171.913 C 226.787 170.501 231.203 170.204 234.296 170.204 L 256.345 170.204 L 256.345 158.454 L 234.606 158.454 C 225.793 158.454 221.325 155.705 221.325 150.28 C 221.325 142.091 233.631 141.209 238.921 141.209 C 246.083 141.209 252.486 142.627 258.497 145.541 L 261.945 147.214 L 266.821 136.392 L 264.404 135.064 C 257.941 131.614 248.298 129.556 238.611 129.556 C 228.924 129.556 221.471 131.384 215.807 134.847 C 209.826 138.505 206.662 143.69 206.662 149.844 C 206.662 155.469 209.217 160.383 213.704 163.72 C 207.23 167.096 203.505 172.685 203.505 179.372 C 203.505 186.06 206.793 191.035 213.013 194.708 C 218.874 198.171 227.183 200 237.031 200 C 250.039 200 261.344 196.876 268.061 191.432 L 270 189.946 L 263.828 179.275 L 263.832 179.275 Z M 163.456 185.717 C 162.474 186.108 160.509 186.502 158.331 186.502 L 157.501 186.509 C 152.077 186.276 149.645 183.663 149.645 178.135 L 149.645 108.088 L 134.249 108.088 L 134.249 178.813 C 134.249 191.242 142.715 198.666 156.892 198.666 C 159.997 198.666 163.363 198.165 166.367 197.257 L 168.559 196.595 L 167.315 184.183 L 163.456 185.717 Z M 226.712 82.773 L 226.712 78.595 L 226.656 78.621 L 226.656 29.628 L 211.657 29.628 L 211.657 59.702 C 211.657 65.44 209.819 70.141 206.348 73.303 C 202.952 76.395 197.953 78.027 191.89 78.027 C 180.552 78.027 174.802 72.67 174.802 62.106 L 174.802 29.628 L 159.803 29.628 L 159.803 62.859 C 159.803 71.627 162.709 78.502 168.44 83.293 C 173.838 87.806 181.646 90.19 191.016 90.19 C 199.134 90.19 206.318 88.013 211.683 84.058 C 211.593 96.693 205.743 102.092 192.17 102.092 C 183.35 102.092 175.269 99.491 170.002 94.952 L 167.424 92.733 L 159.489 103.026 L 161.2 104.525 C 168.085 110.556 179.812 114.158 192.57 114.158 C 215.228 114.158 226.716 103.597 226.716 82.773 L 226.712 82.773 Z" fill="currentColor" fill-rule="nonzero"></path>
+</svg></div><span class="pill">Diastasis des grands droits</span></div></section>
+      <section class="card" id="cd-01"><div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i><div class="cd-in"><span class="pill">Chapitre 01</span><h2 class="cd-t">Mesurer l'écart</h2></div></section>
+      <section class="card" id="cd-02"><div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i><div class="cd-in"><span class="pill">Chapitre 02</span><h2 class="cd-t">Ce qu'il n'explique pas</h2></div></section>
+      <section class="card" id="cd-03"><div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i><div class="cd-in"><span class="pill">Chapitre 03</span><h2 class="cd-t">Les grands droits bougent</h2></div></section>
+      <section class="card" id="cd-04"><div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i><div class="cd-in"><span class="pill">Chapitre 04</span><h2 class="cd-t">Ce que vaut l'exercice</h2></div></section>
+      <section class="card" id="cd-05"><div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i><div class="cd-in"><span class="pill">Chapitre 05</span><h2 class="cd-t">Construire la reprise</h2></div></section>
 
       <!-- @hl:audio -->
 <audio id="vo-ouverture-0" src="assets/vo/t1.1/ouverture_0.wav" data-start="0.3" data-duration="6.804" data-track-index="9"></audio>
@@ -305,82 +632,718 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Qu
         H.use(tl);
         const { cue, start, end } = H;
         const $ = (s) => document.querySelector(s);
+        const $$ = (s) => gsap.utils.toArray(s);
         const title = H.titles();
+        const NS = "http://www.w3.org/2000/svg";
+        const VIOLET = "#7a29ff", DEEP = "#290a5c", SOFT = "#d2baf7", TINT = "#ede8f7", INK2 = "#262023", INK3 = "#999999", LINE = "#ababab";
+        const mk = (p, tag, a = {}) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); p.appendChild(e); return e; };
+        const txt = (p, x, y, s, o = {}) => { const e = mk(p, "text", { x, y, "text-anchor": o.anchor || "middle", "font-size": o.size || 40,
+          fill: o.color || "#000", "font-family": "HL Display, sans-serif", "font-weight": o.weight || 500 });
+          String(s).split("\n").forEach((r, i) => { const t = mk(e, "tspan", { x, dy: i ? (o.size || 40) * 1.12 : 0 }); t.textContent = r; }); return e; };
+        const max = Math.max;
 
-        /* ---------- the schema: build once, drive by state ---------- */
-        const P = HLA.pelvis($("#schema"));
-        const S = H.state(P.s, P.draw);           // S.to({ lift: 1 }, t, d, ease)
-        const lb = { floor: P.label("floor"), bladder: P.label("bladder"), rectum: P.label("rectum"), vagina: P.label("vagina") };
+        /* ---------- sound design: cues collected here, mixed after render ---------- */
+        const SFX = (window.HL_SFX = []);
+        const sfx = (n, t, g = 1) => SFX.push([n, +t.toFixed(3), g]);
+        const T = (id, t) => { title(id, t); sfx("whoosh", t - 0.35, 0.35); };
+        const M = (sel, t) => { H.mark(sel, t); sfx("marker", t, 0.5); };
+        const IN = (sel, t, o = {}) => { H.enter(sel, t, { y: 20, ...o }); sfx("pop", t, 0.4); };
+        const OUT = (sel, t, o = {}) => H.exit(sel, t, { y: -12, ...o });
+        const NOTE = (sel, t) => { tl.set(sel, { autoAlpha: 1 }, t); H.note(sel, t); sfx("marker", t, 0.35); };
+        const NOTEOUT = (sel, t) => { H.noteOut(sel, t); tl.set(sel, { autoAlpha: 0 }, t + 0.9); };
+        const TC = (id, s) => { title(null, s - 0.9); T(id, s); };
+        const TM = (id, t) => M(`#${id} .hl`, t);
+
+        /* ---------- music: Vox-style sections, the bed restarts on each card
+         * (offset into assets/sfx/music.mp3, ~103 BPM, 4-bar blocks of 9.288 s from 0.60 s) ---------- */
+        const BLOCK = (k) => +(0.6 + k * 9.288).toFixed(3);
+        sfx("@music", 0, 0);
+        gsap.set(".card", { autoAlpha: 0 });
+        function CARD(sel, s, block, art = true) {
+          const el = $(sel), t = s - 2.6;
+          tl.set(el, { autoAlpha: 1, yPercent: 0 }, t);
+          tl.fromTo(el, { clipPath: "circle(0px at 960px 540px)" }, { clipPath: "circle(1150px at 960px 540px)", duration: 0.55, ease: "hl.cam", immediateRender: false }, t);
+          tl.fromTo(el.querySelector(".glow"), { scale: 0.7 }, { scale: 1, duration: 1.3, ease: "hl.out", immediateRender: false }, t);
+          tl.fromTo(el.querySelectorAll(".rg"), { scale: 0.55, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.3, ease: "hl.out", stagger: 0.07, immediateRender: false }, t + 0.05);
+          const logo = el.querySelector(".cd-logo"), ttl = el.querySelector(".cd-t");
+          if (logo) H.enter(logo, t + 0.12, { y: 30 });
+          H.enter(el.querySelector(".pill"), t + 0.3, { y: 24 });
+          if (ttl) H.lines(ttl, t + 0.36);
+          tl.to(el, { yPercent: -100, duration: 0.42, ease: "power3.in" }, s - 0.5);
+          tl.set(el, { autoAlpha: 0 }, s - 0.06);
+          if (art) { tl.set("#art", { autoAlpha: 0 }, t + 0.4); tl.to("#art", { autoAlpha: 1, duration: 0.15, ease: "hl.mark" }, s - 0.2); }
+          sfx("riser", t - 0.95, 0.7); sfx("hit", t, 1); sfx("@music", t, BLOCK(block)); sfx("whoosh", s - 0.5, 0.6);
+        }
+
+        /* ---------- world camera: boards side by side, the camera pans ---------- */
+        const boards = $$(".board");
+        boards.forEach((b, i) => gsap.set(b, { visibility: i ? "hidden" : "visible" }));
+        let curB = 0;
+        function go(i, t, d = 1.3) {
+          const p = curB;
+          tl.set(boards[i], { visibility: "visible" }, t);
+          tl.to("#world", { x: -1600 * i, duration: d, ease: "hl.cam" }, t);
+          if (p !== i) tl.set(boards[p], { visibility: "hidden" }, t + d);
+          curB = i;
+          sfx("whoosh", t, 0.8);
+        }
+        gsap.set("#cam", { transformOrigin: "0 0" });
+        const camTo = ([bx, by], s) => ({ x: 800 - s * bx, y: 360 - s * by, scale: s });
+        const CAM = (pt, s, t, d = 1.4) => { tl.to("#cam", { ...camTo(pt, s), duration: d, ease: "hl.cam" }, t); sfx("whoosh", t, 0.4); };
+        const CAMBACK = (t, d = 1.3, x = 0) => { tl.to("#cam", { x, y: 0, scale: 1, duration: d, ease: "hl.cam" }, t); sfx("whoosh", t, 0.4); };
+
+        /* =================== the living wall (HLA.paroi, local) =================== */
+        const svg = $("#schema");
+        const P = HLA.paroi(svg, { prefix: "pw", state: { gap: 1 } });
+        const S = H.state(P.s, P.draw);
+        const lbRL = P.label("rectusL"), lbRR = P.label("rectusR"), lbLA = P.label("linea");
+        const lbOB = P.label("obl"), lbTR = P.label("transverse", "Transverse", { color: VIOLET });
+        const ann = mk(svg, "g", { id: "pw-ann" });
+        const t2cm = txt(ann, 500, 160, "> 2 cm", { size: 52, color: DEEP });
+        const t1cm = txt(ann, 500, 160, "≈ 1 cm de moins", { size: 46, color: VIOLET });
+        const tEq = txt(ann, 500, 160, "Écart inchangé", { size: 46, color: INK2 });
+        const fing = mk(ann, "g", { id: "pw-fing", fill: "#ffffff", stroke: INK2, "stroke-width": 5 });
+        mk(fing, "rect", { x: 451, y: 132, width: 46, height: 98, rx: 23 });
+        mk(fing, "rect", { x: 503, y: 132, width: 46, height: 98, rx: 23 });
+        const LIN = [500, 338];                                  // the linea alba, board coordinates
+
+        // the return-to-sport pathway, morphed out of the skin line
+        const ov = $("#ov");
+        const route = mk(ov, "path", { id: "route", fill: "none", stroke: VIOLET, "stroke-width": 16, "stroke-linecap": "round", "stroke-linejoin": "round" });
+        const SK0 = H.pts.sample(P.part("skin"), 64);
+        const RY = 400, RX = [140, 470, 800, 1130, 1460];
+        const SK1 = H.pts.line(70, 1530, RY, 64);
+        const MR = { a: 0 };
+        const drawR = () => route.setAttribute("d", H.pts.toD(H.pts.lerp(SK0, SK1, MR.a)));
+        drawR();
+        const rtG = mk(ov, "g", { id: "rt-g" });
+        const arc1 = mk(rtG, "path", { d: `M470 376 C 470 250, 400 200, 300 200`, fill: "none", stroke: DEEP, "stroke-width": 6, "stroke-dasharray": "4 16", "stroke-linecap": "round" });
+        const arc1L = txt(rtG, 300, 160, "Hernie suspectée → médecin", { size: 40, color: DEEP });
+        const arc2 = mk(rtG, "path", { d: `M1460 376 C 1460 250, 1390 200, 1290 200`, fill: "none", stroke: DEEP, "stroke-width": 6, "stroke-dasharray": "4 16", "stroke-linecap": "round" });
+        const arc2L = txt(rtG, 1180, 160, "Gêne persistante → chirurgien", { size: 40, color: DEEP });
+        const st = RX.map((x) => mk(rtG, "circle", { cx: x, cy: RY, r: 22, fill: "#ffffff", stroke: VIOLET, "stroke-width": 6 }));
+        const stL = ["Respiration\net contrôle", "Renforcement\nglobal", "Relevés de tête,\ncurl-ups", "Course", "Réévaluation"].map((s, i) => txt(rtG, RX[i], RY + 76, s, { size: 38 }));
+        const dot = mk(rtG, "circle", { cx: RX[0], cy: RY, r: 38, fill: "none", stroke: VIOLET, "stroke-width": 5 });
+
+        /* =================== gauge: measuring landmarks =================== */
+        const gg = $("#gauge");
+        const gLine = mk(gg, "path", { d: "M60 30 L60 400", stroke: LINE, "stroke-width": 5, "stroke-linecap": "round", fill: "none" });
+        const gUmb = mk(gg, "circle", { cx: 60, cy: 290, r: 12, fill: "#ffffff", stroke: INK2, "stroke-width": 4 });
+        const gUmbL = txt(gg, 100, 302, "Ombilic", { size: 34, anchor: "start", color: INK3 });
+        const gTick = (y, s, c) => { const g = mk(gg, "g"); mk(g, "path", { d: `M36 ${y} L84 ${y}`, stroke: c, "stroke-width": 6, "stroke-linecap": "round" }); txt(g, 100, y + 13, s, { size: 36, anchor: "start", color: c }); return g; };
+        const gX = gTick(40, "Processus xiphoïde", INK2);
+        const gA = gTick(180, "3 cm au-dessus de l'ombilic", VIOLET);
+        const gB = gTick(380, "2 cm au-dessous", INK2);
+
+        /* =================== ruler: usual values after a first pregnancy =================== */
+        const nm = $("#nm-svg");
+        const MM = (v) => 100 + v * 35;                          // 0–40 mm → x 100–1500
+        const nAxis = mk(nm, "path", { d: `M${MM(0)} 420 L${MM(40)} 420`, stroke: INK2, "stroke-width": 5, "stroke-linecap": "round", fill: "none" });
+        const nTicks = [0, 10, 20, 30, 40].map((v) => { const g = mk(nm, "g"); mk(g, "path", { d: `M${MM(v)} 406 L${MM(v)} 434`, stroke: INK2, "stroke-width": 4 }); txt(g, MM(v), 484, v === 40 ? "40 mm" : String(v), { size: 34, color: INK3, weight: 400 }); return g; });
+        const nBand = mk(nm, "rect", { x: MM(17), y: 320, width: MM(28) - MM(17), height: 86, rx: 8, fill: SOFT, stroke: VIOLET, "stroke-width": 4 });
+        const n17 = txt(nm, MM(17), 296, "17", { size: 46, color: VIOLET });
+        const n28 = txt(nm, MM(28), 296, "28", { size: 46, color: VIOLET });
+        const nThr = mk(nm, "path", { d: `M${MM(20)} 200 L${MM(20)} 440`, stroke: DEEP, "stroke-width": 6, "stroke-linecap": "round", fill: "none" });
+        const nThrL = txt(nm, MM(20), 176, "Seuil EHS : > 2 cm", { size: 40, color: DEEP });
+
+        /* =================== the 2023 trial: 70 sheets =================== */
+        const es = $("#es-svg");
+        const sheets = [];
+        for (let i = 0; i < 70; i++) sheets.push(mk(es, "rect", { x: 40 + (i % 14) * 52, y: 200 + Math.floor(i / 14) * 50, width: 34, height: 40, rx: 4, fill: "#ffffff", stroke: LINE, "stroke-width": 3 }));
+        const shA = sheets.filter((_, i) => i % 2 === 0), shB = sheets.filter((_, i) => i % 2 === 1);
+
+        /* =================== meta-analyses: the gap at scale =================== */
+        const me = $("#me-svg");
+        const PX = 40;                                           // px per mm
+        const mBar = mk(me, "rect", { x: 100, y: 120, width: 30 * PX, height: 80, rx: 6, fill: SOFT, stroke: VIOLET, "stroke-width": 4 });
+        const mCut = mk(me, "rect", { x: 100 + 26 * PX, y: 120, width: 4 * PX, height: 80, rx: 6, fill: "#f6f8fb", stroke: VIOLET, "stroke-width": 4, "stroke-dasharray": "8 10" });
+        const mTicks = [0, 10, 20, 30].map((v) => { const g = mk(me, "g"); mk(g, "path", { d: `M${100 + v * PX} 214 L${100 + v * PX} 236`, stroke: INK3, "stroke-width": 3 }); txt(g, 100 + v * PX, 274, v === 30 ? "30 mm" : String(v), { size: 32, color: INK3, weight: 400 }); return g; });
+        const mLab = txt(me, 100 + 28 * PX, 96, "− 3 à 5 mm", { size: 46, color: VIOLET });
 
         /* ---------- initial states ---------- */
-        gsap.set("#art", { clipPath: "circle(0px at 540px 1040px)" });
-        gsap.set(["#ring", "#cap", P.part("knot")], { autoAlpha: 0 });
-        H.grain("#grain", HL_TOTAL);
+        gsap.set("#cam", { x: 300 });
+        const IX = 160 + 300 + LIN[0], IY = 290 + LIN[1];
+        gsap.set("#art", { clipPath: `circle(0px at ${IX}px ${IY}px)` });
+        gsap.set("#ring", { left: IX - 350, top: IY - 350 });
+        gsap.set(["#ring", "#chrome .mark", "#chrome .chapter span", ".side .it", ".side .dots", ".side svg", ".nbox", ".cap", ".spill",
+          t2cm, t1cm, tEq, fing, route, rtG, ".rnote > *", "#nm-top .pill", nAxis, ...nTicks, nBand, n17, n28, nThr, nThrL,
+          ".fr-row", "#fr-cap .pill", ".dy", "#dy-rev > *", "#dy-ve .it", "#dy-ehs .it", "#dy-bil",
+          "#es-head", "#es-n", ...sheets, ".grp", "#es-res .it", mBar, mCut, ...mTicks, mLab, ".mrow", "#hk-p1", "#hk-p2",
+          gLine, gUmb, gUmbL, gX, gA, gB], { autoAlpha: 0 });
 
-        /* =================== HOOK =================== */
-        // frame 0 is the thumbnail: the first line is already there, the rest lands on the voice
-        gsap.set("#hk-stack .ml:nth-child(1) > span", { autoAlpha: 1, yPercent: 0 });
-        H.rise("#hk-stack .ml:nth-child(2) > span", cue("hook", 0, "serrer"));
-        H.rise("#hk-stack .ml:nth-child(3) > span", cue("hook", 0, "remonter"));
-        const tQ = cue("hook", 0, "que") - 0.2;
-        H.sink("#hk-stack .ml > span", tQ - 0.45, { stagger: 0.05, d: 0.4 });
-        title("t-q", tQ);
-        H.mark("#t-q .hl", cue("hook", 0, "vraiment"));
-        // dive: an iris opens on the schema
-        tl.set("#ring", { autoAlpha: 1 }, end("hook") - 0.6);
-        tl.fromTo("#ring", { scale: 0 }, { scale: 1, duration: 1.2, ease: "hl.cam" }, end("hook") - 0.6);
-        H.iris("#art", end("hook") - 0.6, { to: 320 });
+        /* =================== OUVERTURE =================== */
+        const O = "ouverture";
+        H.rise("#hk-stack .ml:nth-child(1) > span", 0.05);
+        sfx("hit", 0.25, 0.45);
+        IN("#hk-p2", cue(O, 0, "premier"), { y: 16 });
+        IN("#hk-p1", cue(O, 0, "patiente"), { y: 16 });
+        H.rise("#hk-stack .ml:nth-child(2) > span", cue(O, 0, "veut")); sfx("pop", cue(O, 0, "veut"), 0.5);
+        M("#hk-tr", cue(O, 0, "trail"));
+        H.rise("#hk-stack .ml:nth-child(3) > span", cue(O, 1, "deux")); sfx("pop", cue(O, 1, "deux"), 0.5);
+        M("#hk-dd", cue(O, 1, "d'écart"));
+        H.rise("#hk-stack .ml:nth-child(4) > span", cue(O, 1, "plus")); sfx("pulse", cue(O, 1, "plus"), 0.6);
+        const h2 = start(O, 2);
+        H.sink("#hk-stack .ml > span", h2 - 0.55, { stagger: 0.05, d: 0.4 });
+        H.exit(["#hk-p1", "#hk-p2"], h2 - 0.55, { y: -12 });
+        // iris: a window opens on the linea alba, then on the whole cut
+        tl.set("#ring", { autoAlpha: 1 }, h2 - 0.1);
+        tl.fromTo("#ring", { scale: 0 }, { scale: 0.5, duration: 1.2, ease: "hl.cam", immediateRender: false }, h2 - 0.1);
+        H.iris("#art", h2 - 0.1, { x: IX, y: IY, to: 175 });
+        H.iris("#art", h2 + 1.2, { x: IX, y: IY, from: 175, to: 1700, d: 1.3 });
+        tl.to("#ring", { scale: 3.5, autoAlpha: 0, duration: 1.1, ease: "hl.cam" }, h2 + 1.2);
+        sfx("whoosh", h2 - 0.1, 0.6);
+        T("t-hk", h2 + 0.1);
+        P.focus(tl, ["linea", "rectusL", "rectusR"], cue(O, 2, "diastasis"));
+        H.enter([lbRL, lbRR], cue(O, 2, "grands"), { y: 10, stagger: 0.12 }); sfx("pop", cue(O, 2, "grands"), 0.4);
+        const tInt = cue(O, 2, "interdire");
+        S.to({ curl: 0.6 }, tInt, 0.6, "hl.mark"); S.to({ curl: 0 }, tInt + 0.65, 0.7, "hl.mark");
+        TM("t-hk", cue(O, 2, "abdominaux"));
 
-        /* =================== COUPE =================== */
-        const c0 = start("coupe");
-        H.iris("#art", c0 - 0.5, { from: 320, to: 1400, d: 1.3 });
-        tl.to("#ring", { scale: 3.5, autoAlpha: 0, duration: 1.1, ease: "hl.cam" }, c0 - 0.5);
-        title("t-cut", c0);
-        H.draw(P.part("floor"), cue("coupe", 0, "hamac"), { d: 1.0 });
-        H.enter(P.part("knot"), cue("coupe", 0, "hamac") + 0.8, { y: 0, scale: 0.4 });
-        H.enter(lb.floor, cue("coupe", 0, "hamac") + 0.2, { y: 12 });
-        H.enter(lb.bladder, cue("coupe", 0, "vessie"), { y: 12 });
-        H.enter(lb.vagina, cue("coupe", 0, "vagin"), { y: 12 });
-        H.enter(lb.rectum, cue("coupe", 0, "rectum"), { y: 12 });
+        /* =================== PLAN =================== */
+        const p0 = start("plan");
+        CARD("#cd-id", p0, 2, false);
+        TC("t-plan", p0);
+        tl.set("#art", { autoAlpha: 0 }, p0 - 2.2);
+        tl.set("#cam", { x: 0, y: 0, scale: 1 }, p0 - 2.2);
+        tl.set([lbRL, lbRR], { autoAlpha: 0 }, p0 - 2.2);
+        ["mesurer", "voir", "regarder", "juger", "construire"].forEach((w, i) => {
+          const t = cue("plan", 0, w);
+          H.rise($$("#plan-list .row")[i].querySelectorAll(".ml > span"), t, { stagger: 0.06 });
+          sfx("pop", t, 0.4);
+        });
+        H.sink("#plan-list .ml > span", end("plan") - 0.1, { stagger: 0.03 });
 
-        /* =================== CONTRACTION =================== */
-        const k0 = start("contraction");
-        title("t-lift", k0 - 0.1);
-        // labels in the side columns would leave the safe zone during the dolly: swap for one under the floor
-        H.exit([lb.bladder, lb.vagina, lb.rectum, lb.floor], k0 - 0.3, { y: -10 });
-        const lbF = P.label("floor", "Plancher pelvien", { at: [480, 950], anchor: "middle", to: "floor" });
-        P.focus(tl, ["floor", "knot", "body"], k0);
-        tl.to("#cam", { scale: 1.25, y: -120, duration: 1.4, ease: "hl.cam" }, k0 - 0.2);   // dolly onto the floor
-        H.enter(lbF, k0 + 1.0, { y: 12 });
-        S.to({ lift: 1 }, cue("contraction", 0, "remonte"), 1.0, "hl.cam");
-        H.mark("#t-lift .hl", cue("contraction", 0, "remonte"));
-        S.to({ lift: 0 }, cue("contraction", 0, "relâche"), 1.2, "hl.mark");
-        // pull back before the caption comes in: a caption only sits under a small schema
-        const tR = cue("contraction", 0, "relâche");
-        H.exit(lbF, tR - 0.3, { y: 10 });
-        tl.to("#cam", { scale: 1, y: -60, duration: 1.2, ease: "hl.cam" }, tR - 0.2);
-        tl.set("#cap", { autoAlpha: 1 }, tR + 0.6);
-        H.lines("#cap", tR + 0.6);
+        /* =================== CH 01 · DÉFINITION =================== */
+        const D = "ch1-definition", d0 = start(D);
+        CARD("#cd-01", d0, 4);
+        tl.set("#art", { clipPath: "circle(1700px at 960px 650px)" }, d0 - 1.0);
+        tl.set(["#hook", "#plan"], { autoAlpha: 0 }, d0 - 1.0);
+        S.set({ gap: 0 }, d0 - 1.0);
+        P.reset(tl, d0 - 1.0, { d: 0.05 });
+        TC("t-def", d0);
+        H.chapter(0, d0 - 1.2);
+        H.enter("#chrome .mark", d0 + 0.3, { y: 0 });
+        H.enter("#cap-pw", d0 + 0.5, { y: 10 });
+        IN([lbRL, lbRR], cue(D, 0, "grands"), { y: 10, stagger: 0.12 });
+        const tRa = cue(D, 0, "raphé");
+        IN("#sd-def .it:nth-child(1)", tRa);
+        const tLb = cue(D, 0, "ligne");
+        H.enter(lbLA, tLb, { y: 10 });
+        tl.to(P.part("linea"), { attr: { stroke: VIOLET }, duration: 0.4, ease: "hl.mark", yoyo: true, repeat: 1 }, tLb + 0.2);
+        TM("t-def", tLb + 0.1);
+        const d1 = start(D, 1);
+        T("t-dia", d1);
+        IN("#sd-def .it:nth-child(2)", cue(D, 1, "diastasis"));
+        const tAm = cue(D, 1, "s'amincit");
+        P.focus(tl, ["linea", "rectusL", "rectusR"], tAm);
+        S.to({ gap: 0.45 }, tAm, 0.9, "hl.cam"); sfx("whoosh", tAm, 0.4);
+        TM("t-dia", cue(D, 1, "s'élargit"));
+        const tEc = max(cue(D, 1, "s'écartent"), tAm + 0.95);
+        S.to({ gap: 1 }, tEc, 1.0, "hl.cam"); sfx("whoosh", tEc, 0.4);
+        IN("#sd-def .it:nth-child(3)", tEc + 0.2);
+        const d2 = start(D, 2);
+        T("t-ehs", d2);
+        OUT("#sd-def .it", d2 - 0.4);
+        tl.to(lbLA, { autoAlpha: 0, duration: 0.3 }, d2 - 0.4);
+        CAM([500, 300], 1.55, d2 - 0.2, 1.4);
+        const tE2 = cue(D, 2, "écart");
+        S.to({ ird: 1 }, tE2, 0.6, "hl.mark"); sfx("pop", tE2, 0.4);
+        const tDx = cue(D, 2, "deux");
+        IN(t2cm, tDx, { y: 10 });
+        TM("t-ehs", tDx + 0.1);
+        const d3 = start(D, 3);
+        CAMBACK(d3 - 0.35, 1.3);
+        NOTE("#nt-def", cue(D, 3, "limite"));
+        H.fade(t2cm, cue(D, 3, "faible"), 0.35);
 
-        /* =================== À RETENIR =================== */
-        const r0 = start("retenir");
-        H.linesOut("#cap", r0 - 1.0);
-        H.takeover("#take", r0 - 1.0);
-        // once the violet covers the frame, everything underneath is switched off
-        tl.set(["#t-lift", "#art", "#cap", lbF], { autoAlpha: 0 }, r0 + 0.35);
-        H.rise("#t-ret .kk .ml > span", r0);
-        H.lines("#t-ret .tt", r0 + 0.1);
+        /* =================== NORMES (board 1) =================== */
+        const N = "ch1-normes", n0 = start(N);
+        NOTEOUT("#nt-def", n0 - 0.9);
+        go(1, n0 - 0.6);
+        T("t-nor", n0);
+        const tGr = cue(N, 0, "grossesse");
+        tl.set(nAxis, { autoAlpha: 1 }, tGr); H.draw(nAxis, tGr, { d: 0.9 });
+        H.enter(nTicks, tGr + 0.3, { y: 10, stagger: 0.08 });
+        IN("#nm-p1", cue(N, 0, "large"));
+        TM("t-nor", cue(N, 0, "habituel"));
+        const n1 = start(N, 1);
+        T("t-mota", n1);
+        IN("#nm-p2", cue(N, 1, "quatre-vingt"));
+        const t17 = cue(N, 1, "dix-sept");
+        tl.set(nBand, { autoAlpha: 1 }, t17);
+        tl.fromTo(nBand, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 1.0, ease: "hl.cam", immediateRender: false }, t17);
+        IN(n17, t17, { y: 10 });
+        const t28 = cue(N, 1, "vingt-huit");
+        IN(n28, t28, { y: 10 });
+        TM("t-mota", t28);
+        H.enter("#nm-cap", cue(N, 1, "centimètres"), { y: 10 });
+        const n2 = start(N, 2);
+        T("t-seuil", n2);
+        const tDc = cue(N, 2, "deux");
+        tl.set(nThr, { autoAlpha: 1 }, tDc); H.draw(nThr, tDc, { d: 0.6 }); sfx("hit", tDc, 0.4);
+        IN(nThrL, tDc + 0.2, { y: 10 });
+        const tHb = cue(N, 2, "habituelles");
+        tl.to(nBand, { attr: { fill: VIOLET }, duration: 0.35, ease: "hl.mark", yoyo: true, repeat: 1 }, tHb);
+        TM("t-seuil", tHb);
+
+        /* =================== FRÉQUENCE (board 2) =================== */
+        const F = "ch1-frequence", f0 = start(F);
+        go(2, f0 - 0.6);
+        T("t-fr1", f0);
+        IN("#fr-p1", cue(F, 0, "cohorte"));
+        IN("#fr-p2", cue(F, 0, "palpation"));
+        const tSx = cue(F, 0, "six");
+        IN("#fr-r1", tSx);
+        tl.to("#fr-r1 .fr-dots i:nth-child(-n+6)", { backgroundColor: VIOLET, duration: 0.3, stagger: 0.07, ease: "hl.mark" }, cue(F, 0, "femmes"));
+        sfx("pop", cue(F, 0, "femmes"), 0.4);
+        TM("t-fr1", cue(F, 0, "semaines"));
+        const f1 = start(F, 1);
+        T("t-fr2", f1);
+        IN("#fr-r2", cue(F, 1, "an"));
+        tl.to("#fr-r2 .fr-dots i:nth-child(-n+3)", { backgroundColor: VIOLET, duration: 0.3, stagger: 0.08, ease: "hl.mark" }, cue(F, 1, "trois"));
+        TM("t-fr2", cue(F, 1, "trois"));
+        H.fade("#fr-r1", cue(F, 1, "diminuent"), 0.4);
+        tl.fromTo("#fr-r2 .fr-dots i:nth-child(-n+3)", { scale: 1 }, { scale: 1.18, duration: 0.3, ease: "hl.out", yoyo: true, repeat: 1, stagger: 0.05, immediateRender: false }, cue(F, 1, "tous"));
+        sfx("pulse", cue(F, 1, "tous"), 0.5);
+
+        /* =================== MESURE (board 0) =================== */
+        const MS = "ch1-mesure", m0 = start(MS);
+        go(0, m0 - 0.6);
+        S.set({ ird: 0 }, m0 - 0.6);
+        tl.set(t2cm, { autoAlpha: 0 }, m0 - 0.6);
+        T("t-rep", m0);
+        IN("#sd-rep .it", cue(MS, 0, "repérer"));
+        const tPa = cue(MS, 0, "palpation");
+        IN(fing, tPa, { y: -30 });
+        TM("t-rep", tPa + 0.2);
+        S.to({ ird: 1 }, cue(MS, 0, "doigt"), 0.6, "hl.mark");
+        const m1 = start(MS, 1);
+        T("t-mes", m1);
+        OUT("#sd-rep .it", m1 - 0.4);
+        H.exit(fing, m1 - 0.4, { y: -30 });
+        S.to({ ird: 0 }, m1 - 0.4, 0.4, "hl.mark");
+        const tUs = cue(MS, 1, "l'échographie");
+        S.to({ probe: 1 }, tUs - 0.2, 0.9, "hl.out"); sfx("whoosh", tUs - 0.2, 0.4);
+        const tPc = cue(MS, 1, "pied");
+        S.to({ probe: 0 }, max(tPc - 0.1, tUs + 0.8), 0.5, "hl.in");
+        S.to({ cal: 1 }, max(tPc + 0.4, tUs + 1.35), 0.7, "hl.out"); sfx("pop", tPc + 0.4, 0.4);
+        TM("t-mes", tPc + 0.3);
+        const tTr = cue(MS, 1, "trois");
+        tl.set("#sd-gauge svg", { autoAlpha: 1 }, tTr - 0.4);
+        tl.set(gLine, { autoAlpha: 1 }, tTr - 0.4); H.draw(gLine, tTr - 0.4, { d: 0.7 });
+        IN([gUmb, gUmbL], tTr - 0.2, { y: 8 });
+        IN(gA, cue(MS, 1, "centimètres"), { y: 8 });
+        const m2 = start(MS, 2);
+        T("t-prat", m2);
+        const tRp = cue(MS, 2, "repères");
+        IN([gX, gB], tRp, { y: 8, stagger: 0.15 });
+        TM("t-prat", tRp);
+        S.to({ ird: 1 }, cue(MS, 2, "repos"), 0.5, "hl.mark");
+        const tRl = cue(MS, 2, "relevé");
+        S.to({ curl: 1 }, tRl, 0.9, "hl.cam"); sfx("whoosh", tRl, 0.4);
+        S.to({ curl: 0 }, max(end(MS, 2) + 0.1, tRl + 1.0), 0.8, "hl.cam");
+        NOTE("#nt-mes", cue(MS, 3, "limite"));
+        H.fade("#gauge", cue(MS, 3, "concordent"), 0.35);
+
+        /* =================== CH 02 · CE QU'IL N'EXPLIQUE PAS (board 3) =================== */
+        const C2 = "ch2-perinee", c0 = start(C2);
+        CARD("#cd-02", c0, 6);
+        NOTEOUT("#nt-mes", c0 - 1.5);
+        tl.set(["#sd-gauge svg", gLine, gUmb, gUmbL, gX, gA, gB], { autoAlpha: 0 }, c0 - 1.4);
+        tl.set("#gauge", { opacity: 1 }, c0 - 1.3);
+        S.set({ cal: 0, ird: 0 }, c0 - 1.3);
+        go(3, c0 - 1.3);
+        TC("t-dy1", c0);
+        H.chapter(1, c0 - 1.2);
+        const ROW = (n, tIn, tSt) => { IN(`#dy-${n}`, tIn); tl.set(`#dy-${n} .st-bar`, { autoAlpha: 1 }, tSt); H.strike(`#dy-${n} .st`, tSt); sfx("marker", tSt, 0.4); };
+        gsap.set(".dy .st-bar", { scaleX: 0 });
+        ROW(1, cue(C2, 0, "périnée"), cue(C2, 0, "faible"));
+        TM("t-dy1", cue(C2, 0, "périnée") + 0.3);
+        ROW(2, cue(C2, 0, "fuites"), cue(C2, 0, "urinaires") + 0.2);
+        ROW(3, cue(C2, 0, "prolapsus"), cue(C2, 0, "prolapsus") + 0.5);
+        const c1 = start(C2, 1);
+        T("t-dy2", c1);
+        ROW(4, cue(C2, 1, "davantage"), cue(C2, 1, "lombo-pelviennes") + 0.3);
+        TM("t-dy2", cue(C2, 1, "douleurs"));
+        const c2 = start(C2, 2);
+        T("t-dy3", c2);
+        const t12 = cue(C2, 2, "douze");
+        IN("#dy-n", t12); H.count("#dy-n", 12, t12, { d: 0.9 });
+        IN("#dy-rev .it:nth-child(2)", t12 + 0.3);
+        TM("t-dy3", t12 + 0.2);
+        const tLi = cue(C2, 2, "lien");
+        IN("#dy-rev .it:nth-child(3)", tLi);
+        H.tint("#dy-4 b", cue(C2, 2, "lombo-pelvienne"), VIOLET);
+        H.tint("#dy-2 b", cue(C2, 2, "l'incontinence"), VIOLET);
+        NOTE("#nt-dys", cue(C2, 3, "limite"));
+        H.fade(["#dy-1", "#dy-2", "#dy-3", "#dy-4"], cue(C2, 3, "variables"), 0.3);
+
+        /* =================== VENTRE =================== */
+        const V = "ch2-ventre", v0 = start(V);
+        NOTEOUT("#nt-dys", v0 - 0.6);
+        OUT("#dy-rev > *", v0 - 0.5);
+        T("t-ve1", v0);
+        IN("#dy-ve .it:nth-child(1)", v0 + 0.3);
+        IN("#dy-ve .it:nth-child(2)", cue(V, 0, "force"));
+        IN("#dy-ve .it:nth-child(3)", cue(V, 0, "douleurs"));
+        TM("t-ve1", cue(V, 0, "abdominales"));
+        const v1 = start(V, 1);
+        T("t-ve2", v1);
+        OUT("#dy-ve .it", v1 - 0.4);
+        IN("#dy-ehs .it:nth-child(1)", v1 + 0.2);
+        IN("#dy-ehs .it:nth-child(2)", cue(V, 1, "l'image"));
+        IN("#dy-ehs .it:nth-child(3)", cue(V, 1, "l'instabilité"));
+        TM("t-ve2", cue(V, 1, "l'instabilité") + 0.2);
+        const v2 = start(V, 2);
+        T("t-ve3", v2);
+        OUT("#dy-ehs .it", v2 - 0.4);
+        tl.to("#dy-2", { autoAlpha: 1, duration: 0.5, ease: "hl.mark" }, cue(V, 2, "fuites"));
+        tl.to("#dy-4", { autoAlpha: 1, duration: 0.5, ease: "hl.mark" }, cue(V, 2, "lombalgie"));
+        tl.to(["#dy-2 .st-bar", "#dy-4 .st-bar"], { scaleX: 0, transformOrigin: "100% 50%", duration: 0.5, ease: "hl.in" }, cue(V, 2, "lombalgie") + 0.3);
+        const tEv = cue(V, 2, "s'évaluent");
+        IN("#dy-bil", tEv);
+        tl.fromTo("#dy-bil .rule", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "hl.mark" }, tEv);
+        M("#dy-m", cue(V, 2, "elles-mêmes"));
+        TM("t-ve3", cue(V, 2, "compte"));
+
+        /* =================== CH 03 · ÉCHOGRAPHIE (board 0) =================== */
+        const E = "ch3-echo", e0 = start(E);
+        CARD("#cd-03", e0, 8);
+        go(0, e0 - 1.3);
+        tl.set(["#dy-1", "#dy-2", "#dy-3", "#dy-4", "#dy-bil"], { autoAlpha: 0 }, e0 - 1.2);
+        TC("t-ec1", e0);
+        H.chapter(2, e0 - 1.2);
+        const tSo = cue(E, 0, "échographie");
+        S.to({ probe: 1 }, tSo - 0.2, 0.9, "hl.out"); sfx("whoosh", tSo - 0.2, 0.4);
+        const t38 = cue(E, 0, "trente-huit");
+        IN("#sd-ec .it:nth-child(1)", t38); H.count("#ec-n", 38, t38, { d: 1.0 });
+        TM("t-ec1", t38 + 0.2);
+        const tHu = cue(E, 0, "huit");
+        tl.set("#ec-dots", { autoAlpha: 1 }, tHu);
+        tl.fromTo("#ec-dots i", { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "hl.out", stagger: 0.06, immediateRender: false }, tHu);
+        sfx("pop", tHu, 0.4);
+        IN("#sd-ec .it:nth-child(3)", tHu + 0.5);
+        const e1 = start(E, 1);
+        T("t-ec2", e1);
+        OUT(["#sd-ec .it", "#ec-dots"], e1 - 0.4);
+        tl.to(["#cap-pw", lbRL, lbRR], { autoAlpha: 0, duration: 0.3 }, e1 - 0.4);
+        CAM([500, 290], 1.5, e1 - 0.2, 1.4);
+        S.to({ ird: 1 }, e1 + 0.3, 0.5, "hl.mark");
+        S.to({ probe: 0 }, e1 - 0.2, 0.6, "hl.in");
+        const tRa2 = cue(E, 1, "rapprochent");
+        S.to({ curl: 1 }, tRa2, 1.0, "hl.cam"); sfx("whoosh", tRa2, 0.4);
+        TM("t-ec2", tRa2 + 0.2);
+        IN(t1cm, cue(E, 1, "centimètre"), { y: 10 });
+        const e2 = start(E, 2);
+        T("t-ec3", e2);
+        OUT(t1cm, e2 - 0.4);
+        S.to({ curl: 0 }, max(e2 - 0.3, tRa2 + 1.05), 0.6, "power3.inOut");
+        IN("#sp-sous", e2 + 0.3, { y: 14 });
+        const tRv = cue(E, 2, "rentrer");
+        P.focus(tl, ["linea", "rectusL", "rectusR", "transverse"], tRv);
+        const tEl = cue(E, 2, "élargit");
+        S.to({ draw: 1 }, tEl, 1.1, "hl.cam"); sfx("whoosh", tEl, 0.5);
+        TM("t-ec3", tEl + 0.1);
+        const e3 = start(E, 3);
+        CAMBACK(e3 - 0.35, 1.3);
+        OUT("#sp-sous", e3 - 0.3);
+        H.enter(["#cap-pw", lbRL, lbRR], e3 + 0.6, { y: 0 });
+        NOTE("#nt-ec", cue(E, 3, "limite"));
+        S.to({ draw: 0 }, cue(E, 3, "pendant"), 0.9, "hl.cam");
+        P.focus(tl, ["linea", "rectusL", "rectusR"], cue(E, 3, "pendant"));
+        S.to({ ird: 0 }, cue(E, 3, "semaines"), 0.4, "hl.mark");
+
+        /* =================== NUANCE =================== */
+        const U = "ch3-nuance", u0 = start(U);
+        NOTEOUT("#nt-ec", u0 - 0.8);
+        T("t-nu1", u0);
+        tl.to(["#cap-pw", lbRL, lbRR], { autoAlpha: 0, duration: 0.3 }, u0 - 0.3);
+        CAM([500, 320], 1.7, u0 - 0.1, 1.4);
+        const tSp = cue(U, 0, "rapproche");
+        S.to({ curl: 1 }, tSp, 0.9, "hl.cam"); sfx("whoosh", tSp, 0.4);
+        const tDf = max(cue(U, 0, "déforme"), tSp + 0.95);
+        S.to({ kink: 1 }, tDf, 0.8, "hl.mark"); sfx("pulse", tDf, 0.6);
+        TM("t-nu1", tDf + 0.1);
+        const u1 = start(U, 1);
+        T("t-nu2", u1);
+        const tTa = cue(U, 1, "transverse");
+        P.focus(tl, ["linea", "rectusL", "rectusR", "transverse"], tTa);
+        CAM([500, 330], 1.25, tTa - 0.3, 1.2);
+        H.enter(lbTR, tTa + 0.5, { y: 10 });
+        const tLm = cue(U, 1, "limite");
+        S.to({ kink: 0.3 }, tLm, 0.8, "hl.mark");
+        TM("t-nu2", tLm + 0.2);
+        IN("#sp-inc", cue(U, 1, "inconnue") - 0.2, { y: 14 });
+
+        /* =================== ESSAI (board 4, then back to the wall) =================== */
+        const ES = "ch3-essai", s0 = start(ES);
+        OUT("#sp-inc", s0 - 0.6);
+        go(4, s0 - 0.6);
+        T("t-es1", s0);
+        tl.to(lbTR, { autoAlpha: 0, duration: 0.2 }, s0 + 0.8);
+        tl.set("#cam", { x: 0, y: 0, scale: 1 }, s0 + 0.8);
+        S.set({ curl: 0, kink: 0 }, s0 + 0.8);
+        P.reset(tl, s0 + 0.8, { d: 0.05 });
+        IN("#es-head", cue(ES, 0, "question"));
+        const tCu = cue(ES, 0, "curl-ups");
+        tl.set(sheets, { autoAlpha: 1 }, tCu);
+        tl.fromTo(sheets, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "hl.out", stagger: H.scatter(0.8), immediateRender: false }, tCu);
+        sfx("pop", tCu, 0.4);
+        TM("t-es1", cue(ES, 0, "aggrave"));
+        const s1 = start(ES, 1);
+        T("t-es2", s1);
+        const t70 = cue(ES, 1, "soixante-dix");
+        IN("#es-n", t70); H.count("#es-nn", 70, t70, { d: 1.0 });
+        TM("t-es2", t70 + 0.2);
+        const tRe = cue(ES, 1, "réparties");
+        shA.forEach((e, k) => tl.to(e, { attr: { x: 40 + (k % 7) * 50, y: 200 + Math.floor(k / 7) * 48 }, stroke: VIOLET, duration: 1.2, ease: "hl.cam" }, tRe + H.scatter(0.35)(k)));
+        shB.forEach((e, k) => tl.to(e, { attr: { x: 440 + (k % 7) * 50, y: 200 + Math.floor(k / 7) * 48 }, duration: 1.2, ease: "hl.cam" }, tRe + H.scatter(0.35)(k)));
+        sfx("whoosh", tRe, 0.6);
+        IN(".grp", cue(ES, 1, "groupes"), { stagger: 0.15 });
+        const s2 = start(ES, 2);
+        T("t-es3", s2);
+        IN("#es-res .it:nth-child(1)", cue(ES, 2, "relevés"));
+        IN("#es-res .it:nth-child(2)", cue(ES, 2, "curl-ups"));
+        IN("#es-res .it:nth-child(3)", cue(ES, 2, "rotation"));
+        IN("#es-res .it:nth-child(4)", cue(ES, 2, "cinq"));
+        const tRi = cue(ES, 2, "rien");
+        tl.to(shB, { opacity: 0.45, duration: 0.5, ease: "hl.mark" }, tRi);
+        TM("t-es3", tRi);
+        const s3 = start(ES, 3);
+        go(0, s3 - 0.6);
+        T("t-es4", s3);
+        tl.set(["#cap-pw", lbRL, lbRR], { autoAlpha: 1 }, s3 - 0.6);
+        S.to({ ird: 1 }, cue(ES, 3, "l'écart"), 0.5, "hl.mark");
+        IN("#sd-es .it:nth-child(1)", cue(ES, 3, "augmenté"));
+        IN(tEq, cue(ES, 3, "diminué"), { y: 10 });
+        IN("#sd-es .it:nth-child(2)", cue(ES, 3, "force"));
+        TM("t-es4", cue(ES, 3, "force") + 0.2);
+        const tEp = cue(ES, 3, "l'épaisseur");
+        IN("#sd-es .it:nth-child(3)", tEp);
+        S.to({ strength: 1 }, tEp, 1.2, "hl.cam"); sfx("swell", tEp, 0.4);
+        NOTE("#nt-es", cue(ES, 4, "limite"));
+        H.fade(tEq, cue(ES, 4, "douleurs"), 0.35);
+
+        /* =================== CH 04 · MÉTA-ANALYSES (board 5) =================== */
+        const ME = "ch4-meta", q0 = start(ME);
+        CARD("#cd-04", q0, 11);
+        NOTEOUT("#nt-es", q0 - 1.5);
+        OUT("#sd-es .it", q0 - 1.5);
+        go(5, q0 - 1.3);
+        S.set({ strength: 0, ird: 0 }, q0 - 1.0);
+        tl.set(tEq, { autoAlpha: 0 }, q0 - 1.0);
+        TC("t-me1", q0);
+        H.chapter(3, q0 - 1.2);
+        const tEcm = cue(ME, 0, "l'écart");
+        tl.set(mBar, { autoAlpha: 1 }, tEcm);
+        tl.fromTo(mBar, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 1.0, ease: "hl.cam", immediateRender: false }, tEcm);
+        H.enter("#me-lb", tEcm + 0.2, { y: 10 });
+        H.enter(mTicks, tEcm + 0.4, { y: 8, stagger: 0.06 });
+        const tRd = cue(ME, 0, "réduit");
+        tl.set(mCut, { autoAlpha: 1 }, tRd);
+        tl.to(mBar, { attr: { width: 26 * PX }, duration: 0.9, ease: "hl.cam" }, tRd); sfx("whoosh", tRd, 0.4);
+        TM("t-me1", cue(ME, 0, "millimètres"));
+        const q1 = start(ME, 1);
+        T("t-me2", q1);
+        const tTo = cue(ME, 1, "trois");
+        IN(mLab, tTo, { y: 10 });
+        TM("t-me2", tTo + 0.2);
+        IN("#mr-1", cue(ME, 1, "certitude"));
+        IN("#mr-2", cue(ME, 1, "selon"));
+        const q2 = start(ME, 2);
+        T("t-me3", q2);
+        IN("#mr-3", cue(ME, 2, "transverse"));
+        TM("t-me3", cue(ME, 2, "significatif"));
+        tl.to("#mr-3 i", { color: DEEP, duration: 0.4, ease: "hl.mark" }, cue(ME, 2, "significatif"));
+        NOTE("#nt-me", cue(ME, 3, "limite"));
+        H.fade(["#mr-1", "#mr-2"], cue(ME, 3, "seuil"), 0.4);
+
+        /* =================== OBJECTIF (board 0) =================== */
+        const OB = "ch4-objectif", o0 = start(OB);
+        NOTEOUT("#nt-me", o0 - 0.9);
+        go(0, o0 - 0.6);
+        T("t-ob1", o0);
+        gsap.set("#sd-ob1 .st-bar", { scaleX: 0 });
+        IN("#sd-ob1 .it:nth-child(1)", cue(OB, 0, "refermer"));
+        const tPx = cue(OB, 0, "prix");
+        H.strike("#sd-ob1 .st", tPx); sfx("marker", tPx, 0.5);
+        const tFo = cue(OB, 0, "force");
+        IN("#sd-ob1 .it:nth-child(2)", tFo);
+        P.focus(tl, ["rectusL", "rectusR", "transverse", "oblExt", "oblInt"], tFo);
+        S.to({ strength: 1 }, tFo, 1.1, "hl.cam");
+        IN("#sd-ob1 .it:nth-child(3)", cue(OB, 0, "contrôle"));
+        TM("t-ob1", cue(OB, 0, "contrôle") + 0.2);
+        const o1 = start(OB, 1);
+        T("t-ob2", o1);
+        OUT("#sd-ob1 .it", o1 - 0.4);
+        P.focus(tl, ["linea", "rectusL", "rectusR"], o1 - 0.4);
+        const tRv2 = cue(OB, 1, "réévaluez");
+        IN("#sd-ob2 .it:nth-child(1)", tRv2);
+        S.to({ ird: 1 }, tRv2, 0.5, "hl.mark");
+        IN("#sd-ob2 .it:nth-child(2)", cue(OB, 1, "force"));
+        const tBo = cue(OB, 1, "bombement");
+        IN("#sd-ob2 .it:nth-child(3)", tBo);
+        S.to({ ird: 0 }, tBo - 0.3, 0.3, "hl.mark");
+        S.to({ dome: 1 }, tBo, 0.8, "hl.out"); sfx("pulse", tBo, 0.6);
+        const tSy = cue(OB, 1, "symptômes");
+        S.to({ dome: 0 }, max(tSy, tBo + 0.85), 0.7, "hl.mark");
+        IN("#sd-ob2 .it:nth-child(4)", tSy);
+        TM("t-ob2", tSy + 0.1);
+
+        /* =================== CH 05 · LA REPRISE (the skin line becomes the pathway) =================== */
+        const PR = "ch5-progression", r0 = start(PR);
+        CARD("#cd-05", r0, 13);
+        OUT("#sd-ob2 .it", r0 - 1.5);
+        tl.set(["#cap-pw"], { autoAlpha: 0 }, r0 - 1.2);
+        tl.set([lbRL, lbRR], { autoAlpha: 0 }, r0 - 1.2);
+        S.set({ strength: 0 }, r0 - 1.2);
+        TC("t-p1", r0);
+        H.chapter(4, r0 - 1.2);
+        const tMo = r0 + 0.15;
+        tl.set(route, { autoAlpha: 1 }, tMo);
+        tl.fromTo(MR, { a: 0 }, { a: 1, duration: 1.4, ease: "hl.cam", onUpdate: drawR, immediateRender: false }, tMo);
+        tl.to("#pw", { opacity: 0, duration: 0.6, ease: "hl.in" }, tMo);
+        sfx("whoosh", tMo, 0.6);
+        tl.set(rtG, { autoAlpha: 1 }, tMo + 1.3);
+        gsap.set([arc1, arc1L, arc2, arc2L], { autoAlpha: 0 });
+        st.forEach((c, i) => {
+          tl.fromTo(c, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.5, ease: "hl.out", immediateRender: false }, tMo + 1.3 + i * 0.12);
+          tl.fromTo(stL[i], { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "hl.out" }, tMo + 1.4 + i * 0.12);
+        });
+        sfx("pop", tMo + 1.3, 0.4);
+        tl.set(dot, { autoAlpha: 0 }, 0);
+        const STEP = (i, t) => { tl.to(dot, { attr: { cx: RX[i] }, duration: 1.0, ease: "hl.cam" }, t); tl.to(st[i], { attr: { fill: VIOLET }, duration: 0.4 }, t + 0.8); sfx("whoosh", t, 0.35); };
+        const tRs = max(cue(PR, 0, "respiration"), tMo + 2.0);
+        tl.to(dot, { autoAlpha: 1, duration: 0.3 }, tRs);
+        tl.to(st[0], { attr: { fill: VIOLET }, duration: 0.4 }, tRs);
+        sfx("pop", tRs, 0.4);
+        TM("t-p1", cue(PR, 0, "contrôle"));
+        const pr1 = start(PR, 1);
+        T("t-p2", pr1);
+        STEP(1, cue(PR, 1, "renforcement"));
+        TM("t-p2", cue(PR, 1, "global"));
+        IN("#rn-p2 .it", cue(PR, 1, "grands"));
+        H.enter("#rn-p2 .it i", cue(PR, 1, "forcée"), { y: 10 });
+        const pr2 = start(PR, 2);
+        T("t-p3", pr2);
+        OUT("#rn-p2 .it", pr2 - 0.4);
+        STEP(2, cue(PR, 2, "relevés"));
+        IN("#rn-p3 .it", cue(PR, 2, "rotation"));
+        TM("t-p3", cue(PR, 2, "curl-ups"));
+
+        /* =================== COURSE =================== */
+        const CO = "ch5-course", k0 = start(CO);
+        OUT("#rn-p3 .it", k0 - 0.4);
+        T("t-c1", k0);
+        STEP(3, cue(CO, 0, "course"));
+        IN("#rn-c1 .it", cue(CO, 0, "aucun"));
+        TM("t-c1", cue(CO, 0, "essai"));
+        const k1 = start(CO, 1);
+        T("t-c2", k1);
+        OUT("#rn-c1 .it", k1 - 0.4);
+        IN("#rn-c2 .pill:nth-child(1)", cue(CO, 1, "trois"));
+        TM("t-c2", cue(CO, 1, "semaines"));
+        IN("#rn-c2 .pill:nth-child(2)", cue(CO, 1, "individualisée"));
+        tl.fromTo(st[3], { scale: 1 }, { scale: 1.35, duration: 0.3, ease: "hl.out", yoyo: true, repeat: 1, immediateRender: false }, cue(CO, 1, "progressive"));
+        const k2 = start(CO, 2);
+        T("t-c3", k2);
+        OUT("#rn-c2 .pill", k2 - 0.4);
+        ["symptômes", "fuites", "pesanteur", "douleur", "bombement", "capacité"].forEach((w, i) => {
+          if (i === 0) return;
+          IN(`#rn-c3 .pill:nth-child(${i})`, cue(CO, 2, w), { y: 14 });
+        });
+        TM("t-c3", cue(CO, 2, "capacité") + 0.2);
+
+        /* =================== RELAIS =================== */
+        const RL = "ch5-relais", l0 = start(RL);
+        OUT("#rn-c3 .pill", l0 - 0.4, { stagger: 0.03 });
+        T("t-r1", l0);
+        const tTu = cue(RL, 0, "tuméfaction");
+        IN("#rn-r1 .it", tTu);
+        tl.set(arc1, { autoAlpha: 1 }, cue(RL, 0, "hernie")); H.draw(arc1, cue(RL, 0, "hernie"), { d: 0.9 }); sfx("pulse", cue(RL, 0, "hernie"), 0.6);
+        IN(arc1L, cue(RL, 0, "orientez"), { y: 10 });
+        TM("t-r1", cue(RL, 0, "médecin"));
+        const l1 = start(RL, 1);
+        T("t-r2", l1);
+        OUT("#rn-r1 .it", l1 - 0.4);
+        STEP(4, cue(RL, 1, "persiste"));
+        const tCh = cue(RL, 1, "chirurgien");
+        tl.set(arc2, { autoAlpha: 1 }, tCh); H.draw(arc2, tCh, { d: 0.9 });
+        IN(arc2L, tCh + 0.3, { y: 10 });
+        TM("t-r2", tCh + 0.2);
+        IN("#rn-r2 .pill", cue(RL, 1, "décision"));
+        const l2 = start(RL, 2);
+        T("t-r3", l2);
+        OUT("#rn-r2 .pill", l2 - 0.4);
+        IN("#rn-r3 .pill:nth-child(1)", cue(RL, 2, "deux"));
+        TM("t-r3", cue(RL, 2, "l'opération"));
+        IN("#rn-r3 .pill:nth-child(2)", cue(RL, 2, "première"));
+        const l3 = start(RL, 3);
+        OUT("#rn-r3 .pill", l3 - 0.4);
+        NOTE("#nt-rl", cue(RL, 3, "limite"));
+        tl.to([arc2, arc2L], { opacity: 0.4, duration: 0.5, ease: "hl.mark" }, cue(RL, 3, "séries"));
+
+        /* =================== RETOUR (the pathway folds back into the wall) =================== */
+        const RT = "retour", w0 = start(RT);
+        NOTEOUT("#nt-rl", w0 - 1.3);
+        tl.to(rtG, { autoAlpha: 0, duration: 0.4 }, w0 - 1.0);
+        S.set({ gap: 1, ird: 0, dome: 0, cal: 0, probe: 0 }, w0 - 1.0);
+        P.focus(tl, ["linea", "rectusL", "rectusR"], w0 - 1.0, { d: 0.05 });
+        tl.fromTo(MR, { a: 1 }, { a: 0, duration: 1.3, ease: "hl.cam", onUpdate: drawR, immediateRender: false }, w0 - 0.9);
+        tl.to("#pw", { opacity: 1, duration: 0.6, ease: "hl.out" }, w0 - 0.25);
+        tl.set(route, { autoAlpha: 0 }, w0 + 0.45);
+        sfx("whoosh", w0 - 0.9, 0.6);
+        T("t-rt1", w0);
+        H.enter([lbRL, lbRR], w0 + 0.5, { y: 10, stagger: 0.1 });
+        TM("t-rt1", cue(RT, 0, "trail"));
+        S.to({ ird: 1 }, cue(RT, 0, "mois"), 0.5, "hl.mark");
+        const w1 = start(RT, 1);
+        T("t-rt2", w1);
+        const tMe = cue(RT, 1, "mesurer");
+        IN("#sd-rt .it:nth-child(1)", tMe);
+        S.to({ ird: 0 }, tMe, 0.3, "hl.mark");
+        S.to({ cal: 1 }, tMe + 0.3, 0.6, "hl.out");
+        IN("#sd-rt .it:nth-child(2)", cue(RT, 1, "l'expliquer"));
+        const tRf = cue(RT, 1, "renforcer");
+        IN("#sd-rt .it:nth-child(3)", tRf);
+        S.to({ cal: 0 }, tRf - 0.4, 0.4, "hl.in");
+        S.to({ strength: 1 }, tRf, 1.1, "hl.cam");
+        TM("t-rt2", tRf + 0.2);
+        IN("#sd-rt .it:nth-child(4)", cue(RT, 1, "suivant"));
+
+        /* =================== À RETENIR (takeover from the linea alba) =================== */
+        const rn0 = start("a-retenir");
+        H.takeover("#take", rn0 - 1.0, { x: 160 + LIN[0], y: 290 + LIN[1] });
+        sfx("swell", rn0 - 1.2, 0.8);
+        sfx("hit", rn0 - 1.0, 0.8); sfx("@music", rn0 - 1.0, BLOCK(16));
+        tl.fromTo("#take .glow", { scale: 0.7 }, { scale: 1, duration: 1.6, ease: "hl.out" }, rn0 - 1.0);
+        tl.fromTo("#take .rg", { scale: 0.55, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.6, ease: "hl.out", stagger: 0.08 }, rn0 - 0.9);
+        tl.set(["#art", "#chrome", "#t-rt2"], { autoAlpha: 0 }, rn0 - 0.3);
+        gsap.set(["#ret .rc > *"], { autoAlpha: 0 });
+        H.rise("#t-ret .kk .ml > span", rn0);
+        H.lines("#t-ret .tt", rn0 + 0.1);
+        ["n'interdit", "force", "plus"].forEach((w, k) => {
+          const t = cue("a-retenir", 0, w) - 0.2, rc = `#ret .rc:nth-child(${k + 1})`;
+          H.enter(`${rc} .n, ${rc} .w`, t, { y: 24, stagger: 0.06 });
+          tl.set(`${rc} .ret-rule`, { autoAlpha: 1 }, t + 0.2);
+          tl.fromTo(`${rc} .ret-rule`, { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "hl.mark" }, t + 0.2);
+          H.enter(`${rc} .d`, t + 0.35, { y: 16 });
+          sfx("pop", t, 0.5);
+        });
 
         /* =================== END CARD =================== */
-        const e0 = start("cta");
-        H.sink("#t-ret .kk .ml > span", e0 - 0.6);
-        H.linesOut("#t-ret .tt", e0 - 0.6);
-        H.rise("#end-mark .ml > span", e0 - 0.1, { stagger: 0.1 });
-        tl.fromTo("#end-mark i", { scale: 0 }, { scale: 1, duration: 0.6, ease: "hl.out" }, e0 + 0.15);
-        H.draw("#bm", cue("cta", 0, "enregistrez"), { d: 0.8 });
-        H.rise("#end-save .ml > span", cue("cta", 0, "enregistrez") + 0.1);
-        H.idle("#end-save svg", cue("cta", 0, "enregistrez") + 0.9, HL_TOTAL, { amp: -6, period: 2.4 });
+        const en0 = start("cta");
+        H.sink("#t-ret .kk .ml > span", en0 - 0.6);
+        H.linesOut("#t-ret .tt", en0 - 0.6);
+        H.exit("#ret .rc > *", en0 - 0.6, { y: -16, stagger: 0.02 });
+        H.enter("#end-mark", en0 - 0.05, { y: 40 });
+        sfx("hit", en0 - 0.05, 0.6);
+        tl.fromTo("#end-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "hl.mark" }, cue("cta", 0, "construire"));
+        H.rise("#end-f .f > span", cue("cta", 0, "formation"));
+        H.rise("#end-f .l > span", cue("cta", 0, "l'article"));
+        H.rise("#end-f .k > span", cue("cta", 0, "lien"));
 
+        window.__timelines = window.__timelines || {};
         window.__timelines["main"] = tl;
       });
     </script>

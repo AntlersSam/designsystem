@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Névralgie pudendale : la reconnaître au cabinet — Hey Lilie</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/vendor/CustomEase.min.js"></script>
+    <script src="assets/vendor/SplitText.min.js"></script>
+    <script src="assets/vendor/DrawSVGPlugin.min.js"></script>
+    <script src="assets/vendor/hl-motion.js"></script>
+    <script src="assets/vendor/hl-anatomy.js"></script>
+    <script src="assets/hl-pudendal.js"></script>
+    <style>
+/* @hl:css */
+/* Hey Lilie — motion kit (9:16 1080×1920 and 16:9 1920×1080)
+ * Tokens and type follow the Hey Lilie Design System (Claude Design):
+ *   one typeface, Neue Haas Grotesk Display, 55 Roman (400) + 65 Medium (500), nothing bolder;
+ *   sentence case everywhere (no uppercase labels), display tracking ~0, labels +0.02–0.03em;
+ *   violet #7A29FF on off-white #F6F8FB, deep #290A5C, soft #D2BAF7, tint #EDE8F7;
+ *   no other accent colour, no film grain.
+ * build.py inlines this file into index.html and rewrites the @font-face
+ * block when the Neue Haas files are present. Until then Inter Tight stands in.
+ */
+
+/* @hl-fonts:start */
+@font-face { font-family: "HL Display"; font-weight: 400; src: url("assets/fonts/nhg-display-55.otf") format("opentype"); }
+@font-face { font-family: "HL Display"; font-weight: 500 800; src: url("assets/fonts/nhg-display-65.otf") format("opentype"); }
+@font-face { font-family: "HL Text"; font-weight: 400; src: url("assets/fonts/nhg-display-55.otf") format("opentype"); }
+@font-face { font-family: "HL Text"; font-weight: 500 800; src: url("assets/fonts/nhg-display-65.otf") format("opentype"); }
+/* @hl-fonts:end */
+
+:root {
+  /* brand — Hey Lilie Design System tokens (tokens.css) */
+  --violet: #7a29ff;          /* --hl-purple */
+  --violet-700: #6a1fe5;      /* pressed purple */
+  --violet-500: #a46dff;      /* --hl-purple-bright */
+  --violet-300: #d2baf7;      /* --hl-purple-soft */
+  --violet-200: #d2baf7;
+  --violet-100: #ede8f7;      /* --hl-purple-tint */
+  --deep: #290a5c;            /* --hl-purple-deep */
+  --marker: #d2baf7;          /* highlighter behind ink: purple-soft */
+  --ink: #000000;             /* --hl-ink */
+  --ink-2: #262023;           /* --hl-graphite */
+  --ink-3: #999999;           /* --hl-grey-700 (fg-muted) */
+  --line: #ababab;            /* --hl-grey-500, strokes and rules */
+  --hair: #e5e7eb;            /* --hl-grey-300, table hairlines */
+  --paper: #f6f8fb;           /* --hl-grey-50, slide ground */
+  --alert: #7a29ff;           /* the DS has no warning hue: limits speak in violet */
+  --alert-line: #7a29ff;
+  --ok: #16a34a;
+  --no: #ef4444;
+
+  /* 9:16 grid — essentials stay inside x 90–940, y 285–1450 */
+  --m-left: 96px;
+  --m-right: 140px;
+  --safe-top: 300px;
+  --safe-bottom: 470px;
+
+  /* type scale for a phone held at arm's length */
+  --t-hero: 136px;
+  --t-h1: 104px;
+  --t-h2: 80px;
+  --t-lead: 52px;
+  --t-label: 40px;
+  --t-small: 34px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+body { font-family: "HL Text", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--paper); }
+
+/* ---------- world & camera ---------- */
+.world { position: absolute; left: 0; top: 0; width: 1080px; will-change: transform; }
+.frame { position: relative; width: 1080px; height: 1920px; }
+.safe { position: absolute; left: var(--m-left); right: var(--m-right); top: var(--safe-top); bottom: var(--safe-bottom); }
+
+/* ---------- texture: paper grain, jittered at 12 fps by HL.grain ---------- */
+.grain { position: absolute; inset: -120px; pointer-events: none; z-index: 50; opacity: 0.045; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 320px 320px; }
+.vignette { position: absolute; inset: 0; pointer-events: none; z-index: 49;
+  background: radial-gradient(120% 80% at 50% 45%, rgba(255,255,255,0) 60%, rgba(122,41,255,0.035) 100%); }
+
+/* ---------- chrome: brand mark + chapter (outside the world, never moves) ----------
+ * .chrome-bg is a paper band the world scrolls under, so moving text never
+ * collides with the brand mark during camera moves. */
+.chrome-bg { position: absolute; left: 0; right: 0; top: 0; height: 410px; z-index: 39; pointer-events: none;
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper) 76%, rgba(246, 248, 251, 0) 100%); }
+.chrome { position: absolute; left: var(--m-left); right: var(--m-right); top: 300px; z-index: 40;
+  display: flex; justify-content: space-between; align-items: baseline; }
+.mark { color: var(--ink); display: flex; align-items: center; }
+.mark svg { display: block; height: 52px; width: auto; }
+.mark i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--violet); margin: 0 5px; }
+.chapter { position: relative; height: 40px; overflow: hidden; min-width: 360px; text-align: right; }
+.chapter span { position: absolute; right: 0; top: 0; display: block; white-space: nowrap; font-family: "HL Text"; font-weight: 500;
+  font-size: 30px; letter-spacing: 0.02em; color: var(--ink-2); }
+.chapter b { color: var(--violet); font-weight: 500; margin-right: 12px; }
+
+/* ---------- type ---------- */
+.hero, .h1, .h2 { font-family: "HL Display"; font-weight: 500; color: var(--ink); }
+.hero { font-size: var(--t-hero); line-height: 1.12; letter-spacing: -0.01em; }
+.h1 { font-size: var(--t-h1); line-height: 1.12; letter-spacing: -0.005em; }
+.h2 { font-size: var(--t-h2); line-height: 1.12; letter-spacing: 0; }
+.lead { font-size: var(--t-lead); line-height: 1.2; font-weight: 400; color: var(--ink-2); letter-spacing: 0.005em; }
+.label { font-size: var(--t-label); line-height: 1.2; font-weight: 500; color: var(--ink); letter-spacing: 0.01em; }
+.small { font-size: var(--t-small); line-height: 1.3; font-weight: 400; color: var(--ink-2); letter-spacing: 0.01em; }
+.kicker { font-size: 30px; font-weight: 500; letter-spacing: 0.03em; color: var(--violet); }
+.v { color: var(--violet); }
+.dim { color: var(--ink-3); }
+
+/* masked line reveal — HL.lines wraps each line itself; this is for hand-built lines */
+.ml { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.ml > span { display: block; }
+
+/* highlighter & underline are BACKGROUNDS of an inline span, so they follow the
+ * text across line breaks (box-decoration-break: clone) and sit behind the ink.
+ *   <span class="hl">mot clé</span>     <span class="ul">mot clé</span>
+ * HL.mark / HL.under grow background-size from 0% to 100% — never set it in CSS.
+ * Keep them above the descender (≤ 88%): SplitText's line masks clip below it. */
+.hl, .ul { background-repeat: no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hl { background-image: linear-gradient(var(--marker), var(--marker)); background-position: 0 85%; background-size: 0% 62%;
+  padding: 0 0.05em; margin: 0 -0.05em; }
+.ul { background-image: linear-gradient(var(--ul, var(--violet)), var(--ul, var(--violet))); background-position: 0 86%; background-size: 0% 0.075em; }
+/* keeps a word and its asterisk together: <span class="nw">mot<sup class="ast">*</sup></span> */
+.nw { white-space: nowrap; }
+
+/* strike: <span class="st">mot<i class="st-bar"></i></span> */
+.st { position: relative; display: inline-block; }
+.st-bar { position: absolute; left: -0.04em; right: -0.04em; top: 52%; height: 0.09em; border-radius: 0.05em;
+  background: var(--ink); transform-origin: 0 50%; display: block; }
+
+/* ---------- the "Limite" footnote device (same every time) ----------
+ * <sup class="ast">*</sup> after the claim + .note at the bottom of the safe area */
+.ast { display: inline-block; color: var(--alert-line); font-weight: 500; font-size: 0.7em; vertical-align: super; line-height: 0; margin-left: 0.04em; }
+.note { position: absolute; left: 0; right: 0; bottom: 0; }
+.note-rule { display: block; height: 3px; width: 100%; background: var(--violet); transform-origin: 0 50%; margin-bottom: 26px; }
+.note-k { display: block; overflow: hidden; font-size: 30px; line-height: 1.2; font-weight: 500; letter-spacing: 0.03em; color: var(--violet); margin-bottom: 10px; }
+.note-k > span { display: block; }
+.note-t { font-size: 46px; line-height: 1.2; font-weight: 400; color: var(--ink); letter-spacing: 0.01em; }
+
+/* ---------- drawings ---------- */
+svg.draw { overflow: visible; }
+svg.draw .ink { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+svg.draw .ink-v { fill: none; stroke: var(--violet); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+svg.draw .ink-l { fill: none; stroke: var(--line); stroke-width: 4; stroke-linecap: round; }
+svg.draw .arc { fill: none; stroke-width: 36; }
+svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke-linecap: round; }
+.tag { position: absolute; font-size: var(--t-label); font-weight: 500; color: var(--ink); white-space: nowrap; letter-spacing: 0.01em; }
+
+/* /@hl:css */
+
+      /* ================================================================
+       * House layout (reference: "Fuites à l'effort"), Hey Lilie DS.
+       * Everything on the axis x = 540:
+       *   title slot  y 330 → ~660   (kicker 36 px + title 112 px)
+       *   schema      y 690 → 1470   (#view: one window, the camera moves inside)
+       * Instagram safe zone: essentials in x 96–984, y 300–1450.
+       * ================================================================ */
+      .layer { position: absolute; inset: 0; }
+      .ttl { position: absolute; left: 90px; right: 90px; top: 330px; display: flex; flex-direction: column; align-items: center; gap: 34px; text-align: center; z-index: 10; }
+      .kk { font-family: "HL Text"; font-weight: 500; font-size: 36px; letter-spacing: 0.03em; line-height: 1.3; color: var(--violet); }
+      .tt { font-family: "HL Display"; font-weight: 500; font-size: 112px; line-height: 1.12; letter-spacing: -0.018em; word-spacing: 0.06em; color: var(--ink); }
+      .nb { white-space: nowrap; }
+
+      /* hook: full-bleed type, no logo; frame 0 = the thumbnail */
+      .hk { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
+      .hk .ml > span { font-family: "HL Display"; font-weight: 500; font-size: 132px; line-height: 1.14; letter-spacing: -0.02em; word-spacing: 0.06em; color: var(--ink); }
+      .hk .ml > span.v { color: var(--violet); }
+      #hk-a { top: 600px; }
+      #hk-b { top: 700px; }
+      #hk-c { top: 1020px; }
+
+      /* the schema: one window, one camera, one drawing with many states */
+      #art { position: absolute; inset: 0; z-index: 5; }
+      #view { position: absolute; left: 0; right: 0; top: 690px; height: 780px; overflow: hidden;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 70px, #000 730px, transparent 780px);
+        mask-image: linear-gradient(to bottom, transparent 0, #000 70px, #000 730px, transparent 780px); }
+      #cam { position: absolute; left: 40px; top: 10px; width: 1000px; height: 724px; transform-origin: 50% 50%; }
+      #ring { position: absolute; left: 260px; top: 780px; width: 560px; height: 560px; border-radius: 50%; border: 6px solid var(--violet); z-index: 6; }
+      #schema { overflow: visible; }
+      #schema text { font-family: "HL Display"; font-weight: 500; }
+
+      /* pills under the schema (white, DS label style) */
+      .prow { position: absolute; left: 0; right: 0; top: 1378px; display: flex; justify-content: center; z-index: 8; }
+      .pill { display: inline-flex; align-items: center; height: 64px; padding: 0 32px; border-radius: 9999px; background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.06); font-family: "HL Text"; font-weight: 500; font-size: 36px; letter-spacing: 0.02em; color: var(--ink); white-space: nowrap; }
+      .pill b { font-weight: 500; color: var(--violet); margin-left: 0.3em; }
+
+      /* the Nantes criteria: four clinical signs, plus a block */
+      #crit { position: absolute; left: 96px; right: 96px; top: 730px; display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center; z-index: 9; }
+      #crit .it { display: flex; align-items: baseline; justify-content: center; gap: 22px; }
+      #crit .n > span { font-family: "HL Display"; font-weight: 500; font-size: 50px; color: var(--violet); }
+      #crit .w > span { font-family: "HL Display"; font-weight: 500; font-size: 54px; line-height: 1.14; color: var(--ink); }
+      #crit .rule { display: block; width: 520px; height: 2px; background: #d1d5db; margin: 6px 0; }
+      #crit #c5 .n > span { color: #999; }
+      #crit #c5 .w > span { color: var(--ink-2); }
+      #crit .s > span { font-family: "HL Text"; font-weight: 400; font-size: 40px; line-height: 1.2; color: var(--ink-2); }
+      #lim { position: absolute; left: 120px; right: 120px; top: 1270px; height: 180px; text-align: center; z-index: 9; }
+      #lim .note-k { font-family: "HL Text"; font-size: 34px; }
+      #lim .note-t { font-family: "HL Display"; font-weight: 500; font-size: 44px; }
+
+      /* takeover: "À retenir" on the DS bold radial, then the end card */
+      #take { position: absolute; inset: 0; z-index: 30; background: var(--violet); overflow: hidden; }
+      .glow { position: absolute; left: -260px; top: 360px; width: 1600px; height: 1600px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #a46dff 0%, #7a29ff 70%); }
+      .rg { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); }
+      .rg.r1 { left: 190px; top: 810px; width: 700px; height: 700px; border-color: rgba(255, 255, 255, 0.3); }
+      .rg.r2 { left: 40px; top: 660px; width: 1000px; height: 1000px; }
+      .rg.r3 { left: -160px; top: 460px; width: 1400px; height: 1400px; border-color: rgba(255, 255, 255, 0.12); }
+      #take .kk { color: rgba(255, 255, 255, 0.85); }
+      #take .tt { color: #fff; font-size: 104px; }
+      #take .ul { --ul: #fff; }
+      .sub { position: absolute; left: 96px; right: 96px; text-align: center; z-index: 11; }
+      .sub .ml > span { font-family: "HL Display"; font-weight: 400; font-size: 60px; line-height: 1.2; color: #fff; }
+      .sub .ml > span b { font-weight: 500; }
+      #sub-1 { top: 800px; }
+      #sub-2 { top: 900px; }
+      #end { position: absolute; left: 0; right: 0; top: 500px; display: flex; flex-direction: column; align-items: center; gap: 64px; text-align: center; }
+      #end-mark { color: #fff; }
+      #end-mark svg { display: block; height: 260px; width: auto; }
+      #end-save { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+      #end-save svg { width: 80px; height: 80px; }
+      #end-save .k > span { font-family: "HL Display"; font-weight: 500; font-size: 76px; line-height: 1.14; color: #fff; }
+      #end-save .l > span { font-family: "HL Text"; font-weight: 400; font-size: 46px; line-height: 1.25; color: #fff; max-width: 860px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-hl-root data-composition-id="main" data-start="0" data-duration="96.925" data-width="1080" data-height="1920">
+
+      <!-- ===== hook: the complaint the viewer recognises, full-bleed type ===== -->
+      <div id="hook" class="layer">
+        <div class="hk" id="hk-a"><span class="ml"><span class="v">Une brûlure</span></span><span class="ml"><span>de l'anus</span></span><span class="ml"><span>à la vulve,</span></span></div>
+        <div class="hk" id="hk-b"><span class="ml"><span>Absente</span></span><span class="ml"><span>au réveil,</span></span></div>
+        <div class="hk" id="hk-c"><span class="ml"><span>pire</span></span><span class="ml"><span class="v">assise.</span></span></div>
+      </div>
+
+      <!-- ===== titles: one slot, swapped on the voice (HL.titles) ===== -->
+      <div class="ttl" id="t-q"><div class="kk"><span class="ml"><span>Névralgie pudendale</span></span></div><h2 class="tt">La <span class="hl">reconnaître</span> au cabinet&nbsp;?</h2></div>
+      <div class="ttl" id="t-nerf"><div class="kk"><span class="ml"><span>Hémibassin droit, schéma simplifié</span></span></div><h2 class="tt">Le nerf <span class="hl">pudendal</span></h2></div>
+      <div class="ttl" id="t-pince"><div class="kk"><span class="ml"><span>Ploteau et al., 2017</span></span></div><h2 class="tt">Un nerf pris <span class="hl nb">en pince</span></h2></div>
+      <div class="ttl" id="t-sit"><div class="kk"><span class="ml"><span>Labat et al., 2017</span></span></div><h2 class="tt">Assise, il se <span class="hl">comprime</span></h2></div>
+      <div class="ttl" id="t-lie"><div class="kk"><span class="ml"><span>Dans ce modèle</span></span></div><h2 class="tt">Couchée, la pression <span class="hl">diminue</span></h2></div>
+      <div class="ttl" id="t-crit"><div class="kk"><span class="ml"><span>Critères de Nantes, Labat et al., 2008</span></span></div><h2 class="tt"><span class="hl">Quatre signes,</span> plus un bloc</h2></div>
+      <div class="ttl" id="t-cons"><div class="kk"><span class="ml"><span>Levesque et al., 2022</span></span></div><h2 class="tt">Un consensus <span class="hl">d'experts</span></h2></div>
+      <div class="ttl" id="t-mus"><div class="kk"><span class="ml"><span>Toucher pelvien, consentement éclairé</span></span></div><h2 class="tt">Cherchez le <span class="hl">muscle</span></h2></div>
+      <div class="ttl" id="t-reed"><div class="kk"><span class="ml"><span>Abreu-Mendes et al., 2023</span></span></div><h2 class="tt">Là où la rééducation <span class="hl">agit</span></h2></div>
+
+      <!-- ===== the schema (one drawing, many states) ===== -->
+      <div id="art">
+        <div id="view"><div id="cam">
+          <svg id="schema" viewBox="0 0 1000 724" width="1000" height="724"></svg>
+        </div></div>
+        <div id="ring"></div>
+      </div>
+      <div class="prow" id="pr-can"><div class="pill" id="pl-can">Modèle <b>du syndrome canalaire</b></div></div>
+      <div class="prow" id="pr-night"><div class="pill" id="pl-night">Pas de <b>réveil nocturne</b></div></div>
+
+      <!-- ===== the Nantes criteria ===== -->
+      <div id="crit">
+        <div class="it" id="c1"><span class="ml n"><span>1</span></span><span class="ml w"><span>Territoire du nerf</span></span></div>
+        <div class="it" id="c2"><span class="ml n"><span>2</span></span><span class="ml w"><span>Aggravation assise</span></span></div>
+        <div class="it" id="c3"><span class="ml n"><span>3</span></span><span class="ml w"><span>Pas de réveil nocturne</span></span></div>
+        <div class="it" id="c4"><span class="ml n"><span>4</span></span><span class="ml w"><span>Pas de déficit sensitif objectif</span></span></div>
+        <i class="rule" id="c-rule"></i>
+        <div class="it" id="c5"><span class="ml n"><span>5</span></span><span class="ml w"><span>Bloc anesthésique positif</span></span></div>
+        <div class="it" id="c5s"><span class="ml s"><span>Geste médical, guidé par l'imagerie</span></span></div>
+      </div>
+      <div id="lim"><div class="note"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Précision diagnostique non mesurée.</p></div></div>
+
+      <!-- ===== takeover: à retenir + end card ===== -->
+      <section id="take">
+        <div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i>
+        <div class="ttl" id="t-r1"><div class="kk"><span class="ml"><span>À retenir</span></span></div><h2 class="tt">Orienter, <span class="ul">sans prouver</span></h2></div>
+        <div class="sub" id="sub-1"><span class="ml"><span><b>Vous :</b> le tableau, le muscle.</span></span></div>
+        <div class="sub" id="sub-2"><span class="ml"><span><b>Le médecin :</b> le bloc.</span></span></div>
+        <div id="end">
+          <div id="end-mark"><svg role="img" aria-label="hey lilie" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 200" fill="none">
+  <path d="M 97.197 198.107 L 112.592 198.107 L 112.592 132.786 L 97.197 132.786 L 97.197 198.107 Z M 84.05 185.717 C 83.067 186.108 81.102 186.502 78.924 186.502 L 78.091 186.509 C 72.667 186.273 70.238 183.663 70.238 178.135 L 70.238 52.563 C 70.238 34.843 58.399 24.262 38.573 24.262 C 29.259 24.262 21.283 26.601 15.396 30.963 L 15.396 0 L 0 0 L 0 90.019 L 15.396 90.019 L 15.396 55.864 C 15.396 43.695 23.207 36.713 36.825 36.713 C 48.761 36.713 54.817 42.305 54.817 53.338 L 54.817 178.813 C 54.817 191.242 63.282 198.662 77.46 198.662 C 80.568 198.662 83.934 198.162 86.934 197.254 L 89.116 196.595 L 87.924 184.176 L 84.05 185.717 Z M 149.342 82.223 L 143.17 71.549 L 139.789 74.282 C 134.899 78.253 126.262 80.624 116.683 80.624 C 99.998 80.624 97.507 74.712 97.507 71.187 C 97.507 67.86 99.15 65.637 102.681 64.19 C 106.125 62.778 110.541 62.481 113.634 62.481 L 135.684 62.481 L 135.684 50.731 L 113.945 50.731 C 105.132 50.731 100.663 47.982 100.663 42.557 C 100.663 34.371 112.969 33.486 118.259 33.486 C 125.421 33.486 131.825 34.904 137.836 37.818 L 141.284 39.488 L 146.159 28.669 L 143.742 27.341 C 137.279 23.891 127.637 21.833 117.949 21.833 C 108.262 21.833 100.809 23.661 95.146 27.125 C 89.164 30.782 86 35.967 86 42.121 C 86 47.746 88.555 52.66 93.042 55.997 C 86.568 59.373 82.843 64.962 82.843 71.649 C 82.843 78.337 86.131 83.312 92.351 86.985 C 98.213 90.449 106.521 92.277 116.369 92.277 C 129.378 92.277 140.682 89.156 147.399 83.709 L 149.335 82.223 L 149.342 82.223 Z M 176.577 198.107 L 191.972 198.107 L 191.972 132.786 L 176.577 132.786 L 176.577 198.107 Z M 263.832 179.275 L 260.451 182.005 C 255.561 185.976 246.923 188.347 237.345 188.347 C 220.66 188.347 218.168 182.435 218.168 178.91 C 218.168 175.583 219.812 173.36 223.343 171.913 C 226.787 170.501 231.203 170.204 234.296 170.204 L 256.345 170.204 L 256.345 158.454 L 234.606 158.454 C 225.793 158.454 221.325 155.705 221.325 150.28 C 221.325 142.091 233.631 141.209 238.921 141.209 C 246.083 141.209 252.486 142.627 258.497 145.541 L 261.945 147.214 L 266.821 136.392 L 264.404 135.064 C 257.941 131.614 248.298 129.556 238.611 129.556 C 228.924 129.556 221.471 131.384 215.807 134.847 C 209.826 138.505 206.662 143.69 206.662 149.844 C 206.662 155.469 209.217 160.383 213.704 163.72 C 207.23 167.096 203.505 172.685 203.505 179.372 C 203.505 186.06 206.793 191.035 213.013 194.708 C 218.874 198.171 227.183 200 237.031 200 C 250.039 200 261.344 196.876 268.061 191.432 L 270 189.946 L 263.828 179.275 L 263.832 179.275 Z M 163.456 185.717 C 162.474 186.108 160.509 186.502 158.331 186.502 L 157.501 186.509 C 152.077 186.276 149.645 183.663 149.645 178.135 L 149.645 108.088 L 134.249 108.088 L 134.249 178.813 C 134.249 191.242 142.715 198.666 156.892 198.666 C 159.997 198.666 163.363 198.165 166.367 197.257 L 168.559 196.595 L 167.315 184.183 L 163.456 185.717 Z M 226.712 82.773 L 226.712 78.595 L 226.656 78.621 L 226.656 29.628 L 211.657 29.628 L 211.657 59.702 C 211.657 65.44 209.819 70.141 206.348 73.303 C 202.952 76.395 197.953 78.027 191.89 78.027 C 180.552 78.027 174.802 72.67 174.802 62.106 L 174.802 29.628 L 159.803 29.628 L 159.803 62.859 C 159.803 71.627 162.709 78.502 168.44 83.293 C 173.838 87.806 181.646 90.19 191.016 90.19 C 199.134 90.19 206.318 88.013 211.683 84.058 C 211.593 96.693 205.743 102.092 192.17 102.092 C 183.35 102.092 175.269 99.491 170.002 94.952 L 167.424 92.733 L 159.489 103.026 L 161.2 104.525 C 168.085 110.556 179.812 114.158 192.57 114.158 C 215.228 114.158 226.716 103.597 226.716 82.773 L 226.712 82.773 Z" fill="currentColor" fill-rule="nonzero"></path>
+</svg></div>
+          <div id="end-save">
+            <svg viewBox="0 0 80 80"><path id="bm" d="M22 10 H58 V70 L40 55 L22 70 Z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" /></svg>
+            <span class="ml k"><span>Enregistrez-le</span></span>
+            <span class="ml l"><span>Critères d'exclusion,</span></span>
+            <span class="ml l"><span>signes d'alerte&nbsp;:</span></span>
+            <span class="ml l"><span>l'article Hey Lilie</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- @hl:audio -->
+<audio id="vo-hook-0" src="assets/vo/t1.05/hook_0.wav" data-start="0.3" data-duration="5.46" data-track-index="9"></audio>
+<audio id="vo-hook-1" src="assets/vo/t1.05/hook_1.wav" data-start="6.01" data-duration="3.605" data-track-index="9"></audio>
+<audio id="vo-nerf-0" src="assets/vo/t1.05/nerf_0.wav" data-start="10.315" data-duration="6.146" data-track-index="9"></audio>
+<audio id="vo-nerf-1" src="assets/vo/t1.05/nerf_1.wav" data-start="16.711" data-duration="6.576" data-track-index="9"></audio>
+<audio id="vo-assise-0" src="assets/vo/t1.05/assise_0.wav" data-start="23.787" data-duration="6.864" data-track-index="9"></audio>
+<audio id="vo-assise-1" src="assets/vo/t1.05/assise_1.wav" data-start="30.901" data-duration="6.719" data-track-index="9"></audio>
+<audio id="vo-criteres-0" src="assets/vo/t1.05/criteres_0.wav" data-start="38.221" data-duration="10.045" data-track-index="9"></audio>
+<audio id="vo-criteres-1" src="assets/vo/t1.05/criteres_1.wav" data-start="48.516" data-duration="6.952" data-track-index="9"></audio>
+<audio id="vo-criteres-2" src="assets/vo/t1.05/criteres_2.wav" data-start="55.717" data-duration="6.864" data-track-index="9"></audio>
+<audio id="vo-muscle-0" src="assets/vo/t1.05/muscle_0.wav" data-start="63.182" data-duration="8.277" data-track-index="9"></audio>
+<audio id="vo-muscle-1" src="assets/vo/t1.05/muscle_1.wav" data-start="71.709" data-duration="6.798" data-track-index="9"></audio>
+<audio id="vo-retenir-0" src="assets/vo/t1.05/retenir_0.wav" data-start="79.207" data-duration="9.018" data-track-index="9"></audio>
+<audio id="vo-cta-0" src="assets/vo/t1.05/cta_0.wav" data-start="88.825" data-duration="6.3" data-track-index="9"></audio>
+<!-- /@hl:audio -->
+    </div>
+
+    <script>
+/* @hl:cues */
+window.HL_TOTAL = 96.925;
+window.HL_CUES = {"hook": [{"start": 0.3, "dur": 5.46, "words": [{"w": "Une", "t": 0.589}, {"w": "brûlure", "t": 0.765}, {"w": "de", "t": 1.116}, {"w": "l'anus", "t": 1.247}, {"w": "à", "t": 1.51}, {"w": "la", "t": 1.598}, {"w": "vulve,", "t": 1.73}, {"w": "absente", "t": 2.522}, {"w": "au", "t": 2.867}, {"w": "réveil,", "t": 2.996}, {"w": "qui", "t": 3.819}, {"w": "monte", "t": 4.0}, {"w": "dès", "t": 4.273}, {"w": "qu'elle", "t": 4.454}, {"w": "s'assoit.", "t": 4.772}]}, {"start": 6.01, "dur": 3.605, "words": [{"w": "Comment", "t": 6.468}, {"w": "reconnaître", "t": 6.811}, {"w": "une", "t": 7.324}, {"w": "névralgie", "t": 7.495}, {"w": "pudendale", "t": 7.923}, {"w": "au", "t": 8.351}, {"w": "cabinet?", "t": 8.48}]}], "nerf": [{"start": 10.315, "dur": 6.146, "words": [{"w": "Le", "t": 11.089}, {"w": "nerf", "t": 11.216}, {"w": "pudendal", "t": 11.427}, {"w": "naît", "t": 11.807}, {"w": "des", "t": 12.019}, {"w": "racines", "t": 12.187}, {"w": "sacrées", "t": 12.525}, {"w": "deux", "t": 12.863}, {"w": "à", "t": 13.074}, {"w": "quatre", "t": 13.159}, {"w": "et", "t": 13.454}, {"w": "donne", "t": 13.581}, {"w": "la", "t": 13.835}, {"w": "sensibilité", "t": 13.961}, {"w": "de", "t": 14.468}, {"w": "l'anus", "t": 14.595}, {"w": "au", "t": 14.848}, {"w": "clitoris.", "t": 14.975}]}, {"start": 16.711, "dur": 6.576, "words": [{"w": "Il", "t": 16.987}, {"w": "contourne", "t": 17.119}, {"w": "l'épine", "t": 17.558}, {"w": "sciatique,", "t": 17.865}, {"w": "pris", "t": 19.224}, {"w": "en", "t": 19.44}, {"w": "pince", "t": 19.569}, {"w": "entre", "t": 19.827}, {"w": "le", "t": 20.085}, {"w": "ligament", "t": 20.214}, {"w": "sacro-épineux", "t": 20.601}, {"w": "et", "t": 21.161}, {"w": "le", "t": 21.29}, {"w": "ligament", "t": 21.419}, {"w": "sacro-tubéral.", "t": 21.806}]}], "assise": [{"start": 23.787, "dur": 6.864, "words": [{"w": "Assise,", "t": 23.897}, {"w": "le", "t": 24.861}, {"w": "nerf", "t": 24.992}, {"w": "peut", "t": 25.21}, {"w": "se", "t": 25.427}, {"w": "comprimer", "t": 25.558}, {"w": "contre", "t": 25.993}, {"w": "le", "t": 26.298}, {"w": "ligament", "t": 26.429}, {"w": "sacro-tubéral:", "t": 26.82}, {"w": "c'est", "t": 28.373}, {"w": "le", "t": 28.59}, {"w": "modèle", "t": 28.721}, {"w": "du", "t": 29.025}, {"w": "syndrome", "t": 29.155}, {"w": "canalaire.", "t": 29.546}]}, {"start": 30.901, "dur": 6.719, "words": [{"w": "Dans", "t": 31.069}, {"w": "ce", "t": 31.286}, {"w": "modèle,", "t": 31.416}, {"w": "couchée,", "t": 32.057}, {"w": "la", "t": 32.795}, {"w": "pression", "t": 32.922}, {"w": "diminue,", "t": 33.306}, {"w": "ce", "t": 34.374}, {"w": "qui", "t": 34.5}, {"w": "cadre", "t": 34.668}, {"w": "avec", "t": 34.92}, {"w": "une", "t": 35.131}, {"w": "douleur", "t": 35.299}, {"w": "qui", "t": 35.635}, {"w": "ne", "t": 35.803}, {"w": "réveille", "t": 35.93}, {"w": "pas", "t": 36.308}, {"w": "la", "t": 36.476}, {"w": "nuit.", "t": 36.602}]}], "criteres": [{"start": 38.221, "dur": 10.045, "words": [{"w": "Les", "t": 38.715}, {"w": "critères", "t": 38.888}, {"w": "de", "t": 39.278}, {"w": "Nantes", "t": 39.407}, {"w": "sont", "t": 39.71}, {"w": "d'abord", "t": 39.926}, {"w": "quatre", "t": 40.229}, {"w": "signes", "t": 40.532}, {"w": "cliniques:", "t": 40.835}, {"w": "territoire", "t": 42.13}, {"w": "du", "t": 42.606}, {"w": "nerf,", "t": 42.736}, {"w": "aggravation", "t": 43.381}, {"w": "assise,", "t": 43.901}, {"w": "pas", "t": 44.679}, {"w": "de", "t": 44.85}, {"w": "réveil", "t": 44.977}, {"w": "nocturne,", "t": 45.276}, {"w": "pas", "t": 46.22}, {"w": "de", "t": 46.39}, {"w": "déficit", "t": 46.518}, {"w": "sensitif", "t": 46.86}, {"w": "objectif.", "t": 47.244}]}, {"start": 48.516, "dur": 6.952, "words": [{"w": "Le", "t": 48.719}, {"w": "cinquième", "t": 48.848}, {"w": "critère,", "t": 49.278}, {"w": "un", "t": 50.273}, {"w": "bloc", "t": 50.398}, {"w": "anesthésique", "t": 50.608}, {"w": "du", "t": 51.152}, {"w": "nerf", "t": 51.277}, {"w": "pudendal", "t": 51.487}, {"w": "positif,", "t": 51.864}, {"w": "est", "t": 52.993}, {"w": "un", "t": 53.166}, {"w": "geste", "t": 53.296}, {"w": "médical", "t": 53.556}, {"w": "guidé", "t": 53.903}, {"w": "par", "t": 54.163}, {"w": "l'imagerie.", "t": 54.336}]}, {"start": 55.717, "dur": 6.864, "words": [{"w": "Limite:", "t": 55.835}, {"w": "c'est", "t": 56.894}, {"w": "un", "t": 57.114}, {"w": "consensus", "t": 57.246}, {"w": "d'experts", "t": 57.686}, {"w": "de", "t": 58.082}, {"w": "deux", "t": 58.214}, {"w": "mille", "t": 58.434}, {"w": "huit,", "t": 58.698}, {"w": "et", "t": 59.769}, {"w": "sa", "t": 59.898}, {"w": "précision", "t": 60.027}, {"w": "diagnostique", "t": 60.458}, {"w": "n'a", "t": 61.018}, {"w": "pas", "t": 61.148}, {"w": "été", "t": 61.32}, {"w": "mesurée.", "t": 61.492}]}], "muscle": [{"start": 63.182, "dur": 8.277, "words": [{"w": "Au", "t": 63.377}, {"w": "toucher", "t": 63.506}, {"w": "pelvien,", "t": 63.848}, {"w": "toujours", "t": 64.75}, {"w": "avec", "t": 65.132}, {"w": "consentement", "t": 65.344}, {"w": "éclairé,", "t": 65.896}, {"w": "cherchez", "t": 67.204}, {"w": "des", "t": 67.59}, {"w": "points", "t": 67.761}, {"w": "gâchettes", "t": 68.061}, {"w": "de", "t": 68.49}, {"w": "l'obturateur", "t": 68.619}, {"w": "interne", "t": 69.133}, {"w": "et", "t": 69.476}, {"w": "du", "t": 69.605}, {"w": "releveur", "t": 69.733}, {"w": "de", "t": 70.119}, {"w": "l'anus.", "t": 70.248}]}, {"start": 71.709, "dur": 6.798, "words": [{"w": "Cette", "t": 72.198}, {"w": "composante", "t": 72.45}, {"w": "musculaire", "t": 72.911}, {"w": "accompagne", "t": 73.372}, {"w": "souvent", "t": 73.834}, {"w": "la", "t": 74.169}, {"w": "névralgie,", "t": 74.295}, {"w": "et", "t": 75.645}, {"w": "c'est", "t": 75.773}, {"w": "sur", "t": 75.988}, {"w": "elle", "t": 76.159}, {"w": "que", "t": 76.373}, {"w": "votre", "t": 76.545}, {"w": "rééducation", "t": 76.802}, {"w": "peut", "t": 77.317}, {"w": "agir.", "t": 77.531}]}], "retenir": [{"start": 79.207, "dur": 9.018, "words": [{"w": "Les", "t": 79.601}, {"w": "critères", "t": 79.773}, {"w": "de", "t": 80.16}, {"w": "Nantes", "t": 80.289}, {"w": "orientent", "t": 80.589}, {"w": "sans", "t": 81.019}, {"w": "prouver:", "t": 81.234}, {"w": "vous", "t": 82.571}, {"w": "repérez", "t": 82.781}, {"w": "le", "t": 83.116}, {"w": "tableau", "t": 83.242}, {"w": "et", "t": 83.578}, {"w": "la", "t": 83.704}, {"w": "composante", "t": 83.83}, {"w": "musculaire,", "t": 84.291}, {"w": "le", "t": 85.609}, {"w": "médecin", "t": 85.735}, {"w": "complète", "t": 86.071}, {"w": "par", "t": 86.45}, {"w": "le", "t": 86.618}, {"w": "bloc", "t": 86.744}, {"w": "anesthésique.", "t": 86.954}]}], "cta": [{"start": 88.825, "dur": 6.3, "words": [{"w": "Enregistrez-le,", "t": 88.992}, {"w": "et", "t": 90.532}, {"w": "retrouvez", "t": 90.662}, {"w": "les", "t": 91.096}, {"w": "critères", "t": 91.27}, {"w": "d'exclusion", "t": 91.66}, {"w": "et", "t": 92.137}, {"w": "les", "t": 92.268}, {"w": "signes", "t": 92.441}, {"w": "d'alerte", "t": 92.745}, {"w": "dans", "t": 93.092}, {"w": "l'article", "t": 93.309}, {"w": "Hey", "t": 93.7}, {"w": "Lilie.", "t": 93.873}]}]};
+/* /@hl:cues */
+    </script>
+    <script>
+      document.fonts.ready.then(() => {
+        const tl = gsap.timeline({ paused: true });
+        const H = HL;
+        H.use(tl);
+        const { cue, start, end } = H;
+        const $ = (s) => document.querySelector(s);
+        const title = H.titles();
+        const DEEP = "#290a5c", VIOLET = "#7a29ff", VSOFT = "#efe6ff";
+
+        /* ---------- the schema: build once, drive by state ---------- */
+        const P = HLA.pudendal($("#schema"));
+        P.s.burn = 1;                               // the hook shows the burning territory
+        const S = H.state(P.s, P.draw);
+        const lb = {
+          roots: P.label("roots", "Racines S2 à S4", { at: [470, 200], anchor: "middle", to: [712, 270], size: 40 }),
+          nerve: P.label("nerve", "Nerf pudendal", { at: [420, 300], anchor: "middle", to: [688, 380], size: 44, color: VIOLET }),
+          anus: P.label("anus", "Anus", { at: [664, 734], size: 40 }),
+          clit: P.label("clitoris", "Clitoris", { at: [168, 730], size: 40 }),
+          spine: P.label("spine", "Épine sciatique", { at: [600, 345], anchor: "end", to: [662, 398], size: 28 }),
+          ssl: P.label("ssl", "Ligament\nsacro-épineux", { at: [600, 290], anchor: "end", to: [722, 396], size: 28 }),
+          stl: P.label("stl", "Ligament\nsacro-tubéral", { at: [880, 630], anchor: "middle", to: [722, 528], size: 28 }),
+          stl2: P.label("stl", "Ligament\nsacro-tubéral", { at: [850, 640], anchor: "middle", to: [604, 556], size: 28 }),
+          oi: P.label("oi", "Obturateur interne", { at: [400, 362], anchor: "middle", to: null, size: 30, color: VIOLET }),
+          lev: P.label("levator", "Releveur de l'anus", { at: [360, 668], anchor: "middle", to: null, size: 30, color: VIOLET }),
+        };
+        // camera: put schema point (px, py) at screen (X, Y) with scale s
+        const F = (px, py, s, X = 540, Y = 1060) => ({ scale: s, x: X - 540 - (px - 500) * s, y: Y - 1062 - (py - 362) * s });
+        const cam = (f, t, d = 1.4) => tl.to("#cam", { ...f, duration: d, ease: "hl.cam" }, t);
+        const NERVE = [P.part("nerve"), P.part("roots"), P.part("branches")];
+
+        /* ---------- initial states ---------- */
+        const IX = 540, IY = 1060;
+        gsap.set("#art", { clipPath: `circle(0px at ${IX}px ${IY}px)` });
+        gsap.set("#cam", F(400, 660, 1.3));
+        gsap.set(["#ring", "#pr-can", "#pr-night", "#crit", "#lim"], { autoAlpha: 0 });
+        gsap.set(["#hk-b .ml > span", "#hk-c .ml > span", "#crit .ml > span", "#c-rule"], { autoAlpha: 0 });
+
+        /* =================== HOOK =================== */
+        // frame 0 is the thumbnail: the first line is already there
+        gsap.set("#hk-a .ml > span", { autoAlpha: 1, yPercent: 0 });
+        const tB = cue("hook", 0, "absente");
+        H.sink("#hk-a .ml > span", tB - 0.2, { d: 0.4 });
+        H.rise("#hk-b .ml > span", tB + 0.15);
+        H.rise("#hk-c .ml > span", cue("hook", 0, "monte"));
+        const tQ = end("hook", 0) - 0.15;          // the question lands before 6 s
+        H.sink(["#hk-b .ml > span", "#hk-c .ml > span"], tQ - 0.45, { stagger: 0.04, d: 0.4 });
+        title("t-q", tQ);
+        H.mark("#t-q .hl", cue("hook", 1, "reconnaître"));
+        // a first look at the burning territory while the question is asked
+        const tI = cue("hook", 1, "névralgie");
+        tl.set("#ring", { autoAlpha: 1 }, tI);
+        tl.fromTo("#ring", { scale: 0 }, { scale: 1, duration: 1.2, ease: "hl.cam" }, tI);
+        H.iris("#art", tI, { to: 280, x: IX, y: IY });
+
+        /* =================== NERF =================== */
+        const n0 = start("nerf");
+        H.iris("#art", n0 - 0.5, { from: 280, to: 1400, d: 1.3, x: IX, y: IY });
+        tl.to("#ring", { scale: 3.5, autoAlpha: 0, duration: 1.1, ease: "hl.cam" }, n0 - 0.5);
+        cam(F(500, 362, 1, 540, 1062), n0 - 0.5);   // pull back: the whole hemipelvis
+        title("t-nerf", n0);
+        H.mark("#t-nerf .hl", cue("nerf", 0, "pudendal"));
+        const tN = cue("nerf", 0, "naît");
+        S.to({ path: 0.2 }, tN, 0.9, "hl.mark");
+        H.enter(lb.roots, cue("nerf", 0, "racines"), { y: 12 });
+        const tD = cue("nerf", 0, "donne");
+        S.to({ path: 1 }, tD - 0.5, 1.2, "hl.cam");
+        H.enter(lb.nerve, tD - 0.2, { y: 12 });
+        const tSe = cue("nerf", 0, "sensibilité");
+        S.to({ terr: 1 }, tSe, 1.6, "hl.mark");
+        S.to({ burn: 0 }, tSe + 0.8, 0.8, "hl.mark");
+        H.enter(lb.anus, cue("nerf", 0, "l'anus"), { y: 12 });
+        H.enter(lb.clit, cue("nerf", 0, "clitoris"), { y: 12 });
+
+        // around the spine: push-in, a pulse runs along the nerve, the two ligaments close on it
+        const p0 = start("nerf", 1);
+        H.exit([lb.roots, lb.nerve, lb.anus, lb.clit], p0 - 0.45, { y: -10 });
+        title("t-pince", p0);
+        const tC = cue("nerf", 1, "contourne");
+        cam(F(700, 430, 1.4), p0 - 0.2);
+        S.to({ runA: 1 }, tC, 0.3, "hl.out");
+        S.to({ run: 0.55 }, tC, 1.8, "hl.cam");
+        S.to({ runA: 0 }, tC + 1.9, 0.4, "hl.in");
+        H.enter(lb.spine, cue("nerf", 1, "l'épine"), { y: 12 });
+        const tP = cue("nerf", 1, "pince");
+        H.exit(lb.spine, tP - 0.3, { y: -10 });
+        S.to({ pinch: 1 }, tP, 0.8, "hl.cam");
+        P.focus(tl, ["ssl", "stl"], tP, { dim: 1 });
+        H.mark("#t-pince .hl", tP);
+        H.enter(lb.ssl, cue("nerf", 1, "sacro-épineux"), { y: 12 });
+        H.enter(lb.stl, cue("nerf", 1, "sacro-tubéral"), { y: 12 });
+
+        /* =================== ASSISE =================== */
+        const a0 = start("assise");
+        H.exit([lb.ssl, lb.stl], a0 - 0.45, { y: -10 });
+        title("t-sit", a0 - 0.1);
+        cam(F(620, 520, 1.35), a0 - 0.3);           // dolly down to the canal and the ischial tuberosity
+        S.to({ pinch: 0 }, a0 - 0.3, 0.8, "hl.mark");
+        P.focus(tl, ["stl"], a0, { dim: 1 });
+        tl.to([P.part("terr"), P.part("branches")], { opacity: 0.25, duration: 0.6, ease: "hl.mark" }, a0);
+        S.to({ sit: 0.45 }, cue("assise", 0, "assise"), 1.0, "hl.cam");
+        const tCo = cue("assise", 0, "comprimer");
+        S.to({ sit: 1 }, tCo - 0.2, 0.9, "power2.out");
+        H.mark("#t-sit .hl", tCo);
+        tl.to(P.part("falx"), { attr: { stroke: "#b48cff" }, duration: 0.6, ease: "hl.mark" }, tCo);
+        H.enter(lb.stl2, cue("assise", 0, "sacro-tubéral"), { y: 12 });
+        H.enter("#pl-can", cue("assise", 0, "modèle"), { y: 16 });
+        tl.set("#pr-can", { autoAlpha: 1 }, cue("assise", 0, "modèle"));
+
+        const b0 = start("assise", 1);
+        H.exit("#pl-can", b0 - 0.3, { y: -12 });
+        tl.set("#pr-can", { autoAlpha: 0 }, b0 + 0.3);
+        H.exit(lb.stl2, b0 - 0.3, { y: -10 });
+        title("t-lie", b0 - 0.1);
+        S.to({ sit: 0 }, cue("assise", 1, "couchée"), 1.3, "hl.cam");
+        tl.to(P.part("falx"), { attr: { stroke: "#b9b4c6" }, duration: 0.6, ease: "hl.mark" }, cue("assise", 1, "couchée") + 0.4);
+        H.mark("#t-lie .hl", cue("assise", 1, "diminue"));
+        tl.set("#pr-night", { autoAlpha: 1 }, cue("assise", 1, "réveille"));
+        H.enter("#pl-night", cue("assise", 1, "réveille"), { y: 16 });
+
+        /* =================== CRITÈRES =================== */
+        const c0 = start("criteres");
+        H.exit("#pl-night", c0 - 0.6, { y: -12 });
+        tl.set("#pr-night", { autoAlpha: 0 }, c0);
+        title("t-crit", c0);
+        // the schema steps back: pull out and fade, the list takes the window
+        cam(F(500, 362, 0.8, 540, 1062), c0 - 0.5, 1.2);
+        tl.to("#art", { autoAlpha: 0, duration: 0.7, ease: "hl.in" }, c0 - 0.1);
+        tl.set("#crit", { autoAlpha: 1 }, c0);
+        H.mark("#t-crit .hl", cue("criteres", 0, "quatre"));
+        const row = (id, t) => H.rise(`#${id} .ml > span`, t, { stagger: 0.06 });
+        row("c1", cue("criteres", 0, "territoire"));
+        row("c2", cue("criteres", 0, "aggravation"));
+        row("c3", cue("criteres", 0, "réveil"));
+        row("c4", cue("criteres", 0, "déficit"));
+        const t5 = cue("criteres", 1, "cinquième");
+        tl.fromTo("#c-rule", { autoAlpha: 0, scaleX: 0 }, { autoAlpha: 1, scaleX: 1, duration: 0.8, ease: "hl.mark" }, t5 - 0.2);
+        row("c5", cue("criteres", 1, "bloc"));
+        row("c5s", cue("criteres", 1, "geste"));
+        // limit: the four signs only orient
+        const l0 = start("criteres", 2);
+        tl.set("#lim", { autoAlpha: 1 }, l0);
+        H.note("#lim", cue("criteres", 2, "limite"));
+        title("t-cons", cue("criteres", 2, "consensus") - 0.1);
+        H.mark("#t-cons .hl", cue("criteres", 2, "d'experts"));
+        H.fade(["#c1", "#c2", "#c3", "#c4", "#c5", "#c5s", "#c-rule"], cue("criteres", 2, "précision"), 0.45);
+
+        /* =================== MUSCLE =================== */
+        const m0 = start("muscle");
+        H.noteOut("#lim", m0 - 0.7);
+        tl.set("#lim", { autoAlpha: 0 }, m0);
+        H.exit(["#c1", "#c2", "#c3", "#c4", "#c-rule", "#c5", "#c5s"], m0 - 0.7, { y: -16, stagger: 0.04 });
+        tl.set("#crit", { autoAlpha: 0 }, m0 + 0.1);
+        title("t-mus", m0);
+        // the same drawing comes back; the nerve steps back, the muscles come forward
+        tl.set([P.part("terr"), P.part("branches")], { opacity: 0 }, m0 - 0.5);
+        tl.set(NERVE.slice(0, 2), { opacity: 0.3 }, m0 - 0.5);
+        tl.to("#art", { autoAlpha: 1, duration: 0.8, ease: "hl.mark" }, m0 - 0.2);
+        cam(F(440, 500, 1.3), m0 - 0.2, 1.6);
+        P.focus(tl, ["oi", "levator"], m0 + 0.4, { dim: 0.8 });
+        H.mark("#t-mus .hl", cue("muscle", 0, "cherchez"));
+        S.to({ trigger: 0.5 }, cue("muscle", 0, "points"), 0.8, "hl.out");
+        H.enter(lb.oi, cue("muscle", 0, "l'obturateur"), { y: 12 });
+        S.to({ trigger: 1 }, cue("muscle", 0, "releveur"), 0.8, "hl.out");
+        H.enter(lb.lev, cue("muscle", 0, "releveur"), { y: 12 });
+
+        const r0 = start("muscle", 1);
+        title("t-reed", r0 - 0.1);
+        tl.to([P.part("oi"), P.part("levator")], { attr: { fill: "#e2d1ff" }, duration: 0.6, ease: "hl.mark" }, cue("muscle", 1, "composante"));
+        // treated: the trigger points relax (deep → violet, smaller)
+        const tRe = cue("muscle", 1, "rééducation");
+        P.tp.forEach(({ ring, dot }, i) => {
+          tl.to(dot, { attr: { fill: VIOLET }, duration: 0.7, ease: "hl.mark" }, tRe + i * 0.1);
+          tl.to(ring, { attr: { stroke: VIOLET }, opacity: 0.35, duration: 0.7, ease: "hl.mark" }, tRe + i * 0.1);
+        });
+        // it goes with the neuralgia: the nerve comes back beside the muscles
+        tl.to(NERVE.slice(0, 2), { opacity: 0.9, duration: 0.7, ease: "hl.mark" }, cue("muscle", 1, "névralgie"));
+        H.mark("#t-reed .hl", cue("muscle", 1, "agir"));
+
+        /* =================== À RETENIR =================== */
+        const t0 = start("retenir");
+        H.takeover("#take", t0 - 1.0, { x: 514, y: 1021 });
+        tl.fromTo("#take .glow", { scale: 0.7 }, { scale: 1, duration: 1.6, ease: "hl.out" }, t0 - 1.0);
+        tl.fromTo("#take .rg", { scale: 0.55, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.6, ease: "hl.out", stagger: 0.08 }, t0 - 0.9);
+        // once the violet covers the frame, everything underneath is switched off
+        tl.set(["#t-reed", "#art", lb.oi, lb.lev], { autoAlpha: 0 }, t0 + 0.35);
+        title(null, t0 + 0.2);
+        H.rise("#t-r1 .kk .ml > span", t0 + 0.1);
+        H.lines("#t-r1 .tt", t0 + 0.3);
+        H.under("#t-r1 .ul", cue("retenir", 0, "sans"));
+        H.rise("#sub-1 .ml > span", cue("retenir", 0, "repérez"));
+        H.rise("#sub-2 .ml > span", cue("retenir", 0, "médecin"));
+
+        /* =================== END CARD =================== */
+        const e0 = start("cta");
+        H.sink("#t-r1 .kk .ml > span", e0 - 0.6);
+        H.linesOut("#t-r1 .tt", e0 - 0.6);
+        H.sink(["#sub-1 .ml > span", "#sub-2 .ml > span"], e0 - 0.6);
+        H.enter("#end-mark", e0 - 0.05, { y: 40 });
+        H.draw("#bm", cue("cta", 0, "enregistrez"), { d: 0.8 });
+        H.rise("#end-save .k > span", cue("cta", 0, "enregistrez") + 0.1);
+        H.rise("#end-save .l:nth-of-type(2) > span", cue("cta", 0, "critères"));
+        H.rise("#end-save .l:nth-of-type(3) > span", cue("cta", 0, "signes"));
+        H.rise("#end-save .l:nth-of-type(4) > span", cue("cta", 0, "l'article"));
+
+        window.__timelines["main"] = tl;
+      });
+    </script>
+  </body>
+</html>

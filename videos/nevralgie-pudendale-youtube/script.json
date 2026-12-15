@@ -1,0 +1,219 @@
+{
+  "title": "Névralgie pudendale : reconnaître le tableau avec les critères de Nantes",
+  "format": "YouTube 16:9, 1920×1080",
+  "audience": "kinésithérapeutes et sages-femmes",
+  "question": "Comment reconnaître une névralgie pudendale au cabinet ?",
+  "answer": "Les critères de Nantes orientent sans prouver : vous repérez le tableau et la composante musculaire, le médecin complète par le bloc anesthésique.",
+  "sources": [
+    "Labat JJ, et al. Diagnostic criteria for pudendal neuralgia by pudendal nerve entrapment (Nantes criteria). Neurourol Urodyn. 2008;27(4):306-10",
+    "Levesque A, et al. Recommendations on the management of pudendal nerve entrapment syndrome: a formalised expert consensus. Eur J Pain. 2022;26(1):7-17",
+    "Labat JJ, et al. Adding corticosteroids to the pudendal nerve block for pudendal neuralgia: a randomised, double-blind, controlled trial. BJOG. 2017;124(2):251-60",
+    "Ploteau S, et al. Anatomical variants of the pudendal nerve observed during a transgluteal surgical approach. Pain Physician. 2017;20(1):E137-43",
+    "Ahmed M, et al. The diagnosis and management of pudendal neuralgia. Pain Ther. 2026;15(1):97-129",
+    "Abreu-Mendes P, et al. Myofascial pelvic pain: best orientation and clinical practice. Eur Urol Focus. 2023;9(1):172-7",
+    "Eid MM, et al. TENS as an adjunct to a physical therapy exercise program on male patients with pudendal neuralgia: a RCT. Clin Rehabil. 2021;35(8):1142-50",
+    "FitzGerald MP, et al. Myofascial physical therapy in women with IC/PBS and pelvic floor tenderness. J Urol. 2012;187(6):2113-8",
+    "Robert R, et al. Decompression and transposition of the pudendal nerve in pudendal neuralgia: a RCT. Eur Urol. 2005;47(3):403-8",
+    "Mylle T, et al. Surgical approaches for pudendal nerve entrapment: systematic review and meta-analysis. Surg Endosc. 2024;38(8):4160-70",
+    "Waxweiler C, et al. Selection criteria for surgical treatment of pudendal neuralgia. Neurourol Urodyn. 2017;36(3):663-6",
+    "Conseil d'État, 4 août 2023, n° 467213",
+    "Galliac Alanbari S. Rééducation périnéale féminine. 2e éd. Dunod ; 2026"
+  ],
+  "voice": {
+    "engine": "placeholder",
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "UaGvaD7NWzU5mJNoUqoY",
+    "name": "Perle",
+    "tempo": 1.08,
+    "sec_per_char": 0.05
+  },
+  "scenes": [
+    {
+      "id": "ouverture",
+      "vo": [
+        "Une patiente de cinquante-huit ans vous décrit une brûlure qui va de l'anus à la vulve.",
+        "Absente au réveil, elle monte au fil de la journée, insupportable sur une chaise, mais soulagée sur la lunette des toilettes.",
+        "Comment reconnaître une névralgie pudendale au cabinet ?"
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "plan",
+      "vo": [
+        "Pour répondre, cinq étapes : suivre le nerf, appliquer les critères de Nantes, chercher le muscle, peser la rééducation, puis passer le relais."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "trajet",
+      "vo": [
+        "Le nerf pudendal naît des racines sacrées deux à quatre et quitte le bassin.",
+        "Il contourne l'épine sciatique, pris en pince entre le ligament sacro-épineux et le ligament sacro-tubéral.",
+        "Puis il chemine dans le canal d'Alcock, où il se divise en trois branches.",
+        "Ensemble, elles donnent la sensibilité de l'anus au clitoris : c'est le territoire où la douleur doit siéger."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "conflit",
+      "vo": [
+        "Dans une série de cent patients opérés par un même chirurgien, la compression siégeait entre les deux ligaments chez soixante-quatorze pour cent d'entre eux.",
+        "Limite : c'est une population chirurgicale très sélectionnée, qui ne dit rien de l'ensemble des patientes."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "assise",
+      "vo": [
+        "Assise, le nerf peut se comprimer contre le ligament sacro-tubéral : c'est le modèle du syndrome canalaire.",
+        "Mais le syndrome canalaire n'est qu'une cause parmi d'autres, comme un traumatisme pelvien lors de l'accouchement, ou une tumeur."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "criteres",
+      "vo": [
+        "En deux mille huit, un groupe de travail pluridisciplinaire a proposé cinq critères essentiels, les critères de Nantes.",
+        "Un : une douleur dans le territoire anatomique du nerf pudendal.",
+        "Deux : une douleur aggravée par la position assise.",
+        "Trois : la patiente n'est pas réveillée la nuit par la douleur.",
+        "Quatre : pas de déficit sensitif objectif à l'examen clinique.",
+        "Cinq : un bloc anesthésique du nerf pudendal positif, geste médical guidé par l'imagerie."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "exclusion",
+      "vo": [
+        "Les critères d'exclusion : une douleur exclusivement coccygienne, fessière, hypogastrique ou paroxystique, un prurit exclusif, une anomalie d'imagerie explicative.",
+        "D'autres signes renforcent la suspicion : brûlure, décharges, corps étranger rectal ou vaginal, aggravation au fil de la journée."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "limite",
+      "vo": [
+        "Limite : ces critères viennent d'un consensus d'experts, et leur sensibilité comme leur spécificité n'ont pas été évaluées.",
+        "Ils orientent, ils ne prouvent pas.",
+        "Même le bloc a ses limites.",
+        "Dans un essai de deux cent un patients, sa réponse immédiate ne prédisait pas le bénéfice de l'infiltration à trois mois."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "myofascial",
+      "vo": [
+        "Névralgie pudendale et syndrome myofascial pelvien se ressemblent, et peuvent coexister.",
+        "Le syndrome myofascial se repère par des points gâchettes : des zones musculaires tendues dont la pression reproduit une douleur projetée.",
+        "Dans l'essai sur les infiltrations, les auteurs notent qu'une kinésithérapie pour douleur myofasciale associée est proposée dans près de la moitié des cas.",
+        "Limite : c'est une observation des auteurs, pas un résultat mesuré.",
+        "Le panel douleur pelvienne de l'Association européenne d'urologie estime que cette composante doit être évaluée chez toute patiente en douleur pelvienne chronique primaire."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "bilan",
+      "vo": [
+        "À l'examen endocavitaire, vous appréciez le tonus de base et surtout la capacité de relâchement.",
+        "Vous recherchez des points gâchettes de l'obturateur interne et du releveur de l'anus, et palpez l'épine sciatique.",
+        "Ce toucher pelvien suppose une information claire et un consentement libre et éclairé, que la patiente peut retirer à tout moment.",
+        "Pour le kiné, le Conseil d'État a jugé en deux mille vingt-trois que le toucher pelvien suppose une prescription médicale.",
+        "Kiné ou sage-femme, vous repérez le tableau ; le diagnostic de certitude, lui, reste médical."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "sensibilisation",
+      "vo": [
+        "Une douleur qui déborde le territoire du nerf, fluctue ou touche plusieurs organes évoque une sensibilisation centrale.",
+        "Dans ce cas, une désensibilisation progressive est préférée aux techniques intensives."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "consensus",
+      "vo": [
+        "En deux mille vingt-deux, un consensus formalisé d'experts juge trois approches probablement pertinentes, en attendant des études plus contrôlées.",
+        "La kinésithérapie, la neurostimulation électrique transcutanée, ou TENS, et la thérapie cognitivo-comportementale."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "essais",
+      "vo": [
+        "Le seul essai randomisé de rééducation que nous avons retrouvé porte sur cinquante-deux hommes.",
+        "Tous suivaient le même programme d'exercices avec un antalgique ; la moitié recevait un TENS réel, l'autre un TENS simulé.",
+        "Après douze semaines, la douleur était plus basse d'environ deux points sur dix avec le TENS réel, et la consommation d'antalgique moindre.",
+        "Limite : un seul essai, chez des hommes de trente à cinquante ans, et aucun essai équivalent chez la femme."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "indirect",
+      "vo": [
+        "Preuve indirecte : chez quatre-vingt-une femmes avec un syndrome douloureux vésical et un plancher pelvien sensible, la kinésithérapie myofasciale a fait mieux qu'un massage global.",
+        "Cinquante-neuf pour cent de répondeuses, contre vingt-six pour cent.",
+        "Limite : autre population, autre diagnostic, le résultat ne se transpose pas directement à la névralgie pudendale."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "leviers",
+      "vo": [
+        "En pratique, Sandrine Galliac Alanbari décrit des leviers prudents : éducation, adaptation de l'assise, techniques manuelles douces sur la composante musculaire.",
+        "La respiration et la coordination avec le périnée visent le relâchement, pas le renforcement."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "paliers",
+      "vo": [
+        "Côté médical, la prise en charge se fait par paliers : médicaments de la douleur neuropathique, puis infiltrations, puis chirurgie ou neuromodulation.",
+        "Dans un essai randomisé en double aveugle de deux cent un patients, ajouter un corticoïde au bloc n'apportait aucun bénéfice à trois mois."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "chirurgie",
+      "vo": [
+        "Pour la chirurgie de décompression, le seul essai randomisé porte sur trente-deux patients.",
+        "À trois mois, cinquante pour cent étaient améliorés avec la chirurgie, contre six pour cent sans.",
+        "Limite : un très petit essai, et des séries chirurgicales hétérogènes.",
+        "Dans une petite série, aucun des six patients opérés malgré un bloc négatif ne s'est amélioré."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "reorienter",
+      "vo": [
+        "Certains tableaux sortent des critères de Nantes et demandent un avis médical : douleur qui réveille la nuit, déficit sensitif objectif, douleur exclusivement coccygienne ou fessière.",
+        "Orientez sans attendre devant une douleur pelvienne aiguë fébrile, des saignements inhabituels, une altération de l'état général, un déficit neurologique ou une masse pelvienne nouvelle.",
+        "Sans progrès après quelques semaines bien conduites, adressez la patiente à un médecin de la douleur pelvienne pour discuter le bloc."
+      ],
+      "breath": 1.0
+    },
+    {
+      "id": "retour",
+      "vo": [
+        "Revenons à notre patiente qui ne supporte plus la chaise.",
+        "Vous pouvez repérer le tableau, chercher le muscle, l'accompagner avec prudence, et passer le relais au bon moment."
+      ],
+      "breath": 1.0
+    },
+    {
+      "id": "retenir",
+      "vo": [
+        "Les critères de Nantes orientent sans prouver : vous repérez le tableau et la composante musculaire, le médecin complète par le bloc anesthésique."
+      ],
+      "breath": 1.5
+    },
+    {
+      "id": "cta",
+      "vo": [
+        "Les critères complets, le bilan et les références sont dans l'article, en lien sous la vidéo."
+      ],
+      "breath": 0.45
+    }
+  ]
+}

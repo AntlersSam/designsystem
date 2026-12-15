@@ -1,0 +1,117 @@
+{
+  "title": "Prolapsus génital : rééducation ou pessaire ?",
+  "format": "YouTube 16:9, 1920×1080",
+  "audience": "kinésithérapeutes et sages-femmes",
+  "question": "Prolapsus symptomatique : faut-il commencer par la rééducation ou par le pessaire ?",
+  "answer": "Pas l'un ou l'autre : le pessaire se propose à toute patiente symptomatique, et la rééducation aussi quand le prolapsus est modéré.",
+  "sources": [
+    "Haute Autorité de Santé. Prolapsus génital de la femme : prise en charge thérapeutique. Recommandation de bonne pratique. HAS ; mai 2021",
+    "Haute Autorité de Santé. Complications de la chirurgie avec prothèse de l'incontinence urinaire d'effort et du prolapsus génital de la femme. HAS ; mars 2023",
+    "Bump RC, et al. Am J Obstet Gynecol. 1996;175(1):10-7",
+    "Persu C, et al. J Med Life. 2011;4(1):75-81",
+    "Hagen S, et al. (POPPY) Lancet. 2014;383(9919):796-806",
+    "Braekken IH, et al. Am J Obstet Gynecol. 2010;203(2):170.e1-7",
+    "Wiegersma M, et al. BMJ. 2014;349:g7378",
+    "Cheung RY, et al. Obstet Gynecol. 2016;128(1):73-80",
+    "Bugge C, et al. Cochrane Database Syst Rev. 2020;11:CD004010",
+    "van der Vaart LR, et al. (PEOPLE) BJOG. 2022;129(5):820-9",
+    "Bø K, et al. Int Urogynecol J. 2022;33(10):2633-67",
+    "Sénat MV, et al. (CNGOF) Eur J Obstet Gynecol Reprod Biol. 2016;202:1-8"
+  ],
+  "voice": {
+    "engine": "placeholder",
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "UaGvaD7NWzU5mJNoUqoY",
+    "name": "Perle",
+    "tempo": 1.08
+  },
+  "scenes": [
+    { "id": "hook", "breath": 2.75, "vo": [
+      "Elle a cinquante-deux ans, trois enfants, et depuis quelques mois une sensation de boule vaginale qui s'aggrave le soir.",
+      "Sur son ordonnance, une seule ligne : rééducation périnéale.",
+      "Avant la première séance, une question se pose, et elle n'est pas anodine.",
+      "Prolapsus symptomatique : faut-il commencer par la rééducation ou par le pessaire ?"
+    ]},
+    { "id": "plan", "breath": 2.75, "vo": [
+      "Pour répondre, cinq étapes : mesurer la descente, le pessaire, le plancher qui remonte, les deux ensemble, puis savoir passer la main."
+    ]},
+    { "id": "descente", "breath": 0.45, "vo": [
+      "Un prolapsus génital, c'est la descente des organes pelviens dans le vagin, quand leurs structures de soutien cèdent.",
+      "Coupe sagittale, schéma simplifié : à l'effort de poussée, la vessie peut entraîner la paroi vaginale antérieure, c'est une cystocèle.",
+      "L'utérus peut aussi glisser dans l'axe du vagin, et le rectum bomber dans la paroi postérieure : hystéroptose, rectocèle."
+    ]},
+    { "id": "popq", "breath": 2.75, "vo": [
+      "Pour mesurer cette descente, la classification internationale POP-Q prend un seul repère : l'hymen.",
+      "Chaque point du vagin est mesuré en centimètres, au-dessus ou au-dessous de l'hymen, pendant un effort de poussée.",
+      "Au stade un, le point le plus bas reste à plus d'un centimètre au-dessus de l'hymen.",
+      "Au stade deux, il arrive à un centimètre près de l'hymen, au-dessus ou au-dessous.",
+      "Au stade trois, il dépasse l'hymen de plus d'un centimètre, sans que tout le vagin soit descendu.",
+      "Au stade quatre, le vagin est presque entièrement retourné.",
+      "Limite : le stade décrit l'anatomie, pas la gêne, et les symptômes sont souvent mal corrélés au stade.",
+      "C'est pourquoi la question du traitement ne se pose que pour un prolapsus symptomatique."
+    ]},
+    { "id": "reco", "breath": 0.45, "vo": [
+      "En deux mille vingt et un, la Haute Autorité de santé a publié sa recommandation sur la prise en charge du prolapsus génital de la femme.",
+      "Elle recommande de proposer un pessaire en première intention à toutes les patientes symptomatiques, quels que soient leur âge et le stade.",
+      "Le pessaire est un dispositif placé dans le vagin, qui soutient passivement les parois qui descendent."
+    ]},
+    { "id": "preuve", "breath": 2.75, "vo": [
+      "Cette recommandation est de grade C : elle repose sur un faible niveau de preuve.",
+      "La revue Cochrane de deux mille vingt reste incertaine sur l'effet du pessaire seul, comparé à l'absence de traitement ou à la rééducation.",
+      "Elle signale aussi davantage d'effets indésirables : pertes vaginales, irritation ou érosion de la paroi, avec une certitude faible.",
+      "Si vous n'êtes pas formé à la pose, votre rôle est d'informer la patiente et de l'orienter vers un professionnel qui l'est."
+    ]},
+    { "id": "mecanisme", "breath": 0.45, "vo": [
+      "Second soutien, actif cette fois : quand le plancher pelvien se contracte, il remonte et fait contre-appui sous les organes.",
+      "La Haute Autorité de santé recommande la rééducation en première intention dans le prolapsus modéré, elle aussi en grade C.",
+      "Par accord d'experts, elle précise : un prolapsus modéré, c'est un stade inférieur à trois."
+    ]},
+    { "id": "poppy", "breath": 0.45, "vo": [
+      "L'essai de référence, POPPY, a inclus quatre cent quarante-sept femmes avec un prolapsus symptomatique de stade un à trois.",
+      "Une rééducation individuelle était comparée à un simple dépliant de conseils d'hygiène de vie.",
+      "À un an, les symptômes de prolapsus diminuaient davantage dans le groupe rééducation.",
+      "Limite : l'écart reste modeste, et environ un tiers des femmes n'ont pas rempli le questionnaire à un an."
+    ]},
+    { "id": "autres", "breath": 2.75, "vo": [
+      "Dans un essai norvégien de cent neuf femmes, dix-neuf pour cent gagnaient un stade POP-Q, contre huit pour cent sans rééducation.",
+      "Mais chez des femmes de plus de cinquante-cinq ans avec un prolapsus léger, l'écart restait sous le seuil jugé cliniquement pertinent."
+    ]},
+    { "id": "association", "breath": 0.45, "vo": [
+      "Faut-il alors choisir ? La Haute Autorité de santé précise que la rééducation peut être associée au pessaire.",
+      "Un essai de deux cent soixante-seize femmes a comparé la rééducation seule à la rééducation avec un pessaire.",
+      "À un an, symptômes et qualité de vie s'amélioraient davantage avec le pessaire en plus, et les complications restaient rares.",
+      "Limite : un seul essai, mené à Hong Kong, où les patientes savaient dans quel groupe elles étaient ; la certitude est jugée modérée."
+    ]},
+    { "id": "autour", "breath": 2.75, "vo": [
+      "Autour de ces deux soutiens, la Haute Autorité de santé associe des mesures hygiéno-diététiques : poids, transit, port de charges.",
+      "Limite : son argumentaire reconnaît que ces mesures reposent sur peu de données solides.",
+      "À l'inverse, elle ne recommande ni l'électrostimulation à domicile, ni le laser, ni la radiofréquence dans le prolapsus.",
+      "En post-partum, le Collège national des gynécologues et obstétriciens français ne recommandait pas, dès deux mille quinze, la rééducation pour traiter ou prévenir un prolapsus."
+    ]},
+    { "id": "chirurgie", "breath": 0.45, "vo": [
+      "Le pessaire n'est pas toujours une solution durable.",
+      "Dans une cohorte néerlandaise de cinq cent trente-neuf femmes, près d'une sur quatre est passée du pessaire à la chirurgie en deux ans.",
+      "Les deux groupes s'amélioraient, un peu plus souvent après chirurgie ; limite : ce n'était pas un essai randomisé.",
+      "Quand la gêne persiste malgré un traitement conservateur bien conduit, la chirurgie se discute avec le médecin."
+    ]},
+    { "id": "periop", "breath": 0.45, "vo": [
+      "Et rééduquer avant ou après l'opération ?",
+      "Une revue de la consultation internationale d'urogynécologie ne retrouve pas d'effet ajouté sur le prolapsus dans neuf essais sur dix."
+    ]},
+    { "id": "alerte", "breath": 0.6, "vo": [
+      "Après une chirurgie avec prothèse, une douleur pelvienne ou une dyspareunie se signalent au chirurgien avant toute rééducation.",
+      "La Haute Autorité de santé a consacré en deux mille vingt-trois des recommandations à ces complications."
+    ]},
+    { "id": "retour", "breath": 1.2, "vo": [
+      "Revenons à notre patiente et à son ordonnance de rééducation.",
+      "Vérifiez qu'on lui a proposé un pessaire, puis rééduquez-la, seule ou en association, si son prolapsus est modéré."
+    ]},
+    { "id": "retenir", "breath": 1.0, "vo": [
+      "Pas l'un ou l'autre : le pessaire se propose à toute patiente symptomatique, et la rééducation aussi quand le prolapsus est modéré."
+    ]},
+    { "id": "cta", "vo": [
+      "La formation à la pose de pessaires et l'article complet sont en lien sous la vidéo."
+    ]}
+  ]
+}
