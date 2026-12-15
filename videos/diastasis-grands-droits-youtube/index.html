@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Diastasis des grands droits — Hey Lilie</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/vendor/CustomEase.min.js"></script>
+    <script src="assets/vendor/SplitText.min.js"></script>
+    <script src="assets/vendor/DrawSVGPlugin.min.js"></script>
+    <script src="assets/vendor/hl-motion.js"></script>
+    <script src="assets/vendor/hl-anatomy.js"></script>
+    <style>
+/* @hl:css */
+/* Hey Lilie — motion kit (9:16 1080×1920 and 16:9 1920×1080)
+ * Tokens and type follow the Hey Lilie Design System (Claude Design):
+ *   one typeface, Neue Haas Grotesk Display, 55 Roman (400) + 65 Medium (500), nothing bolder;
+ *   sentence case everywhere (no uppercase labels), display tracking ~0, labels +0.02–0.03em;
+ *   violet #7A29FF on off-white #F6F8FB, deep #290A5C, soft #D2BAF7, tint #EDE8F7;
+ *   no other accent colour, no film grain.
+ * build.py inlines this file into index.html and rewrites the @font-face
+ * block when the Neue Haas files are present. Until then Inter Tight stands in.
+ */
+
+/* @hl-fonts:start */
+@font-face { font-family: "HL Display"; font-weight: 400; src: url("assets/fonts/nhg-display-55.otf") format("opentype"); }
+@font-face { font-family: "HL Display"; font-weight: 500 800; src: url("assets/fonts/nhg-display-65.otf") format("opentype"); }
+@font-face { font-family: "HL Text"; font-weight: 400; src: url("assets/fonts/nhg-display-55.otf") format("opentype"); }
+@font-face { font-family: "HL Text"; font-weight: 500 800; src: url("assets/fonts/nhg-display-65.otf") format("opentype"); }
+/* @hl-fonts:end */
+
+:root {
+  /* brand — Hey Lilie Design System tokens (tokens.css) */
+  --violet: #7a29ff;          /* --hl-purple */
+  --violet-700: #6a1fe5;      /* pressed purple */
+  --violet-500: #a46dff;      /* --hl-purple-bright */
+  --violet-300: #d2baf7;      /* --hl-purple-soft */
+  --violet-200: #d2baf7;
+  --violet-100: #ede8f7;      /* --hl-purple-tint */
+  --deep: #290a5c;            /* --hl-purple-deep */
+  --marker: #d2baf7;          /* highlighter behind ink: purple-soft */
+  --ink: #000000;             /* --hl-ink */
+  --ink-2: #262023;           /* --hl-graphite */
+  --ink-3: #999999;           /* --hl-grey-700 (fg-muted) */
+  --line: #ababab;            /* --hl-grey-500, strokes and rules */
+  --hair: #e5e7eb;            /* --hl-grey-300, table hairlines */
+  --paper: #f6f8fb;           /* --hl-grey-50, slide ground */
+  --alert: #7a29ff;           /* the DS has no warning hue: limits speak in violet */
+  --alert-line: #7a29ff;
+  --ok: #16a34a;
+  --no: #ef4444;
+
+  /* 9:16 grid — essentials stay inside x 90–940, y 285–1450 */
+  --m-left: 96px;
+  --m-right: 140px;
+  --safe-top: 300px;
+  --safe-bottom: 470px;
+
+  /* type scale for a phone held at arm's length */
+  --t-hero: 136px;
+  --t-h1: 104px;
+  --t-h2: 80px;
+  --t-lead: 52px;
+  --t-label: 40px;
+  --t-small: 34px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+body { font-family: "HL Text", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--paper); }
+
+/* ---------- world & camera ---------- */
+.world { position: absolute; left: 0; top: 0; width: 1080px; will-change: transform; }
+.frame { position: relative; width: 1080px; height: 1920px; }
+.safe { position: absolute; left: var(--m-left); right: var(--m-right); top: var(--safe-top); bottom: var(--safe-bottom); }
+
+/* ---------- texture: paper grain, jittered at 12 fps by HL.grain ---------- */
+.grain { position: absolute; inset: -120px; pointer-events: none; z-index: 50; opacity: 0.045; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 320px 320px; }
+.vignette { position: absolute; inset: 0; pointer-events: none; z-index: 49;
+  background: radial-gradient(120% 80% at 50% 45%, rgba(255,255,255,0) 60%, rgba(122,41,255,0.035) 100%); }
+
+/* ---------- chrome: brand mark + chapter (outside the world, never moves) ----------
+ * .chrome-bg is a paper band the world scrolls under, so moving text never
+ * collides with the brand mark during camera moves. */
+.chrome-bg { position: absolute; left: 0; right: 0; top: 0; height: 410px; z-index: 39; pointer-events: none;
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper) 76%, rgba(246, 248, 251, 0) 100%); }
+.chrome { position: absolute; left: var(--m-left); right: var(--m-right); top: 300px; z-index: 40;
+  display: flex; justify-content: space-between; align-items: baseline; }
+.mark { color: var(--ink); display: flex; align-items: center; }
+.mark svg { display: block; height: 52px; width: auto; }
+.mark i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--violet); margin: 0 5px; }
+.chapter { position: relative; height: 40px; overflow: hidden; min-width: 360px; text-align: right; }
+.chapter span { position: absolute; right: 0; top: 0; display: block; white-space: nowrap; font-family: "HL Text"; font-weight: 500;
+  font-size: 30px; letter-spacing: 0.02em; color: var(--ink-2); }
+.chapter b { color: var(--violet); font-weight: 500; margin-right: 12px; }
+
+/* ---------- type ---------- */
+.hero, .h1, .h2 { font-family: "HL Display"; font-weight: 500; color: var(--ink); }
+.hero { font-size: var(--t-hero); line-height: 1.12; letter-spacing: -0.01em; }
+.h1 { font-size: var(--t-h1); line-height: 1.12; letter-spacing: -0.005em; }
+.h2 { font-size: var(--t-h2); line-height: 1.12; letter-spacing: 0; }
+.lead { font-size: var(--t-lead); line-height: 1.2; font-weight: 400; color: var(--ink-2); letter-spacing: 0.005em; }
+.label { font-size: var(--t-label); line-height: 1.2; font-weight: 500; color: var(--ink); letter-spacing: 0.01em; }
+.small { font-size: var(--t-small); line-height: 1.3; font-weight: 400; color: var(--ink-2); letter-spacing: 0.01em; }
+.kicker { font-size: 30px; font-weight: 500; letter-spacing: 0.03em; color: var(--violet); }
+.v { color: var(--violet); }
+.dim { color: var(--ink-3); }
+
+/* masked line reveal — HL.lines wraps each line itself; this is for hand-built lines */
+.ml { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.ml > span { display: block; }
+
+/* highlighter & underline are BACKGROUNDS of an inline span, so they follow the
+ * text across line breaks (box-decoration-break: clone) and sit behind the ink.
+ *   <span class="hl">mot clé</span>     <span class="ul">mot clé</span>
+ * HL.mark / HL.under grow background-size from 0% to 100% — never set it in CSS.
+ * Keep them above the descender (≤ 88%): SplitText's line masks clip below it. */
+.hl, .ul { background-repeat: no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hl { background-image: linear-gradient(var(--marker), var(--marker)); background-position: 0 85%; background-size: 0% 62%;
+  padding: 0 0.05em; margin: 0 -0.05em; }
+.ul { background-image: linear-gradient(var(--ul, var(--violet)), var(--ul, var(--violet))); background-position: 0 86%; background-size: 0% 0.075em; }
+/* keeps a word and its asterisk together: <span class="nw">mot<sup class="ast">*</sup></span> */
+.nw { white-space: nowrap; }
+
+/* strike: <span class="st">mot<i class="st-bar"></i></span> */
+.st { position: relative; display: inline-block; }
+.st-bar { position: absolute; left: -0.04em; right: -0.04em; top: 52%; height: 0.09em; border-radius: 0.05em;
+  background: var(--ink); transform-origin: 0 50%; display: block; }
+
+/* ---------- the "Limite" footnote device (same every time) ----------
+ * <sup class="ast">*</sup> after the claim + .note at the bottom of the safe area */
+.ast { display: inline-block; color: var(--alert-line); font-weight: 500; font-size: 0.7em; vertical-align: super; line-height: 0; margin-left: 0.04em; }
+.note { position: absolute; left: 0; right: 0; bottom: 0; }
+.note-rule { display: block; height: 3px; width: 100%; background: var(--violet); transform-origin: 0 50%; margin-bottom: 26px; }
+.note-k { display: block; overflow: hidden; font-size: 30px; line-height: 1.2; font-weight: 500; letter-spacing: 0.03em; color: var(--violet); margin-bottom: 10px; }
+.note-k > span { display: block; }
+.note-t { font-size: 46px; line-height: 1.2; font-weight: 400; color: var(--ink); letter-spacing: 0.01em; }
+
+/* ---------- drawings ---------- */
+svg.draw { overflow: visible; }
+svg.draw .ink { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+svg.draw .ink-v { fill: none; stroke: var(--violet); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+svg.draw .ink-l { fill: none; stroke: var(--line); stroke-width: 4; stroke-linecap: round; }
+svg.draw .arc { fill: none; stroke-width: 36; }
+svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke-linecap: round; }
+.tag { position: absolute; font-size: var(--t-label); font-weight: 500; color: var(--ink); white-space: nowrap; letter-spacing: 0.01em; }
+
+/* /@hl:css */
+
+      /* ================================================================
+       * House layout (video 2 "Fuites à l'effort" = reference).
+       * Everything sits on the vertical axis x = 540:
+       *   title slot  y 330 → ~650   (kicker 36 px + title 112 px)
+       *   schema      y 690 → 1470   (#view: one window, the camera moves inside)
+       *   caption     y 1330         (one line, only when the schema is small)
+       * ================================================================ */
+      .layer { position: absolute; inset: 0; }
+      .ttl { position: absolute; left: 90px; right: 90px; top: 330px; display: flex; flex-direction: column; align-items: center; gap: 34px; text-align: center; z-index: 10; }
+      .kk { font-family: "HL Text"; font-weight: 500; font-size: 36px; letter-spacing: 0.1em; line-height: 1.3; text-transform: uppercase; color: var(--violet); }
+      .tt { font-family: "HL Display"; font-weight: 500; font-size: 112px; line-height: 1.1; letter-spacing: -0.018em; word-spacing: 0.06em; color: var(--ink); }
+      .nb { white-space: nowrap; }
+
+      /* hook: full-bleed stack, no logo */
+      #hk-stack { position: absolute; left: 0; right: 0; top: 640px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+      #hk-stack .ml > span { font-family: "HL Display"; font-weight: 500; font-size: 132px; line-height: 1.12; letter-spacing: -0.025em; word-spacing: 0.06em; }
+
+      /* the schema: one window, one camera, one drawing with many states */
+      #art { position: absolute; inset: 0; z-index: 5; }
+      #view { position: absolute; left: 0; right: 0; top: 690px; height: 780px; overflow: hidden; }
+      #cam { position: absolute; left: 40px; top: 10px; width: 1000px; height: 724px; transform-origin: 50% 50%; }
+      #ring { position: absolute; left: 220px; top: 720px; width: 640px; height: 640px; border-radius: 50%; border: 6px solid var(--violet); z-index: 6; }
+      #schema text { font-family: "HL Display"; font-weight: 500; }
+
+      /* one caption line under the schema */
+      #cap { position: absolute; left: 110px; right: 110px; top: 1330px; text-align: center; font-family: "HL Text"; font-weight: 500; font-size: 52px; line-height: 1.3; word-spacing: 0.04em; color: var(--ink-2); z-index: 10; }
+
+      /* takeover: "À retenir" on violet, then the end card */
+      #take { position: absolute; inset: 0; z-index: 30; background: var(--violet); }
+      #take .ttl .kk { color: rgba(255, 255, 255, 0.85); }
+      #take .tt { color: #fff; font-size: 100px; }
+      #ret-art { position: absolute; left: 0; top: 760px; width: 1080px; height: 640px; }
+      #ret-art text { font-family: "HL Display"; font-weight: 500; font-size: 46px; fill: #fff; }
+      #end { position: absolute; left: 0; right: 0; top: 700px; display: flex; flex-direction: column; align-items: center; gap: 70px; text-align: center; }
+      #end-mark { font-family: "HL Display"; font-weight: 500; font-size: 170px; letter-spacing: -0.04em; color: #fff; display: flex; align-items: center; }
+      #end-mark i { display: inline-block; width: 40px; height: 40px; border-radius: 50%; background: #fff; margin: 0 18px; }
+      #end-save { display: flex; flex-direction: column; align-items: center; gap: 30px; }
+      #end-save svg { width: 80px; height: 80px; }
+      #end-save .ml > span { font-family: "HL Display"; font-weight: 500; font-size: 60px; line-height: 1.2; color: #fff; max-width: 860px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-hl-root data-composition-id="main" data-start="0" data-duration="413.442" data-width="1080" data-height="1920">
+
+      <!-- ===== hook: a paradox the viewer recognises, full-bleed type ===== -->
+      <div id="hook" class="layer">
+        <div id="hk-stack">
+          <span class="ml"><span>Contracter.</span></span>
+          <span class="ml"><span>Serrer.</span></span>
+          <span class="ml"><span class="v">Remonter.</span></span>
+        </div>
+      </div>
+
+      <!-- ===== titles: one slot, swapped on the voice (HL.titles) ===== -->
+      <div class="ttl" id="t-q"><div class="kk"><span class="ml"><span>Et pourtant</span></span></div><h2 class="tt">Que se passe-t-il <span class="hl">vraiment</span>&nbsp;?</h2></div>
+      <div class="ttl" id="t-cut"><div class="kk"><span class="ml"><span>Coupe sagittale</span></span></div><h2 class="tt">Trois orifices, un hamac</h2></div>
+      <div class="ttl" id="t-lift"><div class="kk"><span class="ml"><span>Contraction</span></span></div><h2 class="tt">Le plancher <span class="hl">remonte</span></h2></div>
+
+      <!-- ===== the schema (one drawing, many states) ===== -->
+      <div id="art">
+        <div id="view"><div id="cam">
+          <svg id="schema" viewBox="-60 150 1160 840" width="1000" height="724"></svg>
+        </div></div>
+        <div id="ring"></div>
+      </div>
+      <p id="cap">Schéma simplifié, coupe sagittale.</p>
+
+      <!-- ===== takeover: à retenir + end card ===== -->
+      <section id="take">
+        <div class="ttl" id="t-ret"><div class="kk"><span class="ml"><span>À retenir</span></span></div><h2 class="tt">Une phrase, un message</h2></div>
+        <svg id="ret-art" viewBox="0 0 1080 640"></svg>
+        <div id="end">
+          <div id="end-mark"><span class="ml"><span>hey</span></span><i></i><span class="ml"><span>lilie</span></span></div>
+          <div id="end-save">
+            <svg viewBox="0 0 80 80"><path id="bm" d="M22 10 H58 V70 L40 55 L22 70 Z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" /></svg>
+            <span class="ml"><span>Enregistrez cette vidéo pour vos prochaines séances</span></span>
+          </div>
+        </div>
+      </section>
+
+      <div class="vignette"></div>
+      <div class="grain" id="grain" data-layout-allow-overflow></div>
+
+      <!-- @hl:audio -->
+<audio id="vo-ouverture-0" src="assets/vo/t1.1/ouverture_0.wav" data-start="0.3" data-duration="6.804" data-track-index="9"></audio>
+<audio id="vo-ouverture-1" src="assets/vo/t1.1/ouverture_1.wav" data-start="7.354" data-duration="6.215" data-track-index="9"></audio>
+<audio id="vo-ouverture-2" src="assets/vo/t1.1/ouverture_2.wav" data-start="13.819" data-duration="4.96" data-track-index="9"></audio>
+<audio id="vo-plan-0" src="assets/vo/t1.1/plan_0.wav" data-start="21.529" data-duration="9.726" data-track-index="9"></audio>
+<audio id="vo-ch1-definition-0" src="assets/vo/t1.1/ch1-definition_0.wav" data-start="34.006" data-duration="6.688" data-track-index="9"></audio>
+<audio id="vo-ch1-definition-1" src="assets/vo/t1.1/ch1-definition_1.wav" data-start="40.944" data-duration="6.161" data-track-index="9"></audio>
+<audio id="vo-ch1-definition-2" src="assets/vo/t1.1/ch1-definition_2.wav" data-start="47.355" data-duration="5.077" data-track-index="9"></audio>
+<audio id="vo-ch1-definition-3" src="assets/vo/t1.1/ch1-definition_3.wav" data-start="52.681" data-duration="5.288" data-track-index="9"></audio>
+<audio id="vo-ch1-normes-0" src="assets/vo/t1.1/ch1-normes_0.wav" data-start="58.419" data-duration="6.126" data-track-index="9"></audio>
+<audio id="vo-ch1-normes-1" src="assets/vo/t1.1/ch1-normes_1.wav" data-start="64.795" data-duration="9.906" data-track-index="9"></audio>
+<audio id="vo-ch1-normes-2" src="assets/vo/t1.1/ch1-normes_2.wav" data-start="74.951" data-duration="6.489" data-track-index="9"></audio>
+<audio id="vo-ch1-frequence-0" src="assets/vo/t1.1/ch1-frequence_0.wav" data-start="81.89" data-duration="8.008" data-track-index="9"></audio>
+<audio id="vo-ch1-frequence-1" src="assets/vo/t1.1/ch1-frequence_1.wav" data-start="90.148" data-duration="6.385" data-track-index="9"></audio>
+<audio id="vo-ch1-mesure-0" src="assets/vo/t1.1/ch1-mesure_0.wav" data-start="96.982" data-duration="5.433" data-track-index="9"></audio>
+<audio id="vo-ch1-mesure-1" src="assets/vo/t1.1/ch1-mesure_1.wav" data-start="102.666" data-duration="8.428" data-track-index="9"></audio>
+<audio id="vo-ch1-mesure-2" src="assets/vo/t1.1/ch1-mesure_2.wav" data-start="111.344" data-duration="5.477" data-track-index="9"></audio>
+<audio id="vo-ch1-mesure-3" src="assets/vo/t1.1/ch1-mesure_3.wav" data-start="117.071" data-duration="6.448" data-track-index="9"></audio>
+<audio id="vo-ch2-perinee-0" src="assets/vo/t1.1/ch2-perinee_0.wav" data-start="126.268" data-duration="8.207" data-track-index="9"></audio>
+<audio id="vo-ch2-perinee-1" src="assets/vo/t1.1/ch2-perinee_1.wav" data-start="134.725" data-duration="5.014" data-track-index="9"></audio>
+<audio id="vo-ch2-perinee-2" src="assets/vo/t1.1/ch2-perinee_2.wav" data-start="139.989" data-duration="6.71" data-track-index="9"></audio>
+<audio id="vo-ch2-perinee-3" src="assets/vo/t1.1/ch2-perinee_3.wav" data-start="146.948" data-duration="5.499" data-track-index="9"></audio>
+<audio id="vo-ch2-ventre-0" src="assets/vo/t1.1/ch2-ventre_0.wav" data-start="152.897" data-duration="7.132" data-track-index="9"></audio>
+<audio id="vo-ch2-ventre-1" src="assets/vo/t1.1/ch2-ventre_1.wav" data-start="160.279" data-duration="7.122" data-track-index="9"></audio>
+<audio id="vo-ch2-ventre-2" src="assets/vo/t1.1/ch2-ventre_2.wav" data-start="167.651" data-duration="6.12" data-track-index="9"></audio>
+<audio id="vo-ch3-echo-0" src="assets/vo/t1.1/ch3-echo_0.wav" data-start="176.521" data-duration="7.333" data-track-index="9"></audio>
+<audio id="vo-ch3-echo-1" src="assets/vo/t1.1/ch3-echo_1.wav" data-start="184.105" data-duration="6.278" data-track-index="9"></audio>
+<audio id="vo-ch3-echo-2" src="assets/vo/t1.1/ch3-echo_2.wav" data-start="190.633" data-duration="6.783" data-track-index="9"></audio>
+<audio id="vo-ch3-echo-3" src="assets/vo/t1.1/ch3-echo_3.wav" data-start="197.665" data-duration="6.593" data-track-index="9"></audio>
+<audio id="vo-ch3-nuance-0" src="assets/vo/t1.1/ch3-nuance_0.wav" data-start="204.709" data-duration="6.921" data-track-index="9"></audio>
+<audio id="vo-ch3-nuance-1" src="assets/vo/t1.1/ch3-nuance_1.wav" data-start="211.879" data-duration="5.645" data-track-index="9"></audio>
+<audio id="vo-ch3-essai-0" src="assets/vo/t1.1/ch3-essai_0.wav" data-start="217.974" data-duration="6.659" data-track-index="9"></audio>
+<audio id="vo-ch3-essai-1" src="assets/vo/t1.1/ch3-essai_1.wav" data-start="224.883" data-duration="8.154" data-track-index="9"></audio>
+<audio id="vo-ch3-essai-2" src="assets/vo/t1.1/ch3-essai_2.wav" data-start="233.286" data-duration="7.813" data-track-index="9"></audio>
+<audio id="vo-ch3-essai-3" src="assets/vo/t1.1/ch3-essai_3.wav" data-start="241.349" data-duration="7.239" data-track-index="9"></audio>
+<audio id="vo-ch3-essai-4" src="assets/vo/t1.1/ch3-essai_4.wav" data-start="248.838" data-duration="5.921" data-track-index="9"></audio>
+<audio id="vo-ch4-meta-0" src="assets/vo/t1.1/ch4-meta_0.wav" data-start="257.509" data-duration="6.911" data-track-index="9"></audio>
+<audio id="vo-ch4-meta-1" src="assets/vo/t1.1/ch4-meta_1.wav" data-start="264.67" data-duration="7.016" data-track-index="9"></audio>
+<audio id="vo-ch4-meta-2" src="assets/vo/t1.1/ch4-meta_2.wav" data-start="271.935" data-duration="6.911" data-track-index="9"></audio>
+<audio id="vo-ch4-meta-3" src="assets/vo/t1.1/ch4-meta_3.wav" data-start="279.096" data-duration="6.816" data-track-index="9"></audio>
+<audio id="vo-ch4-objectif-0" src="assets/vo/t1.1/ch4-objectif_0.wav" data-start="286.363" data-duration="6.804" data-track-index="9"></audio>
+<audio id="vo-ch4-objectif-1" src="assets/vo/t1.1/ch4-objectif_1.wav" data-start="293.417" data-duration="7.258" data-track-index="9"></audio>
+<audio id="vo-ch5-progression-0" src="assets/vo/t1.1/ch5-progression_0.wav" data-start="303.425" data-duration="8.219" data-track-index="9"></audio>
+<audio id="vo-ch5-progression-1" src="assets/vo/t1.1/ch5-progression_1.wav" data-start="311.894" data-duration="7.375" data-track-index="9"></audio>
+<audio id="vo-ch5-progression-2" src="assets/vo/t1.1/ch5-progression_2.wav" data-start="319.519" data-duration="6.108" data-track-index="9"></audio>
+<audio id="vo-ch5-course-0" src="assets/vo/t1.1/ch5-course_0.wav" data-start="326.077" data-duration="5.909" data-track-index="9"></audio>
+<audio id="vo-ch5-course-1" src="assets/vo/t1.1/ch5-course_1.wav" data-start="332.236" data-duration="7.532" data-track-index="9"></audio>
+<audio id="vo-ch5-course-2" src="assets/vo/t1.1/ch5-course_2.wav" data-start="340.019" data-duration="8.079" data-track-index="9"></audio>
+<audio id="vo-ch5-relais-0" src="assets/vo/t1.1/ch5-relais_0.wav" data-start="348.547" data-duration="7.406" data-track-index="9"></audio>
+<audio id="vo-ch5-relais-1" src="assets/vo/t1.1/ch5-relais_1.wav" data-start="356.203" data-duration="7.69" data-track-index="9"></audio>
+<audio id="vo-ch5-relais-2" src="assets/vo/t1.1/ch5-relais_2.wav" data-start="364.144" data-duration="8.966" data-track-index="9"></audio>
+<audio id="vo-ch5-relais-3" src="assets/vo/t1.1/ch5-relais_3.wav" data-start="373.36" data-duration="6.3" data-track-index="9"></audio>
+<audio id="vo-retour-0" src="assets/vo/t1.1/retour_0.wav" data-start="380.659" data-duration="5.382" data-track-index="9"></audio>
+<audio id="vo-retour-1" src="assets/vo/t1.1/retour_1.wav" data-start="386.292" data-duration="7.457" data-track-index="9"></audio>
+<audio id="vo-a-retenir-0" src="assets/vo/t1.1/a-retenir_0.wav" data-start="394.749" data-duration="8.377" data-track-index="9"></audio>
+<audio id="vo-cta-0" src="assets/vo/t1.1/cta_0.wav" data-start="404.626" data-duration="7.016" data-track-index="9"></audio>
+<!-- /@hl:audio -->
+    </div>
+
+    <script>
+/* @hl:cues */
+window.HL_TOTAL = 413.442;
+window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 6.804, "words": [{"w": "Quatre", "t": 0.658}, {"w": "mois", "t": 0.938}, {"w": "après", "t": 1.138}, {"w": "son", "t": 1.378}, {"w": "premier", "t": 1.538}, {"w": "accouchement,", "t": 1.858}, {"w": "une", "t": 3.323}, {"w": "patiente", "t": 3.487}, {"w": "de", "t": 3.856}, {"w": "trente-deux", "t": 3.98}, {"w": "ans", "t": 4.431}, {"w": "vous", "t": 4.596}, {"w": "dit", "t": 4.801}, {"w": "qu'elle", "t": 4.965}, {"w": "veut", "t": 5.253}, {"w": "reprendre", "t": 5.458}, {"w": "le", "t": 5.868}, {"w": "trail.", "t": 5.992}]}, {"start": 7.354, "dur": 6.215, "words": [{"w": "Elle", "t": 7.772}, {"w": "a", "t": 7.979}, {"w": "lu", "t": 8.062}, {"w": "qu'avec", "t": 8.186}, {"w": "deux", "t": 8.477}, {"w": "doigts", "t": 8.684}, {"w": "d'écart", "t": 8.974}, {"w": "sur", "t": 9.265}, {"w": "le", "t": 9.431}, {"w": "ventre,", "t": 9.555}, {"w": "elle", "t": 10.622}, {"w": "ne", "t": 10.828}, {"w": "devait", "t": 10.951}, {"w": "plus", "t": 11.24}, {"w": "faire", "t": 11.446}, {"w": "d'abdominaux,", "t": 11.694}, {"w": "ni", "t": 12.675}, {"w": "courir.", "t": 12.802}]}, {"start": 13.819, "dur": 4.96, "words": [{"w": "Face", "t": 14.139}, {"w": "à", "t": 14.34}, {"w": "un", "t": 14.42}, {"w": "diastasis", "t": 14.541}, {"w": "des", "t": 14.943}, {"w": "grands", "t": 15.104}, {"w": "droits,", "t": 15.385}, {"w": "faut-il", "t": 16.379}, {"w": "vraiment", "t": 16.672}, {"w": "interdire", "t": 17.049}, {"w": "les", "t": 17.467}, {"w": "abdominaux?", "t": 17.635}]}], "plan": [{"start": 21.529, "dur": 9.726, "words": [{"w": "Pour", "t": 21.681}, {"w": "répondre,", "t": 21.888}, {"w": "cinq", "t": 22.614}, {"w": "étapes:", "t": 22.836}, {"w": "mesurer", "t": 23.646}, {"w": "l'écart,", "t": 23.998}, {"w": "voir", "t": 24.78}, {"w": "ce", "t": 24.998}, {"w": "qu'il", "t": 25.128}, {"w": "n'explique", "t": 25.345}, {"w": "pas,", "t": 25.78}, {"w": "regarder", "t": 26.544}, {"w": "les", "t": 26.907}, {"w": "grands", "t": 27.068}, {"w": "droits", "t": 27.35}, {"w": "bouger,", "t": 27.632}, {"w": "juger", "t": 28.418}, {"w": "l'exercice,", "t": 28.682}, {"w": "puis", "t": 29.585}, {"w": "construire", "t": 29.787}, {"w": "la", "t": 30.23}, {"w": "reprise.", "t": 30.351}]}], "ch1-definition": [{"start": 34.006, "dur": 6.688, "words": [{"w": "Sur", "t": 34.25}, {"w": "une", "t": 34.412}, {"w": "coupe", "t": 34.574}, {"w": "transversale,", "t": 34.817}, {"w": "les", "t": 36.151}, {"w": "deux", "t": 36.31}, {"w": "grands", "t": 36.508}, {"w": "droits", "t": 36.786}, {"w": "sont", "t": 37.063}, {"w": "reliés", "t": 37.261}, {"w": "au", "t": 37.539}, {"w": "milieu", "t": 37.658}, {"w": "par", "t": 37.935}, {"w": "un", "t": 38.094}, {"w": "raphé", "t": 38.213}, {"w": "fibreux,", "t": 38.451}, {"w": "la", "t": 39.485}, {"w": "ligne", "t": 39.607}, {"w": "blanche.", "t": 39.852}]}, {"start": 40.944, "dur": 6.161, "words": [{"w": "Le", "t": 41.089}, {"w": "diastasis,", "t": 41.215}, {"w": "c'est", "t": 42.24}, {"w": "une", "t": 42.452}, {"w": "ligne", "t": 42.622}, {"w": "blanche", "t": 42.876}, {"w": "qui", "t": 43.216}, {"w": "s'amincit", "t": 43.386}, {"w": "et", "t": 43.768}, {"w": "s'élargit,", "t": 43.895}, {"w": "et", "t": 45.024}, {"w": "des", "t": 45.148}, {"w": "grands", "t": 45.314}, {"w": "droits", "t": 45.604}, {"w": "qui", "t": 45.895}, {"w": "s'écartent.", "t": 46.06}]}, {"start": 47.355, "dur": 5.077, "words": [{"w": "La", "t": 48.002}, {"w": "Société", "t": 48.122}, {"w": "européenne", "t": 48.441}, {"w": "de", "t": 48.88}, {"w": "la", "t": 48.999}, {"w": "hernie", "t": 49.119}, {"w": "le", "t": 49.398}, {"w": "définit", "t": 49.518}, {"w": "par", "t": 49.837}, {"w": "un", "t": 49.996}, {"w": "écart", "t": 50.116}, {"w": "de", "t": 50.355}, {"w": "plus", "t": 50.475}, {"w": "de", "t": 50.674}, {"w": "deux", "t": 50.794}, {"w": "centimètres.", "t": 50.994}]}, {"start": 52.681, "dur": 5.288, "words": [{"w": "Limite:", "t": 52.79}, {"w": "c'est", "t": 53.72}, {"w": "un", "t": 53.927}, {"w": "énoncé", "t": 54.052}, {"w": "de", "t": 54.342}, {"w": "bonne", "t": 54.466}, {"w": "pratique,", "t": 54.714}, {"w": "fondé", "t": 55.75}, {"w": "sur", "t": 55.991}, {"w": "des", "t": 56.152}, {"w": "preuves", "t": 56.313}, {"w": "de", "t": 56.634}, {"w": "faible", "t": 56.755}, {"w": "niveau.", "t": 57.036}]}], "ch1-normes": [{"start": 58.419, "dur": 6.126, "words": [{"w": "Or,", "t": 58.419}, {"w": "après", "t": 59.101}, {"w": "une", "t": 59.345}, {"w": "première", "t": 59.508}, {"w": "grossesse,", "t": 59.874}, {"w": "un", "t": 61.09}, {"w": "écart", "t": 61.209}, {"w": "plus", "t": 61.448}, {"w": "large", "t": 61.647}, {"w": "que", "t": 61.886}, {"w": "chez", "t": 62.045}, {"w": "une", "t": 62.244}, {"w": "femme", "t": 62.403}, {"w": "sans", "t": 62.642}, {"w": "enfant", "t": 62.841}, {"w": "reste", "t": 63.12}, {"w": "habituel.", "t": 63.359}]}, {"start": 64.795, "dur": 9.906, "words": [{"w": "Chez", "t": 65.263}, {"w": "quatre-vingt-quatre", "t": 65.469}, {"w": "primipares", "t": 66.21}, {"w": "suivies", "t": 66.664}, {"w": "en", "t": 66.993}, {"w": "échographie,", "t": 67.117}, {"w": "l'écart", "t": 68.661}, {"w": "habituel", "t": 68.952}, {"w": "à", "t": 69.326}, {"w": "six", "t": 69.409}, {"w": "mois", "t": 69.575}, {"w": "allait", "t": 69.783}, {"w": "de", "t": 70.073}, {"w": "dix-sept", "t": 70.198}, {"w": "à", "t": 70.531}, {"w": "vingt-huit", "t": 70.614}, {"w": "millimètres,", "t": 71.029}, {"w": "deux", "t": 72.436}, {"w": "centimètres", "t": 72.647}, {"w": "au-dessus", "t": 73.154}, {"w": "de", "t": 73.535}, {"w": "l'ombilic.", "t": 73.661}]}, {"start": 74.951, "dur": 6.489, "words": [{"w": "Deux", "t": 75.47}, {"w": "centimètres", "t": 75.669}, {"w": "peuvent", "t": 76.147}, {"w": "donc", "t": 76.465}, {"w": "rester", "t": 76.664}, {"w": "dans", "t": 76.943}, {"w": "les", "t": 77.142}, {"w": "valeurs", "t": 77.301}, {"w": "habituelles,", "t": 77.62}, {"w": "quelques", "t": 78.991}, {"w": "mois", "t": 79.353}, {"w": "après", "t": 79.553}, {"w": "un", "t": 79.794}, {"w": "premier", "t": 79.915}, {"w": "accouchement.", "t": 80.236}]}], "ch1-frequence": [{"start": 81.89, "dur": 8.008, "words": [{"w": "Dans", "t": 82.328}, {"w": "une", "t": 82.527}, {"w": "cohorte", "t": 82.687}, {"w": "norvégienne", "t": 83.005}, {"w": "de", "t": 83.483}, {"w": "trois", "t": 83.603}, {"w": "cents", "t": 83.842}, {"w": "primipares,", "t": 84.081}, {"w": "examinées", "t": 85.218}, {"w": "à", "t": 85.623}, {"w": "la", "t": 85.704}, {"w": "palpation,", "t": 85.826}, {"w": "six", "t": 86.95}, {"w": "femmes", "t": 87.11}, {"w": "sur", "t": 87.389}, {"w": "dix", "t": 87.548}, {"w": "avaient", "t": 87.707}, {"w": "un", "t": 88.026}, {"w": "diastasis", "t": 88.146}, {"w": "à", "t": 88.544}, {"w": "six", "t": 88.624}, {"w": "semaines.", "t": 88.783}]}, {"start": 90.148, "dur": 6.385, "words": [{"w": "À", "t": 90.257}, {"w": "un", "t": 90.344}, {"w": "an,", "t": 90.476}, {"w": "c'était", "t": 91.076}, {"w": "encore", "t": 91.374}, {"w": "une", "t": 91.672}, {"w": "femme", "t": 91.843}, {"w": "sur", "t": 92.098}, {"w": "trois:", "t": 92.269}, {"w": "beaucoup", "t": 93.331}, {"w": "d'écarts", "t": 93.721}, {"w": "diminuent", "t": 94.067}, {"w": "d'eux-mêmes,", "t": 94.5}, {"w": "mais", "t": 95.457}, {"w": "pas", "t": 95.665}, {"w": "tous.", "t": 95.832}]}], "ch1-mesure": [{"start": 96.982, "dur": 5.433, "words": [{"w": "Pour", "t": 97.219}, {"w": "repérer", "t": 97.422}, {"w": "un", "t": 97.747}, {"w": "diastasis,", "t": 97.869}, {"w": "l'examen", "t": 99.058}, {"w": "clinique", "t": 99.382}, {"w": "et", "t": 99.746}, {"w": "la", "t": 99.868}, {"w": "palpation", "t": 99.989}, {"w": "en", "t": 100.394}, {"w": "travers", "t": 100.515}, {"w": "de", "t": 100.839}, {"w": "doigt", "t": 100.96}, {"w": "suffisent.", "t": 101.203}]}, {"start": 102.666, "dur": 8.428, "words": [{"w": "Pour", "t": 102.882}, {"w": "mesurer", "t": 103.085}, {"w": "et", "t": 103.41}, {"w": "suivre,", "t": 103.532}, {"w": "la", "t": 104.679}, {"w": "Société", "t": 104.8}, {"w": "européenne", "t": 105.122}, {"w": "de", "t": 105.565}, {"w": "la", "t": 105.686}, {"w": "hernie", "t": 105.807}, {"w": "suggère", "t": 106.089}, {"w": "l'échographie", "t": 106.412}, {"w": "ou", "t": 106.936}, {"w": "le", "t": 107.057}, {"w": "pied", "t": 107.178}, {"w": "à", "t": 107.379}, {"w": "coulisse,", "t": 107.46}, {"w": "trois", "t": 108.788}, {"w": "centimètres", "t": 109.04}, {"w": "au-dessus", "t": 109.544}, {"w": "de", "t": 109.923}, {"w": "l'ombilic.", "t": 110.049}]}, {"start": 111.344, "dur": 5.477, "words": [{"w": "En", "t": 111.482}, {"w": "pratique,", "t": 111.608}, {"w": "mesurez", "t": 112.477}, {"w": "toujours", "t": 112.799}, {"w": "aux", "t": 113.161}, {"w": "mêmes", "t": 113.322}, {"w": "repères,", "t": 113.564}, {"w": "au", "t": 114.555}, {"w": "repos", "t": 114.676}, {"w": "puis", "t": 114.917}, {"w": "pendant", "t": 115.118}, {"w": "un", "t": 115.439}, {"w": "relevé", "t": 115.56}, {"w": "de", "t": 115.841}, {"w": "tête.", "t": 115.962}]}, {"start": 117.071, "dur": 6.448, "words": [{"w": "Limite:", "t": 117.181}, {"w": "palpation", "t": 118.217}, {"w": "et", "t": 118.615}, {"w": "pied", "t": 118.735}, {"w": "à", "t": 118.934}, {"w": "coulisse", "t": 119.014}, {"w": "sont", "t": 119.372}, {"w": "reproductibles,", "t": 119.572}, {"w": "mais", "t": 120.978}, {"w": "ils", "t": 121.182}, {"w": "ne", "t": 121.345}, {"w": "concordent", "t": 121.468}, {"w": "pas", "t": 121.917}, {"w": "avec", "t": 122.081}, {"w": "l'échographie.", "t": 122.285}]}], "ch2-perinee": [{"start": 126.268, "dur": 8.207, "words": [{"w": "Dans", "t": 126.47}, {"w": "la", "t": 126.672}, {"w": "même", "t": 126.793}, {"w": "cohorte,", "t": 126.996}, {"w": "les", "t": 128.085}, {"w": "femmes", "t": 128.246}, {"w": "avec", "t": 128.529}, {"w": "un", "t": 128.731}, {"w": "diastasis", "t": 128.852}, {"w": "n'avaient", "t": 129.256}, {"w": "ni", "t": 129.619}, {"w": "un", "t": 129.74}, {"w": "périnée", "t": 129.861}, {"w": "plus", "t": 130.184}, {"w": "faible,", "t": 130.386}, {"w": "ni", "t": 131.453}, {"w": "plus", "t": 131.575}, {"w": "de", "t": 131.778}, {"w": "fuites", "t": 131.9}, {"w": "urinaires,", "t": 132.184}, {"w": "ni", "t": 133.079}, {"w": "plus", "t": 133.201}, {"w": "de", "t": 133.406}, {"w": "prolapsus.", "t": 133.528}]}, {"start": 134.725, "dur": 5.014, "words": [{"w": "À", "t": 134.834}, {"w": "un", "t": 134.921}, {"w": "an,", "t": 135.053}, {"w": "elles", "t": 135.909}, {"w": "ne", "t": 136.151}, {"w": "rapportaient", "t": 136.272}, {"w": "pas", "t": 136.798}, {"w": "non", "t": 136.96}, {"w": "plus", "t": 137.121}, {"w": "davantage", "t": 137.323}, {"w": "de", "t": 137.728}, {"w": "douleurs", "t": 137.849}, {"w": "lombo-pelviennes.", "t": 138.213}]}, {"start": 139.989, "dur": 6.71, "words": [{"w": "Une", "t": 140.835}, {"w": "revue", "t": 140.997}, {"w": "systématique", "t": 141.241}, {"w": "de", "t": 141.769}, {"w": "douze", "t": 141.891}, {"w": "études", "t": 142.134}, {"w": "ne", "t": 142.418}, {"w": "retrouve", "t": 142.54}, {"w": "pas", "t": 142.906}, {"w": "de", "t": 143.068}, {"w": "lien", "t": 143.19}, {"w": "avec", "t": 143.393}, {"w": "la", "t": 143.596}, {"w": "douleur", "t": 143.718}, {"w": "lombo-pelvienne", "t": 144.043}, {"w": "ni", "t": 144.652}, {"w": "avec", "t": 144.774}, {"w": "l'incontinence.", "t": 144.977}]}, {"start": 146.948, "dur": 5.499, "words": [{"w": "Limite:", "t": 147.058}, {"w": "ces", "t": 147.989}, {"w": "études", "t": 148.15}, {"w": "sont", "t": 148.433}, {"w": "de", "t": 148.636}, {"w": "qualité", "t": 148.757}, {"w": "faible,", "t": 149.08}, {"w": "avec", "t": 150.045}, {"w": "des", "t": 150.244}, {"w": "méthodes", "t": 150.404}, {"w": "de", "t": 150.764}, {"w": "mesure", "t": 150.883}, {"w": "très", "t": 151.163}, {"w": "variables.", "t": 151.363}]}], "ch2-ventre": [{"start": 152.897, "dur": 7.132, "words": [{"w": "Le", "t": 153.795}, {"w": "diastasis", "t": 153.917}, {"w": "pourrait", "t": 154.323}, {"w": "en", "t": 154.688}, {"w": "revanche", "t": 154.81}, {"w": "s'accompagner", "t": 155.175}, {"w": "d'une", "t": 155.703}, {"w": "force", "t": 155.906}, {"w": "abdominale", "t": 156.149}, {"w": "plus", "t": 156.595}, {"w": "faible", "t": 156.798}, {"w": "et", "t": 157.082}, {"w": "de", "t": 157.204}, {"w": "douleurs", "t": 157.326}, {"w": "abdominales", "t": 157.691}, {"w": "plus", "t": 158.178}, {"w": "fréquentes.", "t": 158.381}]}, {"start": 160.279, "dur": 7.122, "words": [{"w": "Pour", "t": 160.615}, {"w": "la", "t": 160.814}, {"w": "Société", "t": 160.934}, {"w": "européenne", "t": 161.254}, {"w": "de", "t": 161.694}, {"w": "la", "t": 161.814}, {"w": "hernie,", "t": 161.934}, {"w": "l'image", "t": 163.202}, {"w": "du", "t": 163.488}, {"w": "corps", "t": 163.611}, {"w": "et", "t": 163.856}, {"w": "l'instabilité", "t": 163.979}, {"w": "du", "t": 164.51}, {"w": "tronc", "t": 164.633}, {"w": "sont", "t": 164.878}, {"w": "les", "t": 165.083}, {"w": "symptômes", "t": 165.246}, {"w": "les", "t": 165.655}, {"w": "plus", "t": 165.818}, {"w": "pertinents.", "t": 166.023}]}, {"start": 167.651, "dur": 6.12, "words": [{"w": "Des", "t": 168.138}, {"w": "fuites", "t": 168.302}, {"w": "ou", "t": 168.589}, {"w": "une", "t": 168.712}, {"w": "lombalgie", "t": 168.876}, {"w": "s'évaluent", "t": 169.286}, {"w": "donc", "t": 169.696}, {"w": "pour", "t": 169.901}, {"w": "elles-mêmes,", "t": 170.106}, {"w": "sans", "t": 171.414}, {"w": "tout", "t": 171.62}, {"w": "mettre", "t": 171.826}, {"w": "sur", "t": 172.115}, {"w": "le", "t": 172.28}, {"w": "compte", "t": 172.403}, {"w": "de", "t": 172.692}, {"w": "l'écart.", "t": 172.816}]}], "ch3-echo": [{"start": 176.521, "dur": 7.333, "words": [{"w": "Une", "t": 177.277}, {"w": "équipe", "t": 177.438}, {"w": "norvégienne", "t": 177.72}, {"w": "a", "t": 178.203}, {"w": "suivi", "t": 178.284}, {"w": "en", "t": 178.525}, {"w": "échographie", "t": 178.646}, {"w": "la", "t": 179.13}, {"w": "ligne", "t": 179.251}, {"w": "blanche", "t": 179.492}, {"w": "de", "t": 179.814}, {"w": "trente-huit", "t": 179.935}, {"w": "femmes", "t": 180.378}, {"w": "avec", "t": 180.66}, {"w": "un", "t": 180.862}, {"w": "diastasis,", "t": 180.983}, {"w": "pendant", "t": 182.365}, {"w": "huit", "t": 182.687}, {"w": "exercices.", "t": 182.889}]}, {"start": 184.105, "dur": 6.278, "words": [{"w": "Pendant", "t": 184.342}, {"w": "un", "t": 184.666}, {"w": "relevé", "t": 184.787}, {"w": "de", "t": 185.071}, {"w": "tête,", "t": 185.192}, {"w": "les", "t": 186.279}, {"w": "grands", "t": 186.444}, {"w": "droits", "t": 186.733}, {"w": "se", "t": 187.022}, {"w": "rapprochent", "t": 187.146}, {"w": "d'environ", "t": 187.641}, {"w": "un", "t": 188.012}, {"w": "centimètre", "t": 188.136}, {"w": "au-dessus", "t": 188.59}, {"w": "de", "t": 188.961}, {"w": "l'ombilic.", "t": 189.085}]}, {"start": 190.633, "dur": 6.783, "words": [{"w": "À", "t": 190.771}, {"w": "l'inverse,", "t": 190.861}, {"w": "le", "t": 191.723}, {"w": "rentrer", "t": 191.844}, {"w": "de", "t": 192.167}, {"w": "ventre", "t": 192.288}, {"w": "maximal,", "t": 192.571}, {"w": "avec", "t": 193.5}, {"w": "ou", "t": 193.701}, {"w": "sans", "t": 193.822}, {"w": "contraction", "t": 194.023}, {"w": "du", "t": 194.506}, {"w": "périnée,", "t": 194.626}, {"w": "élargit", "t": 195.565}, {"w": "l'écart", "t": 195.908}, {"w": "sous", "t": 196.208}, {"w": "l'ombilic.", "t": 196.422}]}, {"start": 197.665, "dur": 6.593, "words": [{"w": "Limite:", "t": 197.775}, {"w": "ce", "t": 198.673}, {"w": "sont", "t": 198.794}, {"w": "des", "t": 198.997}, {"w": "effets", "t": 199.159}, {"w": "immédiats,", "t": 199.443}, {"w": "mesurés", "t": 200.386}, {"w": "pendant", "t": 200.723}, {"w": "l'exercice,", "t": 201.059}, {"w": "pas", "t": 202.089}, {"w": "après", "t": 202.253}, {"w": "des", "t": 202.5}, {"w": "semaines", "t": 202.665}, {"w": "d'entraînement.", "t": 203.036}]}], "ch3-nuance": [{"start": 204.709, "dur": 6.921, "words": [{"w": "Une", "t": 204.934}, {"w": "autre", "t": 205.103}, {"w": "étude", "t": 205.357}, {"w": "nuance:", "t": 205.611}, {"w": "le", "t": 206.693}, {"w": "curl-up", "t": 206.816}, {"w": "spontané", "t": 207.101}, {"w": "rapproche", "t": 207.469}, {"w": "les", "t": 207.877}, {"w": "grands", "t": 208.04}, {"w": "droits,", "t": 208.325}, {"w": "mais", "t": 209.367}, {"w": "déforme", "t": 209.568}, {"w": "davantage", "t": 209.889}, {"w": "la", "t": 210.29}, {"w": "ligne", "t": 210.41}, {"w": "blanche.", "t": 210.651}]}, {"start": 211.879, "dur": 5.645, "words": [{"w": "Activer", "t": 212.317}, {"w": "d'abord", "t": 212.642}, {"w": "le", "t": 212.926}, {"w": "transverse", "t": 213.048}, {"w": "limite", "t": 213.494}, {"w": "cette", "t": 213.779}, {"w": "déformation,", "t": 214.022}, {"w": "dont", "t": 215.306}, {"w": "la", "t": 215.506}, {"w": "portée", "t": 215.627}, {"w": "clinique", "t": 215.908}, {"w": "reste", "t": 216.268}, {"w": "inconnue.", "t": 216.509}]}], "ch3-essai": [{"start": 217.974, "dur": 6.659, "words": [{"w": "Restait", "t": 218.217}, {"w": "la", "t": 218.553}, {"w": "vraie", "t": 218.679}, {"w": "question:", "t": 218.931}, {"w": "répéter", "t": 220.072}, {"w": "des", "t": 220.399}, {"w": "curl-ups", "t": 220.562}, {"w": "pendant", "t": 220.889}, {"w": "des", "t": 221.217}, {"w": "semaines,", "t": 221.38}, {"w": "est-ce", "t": 222.458}, {"w": "que", "t": 222.713}, {"w": "cela", "t": 222.883}, {"w": "aggrave", "t": 223.096}, {"w": "le", "t": 223.436}, {"w": "diastasis?", "t": 223.564}]}, {"start": 224.883, "dur": 8.154, "words": [{"w": "Dans", "t": 225.105}, {"w": "un", "t": 225.308}, {"w": "essai", "t": 225.43}, {"w": "randomisé,", "t": 225.675}, {"w": "soixante-dix", "t": 226.669}, {"w": "femmes", "t": 227.163}, {"w": "avec", "t": 227.451}, {"w": "un", "t": 227.657}, {"w": "diastasis,", "t": 227.78}, {"w": "six", "t": 228.874}, {"w": "à", "t": 229.039}, {"w": "douze", "t": 229.121}, {"w": "mois", "t": 229.369}, {"w": "après", "t": 229.575}, {"w": "l'accouchement,", "t": 229.823}, {"w": "ont", "t": 231.05}, {"w": "été", "t": 231.21}, {"w": "réparties", "t": 231.37}, {"w": "en", "t": 231.77}, {"w": "deux", "t": 231.89}, {"w": "groupes.", "t": 232.09}]}, {"start": 233.286, "dur": 7.813, "words": [{"w": "L'un", "t": 233.543}, {"w": "faisait", "t": 233.711}, {"w": "relevés", "t": 234.047}, {"w": "de", "t": 234.382}, {"w": "tête,", "t": 234.508}, {"w": "curl-ups", "t": 235.301}, {"w": "et", "t": 235.645}, {"w": "curl-ups", "t": 235.773}, {"w": "en", "t": 236.117}, {"w": "rotation,", "t": 236.245}, {"w": "cinq", "t": 237.337}, {"w": "jours", "t": 237.646}, {"w": "par", "t": 238.017}, {"w": "semaine", "t": 238.265}, {"w": "pendant", "t": 238.76}, {"w": "douze", "t": 239.255}, {"w": "semaines;", "t": 239.626}, {"w": "l'autre,", "t": 240.434}, {"w": "rien.", "t": 240.561}]}, {"start": 241.349, "dur": 7.239, "words": [{"w": "Résultat:", "t": 241.474}, {"w": "l'écart", "t": 242.503}, {"w": "n'a", "t": 242.801}, {"w": "ni", "t": 242.929}, {"w": "augmenté", "t": 243.057}, {"w": "ni", "t": 243.44}, {"w": "diminué,", "t": 243.568}, {"w": "et", "t": 244.802}, {"w": "la", "t": 244.923}, {"w": "force", "t": 245.044}, {"w": "abdominale", "t": 245.287}, {"w": "comme", "t": 245.732}, {"w": "l'épaisseur", "t": 245.975}, {"w": "des", "t": 246.419}, {"w": "grands", "t": 246.581}, {"w": "droits", "t": 246.864}, {"w": "ont", "t": 247.147}, {"w": "progressé.", "t": 247.309}]}, {"start": 248.838, "dur": 5.921, "words": [{"w": "Limite:", "t": 248.947}, {"w": "c'est", "t": 249.783}, {"w": "un", "t": 249.996}, {"w": "seul", "t": 250.124}, {"w": "essai,", "t": 250.338}, {"w": "sans", "t": 251.356}, {"w": "effet", "t": 251.555}, {"w": "mesuré", "t": 251.794}, {"w": "sur", "t": 252.072}, {"w": "les", "t": 252.231}, {"w": "troubles", "t": 252.39}, {"w": "périnéaux", "t": 252.748}, {"w": "ni", "t": 253.146}, {"w": "sur", "t": 253.266}, {"w": "les", "t": 253.425}, {"w": "douleurs.", "t": 253.584}]}], "ch4-meta": [{"start": 257.509, "dur": 6.911, "words": [{"w": "Sur", "t": 257.71}, {"w": "l'écart", "t": 257.889}, {"w": "lui-même,", "t": 258.203}, {"w": "les", "t": 259.528}, {"w": "méta-analyses", "t": 259.691}, {"w": "trouvent", "t": 260.22}, {"w": "que", "t": 260.586}, {"w": "l'exercice", "t": 260.749}, {"w": "abdominal", "t": 261.156}, {"w": "le", "t": 261.563}, {"w": "réduit", "t": 261.685}, {"w": "de", "t": 261.97}, {"w": "quelques", "t": 262.092}, {"w": "millimètres", "t": 262.458}, {"w": "en", "t": 262.947}, {"w": "moyenne.", "t": 263.069}]}, {"start": 264.67, "dur": 7.016, "words": [{"w": "C'est", "t": 265.177}, {"w": "environ", "t": 265.38}, {"w": "trois", "t": 265.704}, {"w": "à", "t": 265.947}, {"w": "cinq", "t": 266.029}, {"w": "millimètres", "t": 266.231}, {"w": "de", "t": 266.717}, {"w": "plus", "t": 266.839}, {"w": "que", "t": 267.042}, {"w": "sans", "t": 267.204}, {"w": "exercice,", "t": 267.406}, {"w": "avec", "t": 268.738}, {"w": "une", "t": 268.937}, {"w": "certitude", "t": 269.096}, {"w": "faible", "t": 269.494}, {"w": "à", "t": 269.773}, {"w": "modérée", "t": 269.853}, {"w": "selon", "t": 270.171}, {"w": "les", "t": 270.41}, {"w": "analyses.", "t": 270.569}]}, {"start": 271.935, "dur": 6.911, "words": [{"w": "Pour", "t": 272.269}, {"w": "l'entraînement", "t": 272.475}, {"w": "ciblé", "t": 273.053}, {"w": "du", "t": 273.301}, {"w": "transverse,", "t": 273.425}, {"w": "une", "t": 274.828}, {"w": "méta-analyse", "t": 274.995}, {"w": "de", "t": 275.493}, {"w": "deux", "t": 275.617}, {"w": "mille", "t": 275.825}, {"w": "vingt-six", "t": 276.074}, {"w": "ne", "t": 276.448}, {"w": "retrouve", "t": 276.573}, {"w": "pas", "t": 276.946}, {"w": "d'effet", "t": 277.113}, {"w": "significatif.", "t": 277.403}]}, {"start": 279.096, "dur": 6.816, "words": [{"w": "Limite:", "t": 279.205}, {"w": "les", "t": 280.27}, {"w": "estimations", "t": 280.439}, {"w": "varient", "t": 280.946}, {"w": "d'une", "t": 281.284}, {"w": "méta-analyse", "t": 281.495}, {"w": "à", "t": 282.002}, {"w": "l'autre,", "t": 282.086}, {"w": "et", "t": 283.238}, {"w": "aucun", "t": 283.363}, {"w": "seuil", "t": 283.614}, {"w": "d'amélioration", "t": 283.864}, {"w": "utile", "t": 284.449}, {"w": "n'est", "t": 284.699}, {"w": "établi.", "t": 284.908}]}], "ch4-objectif": [{"start": 286.363, "dur": 6.804, "words": [{"w": "L'objectif", "t": 286.894}, {"w": "n'est", "t": 287.303}, {"w": "donc", "t": 287.507}, {"w": "pas", "t": 287.712}, {"w": "de", "t": 287.876}, {"w": "refermer", "t": 287.998}, {"w": "la", "t": 288.366}, {"w": "ligne", "t": 288.489}, {"w": "blanche", "t": 288.734}, {"w": "à", "t": 289.062}, {"w": "tout", "t": 289.143}, {"w": "prix,", "t": 289.348}, {"w": "mais", "t": 290.493}, {"w": "de", "t": 290.693}, {"w": "rendre", "t": 290.813}, {"w": "au", "t": 291.093}, {"w": "tronc", "t": 291.214}, {"w": "sa", "t": 291.454}, {"w": "force", "t": 291.574}, {"w": "et", "t": 291.814}, {"w": "son", "t": 291.934}, {"w": "contrôle.", "t": 292.094}]}, {"start": 293.417, "dur": 7.258, "words": [{"w": "En", "t": 293.554}, {"w": "pratique,", "t": 293.679}, {"w": "réévaluez", "t": 294.556}, {"w": "l'écart", "t": 294.971}, {"w": "aux", "t": 295.261}, {"w": "mêmes", "t": 295.427}, {"w": "repères,", "t": 295.676}, {"w": "mais", "t": 296.599}, {"w": "jugez", "t": 296.801}, {"w": "surtout", "t": 297.044}, {"w": "la", "t": 297.368}, {"w": "force,", "t": 297.489}, {"w": "le", "t": 298.365}, {"w": "bombement", "t": 298.488}, {"w": "à", "t": 298.899}, {"w": "l'effort", "t": 298.981}, {"w": "et", "t": 299.31}, {"w": "les", "t": 299.433}, {"w": "symptômes.", "t": 299.597}]}], "ch5-progression": [{"start": 303.425, "dur": 8.219, "words": [{"w": "Sandrine", "t": 303.718}, {"w": "Galliac", "t": 304.081}, {"w": "Alanbari", "t": 304.403}, {"w": "propose,", "t": 304.766}, {"w": "en", "t": 305.618}, {"w": "position", "t": 305.746}, {"w": "d'expert,", "t": 306.131}, {"w": "de", "t": 307.354}, {"w": "commencer", "t": 307.475}, {"w": "par", "t": 307.878}, {"w": "la", "t": 308.039}, {"w": "respiration", "t": 308.16}, {"w": "et", "t": 308.644}, {"w": "le", "t": 308.765}, {"w": "contrôle", "t": 308.886}, {"w": "du", "t": 309.249}, {"w": "tronc", "t": 309.37}, {"w": "dans", "t": 309.612}, {"w": "le", "t": 309.813}, {"w": "post-partum", "t": 309.934}, {"w": "précoce.", "t": 310.378}]}, {"start": 311.894, "dur": 7.375, "words": [{"w": "Vient", "t": 312.333}, {"w": "ensuite", "t": 312.573}, {"w": "un", "t": 312.893}, {"w": "renforcement", "t": 313.013}, {"w": "global", "t": 313.532}, {"w": "des", "t": 313.812}, {"w": "grands", "t": 313.972}, {"w": "droits,", "t": 314.252}, {"w": "des", "t": 315.258}, {"w": "obliques", "t": 315.418}, {"w": "et", "t": 315.779}, {"w": "du", "t": 315.899}, {"w": "transverse,", "t": 316.019}, {"w": "sans", "t": 317.099}, {"w": "contraction", "t": 317.298}, {"w": "forcée", "t": 317.777}, {"w": "du", "t": 318.057}, {"w": "transverse.", "t": 318.176}]}, {"start": 319.519, "dur": 6.108, "words": [{"w": "Les", "t": 319.828}, {"w": "relevés", "t": 319.993}, {"w": "de", "t": 320.323}, {"w": "tête", "t": 320.446}, {"w": "et", "t": 320.652}, {"w": "les", "t": 320.776}, {"w": "curl-ups,", "t": 320.941}, {"w": "y", "t": 321.825}, {"w": "compris", "t": 321.907}, {"w": "en", "t": 322.234}, {"w": "rotation,", "t": 322.357}, {"w": "peuvent", "t": 323.319}, {"w": "alors", "t": 323.64}, {"w": "entrer", "t": 323.88}, {"w": "dans", "t": 324.161}, {"w": "la", "t": 324.362}, {"w": "progression.", "t": 324.482}]}], "ch5-course": [{"start": 326.077, "dur": 5.909, "words": [{"w": "Pour", "t": 326.335}, {"w": "la", "t": 326.538}, {"w": "reprise", "t": 326.66}, {"w": "de", "t": 326.984}, {"w": "la", "t": 327.106}, {"w": "course,", "t": 327.227}, {"w": "nous", "t": 328.338}, {"w": "n'avons", "t": 328.54}, {"w": "trouvé", "t": 328.823}, {"w": "aucun", "t": 329.106}, {"w": "essai", "t": 329.349}, {"w": "consacré", "t": 329.591}, {"w": "aux", "t": 329.955}, {"w": "femmes", "t": 330.117}, {"w": "avec", "t": 330.4}, {"w": "un", "t": 330.602}, {"w": "diastasis.", "t": 330.723}]}, {"start": 332.236, "dur": 7.532, "words": [{"w": "Un", "t": 332.606}, {"w": "consensus", "t": 332.729}, {"w": "international", "t": 333.14}, {"w": "d'experts", "t": 333.715}, {"w": "propose,", "t": 334.084}, {"w": "après", "t": 335.136}, {"w": "au", "t": 335.377}, {"w": "moins", "t": 335.497}, {"w": "trois", "t": 335.738}, {"w": "semaines", "t": 335.979}, {"w": "de", "t": 336.34}, {"w": "repos,", "t": 336.461}, {"w": "une", "t": 337.414}, {"w": "reprise", "t": 337.574}, {"w": "individualisée", "t": 337.894}, {"w": "et", "t": 338.495}, {"w": "progressive.", "t": 338.615}]}, {"start": 340.019, "dur": 8.079, "words": [{"w": "La", "t": 340.369}, {"w": "progression", "t": 340.546}, {"w": "se", "t": 341.252}, {"w": "guide", "t": 341.429}, {"w": "sur", "t": 341.782}, {"w": "les", "t": 342.018}, {"w": "symptômes,", "t": 342.253}, {"w": "fuites,", "t": 343.127}, {"w": "pesanteur,", "t": 343.838}, {"w": "douleur,", "t": 344.616}, {"w": "bombement", "t": 344.871}, {"w": "de", "t": 345.189}, {"w": "la", "t": 345.285}, {"w": "ligne", "t": 345.38}, {"w": "blanche,", "t": 345.572}, {"w": "et", "t": 346.382}, {"w": "sur", "t": 346.504}, {"w": "la", "t": 346.665}, {"w": "capacité", "t": 346.787}, {"w": "physique.", "t": 347.151}]}], "ch5-relais": [{"start": 348.547, "dur": 7.406, "words": [{"w": "Une", "t": 349.279}, {"w": "tuméfaction", "t": 349.442}, {"w": "de", "t": 349.93}, {"w": "la", "t": 350.053}, {"w": "ligne", "t": 350.175}, {"w": "blanche", "t": 350.419}, {"w": "ou", "t": 350.745}, {"w": "une", "t": 350.867}, {"w": "douleur", "t": 351.03}, {"w": "localisée", "t": 351.356}, {"w": "à", "t": 351.763}, {"w": "l'ombilic", "t": 351.844}, {"w": "font", "t": 352.211}, {"w": "suspecter", "t": 352.414}, {"w": "une", "t": 352.822}, {"w": "hernie:", "t": 352.985}, {"w": "orientez", "t": 354.377}, {"w": "vers", "t": 354.742}, {"w": "le", "t": 354.945}, {"w": "médecin.", "t": 355.067}]}, {"start": 356.203, "dur": 7.69, "words": [{"w": "Si", "t": 356.657}, {"w": "la", "t": 356.777}, {"w": "gêne", "t": 356.897}, {"w": "persiste", "t": 357.097}, {"w": "malgré", "t": 357.457}, {"w": "une", "t": 357.737}, {"w": "rééducation", "t": 357.896}, {"w": "bien", "t": 358.376}, {"w": "conduite,", "t": 358.576}, {"w": "l'avis", "t": 359.703}, {"w": "d'un", "t": 359.958}, {"w": "chirurgien", "t": 360.129}, {"w": "se", "t": 360.598}, {"w": "discute,", "t": 360.726}, {"w": "en", "t": 361.721}, {"w": "décision", "t": 361.841}, {"w": "partagée", "t": 362.203}, {"w": "avec", "t": 362.564}, {"w": "la", "t": 362.765}, {"w": "patiente.", "t": 362.885}]}, {"start": 364.144, "dur": 8.966, "words": [{"w": "Un", "t": 364.977}, {"w": "consensus", "t": 365.097}, {"w": "italien", "t": 365.498}, {"w": "de", "t": 365.819}, {"w": "chirurgiens", "t": 365.939}, {"w": "retient", "t": 366.42}, {"w": "un", "t": 366.74}, {"w": "écart", "t": 366.861}, {"w": "de", "t": 367.101}, {"w": "plus", "t": 367.221}, {"w": "de", "t": 367.422}, {"w": "deux", "t": 367.542}, {"w": "centimètres", "t": 367.742}, {"w": "et", "t": 368.223}, {"w": "demi", "t": 368.343}, {"w": "pour", "t": 368.544}, {"w": "envisager", "t": 368.744}, {"w": "l'opération,", "t": 369.145}, {"w": "l'exercice", "t": 370.801}, {"w": "restant", "t": 371.211}, {"w": "en", "t": 371.539}, {"w": "première", "t": 371.662}, {"w": "intention.", "t": 372.032}]}, {"start": 373.36, "dur": 6.3, "words": [{"w": "Limite:", "t": 373.47}, {"w": "les", "t": 374.812}, {"w": "bons", "t": 374.972}, {"w": "résultats", "t": 375.172}, {"w": "fonctionnels", "t": 375.572}, {"w": "de", "t": 376.091}, {"w": "la", "t": 376.211}, {"w": "chirurgie", "t": 376.331}, {"w": "viennent", "t": 376.73}, {"w": "surtout", "t": 377.09}, {"w": "de", "t": 377.41}, {"w": "séries", "t": 377.53}, {"w": "sans", "t": 377.809}, {"w": "groupe", "t": 378.009}, {"w": "contrôle.", "t": 378.289}]}], "retour": [{"start": 380.659, "dur": 5.382, "words": [{"w": "Revenons", "t": 380.895}, {"w": "à", "t": 381.26}, {"w": "notre", "t": 381.341}, {"w": "patiente,", "t": 381.584}, {"w": "qui", "t": 382.729}, {"w": "veut", "t": 382.889}, {"w": "reprendre", "t": 383.088}, {"w": "le", "t": 383.486}, {"w": "trail", "t": 383.606}, {"w": "quatre", "t": 383.845}, {"w": "mois", "t": 384.123}, {"w": "après", "t": 384.322}, {"w": "son", "t": 384.561}, {"w": "accouchement.", "t": 384.721}]}, {"start": 386.292, "dur": 7.457, "words": [{"w": "Vous", "t": 386.557}, {"w": "pouvez", "t": 386.758}, {"w": "mesurer", "t": 387.038}, {"w": "son", "t": 387.359}, {"w": "écart,", "t": 387.52}, {"w": "l'expliquer", "t": 388.317}, {"w": "sans", "t": 388.797}, {"w": "l'alarmer,", "t": 389.015}, {"w": "et", "t": 389.861}, {"w": "la", "t": 389.986}, {"w": "renforcer,", "t": 390.111}, {"w": "abdominaux", "t": 390.928}, {"w": "compris,", "t": 391.379}, {"w": "en", "t": 392.171}, {"w": "suivant", "t": 392.291}, {"w": "ses", "t": 392.613}, {"w": "symptômes.", "t": 392.774}]}], "a-retenir": [{"start": 394.749, "dur": 8.377, "words": [{"w": "Un", "t": 394.998}, {"w": "diastasis", "t": 395.125}, {"w": "n'interdit", "t": 395.546}, {"w": "pas,", "t": 395.967}, {"w": "à", "t": 396.556}, {"w": "lui", "t": 396.64}, {"w": "seul,", "t": 396.81}, {"w": "les", "t": 397.37}, {"w": "abdominaux:", "t": 397.546}, {"w": "on", "t": 398.745}, {"w": "rééduque", "t": 398.864}, {"w": "la", "t": 399.223}, {"w": "force", "t": 399.343}, {"w": "et", "t": 399.582}, {"w": "le", "t": 399.702}, {"w": "contrôle", "t": 399.821}, {"w": "du", "t": 400.18}, {"w": "tronc,", "t": 400.3}, {"w": "plus", "t": 401.226}, {"w": "que", "t": 401.435}, {"w": "l'écart", "t": 401.601}, {"w": "en", "t": 401.893}, {"w": "centimètres.", "t": 402.018}]}], "cta": [{"start": 404.626, "dur": 7.016, "words": [{"w": "Pour", "t": 404.975}, {"w": "construire", "t": 405.176}, {"w": "ce", "t": 405.617}, {"w": "bilan", "t": 405.738}, {"w": "et", "t": 405.978}, {"w": "cette", "t": 406.099}, {"w": "reprise,", "t": 406.34}, {"w": "la", "t": 407.632}, {"w": "formation", "t": 407.753}, {"w": "Sport", "t": 408.156}, {"w": "et", "t": 408.398}, {"w": "Périnée", "t": 408.519}, {"w": "et", "t": 408.842}, {"w": "l'article", "t": 408.963}, {"w": "complet", "t": 409.326}, {"w": "sont", "t": 409.649}, {"w": "en", "t": 409.851}, {"w": "lien", "t": 409.972}, {"w": "sous", "t": 410.173}, {"w": "la", "t": 410.375}, {"w": "vidéo.", "t": 410.496}]}]};
+/* /@hl:cues */
+    </script>
+    <script>
+      document.fonts.ready.then(() => {
+        const tl = gsap.timeline({ paused: true });
+        const H = HL;
+        H.use(tl);
+        const { cue, start, end } = H;
+        const $ = (s) => document.querySelector(s);
+        const title = H.titles();
+
+        /* ---------- the schema: build once, drive by state ---------- */
+        const P = HLA.pelvis($("#schema"));
+        const S = H.state(P.s, P.draw);           // S.to({ lift: 1 }, t, d, ease)
+        const lb = { floor: P.label("floor"), bladder: P.label("bladder"), rectum: P.label("rectum"), vagina: P.label("vagina") };
+
+        /* ---------- initial states ---------- */
+        gsap.set("#art", { clipPath: "circle(0px at 540px 1040px)" });
+        gsap.set(["#ring", "#cap", P.part("knot")], { autoAlpha: 0 });
+        H.grain("#grain", HL_TOTAL);
+
+        /* =================== HOOK =================== */
+        // frame 0 is the thumbnail: the first line is already there, the rest lands on the voice
+        gsap.set("#hk-stack .ml:nth-child(1) > span", { autoAlpha: 1, yPercent: 0 });
+        H.rise("#hk-stack .ml:nth-child(2) > span", cue("hook", 0, "serrer"));
+        H.rise("#hk-stack .ml:nth-child(3) > span", cue("hook", 0, "remonter"));
+        const tQ = cue("hook", 0, "que") - 0.2;
+        H.sink("#hk-stack .ml > span", tQ - 0.45, { stagger: 0.05, d: 0.4 });
+        title("t-q", tQ);
+        H.mark("#t-q .hl", cue("hook", 0, "vraiment"));
+        // dive: an iris opens on the schema
+        tl.set("#ring", { autoAlpha: 1 }, end("hook") - 0.6);
+        tl.fromTo("#ring", { scale: 0 }, { scale: 1, duration: 1.2, ease: "hl.cam" }, end("hook") - 0.6);
+        H.iris("#art", end("hook") - 0.6, { to: 320 });
+
+        /* =================== COUPE =================== */
+        const c0 = start("coupe");
+        H.iris("#art", c0 - 0.5, { from: 320, to: 1400, d: 1.3 });
+        tl.to("#ring", { scale: 3.5, autoAlpha: 0, duration: 1.1, ease: "hl.cam" }, c0 - 0.5);
+        title("t-cut", c0);
+        H.draw(P.part("floor"), cue("coupe", 0, "hamac"), { d: 1.0 });
+        H.enter(P.part("knot"), cue("coupe", 0, "hamac") + 0.8, { y: 0, scale: 0.4 });
+        H.enter(lb.floor, cue("coupe", 0, "hamac") + 0.2, { y: 12 });
+        H.enter(lb.bladder, cue("coupe", 0, "vessie"), { y: 12 });
+        H.enter(lb.vagina, cue("coupe", 0, "vagin"), { y: 12 });
+        H.enter(lb.rectum, cue("coupe", 0, "rectum"), { y: 12 });
+
+        /* =================== CONTRACTION =================== */
+        const k0 = start("contraction");
+        title("t-lift", k0 - 0.1);
+        // labels in the side columns would leave the safe zone during the dolly: swap for one under the floor
+        H.exit([lb.bladder, lb.vagina, lb.rectum, lb.floor], k0 - 0.3, { y: -10 });
+        const lbF = P.label("floor", "Plancher pelvien", { at: [480, 950], anchor: "middle", to: "floor" });
+        P.focus(tl, ["floor", "knot", "body"], k0);
+        tl.to("#cam", { scale: 1.25, y: -120, duration: 1.4, ease: "hl.cam" }, k0 - 0.2);   // dolly onto the floor
+        H.enter(lbF, k0 + 1.0, { y: 12 });
+        S.to({ lift: 1 }, cue("contraction", 0, "remonte"), 1.0, "hl.cam");
+        H.mark("#t-lift .hl", cue("contraction", 0, "remonte"));
+        S.to({ lift: 0 }, cue("contraction", 0, "relâche"), 1.2, "hl.mark");
+        // pull back before the caption comes in: a caption only sits under a small schema
+        const tR = cue("contraction", 0, "relâche");
+        H.exit(lbF, tR - 0.3, { y: 10 });
+        tl.to("#cam", { scale: 1, y: -60, duration: 1.2, ease: "hl.cam" }, tR - 0.2);
+        tl.set("#cap", { autoAlpha: 1 }, tR + 0.6);
+        H.lines("#cap", tR + 0.6);
+
+        /* =================== À RETENIR =================== */
+        const r0 = start("retenir");
+        H.linesOut("#cap", r0 - 1.0);
+        H.takeover("#take", r0 - 1.0);
+        // once the violet covers the frame, everything underneath is switched off
+        tl.set(["#t-lift", "#art", "#cap", lbF], { autoAlpha: 0 }, r0 + 0.35);
+        H.rise("#t-ret .kk .ml > span", r0);
+        H.lines("#t-ret .tt", r0 + 0.1);
+
+        /* =================== END CARD =================== */
+        const e0 = start("cta");
+        H.sink("#t-ret .kk .ml > span", e0 - 0.6);
+        H.linesOut("#t-ret .tt", e0 - 0.6);
+        H.rise("#end-mark .ml > span", e0 - 0.1, { stagger: 0.1 });
+        tl.fromTo("#end-mark i", { scale: 0 }, { scale: 1, duration: 0.6, ease: "hl.out" }, e0 + 0.15);
+        H.draw("#bm", cue("cta", 0, "enregistrez"), { d: 0.8 });
+        H.rise("#end-save .ml > span", cue("cta", 0, "enregistrez") + 0.1);
+        H.idle("#end-save svg", cue("cta", 0, "enregistrez") + 0.9, HL_TOTAL, { amp: -6, period: 2.4 });
+
+        window.__timelines["main"] = tl;
+      });
+    </script>
+  </body>
+</html>

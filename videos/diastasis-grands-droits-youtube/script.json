@@ -1,0 +1,207 @@
+{
+  "title": "Diastasis des grands droits : faut-il interdire les abdominaux ?",
+  "format": "YouTube 16:9, 1920×1080",
+  "audience": "kinésithérapeutes et sages-femmes",
+  "question": "Face à un diastasis des grands droits, faut-il vraiment interdire les abdominaux ?",
+  "answer": "Un diastasis n'interdit pas, à lui seul, les abdominaux : on rééduque la force et le contrôle du tronc, plus que l'écart en centimètres.",
+  "sources": [
+    "Hernández-Granados P, et al. European Hernia Society guidelines on management of rectus diastasis. Br J Surg. 2021;108(10):1189-91",
+    "Mota P, et al. Musculoskelet Sci Pract. 2018;35:34-7",
+    "Sperstad JB, et al. Br J Sports Med. 2016;50(17):1092-6",
+    "Bø K, et al. Neurourol Urodyn. 2017;36(3):716-21",
+    "Benjamin DR, et al. Physiotherapy. 2019;105(1):24-34",
+    "Gluppe S, et al. Physiotherapy. 2021;111:57-65",
+    "Petronilla OC, et al. Int J Health Sci (Qassim). 2023;17(6):6-14",
+    "Gluppe SB, et al. Phys Ther. 2020;100(8):1372-83",
+    "Lee D, Hodges PW. J Orthop Sports Phys Ther. 2016;46(7):580-9",
+    "Gluppe SB, et al. J Physiother. 2023;69(3):160-7",
+    "Benjamin DR, et al. Physiotherapy. 2023;119:54-71",
+    "Beamish NF, et al. Br J Sports Med. 2025;59(8):562-75",
+    "Lyons G, et al. Hernia. 2026;30(1)",
+    "Capoccia Giovannini S, et al. Hernia. 2026;30(1)",
+    "Christopher SM, et al. Br J Sports Med. 2024;58(6):299-312",
+    "Deering RE, et al. Br J Sports Med. 2024;58(4):183-95",
+    "Bracale U, et al. Hernia. 2025;29(1):213",
+    "Olsson A, et al. BJS Open. 2019;3(6):750-8",
+    "Galliac Alanbari S. Rééducation périnéale féminine. 2e éd. Dunod ; 2026"
+  ],
+  "voice": {
+    "engine": "placeholder",
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "UaGvaD7NWzU5mJNoUqoY",
+    "name": "Perle",
+    "tempo": 1.1
+  },
+  "scenes": [
+    {
+      "id": "ouverture",
+      "vo": [
+        "Quatre mois après son premier accouchement, une patiente de trente-deux ans vous dit qu'elle veut reprendre le trail.",
+        "Elle a lu qu'avec deux doigts d'écart sur le ventre, elle ne devait plus faire d'abdominaux, ni courir.",
+        "Face à un diastasis des grands droits, faut-il vraiment interdire les abdominaux ?"
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "plan",
+      "vo": [
+        "Pour répondre, cinq étapes : mesurer l'écart, voir ce qu'il n'explique pas, regarder les grands droits bouger, juger l'exercice, puis construire la reprise."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "ch1-definition",
+      "vo": [
+        "Sur une coupe transversale, les deux grands droits sont reliés au milieu par un raphé fibreux, la ligne blanche.",
+        "Le diastasis, c'est une ligne blanche qui s'amincit et s'élargit, et des grands droits qui s'écartent.",
+        "La Société européenne de la hernie le définit par un écart de plus de deux centimètres.",
+        "Limite : c'est un énoncé de bonne pratique, fondé sur des preuves de faible niveau."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch1-normes",
+      "vo": [
+        "Or, après une première grossesse, un écart plus large que chez une femme sans enfant reste habituel.",
+        "Chez quatre-vingt-quatre primipares suivies en échographie, l'écart habituel à six mois allait de dix-sept à vingt-huit millimètres, deux centimètres au-dessus de l'ombilic.",
+        "Deux centimètres peuvent donc rester dans les valeurs habituelles, quelques mois après un premier accouchement."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch1-frequence",
+      "vo": [
+        "Dans une cohorte norvégienne de trois cents primipares, examinées à la palpation, six femmes sur dix avaient un diastasis à six semaines.",
+        "À un an, c'était encore une femme sur trois : beaucoup d'écarts diminuent d'eux-mêmes, mais pas tous."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch1-mesure",
+      "vo": [
+        "Pour repérer un diastasis, l'examen clinique et la palpation en travers de doigt suffisent.",
+        "Pour mesurer et suivre, la Société européenne de la hernie suggère l'échographie ou le pied à coulisse, trois centimètres au-dessus de l'ombilic.",
+        "En pratique, mesurez toujours aux mêmes repères, au repos puis pendant un relevé de tête.",
+        "Limite : palpation et pied à coulisse sont reproductibles, mais ils ne concordent pas avec l'échographie."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "ch2-perinee",
+      "vo": [
+        "Dans la même cohorte, les femmes avec un diastasis n'avaient ni un périnée plus faible, ni plus de fuites urinaires, ni plus de prolapsus.",
+        "À un an, elles ne rapportaient pas non plus davantage de douleurs lombo-pelviennes.",
+        "Une revue systématique de douze études ne retrouve pas de lien avec la douleur lombo-pelvienne ni avec l'incontinence.",
+        "Limite : ces études sont de qualité faible, avec des méthodes de mesure très variables."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch2-ventre",
+      "vo": [
+        "Le diastasis pourrait en revanche s'accompagner d'une force abdominale plus faible et de douleurs abdominales plus fréquentes.",
+        "Pour la Société européenne de la hernie, l'image du corps et l'instabilité du tronc sont les symptômes les plus pertinents.",
+        "Des fuites ou une lombalgie s'évaluent donc pour elles-mêmes, sans tout mettre sur le compte de l'écart."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "ch3-echo",
+      "vo": [
+        "Une équipe norvégienne a suivi en échographie la ligne blanche de trente-huit femmes avec un diastasis, pendant huit exercices.",
+        "Pendant un relevé de tête, les grands droits se rapprochent d'environ un centimètre au-dessus de l'ombilic.",
+        "À l'inverse, le rentrer de ventre maximal, avec ou sans contraction du périnée, élargit l'écart sous l'ombilic.",
+        "Limite : ce sont des effets immédiats, mesurés pendant l'exercice, pas après des semaines d'entraînement."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch3-nuance",
+      "vo": [
+        "Une autre étude nuance : le curl-up spontané rapproche les grands droits, mais déforme davantage la ligne blanche.",
+        "Activer d'abord le transverse limite cette déformation, dont la portée clinique reste inconnue."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch3-essai",
+      "vo": [
+        "Restait la vraie question : répéter des curl-ups pendant des semaines, est-ce que cela aggrave le diastasis ?",
+        "Dans un essai randomisé, soixante-dix femmes avec un diastasis, six à douze mois après l'accouchement, ont été réparties en deux groupes.",
+        "L'un faisait relevés de tête, curl-ups et curl-ups en rotation, cinq jours par semaine pendant douze semaines ; l'autre, rien.",
+        "Résultat : l'écart n'a ni augmenté ni diminué, et la force abdominale comme l'épaisseur des grands droits ont progressé.",
+        "Limite : c'est un seul essai, sans effet mesuré sur les troubles périnéaux ni sur les douleurs."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "ch4-meta",
+      "vo": [
+        "Sur l'écart lui-même, les méta-analyses trouvent que l'exercice abdominal le réduit de quelques millimètres en moyenne.",
+        "C'est environ trois à cinq millimètres de plus que sans exercice, avec une certitude faible à modérée selon les analyses.",
+        "Pour l'entraînement ciblé du transverse, une méta-analyse de deux mille vingt-six ne retrouve pas d'effet significatif.",
+        "Limite : les estimations varient d'une méta-analyse à l'autre, et aucun seuil d'amélioration utile n'est établi."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch4-objectif",
+      "vo": [
+        "L'objectif n'est donc pas de refermer la ligne blanche à tout prix, mais de rendre au tronc sa force et son contrôle.",
+        "En pratique, réévaluez l'écart aux mêmes repères, mais jugez surtout la force, le bombement à l'effort et les symptômes."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "ch5-progression",
+      "vo": [
+        "Sandrine Galliac Alanbari propose, en position d'expert, de commencer par la respiration et le contrôle du tronc dans le post-partum précoce.",
+        "Vient ensuite un renforcement global des grands droits, des obliques et du transverse, sans contraction forcée du transverse.",
+        "Les relevés de tête et les curl-ups, y compris en rotation, peuvent alors entrer dans la progression."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch5-course",
+      "vo": [
+        "Pour la reprise de la course, nous n'avons trouvé aucun essai consacré aux femmes avec un diastasis.",
+        "Un consensus international d'experts propose, après au moins trois semaines de repos, une reprise individualisée et progressive.",
+        "La progression se guide sur les symptômes, fuites, pesanteur, douleur, bombement de la ligne blanche, et sur la capacité physique."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch5-relais",
+      "vo": [
+        "Une tuméfaction de la ligne blanche ou une douleur localisée à l'ombilic font suspecter une hernie : orientez vers le médecin.",
+        "Si la gêne persiste malgré une rééducation bien conduite, l'avis d'un chirurgien se discute, en décision partagée avec la patiente.",
+        "Un consensus italien de chirurgiens retient un écart de plus de deux centimètres et demi pour envisager l'opération, l'exercice restant en première intention.",
+        "Limite : les bons résultats fonctionnels de la chirurgie viennent surtout de séries sans groupe contrôle."
+      ],
+      "breath": 1.0
+    },
+    {
+      "id": "retour",
+      "vo": [
+        "Revenons à notre patiente, qui veut reprendre le trail quatre mois après son accouchement.",
+        "Vous pouvez mesurer son écart, l'expliquer sans l'alarmer, et la renforcer, abdominaux compris, en suivant ses symptômes."
+      ],
+      "breath": 1.0
+    },
+    {
+      "id": "a-retenir",
+      "vo": [
+        "Un diastasis n'interdit pas, à lui seul, les abdominaux : on rééduque la force et le contrôle du tronc, plus que l'écart en centimètres."
+      ],
+      "breath": 1.5
+    },
+    {
+      "id": "cta",
+      "vo": [
+        "Pour construire ce bilan et cette reprise, la formation Sport et Périnée et l'article complet sont en lien sous la vidéo."
+      ],
+      "breath": 0.45
+    }
+  ]
+}
