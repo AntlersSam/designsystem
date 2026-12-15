@@ -15,13 +15,13 @@ Dans cette vidéo, pour kinésithérapeutes et sages-femmes : reconnaître la do
 Article de Sandrine Galliac Alanbari, écrit et relu par l'autrice, mis à jour le 27 novembre 2026.
 
 00:00 Une patiente qui s'assoit de biais
-00:23 Au programme
-00:34 Reconnaître la douleur
-01:20 Le coccyx assis : les clichés dynamiques
-02:14 Examiner au cabinet : bilan, consentement, prescription
-03:18 Ce que vaut la main : l'essai de référence et ses limites
-04:58 Passer la main : drapeaux rouges et relais médical
-06:22 À retenir
+00:19 Au programme
+00:30 Reconnaître la douleur
+01:10 Le coccyx assis : les clichés dynamiques
+01:58 Examiner au cabinet : bilan, consentement, prescription
+02:55 Ce que vaut la main : l'essai de référence et ses limites
+04:23 Passer la main : drapeaux rouges et relais médical
+05:39 À retenir
 
 Sources
 - Maigne JY, Chatellier G, Faou ML, Archambeau M. The treatment of chronic coccydynia with intrarectal manipulation: a randomized controlled study. Spine (Phila Pa 1976). 2006;31(18):E621-7. doi:10.1097/01.brs.0000231895.72380.64
@@ -44,7 +44,7 @@ Vidéo à visée éducative destinée aux professionnels de santé (kinésithér
 #kinésithérapie #rééducationpérinéale #coccygodynie #sagefemme #thérapiemanuelle
 
 ## Notes
-- Horodatage calé sur le montage à voix provisoire (début de chaque carton) : à recaler après la voix Perle (`build.py` imprime les débuts de scène ; carton = début de scène − 2,6 s, « À retenir » = début − 1,0 s).
+- Horodatage calé sur le montage avec la voix Perle (début de chaque carton), durée 5 min 56 s ; à recaler si la voix change (`build.py` imprime les débuts de scène ; carton = début de scène − 2,6 s, « À retenir » = début − 1,0 s).
 - Pas de lien de formation : la phrase d'appel a été retirée du texte validé.
 
 ## Miniature

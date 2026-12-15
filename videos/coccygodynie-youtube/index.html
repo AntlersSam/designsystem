@@ -1211,11 +1211,11 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 5.112, "words": [{"w": "Trois",
         IN("#au-dots", tSat);
         const tQu = cue("autres", 0, "quatre");
         tl.to("#au-dots i:nth-child(1)", { backgroundColor: VIOLET, duration: 0.4, ease: "hl.mark" }, tQu);
-        IN("#au-l > .it:nth-child(4)", tQu + 0.2);
+        IN("#au-l > .it:nth-child(4)", cue("autres", 0, "environ"));
         M("#t-au1 .hl", tQu);
         const au1 = start("autres", 1);
         T("t-au2", au1);
-        H.fade("#au-l", au1, 0.35);
+        H.fade("#au-l", au1 + 0.7, 0.35);
         IN("#au-r .it:nth-child(1)", cue("autres", 1, "deux"));
         IN("#au-r .it:nth-child(2)", cue("autres", 1, "systématiques") + 0.3);
         IN("#au-r .it:nth-child(3)", cue("autres", 1, "bénéfice"));
