@@ -1,6 +1,6 @@
 # Coccygodynie : que peut la thérapie manuelle ? — storyboard du réel
 
-Réel 9:16, 84,8 s (voix provisoire, tempo 1,05). Texte : `sujets/coccygodynie/reel.md`
+Réel 9:16, 75,1 s (voix Perle posée ; les minutages des planches datent de la voix provisoire, 84,8 s). Texte : `sujets/coccygodynie/reel.md`
 (version raccourcie du 15/12, 18 h 46). Un seul schéma vivant : `HLA.pelvis`
 (coupe sagittale, antérieur à gauche) avec deux états ajoutés dans le projet
 (`assets/hl-pelvis-coccyx.js`) : `sit` (debout → assise, bassin qui bascule

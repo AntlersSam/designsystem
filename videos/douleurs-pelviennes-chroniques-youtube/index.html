@@ -918,7 +918,7 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 4.725, "words": [{"w": "El
         sfx("@music", 0, 0);
         gsap.set(".card", { autoAlpha: 0 });
         function CARD(sel, s, block, artOn = true) {
-          const el = $(sel), t = s - 1.62;
+          const el = $(sel), t = s - 2.17;
           tl.set(el, { autoAlpha: 1, yPercent: 0 }, t);
           tl.fromTo(el, { clipPath: "circle(0px at 960px 540px)" }, { clipPath: "circle(1150px at 960px 540px)", duration: 0.55, ease: "hl.cam", immediateRender: false }, t);
           tl.fromTo(el.querySelector(".glow"), { scale: 0.7 }, { scale: 1, duration: 1.3, ease: "hl.out", immediateRender: false }, t);

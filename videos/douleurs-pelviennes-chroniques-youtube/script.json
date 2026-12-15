@@ -37,7 +37,7 @@
         "Trois consultations, une échographie normale, et une ordonnance : rééducation périnéale.",
         "Douleur pelvienne chronique : par quoi commencer en rééducation ?"
       ],
-      "breath": 1.75
+      "breath": 2.3
     },
     {
       "id": "plan",
@@ -45,7 +45,7 @@
         "Au programme : ce que recouvre ce terme, ce qu'il faut trier, et comment la douleur s'amplifie.",
         "Puis ce qu'on cherche au bilan, par quoi commencer, et ce que disent les preuves."
       ],
-      "breath": 1.75
+      "breath": 2.3
     },
     {
       "id": "definition",
@@ -78,7 +78,7 @@
         "Une hypothèse, surtout étudiée chez l'animal : vessie, intestin et utérus partagent des voies nerveuses dans la moelle épinière.",
         "L'inflammation d'un organe pourrait ainsi rendre ses voisins hypersensibles : c'est la sensibilisation croisée."
       ],
-      "breath": 1.75
+      "breath": 2.3
     },
     {
       "id": "role",
@@ -115,7 +115,7 @@
         "Restent les drapeaux jaunes : catastrophisme, évitement, contexte professionnel difficile.",
         "Ils ne contre-indiquent rien, mais appellent une prise en charge pluridisciplinaire, avec un soutien psychologique."
       ],
-      "breath": 1.75
+      "breath": 2.3
     },
     {
       "id": "seuil",
@@ -141,7 +141,7 @@
         "Si vous retrouvez une allodynie au bilan, orientez-vous vers une désensibilisation progressive, pas vers des mobilisations intensives.",
         "Schéma simplifié : ces mécanismes sont des modèles, encore discutés dans le détail."
       ],
-      "breath": 1.75
+      "breath": 2.3
     },
     {
       "id": "respiration",
@@ -181,7 +181,7 @@
         "Une méta-analyse associe les antécédents de violences sexuelles à des diagnostics plus fréquents de douleur pelvienne chronique.",
         "L'examen endocavitaire n'est donc jamais un passage obligé, et la patiente peut l'arrêter à tout moment."
       ],
-      "breath": 1.75
+      "breath": 2.3
     },
     {
       "id": "education",
@@ -216,7 +216,7 @@
         "Les objectifs se fixent avec la patiente et portent sur la fonction : reprendre une activité, mieux dormir.",
         "Et la coordination avec le médecin, le psychologue ou l'algologue reste un facteur d'efficacité majeur."
       ],
-      "breath": 1.75
+      "breath": 2.3
     },
     {
       "id": "endometriose",
