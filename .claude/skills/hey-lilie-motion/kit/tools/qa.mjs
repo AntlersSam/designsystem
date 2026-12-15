@@ -224,6 +224,7 @@ const cues = await page.evaluate(() => window.HL_CUES || {});
 const sfxCues = await page.evaluate(() => window.HL_SFX || []);
 fs.mkdirSync(path.join(proj, ".qa"), { recursive: true });
 fs.writeFileSync(path.join(proj, ".qa", "sfx.json"), JSON.stringify(sfxCues));
+const stateWarn = await page.evaluate(() => window.HL_WARN || []);   // HL.state overlaps (jumps)
 await page.evaluate(`window.__probe = ${probe.toString()}`);
 
 const samples = [];
@@ -240,6 +241,7 @@ const add = (sev, code, what, t) => {
   found.set(k, f);
 };
 for (const s of samples) for (const i of s.issues) add(i.sev, i.code, i.what, s.t);
+for (const w of stateWarn) add("error", "state-jump", w, +(w.match(/at ([\d.]+)s/)?.[1] ?? 0));
 // blank / no text / static
 const run = (pred) => { const out = []; let a = null;
   for (const s of samples) { if (pred(s)) { if (a === null) a = s.t; } else if (a !== null) { out.push([a, s.t - STEP]); a = null; } }

@@ -17,8 +17,9 @@ import json, re, shutil, subprocess, sys
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parent.parent
-GAP_IN_SCENE = 0.35   # breath between two clips of the same scene
-GAP_SCENE = 0.55      # breath between scenes
+GAP_IN_SCENE = 0.25   # breath between two clips of the same scene
+GAP_SCENE = 0.45      # breath between scenes (a scene's "breath" overrides it: the
+                      # silence AFTER that scene, e.g. room for a chapter card)
 LEAD_IN = 0.3         # silence before the first word
 TAIL = 1.8            # hold after the last word
 
@@ -39,6 +40,18 @@ def silences(p, d):
     if len(en) < len(st):
         en.append(d)
     return list(zip(st, en))
+
+
+def tempo_copy(proj, wav, tempo):
+    """voice.tempo in script.json speeds every clip up (pitch kept, ffmpeg atempo).
+    Speech stays within 0.9–1.12 of its natural rate; copies live in assets/vo/t<tempo>/."""
+    if abs(tempo - 1) < 1e-3:
+        return wav
+    out = proj / f"assets/vo/t{tempo:g}" / wav.name
+    if not out.exists() or out.stat().st_mtime < wav.stat().st_mtime:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", f"atempo={tempo}", str(out)], check=True)
+    return out
 
 
 def word_times(text, wav):
@@ -138,14 +151,16 @@ def main(proj):
 
     # narration timeline
     cues, audio, t = {}, [], LEAD_IN
+    tempo = float(script.get("voice", {}).get("tempo", 1.0))
+    assert 0.9 <= tempo <= 1.12, "voice.tempo out of the natural range"
     for si, sc in enumerate(script["scenes"]):
         cues[sc["id"]] = []
         for pi, text in enumerate(sc["vo"]):
-            wav = proj / f"assets/vo/{sc['id']}_{pi}.wav"
+            wav = tempo_copy(proj, proj / f"assets/vo/{sc['id']}_{pi}.wav", tempo)
             d, words = word_times(text, wav)
             cues[sc["id"]].append({"start": round(t, 3), "dur": round(d, 3),
                                    "words": [{"w": w["w"], "t": round(t + w["t"], 3)} for w in words]})
-            audio.append(f'<audio id="vo-{sc["id"]}-{pi}" src="assets/vo/{sc["id"]}_{pi}.wav" '
+            audio.append(f'<audio id="vo-{sc["id"]}-{pi}" src="{wav.relative_to(proj).as_posix()}" '
                          f'data-start="{round(t, 3)}" data-duration="{round(d, 3)}" data-track-index="9"></audio>')
             t += d + (GAP_IN_SCENE if pi < len(sc["vo"]) - 1 else 0)
         t += sc.get("breath", GAP_SCENE)

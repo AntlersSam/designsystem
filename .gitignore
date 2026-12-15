@@ -11,3 +11,4 @@ videos/*/out/
 videos/*/.hyperframes/
 videos/*/.qa/
 videos/*/assets/sfx/takes/music_*.mp3
+videos/*/assets/vo/t*/

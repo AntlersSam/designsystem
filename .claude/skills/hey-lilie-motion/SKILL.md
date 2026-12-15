@@ -91,18 +91,31 @@ per title (`HL.mark` violet highlighter on the stressed word). Every visual
 lands on its word (`HL.cue`, 0.1 s lead built in).
 
 **Rhythm.** A visible change every 1.5–3 s, a 0.4–0.8 s breath after each key
-reveal, held schemas breathe (`HL.idle`). Eases: `hl.out` in, `hl.in` out,
+reveal. No idle/breathing loops and no grain: sub-pixel drift reads as
+judder once encoded. Eases: `hl.out` in, `hl.in` out,
 `hl.text` text, `hl.mark` strokes/colours, `hl.cam` camera & state changes.
 
-**Colour code.** Ink `#0a0a0f`, violet `#7a29ff` = the subject / what helps,
-grey = context, amber `#d97706` = the problem (overpressure, leak, pain,
-limit). Paper `#fcfbfe` + 4.5 % grain.
+**Colour code (Hey Lilie design system, Claude Design).** Ink `#000`, violet
+`#7a29ff` = the subject / what helps, bright `#a46dff`, soft `#d2baf7`, tint
+`#ede8f7`, deep `#290a5c` = the problem (overpressure, leak, limit), greys
+`#262023 / #999 / #ababab / #e5e7eb`. Paper `#f6f8fb`, no grain, no other accent.
+Sentence case everywhere (no uppercase), weights 400/500 only, labels as white
+pills (radius 9999, 1 px `rgba(0,0,0,.06)`). Big purple moments use the DS bold
+gradient `radial(#a46dff → #7a29ff)` + concentric 1 px white rings.
+
+**Long-form (YouTube) — Vox structure.** Cold open on a concrete scene + the
+question; brand ident card; full-screen chapter cards (`Chapitre 0N` pill +
+title, circle wipe, riser → hit, music section restarts on the card); one idea
+per beat, a visible change every 2–4 s landed on words; voice `tempo` 1.05–1.1
+in `script.json`; return to the question + takeaway + end card.
+Music: a rhythmic bed (~100–110 BPM) cut in sections with
+`sfx("@music", t, offset)` — `mix.py` restarts the bed at `offset` on each cue.
 
 ## Kit (`kit/`)
 
 | file | role |
 |---|---|
-| `hl-motion.js` | `window.HL`: eases + `cue/start/end/at`, `lines/linesOut/rise/sink`, `mark/under/strike/tint`, `enter/exit/fade/draw/count`, **`titles()`** (centred slot swap), **`state(obj, draw)`** (state-driven schema), **`pts`** (line morphs), **`iris`**, **`takeover`**, `note/noteOut` (limits), `grain`, `idle`, `scatter` |
+| `hl-motion.js` | `window.HL`: eases + `cue/start/end/at`, `lines/linesOut/rise/sink`, `mark/under/strike/tint`, `enter/exit/fade/draw/count`, **`titles()`** (centred slot swap), **`state(obj, draw)`** (state-driven schema), **`pts`** (line morphs), **`iris`**, **`takeover`**, `note/noteOut` (limits), `scatter` (`grain`/`idle` kept for legacy, don't use); `state()` warns in `window.HL_WARN` when two state tweens overlap (qa → `state-jump`) |
 | `anatomy/hl-anatomy.js` | `window.HLA`: **`pelvis`** (female midsagittal: lift, push, cystocele, uterine descent, rectocele, ano-rectal angle) and **`caisson`** (abdominal pressure box: floor sag, sphincter, leak, abdominal strength) — `label`, `focus`, `reset`, live leaders |
 | `hl-motion.css` | tokens, masks, highlighter, limit note, grain, vignette |
 | `template/` | the house composition (hook → slot titles → schema → takeover → end card) + `script.json` |
@@ -176,7 +189,8 @@ Neue Haas Grotesk Display 55 Roman + 65 Medium (licensed, never committed):
 `<project>/assets/fonts/nhg-display-55.otf` and `nhg-display-65.otf`. `new.py`
 copies them from a sibling film; `build.py` maps 55 → 400 and 65 → 500–800 for
 both "HL Display" and "HL Text" and prints `fonts: Neue Haas`. No Bold exists —
-never synthesise one. Without the files, Inter Tight stands in.
+never synthesise one. Without the files, Inter Tight stands in — the user notices: get the fonts
+from the Hey Lilie Design System artifact in Claude Design.
 
 ## Gotchas (each one cost a render)
 
@@ -194,7 +208,7 @@ never synthesise one. Without the files, Inter Tight stands in.
 - `HL` helpers given an array join it as one selector when its FIRST item is a
   string: put elements first (`[svgGroup, "#a .it"]`), never a string then an element.
 - SplitText masks clip glyphs whose line-height is below the font's content
-  area (Inter Tight ≈ 1.21 em): keep masked text at `line-height ≥ 1.22`, or
+  area (NHG: É top 0.878, Ç bottom −0.192 → ≥ 1.12; Inter Tight ≥ 1.22), or
   every title reads as "never fully readable" in `qa.mjs`.
 - `.nbox` limit notes placed in screen space: switch the box on (`autoAlpha`)
   with `H.note`, off after `H.noteOut` — `note()` only animates its children.

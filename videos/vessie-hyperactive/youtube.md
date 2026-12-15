@@ -13,18 +13,18 @@ En 5 minutes : les définitions (urgenturie, syndrome d'hyperactivité vésicale
 🎓 Pour aller plus loin, la formation « Rééducation périnéale féminine : les essentiels » : [lien de la formation]
 
 00:00 Introduction
-00:12 Au programme
-00:22 Définitions : urgenturie, syndrome HAV, hyperactivité détrusorienne
-01:09 Éliminer une cause organique
-01:28 Le calendrier mictionnel
-02:13 Rééducation vésicale : ce que disent les preuves
-02:47 Le protocole par paliers
-03:06 Apprendre à différer l'urgence
-03:31 L'électrostimulation non implantée
-03:46 La stimulation du nerf tibial postérieur
-04:13 Biofeedback, caféine, boissons
-04:40 Quand réorienter vers le médecin
-04:59 À retenir
+00:10 Au programme
+00:21 Définitions : urgenturie, syndrome HAV, hyperactivité détrusorienne
+01:05 Éliminer une cause organique
+01:23 Le calendrier mictionnel
+02:06 Rééducation vésicale : ce que disent les preuves
+02:39 Le protocole par paliers
+02:56 Apprendre à différer l'urgence
+03:18 L'électrostimulation non implantée
+03:34 La stimulation du nerf tibial postérieur
+03:58 Biofeedback, caféine, boissons
+04:24 Quand réorienter vers le médecin
+04:43 À retenir
 
 Sources
 - Galliac Alanbari S. Rééducation périnéale féminine. 2e éd. Dunod ; 2026. Chap. 9, p. 184-190.

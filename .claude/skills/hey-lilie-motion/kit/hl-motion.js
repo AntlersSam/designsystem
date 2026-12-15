@@ -12,7 +12,9 @@ window.HL = (() => {
   CustomEase.create("hl.out", "0.16,1,0.3,1");   // entrances: fast start, long silky settle
   CustomEase.create("hl.text", "0.22,1,0.36,1"); // masked line reveals
   CustomEase.create("hl.mark", "0.65,0,0.35,1"); // markers, underlines, strokes, small moves
-  CustomEase.create("hl.cam", "0.76,0,0.24,1");  // camera moves, morphs, regrouping
+  // camera moves, morphs, regrouping. Was 0.76,0,0.24,1: its peak speed (2.6× the mean)
+  // strobed at 30 fps on long pans. This one peaks at ~1.9× and still settles softly.
+  CustomEase.create("hl.cam", "0.6,0,0.3,1");
   CustomEase.create("hl.in", "0.32,0,0.67,0");   // exits: get out of the way quietly
 
   const D = { in: 0.75, text: 0.9, mark: 0.55, draw: 0.9, cam: 1.4, out: 0.45, stagger: 0.09, lead: 0.1 };
@@ -233,6 +235,7 @@ window.HL = (() => {
    *  time redraws the right geometry. */
   function state(obj, drawFn) {
     const now = { ...obj };
+    const busy = {};   // key -> time its last tween ends: an overlap would jump the drawing
     const redraw = () => drawFn(obj);
     redraw();
     return {
@@ -240,7 +243,14 @@ window.HL = (() => {
       draw: redraw,
       to(vars, t, d = D.cam, ease = "hl.cam") {
         const from = {};
-        for (const k of Object.keys(vars)) from[k] = now[k];
+        for (const k of Object.keys(vars)) {
+          from[k] = now[k];
+          if (busy[k] !== undefined && t < busy[k] - 1e-3) {
+            const msg = `HL.state: "${k}" tween at ${t.toFixed(2)}s starts before the previous one ends (${busy[k].toFixed(2)}s) — the drawing would jump`;
+            console.warn(msg); (window.HL_WARN = window.HL_WARN || []).push(msg);
+          }
+          busy[k] = t + d;
+        }
         Object.assign(now, vars);
         tl.fromTo(obj, from, { ...vars, duration: d, ease, onUpdate: redraw, immediateRender: false }, t);
       },

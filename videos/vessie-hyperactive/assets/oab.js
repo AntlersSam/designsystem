@@ -15,8 +15,10 @@
 window.OAB = (() => {
   const NS = "http://www.w3.org/2000/svg";
   const C = {
-    ink: "#0a0a0f", ink3: "#6b7280", violet: "#7a29ff", v500: "#9147ff", v300: "#b48cff", vSoft: "#efe6ff",
-    urine: "#e4d4ff", organ: "#f2f0f7", organLine: "#c4bfd3", line: "#d1d5db", amber: "#d97706", amberSoft: "#fdebd3",
+    // Hey Lilie Design System palette: violet, deep, soft, tint, ink, greys. No other hue —
+    // "alarm" (urgency, involuntary contraction) is carried by the deep purple.
+    ink: "#000000", ink3: "#999999", violet: "#7a29ff", v500: "#a46dff", v300: "#d2baf7", vSoft: "#ede8f7",
+    urine: "#d2baf7", organ: "#ffffff", organLine: "#ababab", line: "#ababab", amber: "#290a5c", amberSoft: "#ede8f7",
   };
   const mk = (p, tag, a = {}) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); p.appendChild(e); return e; };
   const mix = (a, b, k) => gsap.utils.interpolate(a, b, Math.max(0, Math.min(1, k)));
@@ -49,7 +51,7 @@ window.OAB = (() => {
     const parts = {};
     parts.floor = mk(g, "path", { id: "vs-floor", fill: "none", stroke: C.v300, "stroke-width": 16, "stroke-linecap": "round" });
     parts.urethra = mk(g, "path", { id: "vs-urethra", fill: "none", stroke: C.organLine, "stroke-width": 22, "stroke-linecap": "round" });
-    parts.lumen = mk(g, "path", { id: "vs-lumen", fill: "none", stroke: "#a39db5", "stroke-width": 3, "stroke-linecap": "round" });
+    parts.lumen = mk(g, "path", { id: "vs-lumen", fill: "none", stroke: "#ababab", "stroke-width": 3, "stroke-linecap": "round" });
     parts.sph = mk(g, "path", { id: "vs-sph", fill: "none", stroke: C.violet, "stroke-width": 10, "stroke-linecap": "round" });
     parts.wallFill = mk(g, "path", { id: "vs-body", fill: C.organ, stroke: "none" });
     parts.urine = mk(g, "rect", { id: "vs-urine", x: 500, width: 600, fill: C.urine, "clip-path": "url(#vs-clip)" });
@@ -166,7 +168,7 @@ window.OAB = (() => {
     const x0 = o.x0 ?? 360, x1 = o.x1 ?? 1500, yb = o.yb ?? 600, yt = o.yt ?? 230;
     const N = 289; // one sample every 5 min
     const g = mk(svg, "g", { id: "ch" });
-    const night = mk(g, "rect", { id: "ch-night", x: x0 + (16 / 24) * (x1 - x0), y: yt - 30, width: (8 / 24) * (x1 - x0), height: yb - yt + 30, fill: "#f3f1f8" });
+    const night = mk(g, "rect", { id: "ch-night", x: x0 + (16 / 24) * (x1 - x0), y: yt - 30, width: (8 / 24) * (x1 - x0), height: yb - yt + 30, fill: "#ede8f7" });
     const nightLb = label(g, x0 + (20 / 24) * (x1 - x0), yt - 44, "Nuit", { size: 30, color: C.ink3 });
     nightLb.id = "ch-night-lb";
     const axis = mk(g, "path", { id: "ch-axis", d: `M${x0} ${yb} L${x1} ${yb}`, stroke: C.ink, "stroke-width": 4, fill: "none", "stroke-linecap": "round" });
@@ -263,8 +265,8 @@ window.OAB = (() => {
     function draw() {
       parts.pulse.setAttribute("stroke-dashoffset", (-s.pulse * 144 * 6).toFixed(1));
       parts.pulse.setAttribute("opacity", s.on * 0.9);
-      parts.el1.setAttribute("fill", mix(C.vSoft, "#d7c2ff", s.on));
-      parts.el2.setAttribute("fill", mix(C.vSoft, "#d7c2ff", s.on));
+      parts.el1.setAttribute("fill", mix(C.vSoft, "#d2baf7", s.on));
+      parts.el2.setAttribute("fill", mix(C.vSoft, "#d2baf7", s.on));
     }
     draw();
     const lbs = mk(svg, "g", { id: "lg-labels" });

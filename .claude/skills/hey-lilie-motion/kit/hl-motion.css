@@ -1,11 +1,11 @@
-/* Hey Lilie — motion kit (9:16, 1080×1920)
- * Editorial explainer look: paper, ink, one violet accent, one amber alert.
- * No cards, no badges, no shadows. Type and drawings carry the information.
- *
- * Fonts: the brand face is Neue Haas Grotesk (Display for titles, Text for body).
- * Drop licensed woff2 files in assets/fonts/ (see kit/fonts/README.md).
+/* Hey Lilie — motion kit (9:16 1080×1920 and 16:9 1920×1080)
+ * Tokens and type follow the Hey Lilie Design System (Claude Design):
+ *   one typeface, Neue Haas Grotesk Display, 55 Roman (400) + 65 Medium (500), nothing bolder;
+ *   sentence case everywhere (no uppercase labels), display tracking ~0, labels +0.02–0.03em;
+ *   violet #7A29FF on off-white #F6F8FB, deep #290A5C, soft #D2BAF7, tint #EDE8F7;
+ *   no other accent colour, no film grain.
  * build.py inlines this file into index.html and rewrites the @font-face
- * block when Neue Haas files are present. Until then Inter Tight stands in.
+ * block when the Neue Haas files are present. Until then Inter Tight stands in.
  */
 
 /* @hl-fonts:start */
@@ -18,23 +18,25 @@
 /* @hl-fonts:end */
 
 :root {
-  /* brand (Hey Lilie design system v2) */
-  --violet: #7a29ff;
-  --violet-700: #6620e0;
-  --violet-500: #9147ff;
-  --violet-300: #b48cff;
-  --violet-200: #d7c2ff;
-  --violet-100: #f0e8ff;
-  --marker: #e2d1ff;          /* highlighter behind ink, multiply-safe */
-  --ink: #0a0a0f;             /* gray-950 */
-  --ink-2: #374151;           /* gray-700 */
-  --ink-3: #6b7280;           /* gray-500 */
-  --line: #d1d5db;            /* gray-300 */
-  --paper: #fcfbfe;           /* white, a breath of violet */
-  --alert: #b45309;           /* "Limite" ink — amber, AA on paper */
-  --alert-line: #d97706;
-  --ok: #047857;
-  --no: #b91c1c;
+  /* brand — Hey Lilie Design System tokens (tokens.css) */
+  --violet: #7a29ff;          /* --hl-purple */
+  --violet-700: #6a1fe5;      /* pressed purple */
+  --violet-500: #a46dff;      /* --hl-purple-bright */
+  --violet-300: #d2baf7;      /* --hl-purple-soft */
+  --violet-200: #d2baf7;
+  --violet-100: #ede8f7;      /* --hl-purple-tint */
+  --deep: #290a5c;            /* --hl-purple-deep */
+  --marker: #d2baf7;          /* highlighter behind ink: purple-soft */
+  --ink: #000000;             /* --hl-ink */
+  --ink-2: #262023;           /* --hl-graphite */
+  --ink-3: #999999;           /* --hl-grey-700 (fg-muted) */
+  --line: #ababab;            /* --hl-grey-500, strokes and rules */
+  --hair: #e5e7eb;            /* --hl-grey-300, table hairlines */
+  --paper: #f6f8fb;           /* --hl-grey-50, slide ground */
+  --alert: #7a29ff;           /* the DS has no warning hue: limits speak in violet */
+  --alert-line: #7a29ff;
+  --ok: #16a34a;
+  --no: #ef4444;
 
   /* 9:16 grid — essentials stay inside x 90–940, y 285–1450 */
   --m-left: 96px;
@@ -72,25 +74,26 @@ body { font-family: "HL Text", sans-serif; color: var(--ink); -webkit-font-smoot
  * .chrome-bg is a paper band the world scrolls under, so moving text never
  * collides with the brand mark during camera moves. */
 .chrome-bg { position: absolute; left: 0; right: 0; top: 0; height: 410px; z-index: 39; pointer-events: none;
-  background: linear-gradient(180deg, var(--paper) 0%, var(--paper) 76%, rgba(252, 251, 254, 0) 100%); }
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper) 76%, rgba(246, 248, 251, 0) 100%); }
 .chrome { position: absolute; left: var(--m-left); right: var(--m-right); top: 300px; z-index: 40;
   display: flex; justify-content: space-between; align-items: baseline; }
-.mark { font-family: "HL Display"; font-weight: 700; font-size: 40px; letter-spacing: -0.035em; color: var(--ink); display: flex; align-items: center; }
+.mark { color: var(--ink); display: flex; align-items: center; }
+.mark svg { display: block; height: 52px; width: auto; }
 .mark i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--violet); margin: 0 5px; }
 .chapter { position: relative; height: 40px; overflow: hidden; min-width: 360px; text-align: right; }
-.chapter span { position: absolute; right: 0; top: 0; display: block; white-space: nowrap; font-family: "HL Text"; font-weight: 600;
-  font-size: 30px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
-.chapter b { color: var(--violet); font-weight: 600; margin-right: 12px; }
+.chapter span { position: absolute; right: 0; top: 0; display: block; white-space: nowrap; font-family: "HL Text"; font-weight: 500;
+  font-size: 30px; letter-spacing: 0.02em; color: var(--ink-2); }
+.chapter b { color: var(--violet); font-weight: 500; margin-right: 12px; }
 
 /* ---------- type ---------- */
-.hero, .h1, .h2 { font-family: "HL Display"; font-weight: 700; color: var(--ink); }
-.hero { font-size: var(--t-hero); line-height: 0.94; letter-spacing: -0.045em; }
-.h1 { font-size: var(--t-h1); line-height: 0.98; letter-spacing: -0.04em; }
-.h2 { font-size: var(--t-h2); line-height: 1.02; letter-spacing: -0.035em; }
-.lead { font-size: var(--t-lead); line-height: 1.22; font-weight: 500; color: var(--ink-2); letter-spacing: -0.02em; }
-.label { font-size: var(--t-label); line-height: 1.2; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
-.small { font-size: var(--t-small); line-height: 1.3; font-weight: 500; color: var(--ink-3); }
-.kicker { font-size: 30px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--violet); }
+.hero, .h1, .h2 { font-family: "HL Display"; font-weight: 500; color: var(--ink); }
+.hero { font-size: var(--t-hero); line-height: 1.12; letter-spacing: -0.01em; }
+.h1 { font-size: var(--t-h1); line-height: 1.12; letter-spacing: -0.005em; }
+.h2 { font-size: var(--t-h2); line-height: 1.12; letter-spacing: 0; }
+.lead { font-size: var(--t-lead); line-height: 1.2; font-weight: 400; color: var(--ink-2); letter-spacing: 0.005em; }
+.label { font-size: var(--t-label); line-height: 1.2; font-weight: 500; color: var(--ink); letter-spacing: 0.01em; }
+.small { font-size: var(--t-small); line-height: 1.3; font-weight: 400; color: var(--ink-2); letter-spacing: 0.01em; }
+.kicker { font-size: 30px; font-weight: 500; letter-spacing: 0.03em; color: var(--violet); }
 .v { color: var(--violet); }
 .dim { color: var(--ink-3); }
 
@@ -117,12 +120,12 @@ body { font-family: "HL Text", sans-serif; color: var(--ink); -webkit-font-smoot
 
 /* ---------- the "Limite" footnote device (same every time) ----------
  * <sup class="ast">*</sup> after the claim + .note at the bottom of the safe area */
-.ast { display: inline-block; color: var(--alert-line); font-weight: 700; font-size: 0.7em; vertical-align: super; line-height: 0; margin-left: 0.04em; }
+.ast { display: inline-block; color: var(--alert-line); font-weight: 500; font-size: 0.7em; vertical-align: super; line-height: 0; margin-left: 0.04em; }
 .note { position: absolute; left: 0; right: 0; bottom: 0; }
-.note-rule { display: block; height: 3px; width: 100%; background: var(--alert-line); transform-origin: 0 50%; margin-bottom: 26px; }
-.note-k { display: block; overflow: hidden; font-size: 30px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--alert); margin-bottom: 10px; }
+.note-rule { display: block; height: 3px; width: 100%; background: var(--violet); transform-origin: 0 50%; margin-bottom: 26px; }
+.note-k { display: block; overflow: hidden; font-size: 30px; line-height: 1.2; font-weight: 500; letter-spacing: 0.03em; color: var(--violet); margin-bottom: 10px; }
 .note-k > span { display: block; }
-.note-t { font-size: 46px; line-height: 1.22; font-weight: 500; color: var(--ink); letter-spacing: -0.015em; }
+.note-t { font-size: 46px; line-height: 1.2; font-weight: 400; color: var(--ink); letter-spacing: 0.01em; }
 
 /* ---------- drawings ---------- */
 svg.draw { overflow: visible; }
@@ -131,4 +134,4 @@ svg.draw .ink-v { fill: none; stroke: var(--violet); stroke-width: 6; stroke-lin
 svg.draw .ink-l { fill: none; stroke: var(--line); stroke-width: 4; stroke-linecap: round; }
 svg.draw .arc { fill: none; stroke-width: 36; }
 svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke-linecap: round; }
-.tag { position: absolute; font-size: var(--t-label); font-weight: 600; color: var(--ink); white-space: nowrap; letter-spacing: -0.01em; }
+.tag { position: absolute; font-size: var(--t-label); font-weight: 500; color: var(--ink); white-space: nowrap; letter-spacing: 0.01em; }
