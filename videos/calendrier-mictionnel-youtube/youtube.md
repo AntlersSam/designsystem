@@ -1,8 +1,7 @@
 # YouTube — Calendrier mictionnel : que lire en premier ?
 
-Horodatages mesurés sur la voix provisoire (calibrée sur Perle). Durée : 6:36.
-**À recalculer après la voix finale** (`build.py` affiche les débuts de scène :
-chaque chapitre commence au début de son carton).
+Horodatages recalés sur la voix Perle finale. Durée : 6:31. Chaque chapitre
+commence au début de son carton.
 
 ## Titre
 Calendrier mictionnel : que lire en premier ? (consigne, lecture, profils, suivi en rééducation)
@@ -19,13 +18,13 @@ En quelques minutes : pourquoi le calendrier mictionnel de 3 jours est un outil 
 
 00:00 Introduction
 00:16 Au programme
-00:34 Un outil validé
-01:40 La consigne
-02:28 L'ordre de lecture
-03:24 Quatre profils
-04:39 Erreurs fréquentes
-05:11 Suivre les progrès
-06:00 À retenir
+00:32 Un outil validé
+01:35 La consigne
+02:23 L'ordre de lecture
+03:20 Quatre profils
+04:36 Erreurs fréquentes
+05:08 Suivre les progrès
+06:09 À retenir
 
 Sources
 - Galliac Alanbari S. Rééducation périnéale féminine. 2e éd. Paris : Dunod ; 2026. Chap. 9.
