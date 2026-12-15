@@ -28,7 +28,7 @@
         "Huit mictions par jour, sur le calendrier mictionnel de votre patiente.",
         "Que lire en premier ?"
       ],
-      "breath": 0.55
+      "breath": 0.4
     },
     {
       "id": "nombre",
@@ -36,7 +36,7 @@
         "Vessie hyperactive, ou simplement beaucoup de boissons ? Le nombre de mictions, seul, ne permet pas de trancher.",
         "Le repère du livre : environ un litre et demi de boissons par jour, pour cinq à sept mictions."
       ],
-      "breath": 0.5
+      "breath": 0.35
     },
     {
       "id": "cala",
@@ -45,7 +45,7 @@
         "La vessie se remplit vite, mais elle se vide à gros volume, sans urgenturie : elle fait son travail.",
         "Ici, on corrige d'abord les boissons."
       ],
-      "breath": 0.6
+      "breath": 0.45
     },
     {
       "id": "calb",
@@ -54,14 +54,14 @@
         "Chaque miction est de petit volume, souvent précédée d'une urgenturie forte, parfois d'une fuite par impériosité.",
         "La vessie donne le signal bien avant d'être pleine : c'est une orientation vers une hyperactivité vésicale."
       ],
-      "breath": 0.5
+      "breath": 0.35
     },
     {
       "id": "limite",
       "vo": [
         "Le calendrier mictionnel oriente, il ne pose pas le diagnostic : une hématurie ou des signes d'infection imposent un avis médical."
       ],
-      "breath": 0.8
+      "breath": 0.65
     },
     {
       "id": "retenir",
@@ -69,7 +69,7 @@
         "À retenir : lisez le calendrier mictionnel dans l'ordre.",
         "D'abord ce que la patiente boit, puis le volume de chaque miction, puis ce qui précède chaque fuite."
       ],
-      "breath": 0.6
+      "breath": 0.45
     },
     {
       "id": "cta",

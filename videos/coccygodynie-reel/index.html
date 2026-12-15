@@ -352,7 +352,7 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 5.25, "words": [{"w": "Trois", 
         const tB = cue("hook", 0, "s'assoit");
         H.sink("#hk-a .ml > span", tB - 0.5, { d: 0.4 });
         H.rise("#hk-b .ml > span", tB);
-        H.rise("#hk-c .ml > span", cue("hook", 0, "grimace"));
+        H.rise("#hk-c .ml > span", cue("hook", 0, "et"));
         const tQ = end("hook", 0) + 0.2;           // the question lands before 6 s
         H.sink(["#hk-b .ml > span", "#hk-c .ml > span"], tQ - 0.45, { stagger: 0.04, d: 0.4 });
         title("t-q", tQ);

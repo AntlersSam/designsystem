@@ -12,3 +12,7 @@ videos/*/.hyperframes/
 videos/*/.qa/
 videos/*/assets/sfx/takes/music_*.mp3
 videos/*/assets/vo/t*/
+
+# placeholder voice of films in progress (final takes are committed by the orchestrator)
+videos/*-reel/assets/vo/
+videos/*-youtube/assets/vo/
