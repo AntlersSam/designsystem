@@ -14,8 +14,9 @@ a problem); the grammar is the explainer channels' (Vox, Kurzgesagt, Osmosis).
 **Reference film: `videos/fuites-effort/`** ("Fuites urinaires à l'effort",
 validated 13/10). When in doubt, do what it does.
 
-**Audience: always physiotherapists (kinésithérapeutes) and health
-professionals.** Peer register, "vous", exact clinical vocabulary (IUE, PIA,
+**Audience: always physiotherapists (kinésithérapeutes) and midwives
+(sages-femmes).** Texts come from the `hl-redaction` agent (`sujets/<slug>/`,
+see `CLAUDE.md`). Peer register, "vous", exact clinical vocabulary (IUE, PIA,
 synergie abdomino-périnéale, centre tendineux, angle ano-rectal…), claims
 faithful to the source, limits and level of evidence stated. The CTA serves
 their practice.

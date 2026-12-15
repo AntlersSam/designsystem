@@ -1,0 +1,49 @@
+# Hey Lilie — production vidéo
+
+Contenus pédagogiques Hey Lilie pour **kinésithérapeutes et sages-femmes**
+(rééducation périnéale), produits par une petite équipe d'agents. La session
+principale est l'**orchestrateur** : elle répartit le travail, fait valider
+par l'utilisateur, et garde pour elle tout ce qui coûte ou se partage (voix et
+musique ElevenLabs, rendus, commits).
+
+## L'équipe (`.claude/agents/`)
+
+| agent | rôle | écrit dans |
+|---|---|---|
+| `hl-redaction` | angle, sources vérifiées, textes de voix off des deux formats | `sujets/<slug>/` |
+| `hl-reel` | réel Instagram 9:16, 60 à 90 s (aussi TikTok, Shorts) | `videos/<slug>-reel/` |
+| `hl-youtube` | vidéo YouTube 16:9, 4 à 7 min, structure Vox | `videos/<slug>-youtube/` |
+
+Les deux réalisateurs s'appuient sur le skill `hey-lilie-motion` et le design
+system Hey Lilie (Claude Design). Les films déjà faits gardent leur dossier
+(`videos/fuites-effort/`, `videos/vessie-hyperactive/`…).
+
+## Le circuit d'un sujet
+
+1. **Rédaction** : lancer `hl-redaction` avec le sujet (article collé, lien,
+   étude, thème). Il livre `brief.md`, `sources.md`, `reel.md`, `youtube.md`.
+2. **Validation 1 (utilisateur)** : question, réponse, textes, références non
+   vérifiées. Les corrections repartent au même agent (SendMessage).
+3. **Réalisation en parallèle** : lancer `hl-reel` et `hl-youtube` dans le
+   même message, en arrière-plan, chacun sur son dossier. Voix provisoire.
+4. **Validation 2 (utilisateur)** : planches contact, storyboard ou liste de
+   plans, pilote YouTube. Une demande de changement de texte remontée par un
+   réalisateur repasse par `hl-redaction`, puis par l'utilisateur.
+5. **Voix, musique, rendu (orchestrateur)** : voix Perle `eleven_v4` via
+   ElevenLabs (2 prises par clip, 4 pour l'accroche), `vo.py fetch/pick`,
+   `build.py`, QA de nouveau ; musique et effets ; rendu (2 au maximum en
+   même temps), `mix.py`, envoi du fichier.
+6. **Commit** film par film sur la branche de travail, PR mise à jour.
+
+Plusieurs sujets à la fois : voir
+`.claude/skills/hey-lilie-motion/references/parallel.md`.
+
+## Règles communes
+
+- Registre entre pairs, vouvoiement, vocabulaire clinique exact ; jamais un
+  avis médical, jamais un contenu destiné aux patientes.
+- Toute affirmation a une source ; niveau de preuve et limites dits.
+- Typographie française : espace insécable avant `? ! : ;`, guillemets « »,
+  casse de phrase.
+- Polices Neue Haas sous licence : jamais committées (`.gitignore`).
+- Les vidéos rendues (`out/`) ne sont pas versionnées.
