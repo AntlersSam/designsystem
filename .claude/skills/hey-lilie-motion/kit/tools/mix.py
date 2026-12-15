@@ -27,7 +27,14 @@ SR = 48000
 # level of each effect, dB below full scale after peak-normalising its file
 LEVEL = {"whoosh": -20, "pop": -21, "marker": -24, "pulse": -15, "tens": -17, "drop": -15, "swell": -13,
          "hit": -11, "riser": -17}
-MUSIC_UNDER_VOICE, MUSIC_ALONE = -25.0, -17.0   # dB of the (peak-normalised) bed
+# music balance, measured in RMS against the voice while it speaks (not by ear):
+# ~8 dB under the voice while it speaks, ~3 dB under in the gaps. Promo pipelines
+# found that 10 dB under reads as "there is no music"; an explainer sits a bit lower.
+MUSIC_UNDER_DB, MUSIC_GAP_DB = 8.0, 3.0
+
+
+def rms_db(x):
+    return 20 * np.log10(max(1e-9, float(np.sqrt(np.mean(np.square(x, dtype=np.float64))))))
 
 
 def load(p):
@@ -108,11 +115,18 @@ def main(proj, video, out):
             k = 0.16 if o[i] > sm[i - 1] else 0.0165
             sm[i] = sm[i - 1] + (o[i] - sm[i - 1]) * k
         sm = np.interp(np.arange(N), np.arange(len(sm)) * hop, sm).astype(np.float32)
-        gain_db = MUSIC_ALONE + (MUSIC_UNDER_VOICE - MUSIC_ALONE) * sm
+        speech = sm > 0.5
+        v_db = rms_db(vo[speech]) if speech.any() else -20.0
+        b_db = rms_db(bed[bed.any(1)]) if bed.any() else -20.0
+        under, alone = v_db - MUSIC_UNDER_DB - b_db, v_db - MUSIC_GAP_DB - b_db
+        gain_db = alone + (under - alone) * sm
         g = db(gain_db)[:, None]
         t = np.arange(N) / SR
         fade = (1 if sections else np.clip(t / 1.5, 0, 1)) * np.clip((total - t) / 4.0, 0, 1)
         mus = bed * g * fade[:, None].astype(np.float32)
+        gaps = (~speech) & mus.any(1)
+        print(f"balance: voice {v_db:.1f} dB RMS, music under voice {rms_db(mus[speech]):.1f}, "
+              f"in gaps {rms_db(mus[gaps]) if gaps.any() else float('nan'):.1f}")
 
     mix = vo + fx + mus
     wav = Path(out).with_suffix(".mix.f32")

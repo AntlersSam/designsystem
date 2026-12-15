@@ -110,6 +110,13 @@ per beat, a visible change every 2–4 s landed on words; voice `tempo` 1.05–1
 in `script.json`; return to the question + takeaway + end card.
 Music: a rhythmic bed (~100–110 BPM) cut in sections with
 `sfx("@music", t, offset)` — `mix.py` restarts the bed at `offset` on each cue.
+`mix.py` sets the bed against the measured voice RMS (8 dB under while it
+speaks, 3 dB under in gaps) and prints the balance: at 12–13 dB under, the
+music disappears and the film feels flat.
+Before a long render, show a numbered shot list (time · idea · focal object ·
+motion) and render a 15–20 s pilot (`render --start/--end`) of the densest
+passage. For a key detail, use focus → read → return: push in on one object,
+hold for the annotation, pull back to the overview; never chase every word.
 
 ## Kit (`kit/`)
 
