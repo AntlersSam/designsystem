@@ -17,13 +17,13 @@ Article de Sandrine Galliac Alanbari, écrit et relu par l'autrice, mis à jour 
 🎓 Formation Sport et Périnée, du bilan à l'Activité physique adaptée, avec Ghaya Baccouche (28 h sur 4 jours, Paris).
 
 00:00 Deux doigts d'écart, une patiente qui veut courir
-00:18 Au programme
-00:31 Mesurer l'écart : définition, valeurs habituelles, mesure
-02:03 Ce qu'il n'explique pas : périnée, fuites, douleurs
-02:53 Les grands droits bougent : échographie et essai randomisé
-04:14 Ce que vaut l'exercice : quelques millimètres
-05:00 Construire la reprise : progression, course, chirurgie
-06:33 À retenir
+00:14 Au programme
+00:26 Mesurer l'écart : définition, valeurs habituelles, mesure
+01:47 Ce qu'il n'explique pas : périnée, fuites, douleurs
+02:30 Les grands droits bougent : échographie et essai randomisé
+03:42 Ce que vaut l'exercice : quelques millimètres
+04:22 Construire la reprise : progression, course, chirurgie
+05:44 À retenir
 
 Sources
 - Hernández-Granados P, Henriksen NA, Berrevoet F, et al. European Hernia Society guidelines on management of rectus diastasis. Br J Surg. 2021;108(10):1189-91. doi:10.1093/bjs/znab128
@@ -51,7 +51,7 @@ Vidéo à visée éducative destinée aux professionnels de santé (kinésithér
 #kinésithérapie #rééducationpérinéale #diastasis #sagefemme #postpartum
 
 ## Notes
-- Horodatage calé sur la voix provisoire (placeholder, tempo 1,1, durée 6 min 53 s), au début de chaque carton ; à recaler après la voix Perle (`build.py` imprime les débuts de scène ; carton = début de scène − 2,6 s, « À retenir » = début de `a-retenir` − 1,0 s).
+- Horodatage calé sur la voix Perle définitive (durée 6 min 02 s), au début de chaque carton (carton = début de scène − 2,6 s, « À retenir » = début de `a-retenir` − 1,0 s).
 - Le lien de la formation (page hey-lilie.fr et prise en charge FIFPL réservée aux kinés libéraux) est à vérifier par `hl-publication`.
 
 ## Miniature
