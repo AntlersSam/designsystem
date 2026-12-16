@@ -543,7 +543,7 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 2.369, "words": [{"w": "Deux", 
         const l2 = limCard("lim2", [["seul", "Un seul essai"], ["six", "6"], ["a", "à"], ["douze", "12"], ["mois", "mois"],
           ["apres", "après l'accouchement"], ["sans", "Sans effet sur"], ["trb", "troubles périnéaux"], ["ni", "ni douleurs"]]);
         const months = (s) => ({ k: [{ k: "six", s, c: C.v }, { k: "a", s: s * 0.4, c: C.ink2 }, { k: "douze", s, c: C.v }, { k: "mois", s: s * 0.5 }], s, sp: 0.16 });
-        at(l2, { ...limPose(l2), ...lay(l2, [{ k: ["seul"], s: 110 }, { ...months(260), gap: 40 }, { k: ["apres"], s: 64, c: C.ink2, gap: 0 }], { cy: 960 }) });
+        at(l2, { ...limPose(l2), ...lay(l2, [{ k: ["seul"], s: 110 }, { ...months(260), gap: 40 }, { k: ["apres"], s: 64, c: C.ink2, gap: 56 }], { cy: 960 }) });
         limite(l2, m0);
         show(l2, "seul", cue("essai", 2, "un"));
         show(l2, "six", cue("essai", 2, "six"), "slam");
