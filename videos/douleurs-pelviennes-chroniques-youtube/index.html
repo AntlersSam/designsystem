@@ -1595,7 +1595,7 @@ window.HL_CUES = {"ouverture": [{"start": 0.3, "dur": 4.513, "words": [{"w": "El
         H.enter(piles, cue("endometriose", 0, "méta-analyse") - 0.1, { y: 30, stagger: 0.08 }); sfx("pop", cue("endometriose", 0, "méta-analyse"), 0.4);
         H.enter("#pv-h", tHu, { y: 16 });
         const n4 = { v: 0 }, n4e = $("#n433");
-        tl.fromTo(n4, { v: 0 }, { v: 433, duration: 1.2, ease: "power2.out", onUpdate: () => { n4e.textContent = Math.round(n4.v); }, immediateRender: false }, cue("endometriose", 0, "quatre"));
+        tl.fromTo(n4, { v: 0 }, { v: 433, duration: 1.2, ease: "power2.out", onUpdate: () => { n4e.textContent = Math.round(n4.v); }, immediateRender: false }, tHu);
         const pe1 = start("endometriose", 1);
         T("t-2pt", pe1);
         H.enter(sc, cue("endometriose", 1, "réduire") - 0.3, { y: 16 });
