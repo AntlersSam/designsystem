@@ -87,7 +87,7 @@ Son épaisseur rend le retrait plus délicat, surtout quand les parois sont frag
 ## ch3-gellhorn
 
 Le Gellhorn associe un disque aplati et une tige centrale terminée par un bouton.
-Le disque repose sur les parois, et le bouton fait butée contre le col ou contre la voûte vaginale.
+Le disque fait butée contre le col ou contre la voûte vaginale, et la tige descend vers l'entrée du vagin.
 Sa stabilité est forte, mais sa pose et son retrait reviennent au professionnel de santé.
 
 # Chapitre 4 — Soutenir

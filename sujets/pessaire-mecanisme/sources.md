@@ -55,7 +55,7 @@ Vérification PubMed le 18 décembre 2026 (métadonnées et résumé).
 | ch3-cube | Cube plein, six faces à dépressions, effet ventouse, adhésion par dépression, fil de retrait, insertion et retrait quotidiens, déconseillé en place longtemps, autonomie | 19 | guide |
 | ch3-cube | Cube « en première intention » | 19 | **position d'experts du guide, sans étude** |
 | ch3-donut | Anneau épaissi plein, comblement, inséré comprimé, se déploie, retrait plus délicat, parois fragiles | 20 | guide |
-| ch3-gellhorn | Disque aplati + bouton ou tige ; butée contre col ou voûte ; pose et retrait par le professionnel | 21 | guide |
+| ch3-gellhorn | Disque en butée contre col ou voûte, tige vers l'introït (figure 4, p. 16 ; le texte p. 21 attribue la butée au bouton, voir brief) ; disque aplati + bouton ou tige ; texte p. 21, non suivi par la voix : ; butée contre col ou voûte ; pose et retrait par le professionnel | 21 | guide |
 | ch4-anneau | Souple, compressible, tension circulaire parois antérieure et postérieure, tonicité tissulaire nécessaire, sans succion ni ancrage central ; avec ou sans bouton ; sans bouton = canal libre | 22 | guide |
 | ch4-dish | Plus rigide et plus plat que l'anneau (« assiette »), bouton ou renflement possible ; modèles ciblant l'urètre proximal en cas d'incontinence | 17, 19 | guide |
 | ch4-hodge-gehrung | Hodge rigide, barre transversale contre le col ou le fond vaginal, anatomies profondes, moins toléré si sécheresse, professionnel | 22 | guide |

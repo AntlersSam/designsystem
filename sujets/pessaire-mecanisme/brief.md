@@ -82,6 +82,11 @@ l'anatomie ».)
 5. **Figure 5** (p. 17) : légende « anneaux ou Gehrung », la figure montre
    aussi un Hodge. **Gellhorn** classé « comblement » (p. 21, 42) alors que son
    action décrite est une butée : la voix suit le classement du guide.
+   **Gellhorn, sens de la butée** (texte p. 21 contre figure 4 p. 16) : le
+   texte attribue la butée contre le col ou la voûte au bouton central, la
+   figure 4 du même guide montre le disque contre le col, la tige et le
+   bouton vers l'introït. La voix suit la figure (`ch3-gellhorn`). Le livre
+   ne décrit pas le Gellhorn.
 6. Coquilles : paragraphe dupliqué p. 8, « iatus » p. 10, « Le cube doit peut
    être » p. 19.
 

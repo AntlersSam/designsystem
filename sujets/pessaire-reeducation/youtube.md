@@ -56,7 +56,7 @@ Selon la consultation internationale d'urogynécologie de deux mille vingt-deux,
 ## ch3-evaluer
 
 Que fait le kinésithérapeute formé en pelvi-périnéologie ? Le guide lui attribue d'abord l'évaluation.
-Il évalue la tonicité vaginale, le testing périnéal, l'inversion de commande et le verrouillage à la toux.
+Il évalue la tonicité vaginale, le testing périnéal, l'inversion de commande et l'automatisme à la toux.
 Ce bilan oriente le choix du pessaire : un périnée normo-tonique tient un modèle souple, un périnée hypotonique appelle un ancrage plus ferme.
 
 ## ch3-avant-apres
@@ -153,7 +153,7 @@ dépasse désormais la durée visée du plan (6 à 7 min), voir brief.
   autonomie), d'après p. 37 ; note « Limite » (même dispositif que les
   autres films), puis « 3 essais — IUC 2022 ».
 - Chapitre 3 : trois verbes = trois états du schéma (`tonic`, testing
-  périnéal, inversion de commande, verrouillage à la toux), libellés selon
+  périnéal, inversion de commande, automatisme à la toux), libellés selon
   le lexique de la série ; carton de renvoi vers la vidéo 2
   sur « oriente le choix ».
 - Chapitre 4 : deux pastilles « autogestion possible » (cube, anneau) /

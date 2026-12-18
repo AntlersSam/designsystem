@@ -1,0 +1,188 @@
+{
+  "title": "Pessaire et rééducation périnéale : quel rôle pour le kinésithérapeute ?",
+  "format": "YouTube 16:9, 1920×1080",
+  "audience": "kinésithérapeutes et sages-femmes",
+  "series": "Lilie Décrypte — Le pessaire, épisode 5",
+  "question": "Pessaire et rééducation périnéale : quel rôle pour le kinésithérapeute ?",
+  "answer": "Le pessaire soulage tout de suite, la rééducation travaille la fonction : le kinésithérapeute évalue, rééduque avant ou après la pose, et rend la patiente autonome.",
+  "sources": [
+    "Galliac Alanbari S. Rééducation périnéale féminine. Paris, Dunod, 2019 (chap. 8 et 11)",
+    "Hey Lilie, Gyneas. Guide pratique du pessaire (VF 3), p. 19, 21-23, 26-27, 37-38, 44",
+    "Bugge C, et al. Cochrane Database Syst Rev. 2020;11(11):CD004010",
+    "Bø K, et al. Int Urogynecol J. 2022;33(10):2633-67",
+    "Hagen S, et al. EClinicalMedicine. 2023;66:102326 (TOPSY)",
+    "Bugge C, et al. BJOG. 2025;132(12):1762-71 (TOPSY, 4 ans)",
+    "Braekken IH, et al. Am J Obstet Gynecol. 2010;203(2):170.e1-7",
+    "Haute Autorité de santé. Prolapsus génital de la femme, prise en charge thérapeutique. 2021"
+  ],
+  "voice": {
+    "engine": "placeholder",
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "UaGvaD7NWzU5mJNoUqoY",
+    "name": "Perle",
+    "tempo": 1.08
+  },
+  "scenes": [
+    {
+      "id": "ouverture",
+      "vo": [
+        "Votre patiente arrive avec une ordonnance de rééducation périnéale, et un pessaire posé la semaine dernière.",
+        "Elle vous demande si, maintenant qu'elle a son pessaire, la rééducation sert encore à quelque chose.",
+        "Pessaire et rééducation périnéale : quel rôle pour le kinésithérapeute ?"
+      ],
+      "breath": 3.25
+    },
+    {
+      "id": "plan",
+      "vo": [
+        "Pour répondre, cinq étapes : deux approches qui ne s'opposent pas, quatre bénéfices croisés, le bilan du kinésithérapeute, l'autonomie de la patiente, puis le moment de passer la main."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "ch1-deux",
+      "vo": [
+        "Pour le guide Hey Lilie et Gyneas, rééducation et pessaire ne sont pas des approches concurrentes, mais complémentaires.",
+        "Le pessaire apporte une solution mécanique immédiate : il réduit la gêne, évite l'extériorisation du prolapsus et diminue les pressions sur les tissus affaiblis.",
+        "La rééducation, elle, cible les fonctions neuromusculaires.",
+        "Elle travaille le renforcement des releveurs, la synergie entre périnée et transverse, le verrouillage périnéal, la proprioception et le schéma corporel."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch1-preuve",
+      "vo": [
+        "Côté preuves, l'association a été testée.",
+        "Selon la revue Cochrane de deux mille vingt, ajouter un pessaire à la rééducation améliore probablement les symptômes de prolapsus, avec une certitude modérée.",
+        "Pour le livre de Sandrine Galliac Alanbari, il n'existe pas à proprement parler de rééducation du prolapsus.",
+        "Pour elle, la rééducation soulage et évite l'aggravation, sans corriger l'anatomie.",
+        "Un essai norvégien a pourtant vu dix-neuf pour cent des femmes rééduquées gagner un stade, contre huit pour cent sans rééducation.",
+        "Nous avons détaillé ces deux essais et la recommandation de la Haute Autorité de santé dans une autre vidéo, en lien sous celle-ci."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "ch2-repos",
+      "vo": [
+        "Le guide décrit quatre bénéfices à associer les deux.",
+        "Premier bénéfice : en soulageant les pressions descendantes, le pessaire met les tissus au repos, ce qui facilite l'engagement musculaire pendant les exercices.",
+        "Deuxième bénéfice : le prolapsus réintégré, la patiente perçoit mieux son vagin et son périnée, et ses exercices gagnent en efficacité."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch2-tenue",
+      "vo": [
+        "Troisième bénéfice, dans l'autre sens : en renforçant les structures de soutien, la rééducation améliore la tenue du pessaire et diminue le risque d'expulsion.",
+        "Quatrième bénéfice : la rééducation rend la patiente plus autonome, dans ses efforts du quotidien comme dans la gestion de son pessaire."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch2-limite",
+      "vo": [
+        "Limite : ces quatre bénéfices relèvent du raisonnement clinique, et le guide ne cite pas d'étude qui les mesure.",
+        "Selon la consultation internationale d'urogynécologie de deux mille vingt-deux, seuls trois essais ont comparé rééducation et pessaire."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "ch3-evaluer",
+      "vo": [
+        "Que fait le kinésithérapeute formé en pelvi-périnéologie ? Le guide lui attribue d'abord l'évaluation.",
+        "Il évalue la tonicité vaginale, le testing périnéal, l'inversion de commande et l'automatisme à la toux.",
+        "Ce bilan oriente le choix du pessaire : un périnée normo-tonique tient un modèle souple, un périnée hypotonique appelle un ancrage plus ferme."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch3-avant-apres",
+      "vo": [
+        "Le kinésithérapeute rééduque ensuite, avant ou après la pose, pour améliorer la stabilité du pessaire et la perception corporelle.",
+        "Quand la fonction du périnée est insuffisante, le guide propose cette rééducation en préalable, ou en parallèle du pessaire.",
+        "Le but est de restaurer une partie du soutien actif dont le pessaire a besoin pour tenir.",
+        "Pour le prolapsus, le livre en précise le contenu, avec l'endurance des releveurs, le verrouillage périnéal et une gymnastique abdominale non génératrice de pression."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "ch4-geste",
+      "vo": [
+        "Autre rôle prévu par le guide : accompagner la patiente vers une gestion autonome de son pessaire, retrait, remise en place et posture.",
+        "Le cube s'y prête particulièrement, puisque la patiente le met en place le matin et le retire le soir.",
+        "Gellhorn, Hodge et Gehrung, eux, restent posés et retirés par le professionnel."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch4-topsy",
+      "vo": [
+        "L'autogestion a été testée dans un essai randomisé britannique, appelé TOPSY, chez trois cent quarante femmes de vingt et un centres.",
+        "Un groupe apprenait à gérer son pessaire : une séance de trente minutes, une brochure, un appel à deux semaines, puis un soutien téléphonique.",
+        "L'autre groupe gardait ses consultations de suivi habituelles."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch4-resultats",
+      "vo": [
+        "À dix-huit mois, la qualité de vie liée au plancher pelvien était identique dans les deux groupes.",
+        "Les complications liées au pessaire étaient un peu moins fréquentes en autogestion, environ dix-sept pour cent contre vingt-deux pour cent, pour un coût moindre.",
+        "Le suivi à quatre ans va dans le même sens, mais un peu plus d'une femme sur deux seulement a répondu."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch4-limite",
+      "vo": [
+        "Limite : l'essai n'était pas en aveugle, et il excluait les porteuses de cube et de Gellhorn.",
+        "Les femmes devaient aussi avoir la dextérité et les capacités cognitives nécessaires pour gérer seules leur pessaire."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "ch5-chirurgie",
+      "vo": [
+        "Dernier rôle : savoir orienter.",
+        "La chirurgie du prolapsus, par voie vaginale ou cœlioscopique, avec ou sans prothèse, corrige l'anatomie en retendant ou en remplaçant les structures défaillantes.",
+        "Elle peut toutefois être suivie de récidives ou d'effets secondaires : troubles urinaires, dyspareunie, inconfort après l'opération.",
+        "Le pessaire, lui, ne corrige pas le prolapsus : il en soulage les symptômes, de façon réversible et modulable.",
+        "Pour le livre, un prolapsus extériorisé relève de la chirurgie.",
+        "La Haute Autorité de santé, en deux mille vingt et un, recommande pourtant de proposer le pessaire quel que soit le stade."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch5-ensemble",
+      "vo": [
+        "Les deux ne s'excluent pas : le pessaire peut précéder la chirurgie, servir d'attente, ou compléter l'intervention en cas de récidive partielle.",
+        "Pour le guide, le kinésithérapeute contribue aussi à la prévention des récidives.",
+        "Les données sur le passage du pessaire à la chirurgie sont dans notre vidéo sur la recommandation de la Haute Autorité de santé."
+      ],
+      "breath": 1.0
+    },
+    {
+      "id": "retour",
+      "vo": [
+        "Revenons à la question de votre patiente : la rééducation sert-elle encore, maintenant qu'elle porte un pessaire ?",
+        "Pour le guide, oui : le pessaire soulage tout de suite, et la rééducation travaille ce qu'il ne fait pas, la fonction et l'autonomie."
+      ],
+      "breath": 1.2
+    },
+    {
+      "id": "a-retenir",
+      "vo": [
+        "Le pessaire soulage tout de suite, la rééducation travaille la fonction : le kinésithérapeute évalue, rééduque avant ou après la pose, et rend la patiente autonome."
+      ],
+      "breath": 1.5
+    },
+    {
+      "id": "cta",
+      "vo": [
+        "Le guide Hey Lilie et Gyneas et la formation pratique à la pose de pessaires sont en lien sous la vidéo."
+      ],
+      "breath": 1.8
+    }
+  ]
+}

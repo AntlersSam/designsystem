@@ -1,0 +1,214 @@
+{
+  "title": "Comment un pessaire tient-il un prolapsus ?",
+  "format": "YouTube 16:9, 1920×1080",
+  "series": "Lilie Décrypte · Pessaire, vidéo 1",
+  "audience": "kinésithérapeutes et sages-femmes",
+  "question": "Comblement ou soutien : comment un pessaire tient-il un prolapsus ?",
+  "answer": "Le pessaire ne répare pas les tissus : il rééquilibre les forces, en comblant le vagin ou en soutenant ses parois, et ce mécanisme guide le choix du modèle.",
+  "sources": [
+    "Hey Lilie, Gyneas. Guide pratique du pessaire. Hey Lilie ; s. d. [version VF 3]. p. 8, 11-12, 15-23, 32",
+    "Galliac Alanbari S. Rééducation périnéale féminine. Paris : Dunod ; 2019. Chap. 8, La place du pessaire en rééducation, et chap. 11, Rééducation des prolapsus",
+    "Bugge C, Adams EJ, Gopinath D, Stewart F, Dembinsky M, Sobiesuo P, Kearney R. Pessaries (mechanical devices) for managing pelvic organ prolapse in women. Cochrane Database Syst Rev. 2020;11(11):CD004010. doi:10.1002/14651858.CD004010.pub4 (PMID 33207004)"
+  ],
+  "pronunciation": {
+    "POP-Q": "pop-kiou",
+    "Gellhorn": "guel-horn",
+    "Gehrung": "gué-roung",
+    "dish": "dich"
+  },
+  "voice": {
+    "engine": "placeholder",
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "UaGvaD7NWzU5mJNoUqoY",
+    "name": "Perle",
+    "tempo": 1.08
+  },
+  "scenes": [
+    {
+      "id": "ouverture",
+      "breath": 2.75,
+      "vo": [
+        "Elle a soixante-huit ans, une sensation de boule dans le vagin, et elle vous montre le petit cube de silicone qu'on lui a proposé.",
+        "Comment un objet de quelques centimètres peut-il retenir une vessie ou un utérus qui descend ?",
+        "Comblement ou soutien : comment un pessaire tient-il un prolapsus ?"
+      ]
+    },
+    {
+      "id": "plan",
+      "breath": 2.75,
+      "vo": [
+        "Pour répondre, cinq étapes : deux systèmes qui cèdent, des forces à rééquilibrer, combler, soutenir, puis l'incontinence que le pessaire peut démasquer."
+      ]
+    },
+    {
+      "id": "ch1-soutien",
+      "breath": 0.45,
+      "vo": [
+        "Selon le guide Hey Lilie et Gyneas, les organes pelviens tiennent grâce à deux systèmes complémentaires.",
+        "Le premier est un système de soutènement : le plancher pelvien, fait de muscles et de fascias tendus en hamac du pubis au sacrum.",
+        "Chez la femme, la fente urogénitale traverse ce plancher pelvien, et en fait une zone plus vulnérable.",
+        "Le plancher pelvien compte trois plans : superficiel, moyen, et profond, avec les releveurs de l'anus pour structure principale.",
+        "Les releveurs de l'anus réunissent trois muscles : ilio-coccygien, pubo-viscéral et pubo-rectal."
+      ]
+    },
+    {
+      "id": "ch1-suspension",
+      "breath": 0.45,
+      "vo": [
+        "Le second est un système de suspension : des ligaments, utéro-sacrés, cardinaux ou pubo-vésicaux, qui ancrent les organes au bassin.",
+        "Ces ligaments suspendent les organes de façon dynamique, en leur laissant une mobilité physiologique."
+      ]
+    },
+    {
+      "id": "ch1-descente",
+      "breath": 2.75,
+      "vo": [
+        "Quand ces deux systèmes s'altèrent, les organes descendent progressivement dans l'axe du vagin : c'est le prolapsus.",
+        "Le guide cite l'âge, les accouchements, la ménopause, les hyperpressions abdominales chroniques et certaines pathologies du tissu conjonctif.",
+        "En descendant, les organes rendent le vagin plus vertical et augmentent la pression sur ses parois.",
+        "La gestion des pressions à l'effort change aussi, et parfois la fonction urinaire, digestive ou sexuelle.",
+        "La gêne vient de cette statique modifiée, de la tension sur les ligaments et de la compression des tissus.",
+        "Pour mesurer la descente avec la classification POP-Q, voyez notre vidéo sur la recommandation de la Haute Autorité de santé."
+      ]
+    },
+    {
+      "id": "ch2-balance",
+      "breath": 0.45,
+      "vo": [
+        "Imaginez une balance : d'un côté, la pression abdominale et la gravité qui poussent vers le bas.",
+        "De l'autre côté, les forces de soutien qui retiennent les organes.",
+        "Dans le prolapsus, la balance penche vers le bas.",
+        "Le pessaire, dispositif intra-vaginal, rétablit artificiellement l'équilibre entre ces deux forces."
+      ]
+    },
+    {
+      "id": "ch2-actions",
+      "breath": 0.45,
+      "vo": [
+        "Il prend appui sur la paroi vaginale et sur les releveurs de l'anus, pour créer un point d'ancrage stable.",
+        "Les organes remontent alors vers une position plus physiologique, et leur descente diminue.",
+        "Selon le guide, le pessaire détend aussi les ligaments et les muscles trop sollicités, ce qui soulage la pesanteur pelvienne.",
+        "Il peut enfin réduire certaines incontinences urinaires d'effort associées au prolapsus."
+      ]
+    },
+    {
+      "id": "ch2-limite",
+      "breath": 2.75,
+      "vo": [
+        "Le guide le résume ainsi : le pessaire ne guérit pas l'anatomie, il restaure une fonction en diminuant les contraintes mécaniques.",
+        "Limite : ce mécanisme est un modèle, que le guide décrit sans étude biomécanique à l'appui.",
+        "Sur les symptômes, la revue Cochrane de deux mille vingt réunit quatre essais et quatre cent soixante-dix-huit femmes.",
+        "Elle reste incertaine sur l'effet du pessaire seul, et juge la certitude très faible face à l'absence de traitement."
+      ]
+    },
+    {
+      "id": "ch3-principe",
+      "breath": 0.45,
+      "vo": [
+        "Pour rétablir l'équilibre, les pessaires suivent deux logiques : combler le vagin, ou soutenir ses parois.",
+        "Les pessaires de comblement occupent l'espace vaginal et s'opposent à la descente par leur volume."
+      ]
+    },
+    {
+      "id": "ch3-cube",
+      "breath": 0.45,
+      "vo": [
+        "Le cube est un bloc plein en silicone, dont chaque face porte un creux concave, percé de trous.",
+        "Ces creux font ventouse : le cube adhère à la muqueuse vaginale sur une grande surface, et non par simple appui.",
+        "Selon le livre de Sandrine Galliac Alanbari, cette ventouse rapproche les parois vaginales, et le cube tient même quand les releveurs sont insuffisants.",
+        "Un fil permet de le retirer, et le guide déconseille de le laisser en place longtemps sans retrait.",
+        "Il peut être mis en place et retiré chaque jour, par la patiente elle-même quand elle est formée et motivée, selon ses activités.",
+        "Le guide en fait son pessaire de première intention ; c'est une position d'experts, sans étude citée à l'appui."
+      ]
+    },
+    {
+      "id": "ch3-donut",
+      "breath": 0.45,
+      "vo": [
+        "Le donut ressemble à un anneau épaissi et plein, qui comble davantage l'espace vaginal.",
+        "On le comprime pour l'introduire, puis il se déploie et s'appuie largement sur les parois.",
+        "Son épaisseur rend le retrait plus délicat, surtout quand les parois sont fragiles."
+      ]
+    },
+    {
+      "id": "ch3-gellhorn",
+      "breath": 2.75,
+      "vo": [
+        "Le Gellhorn associe un disque aplati et une tige centrale terminée par un bouton.",
+        "Le disque fait butée contre le col ou contre la voûte vaginale, et la tige descend vers l'entrée du vagin.",
+        "Sa stabilité est forte, mais sa pose et son retrait reviennent au professionnel de santé."
+      ]
+    },
+    {
+      "id": "ch4-anneau",
+      "breath": 0.45,
+      "vo": [
+        "Les pessaires de soutien, eux, s'appuient sur la périphérie du vagin.",
+        "L'anneau, souple et compressible, reprend sa forme une fois en place et tend les parois antérieure et postérieure.",
+        "Sans effet ventouse ni ancrage central, l'anneau a besoin de releveurs efficaces pour rester en place.",
+        "Il existe avec ou sans support central ; sans support, il laisse le canal vaginal libre."
+      ]
+    },
+    {
+      "id": "ch4-dish",
+      "breath": 0.45,
+      "vo": [
+        "Le dish, du mot anglais pour assiette, est plus plat et plus rigide que l'anneau.",
+        "Certains dish portent un bouton ou un renflement central ; le guide décrit des modèles conçus pour agir sur l'urètre proximal en cas d'incontinence."
+      ]
+    },
+    {
+      "id": "ch4-hodge-gehrung",
+      "breath": 2.75,
+      "vo": [
+        "Le Hodge est un pessaire rigide, dont la barre transversale vient se placer contre le col ou le fond vaginal.",
+        "Il vise les vagins profonds, ou les cas où un anneau ne tient pas, mais il est moins bien toléré quand la muqueuse est sèche.",
+        "Le Gehrung, en forme de U, est malléable : il soutient sous la vessie et en arrière de l'utérus, dans les prolapsus combinés.",
+        "Hodge et Gehrung se posent et se retirent par le professionnel ; la patiente ne les gère pas seule."
+      ]
+    },
+    {
+      "id": "ch5-pelote",
+      "breath": 0.45,
+      "vo": [
+        "Dernier mécanisme, plus inattendu : une cystocèle importante peut couder l'urètre, comme un tuyau plié.",
+        "Le guide parle d'effet pelote, et l'illustre pour les cystocèles de stade trois ou plus.",
+        "Ce coude ferme l'urètre, et il peut masquer une insuffisance sphinctérienne."
+      ]
+    },
+    {
+      "id": "ch5-demasque",
+      "breath": 1.0,
+      "vo": [
+        "Quand le pessaire remonte la vessie, l'urètre se redresse.",
+        "L'insuffisance sphinctérienne peut alors apparaître, sous la forme d'une incontinence urinaire d'effort.",
+        "Pour les auteurs du guide, il faut dans ce cas proposer la chirurgie.",
+        "Le livre, lui, propose plutôt un pessaire en anneau ou urétral, et le choix relève du médecin.",
+        "Pendant l'essai, le guide demande une poussée et le ressenti de la patiente, envie d'uriner comprise : c'est le moment de le repérer."
+      ]
+    },
+    {
+      "id": "retour",
+      "breath": 1.0,
+      "vo": [
+        "Revenons au petit cube de votre patiente.",
+        "Il ne répare ni ses ligaments ni son plancher pelvien : il comble son vagin et tient par effet ventouse, tant qu'elle le porte."
+      ]
+    },
+    {
+      "id": "a-retenir",
+      "breath": 1.5,
+      "vo": [
+        "Le pessaire ne répare pas les tissus : il rééquilibre les forces, en comblant le vagin ou en soutenant ses parois, et ce mécanisme guide le choix du modèle."
+      ]
+    },
+    {
+      "id": "cta",
+      "breath": 0.45,
+      "vo": [
+        "Le guide Hey Lilie et Gyneas et la formation pratique à la pose de pessaires sont en lien sous la vidéo."
+      ]
+    }
+  ]
+}
