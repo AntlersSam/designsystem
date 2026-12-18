@@ -1,0 +1,81 @@
+<!doctype html>
+<!--
+  Miniature YouTube — Prolapsus génital (1280×720). Deux variantes : #a (papier,
+  coupe sagittale HLA.pelvis du film : pessaire en place, plancher contracté, flèches
+  de contre-appui) et #b (violet, anneaux, « Pessaire + rééducation »). Rendu : node sujets/prolapsus-genital-feminin-guide/publication/render.cjs
+  (sert le dépôt en local, Playwright, deviceScaleFactor 1, après document.fonts.ready).
+  Polices, logo et schéma référencés depuis le dossier du film : rien n'est
+  copié ici (les polices Neue Haas sont sous licence).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Miniature — Prolapsus génital</title>
+<script src="../../../videos/prolapsus-genital-youtube/assets/vendor/gsap.min.js"></script>
+<!-- le film charge hl-anatomy-pr.js À LA PLACE du kit (HLA.pelvis + pessaire) -->
+<script src="../../../videos/prolapsus-genital-youtube/assets/hl-anatomy-pr.js"></script>
+<style>
+@font-face { font-family: "HL Display"; font-weight: 500; src: url("../../../videos/prolapsus-genital-youtube/assets/fonts/nhg-display-65.otf") format("opentype"); }
+:root { --violet: #7a29ff; --deep: #290a5c; --paper: #f6f8fb; --ink: #0a0a0f; --tint: #ede8f7; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1280px; height: 720px; overflow: hidden; }
+body { font-family: "HL Display", sans-serif; font-weight: 500; -webkit-font-smoothing: antialiased; }
+.v { display: none; position: absolute; inset: 0; overflow: hidden; }
+body[data-v="a"] #va, body[data-v="b"] #vb { display: block; }
+.logo { position: absolute; width: 74px; }
+.logo svg { display: block; width: 100%; height: auto; }
+.logo svg path { fill: currentColor; }
+
+/* ---------- A : papier, le schéma du film ---------- */
+#va { background: var(--paper); color: var(--ink); }
+#va h1 { position: absolute; left: 70px; top: 110px; width: 620px; font-size: 136px; line-height: 0.95; letter-spacing: -0.03em; }
+#va h1 .k { color: var(--violet); }
+#va .tag { position: absolute; left: 74px; top: 556px; display: inline-flex; align-items: center; height: 62px; padding: 0 30px;
+  border-radius: 9999px; background: var(--tint); color: var(--deep); font-size: 34px; border: 2px solid rgba(122,41,255,.18); }
+#va svg.schema { position: absolute; left: 470px; top: 60px; width: 1180px; height: 531px; }
+#va .logo { right: 40px; bottom: 34px; color: var(--ink); }
+
+/* ---------- B : violet, anneaux ---------- */
+#vb { background: radial-gradient(120% 130% at 72% 40%, #8f4bff 0%, #7a29ff 38%, #4a17a6 72%, #290a5c 100%); color: #fff; }
+#vb i { position: absolute; border-radius: 50%; border: 2px solid rgba(255,255,255,.2); }
+#vb i.r1 { left: 760px; top: 70px; width: 580px; height: 580px; }
+#vb i.r2 { left: 640px; top: -50px; width: 820px; height: 820px; border-color: rgba(255,255,255,.13); }
+#vb i.r3 { left: 520px; top: -170px; width: 1060px; height: 1060px; border-color: rgba(255,255,255,.08); }
+#vb h1 { position: absolute; left: 76px; top: 120px; width: 1160px; font-size: 168px; line-height: 0.98; letter-spacing: -0.03em; }
+#vb h1 b { font-weight: 500; color: #d2baf7; }
+#vb .sub { position: absolute; left: 80px; top: 548px; font-size: 60px; color: #d2baf7; letter-spacing: -0.01em; }
+#vb .logo { right: 44px; bottom: 36px; color: #fff; }
+</style>
+</head>
+<body data-v="a">
+
+<section class="v" id="va">
+  <h1>Les <span class="k">deux</span> soutiens</h1>
+  <span class="tag">Prolapsus</span>
+  <svg class="schema" id="sa" viewBox="-40 150 1867 840" aria-hidden="true"><g id="pv-wrap"></g></svg>
+  <span class="logo" aria-label="hey lilie"></span>
+</section>
+
+<section class="v" id="vb">
+  <i class="r3"></i><i class="r2"></i><i class="r1"></i>
+  <h1>Pessaire<br><b>+</b> rééducation</h1>
+  <p class="sub">Prolapsus</p>
+  <span class="logo" aria-label="hey lilie"></span>
+</section>
+
+<script>
+  const v = (location.hash || "#a").slice(1);
+  document.body.dataset.v = v;
+  // Le schéma du film, état final du chapitre « Les deux ensemble » : pessaire en place,
+  // plancher contracté, contre-appui (comme l'état GP du film).
+  const P = HLA.pelvis(document.getElementById("pv-wrap"), { prefix: "ma" });
+  Object.assign(P.s, { cysto: 1, lift: 1, pessary: 1, hold: 1, support: 1 }); P.draw();
+  // Logo : le SVG inline du film (#brand), lu dans son index.html.
+  const logo = fetch("../../../videos/prolapsus-genital-youtube/index.html").then((r) => r.text()).then((t) => {
+    const svg = new DOMParser().parseFromString(t, "text/html").querySelector("#brand svg");
+    document.querySelectorAll(".logo").forEach((el) => { el.innerHTML = svg.outerHTML; });
+  });
+  Promise.all([document.fonts.ready, logo]).then(() => { document.body.dataset.ready = "1"; });
+</script>
+</body>
+</html>

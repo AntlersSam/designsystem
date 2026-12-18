@@ -1,0 +1,82 @@
+{
+  "title": "Diastasis : faut-il interdire les abdominaux ?",
+  "audience": "kinésithérapeutes et sages-femmes",
+  "format": "réel 9:16 (Instagram, TikTok, Shorts)",
+  "question": "Face à un diastasis des grands droits, faut-il vraiment interdire les abdominaux ?",
+  "takeaway": "Un diastasis n'interdit pas, à lui seul, les abdominaux : on rééduque la force et le contrôle du tronc, plus que l'écart en centimètres.",
+  "text_source": "sujets/diastasis-grands-droits/reel.md (validé) ; seul changement : l'accroche coupée en deux clips au deux-points.",
+  "sources": [
+    "Hernández-Granados P, Henriksen NA, Berrevoet F, et al. European Hernia Society guidelines on management of rectus diastasis. Br J Surg. 2021;108(10):1189-91. doi:10.1093/bjs/znab128",
+    "Gluppe SB, Engh ME, Bø K. Immediate effect of abdominal and pelvic floor muscle exercises on interrecti distance in women with diastasis recti abdominis who were parous. Phys Ther. 2020;100(8):1372-83. doi:10.1093/ptj/pzaa070",
+    "Gluppe SB, Ellström Engh M, Bø K. Curl-up exercises improve abdominal muscle strength without worsening inter-recti distance in women with diastasis recti abdominis postpartum: a randomised controlled trial. J Physiother. 2023;69(3):160-7. doi:10.1016/j.jphys.2023.05.017",
+    "Galliac Alanbari S. Diastasis des grands droits : bilan, exercices, reprise. Hey Lilie, mis à jour le 27 novembre 2026. https://www.hey-lilie.fr/diastasis-grands-droits-reeducation/"
+  ],
+  "notes": [
+    "Schéma HLA.paroi (coupe transversale de la paroi abdominale antérieure) ajouté dans le projet (assets/hl-paroi.js), dessiné sans atlas : schéma simplifié, légende à l'écran.",
+    "Gluppe 2023 : n = 70, répartition par bras non affichée (deux bras dessinés sans effectif par bras)."
+  ],
+  "voice": {
+    "engine": "file",
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "UaGvaD7NWzU5mJNoUqoY",
+    "name": "Perle",
+    "tempo": 1.05
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "vo": [
+        "Deux doigts d'écart, et plus d'abdominaux.",
+        "Face à un diastasis des grands droits, faut-il vraiment les interdire ?"
+      ],
+      "breath": 0.7
+    },
+    {
+      "id": "paroi",
+      "vo": [
+        "Sur une coupe transversale, les deux grands droits sont reliés au milieu par la ligne blanche.",
+        "Après une grossesse, la ligne blanche s'amincit et s'élargit : les grands droits s'écartent, c'est le diastasis."
+      ],
+      "breath": 0.6
+    },
+    {
+      "id": "sonde",
+      "vo": [
+        "En échographie, chez trente-huit femmes avec un diastasis, le relevé de tête rapproche les grands droits.",
+        "Le rentrer de ventre maximal, à l'inverse, élargit un peu l'écart sous l'ombilic.",
+        "Limite : ce sont des effets immédiats, dont la portée clinique reste inconnue."
+      ],
+      "breath": 0.7
+    },
+    {
+      "id": "essai",
+      "vo": [
+        "Dans un essai randomisé, soixante-dix femmes avec un diastasis ont fait douze semaines de relevés de tête et de curl-ups.",
+        "L'écart n'a ni augmenté ni diminué, et la force abdominale a progressé.",
+        "Limite : un seul essai, six à douze mois après l'accouchement, sans effet sur les troubles périnéaux ni sur les douleurs."
+      ],
+      "breath": 0.6
+    },
+    {
+      "id": "fonction",
+      "vo": [
+        "En pratique, on suit la force, le bombement de la ligne blanche à l'effort et les symptômes, pas seulement les centimètres."
+      ],
+      "breath": 0.7
+    },
+    {
+      "id": "retenir",
+      "vo": [
+        "Un diastasis n'interdit pas, à lui seul, les abdominaux : on rééduque la force et le contrôle du tronc, plus que l'écart en centimètres."
+      ],
+      "breath": 0.6
+    },
+    {
+      "id": "cta",
+      "vo": [
+        "Enregistrez-le, et retrouvez le bilan complet et les références dans l'article Hey Lilie."
+      ]
+    }
+  ]
+}

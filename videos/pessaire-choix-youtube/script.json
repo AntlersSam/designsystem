@@ -1,0 +1,201 @@
+{
+  "title": "Quel pessaire essayer en premier ? Anatomie, périnée, sexualité : les critères de choix",
+  "format": "YouTube 16:9, 1920×1080",
+  "series": "Lilie Décrypte · Pessaire, vidéo 2",
+  "audience": "kinésithérapeutes et sages-femmes",
+  "question": "Quel pessaire essayer en premier, selon l'examen de la patiente ?",
+  "answer": "Le premier pessaire se choisit sur trois critères, l'anatomie vaginale, la fonction du périnée et le projet sexuel de la patiente, puis l'essai tranche.",
+  "sources": [
+    "Galliac Alanbari S. Rééducation périnéale féminine. Paris : Dunod ; 2019 (vocabulaire, chap. 2 et 8, annexe de bilan)",
+    "Hey Lilie, Gyneas. Guide pratique du pessaire. Hey Lilie ; s. d. [version VF 3]. p. 13, 26-28",
+    "Cundiff GW, Amundsen CL, Bent AE, et al. The PESSRI study: symptom relief outcomes of a randomized crossover trial of the ring and Gellhorn pessaries. Am J Obstet Gynecol. 2007;196(4):405.e1-8. PMID 17403437"
+  ],
+  "pronunciation": {
+    "Gellhorn": "guel-horn",
+    "PESSRI": "pessri",
+    "dish": "dich"
+  },
+  "voice": {
+    "engine": "placeholder",
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "UaGvaD7NWzU5mJNoUqoY",
+    "name": "Perle",
+    "tempo": 1.08
+  },
+  "scenes": [
+    {
+      "id": "ouverture",
+      "vo": [
+        "Votre patiente a un prolapsus symptomatique, elle accepte d'essayer un pessaire, et devant vous s'ouvre une mallette d'essai.",
+        "Anneau, cube, donut, Gellhorn : par lequel commencer ?",
+        "Quel pessaire essayer en premier, selon l'examen de la patiente ?"
+      ],
+      "breath": 3.05
+    },
+    {
+      "id": "plan",
+      "vo": [
+        "Pour répondre, trois critères et une synthèse : mesurer le vagin, tester le périnée, parler sexualité, lire le tableau du guide, puis voir ce que disent les essais."
+      ],
+      "breath": 3.05
+    },
+    {
+      "id": "ch1-longueur",
+      "vo": [
+        "Premier critère, l'anatomie vaginale, que le guide Hey Lilie et Gyneas évalue à l'examen clinique.",
+        "La longueur vaginale totale se mesure prolapsus réintégré : c'est la profondeur de référence du vagin.",
+        "Elle oriente la taille du pessaire, surtout pour les modèles qui tiennent par un ajustement le long de la paroi.",
+        "Un vagin court, ou une cavité peu profonde, oriente vers un petit diamètre, en évitant les dispositifs longs."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch1-hiatus",
+      "vo": [
+        "Deuxième mesure, le hiatus génital : la distance entre le méat urétral et la commissure postérieure de la vulve.",
+        "Des parois relâchées, un hiatus génital élargi ou un périnée hypotonique orientent vers un soutien plus complet, cube ou donut, ou vers un effet de butée."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch1-col",
+      "vo": [
+        "Troisième repère, la position du col de l'utérus et la forme de la cavité vaginale.",
+        "Selon le col et le prolapsus associé, le choix se fait entre un anneau simple, un modèle à support central comme l'anneau avec support ou le dish, et une butée comme le Gellhorn."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch1-corps-perineal",
+      "vo": [
+        "Dernier repère, le noyau fibreux central du périnée, mesuré par la distance ano-vulvaire.",
+        "Un noyau fibreux central fragile ou abîmé fixe mal le pessaire : le guide propose alors un modèle au soutien renforcé.",
+        "Ces mesures se standardisent avec la classification POP-Q, présentée dans notre vidéo sur la recommandation de la Haute Autorité de santé."
+      ],
+      "breath": 3.05
+    },
+    {
+      "id": "ch2-tonique",
+      "vo": [
+        "Deuxième critère, au cœur de votre bilan : la fonction musculaire du périnée, qui conditionne la stabilité du pessaire dans le temps.",
+        "Chez une patiente au périnée normo-tonique, les parois résistent à l'appui du doigt, et le testing périnéal retrouve une contraction efficace.",
+        "Un pessaire souple, anneau ou dish, peut alors suffire à tenir sans autre appui."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch2-atone",
+      "vo": [
+        "Chez une patiente au périnée hypotonique, les releveurs sont insuffisants et le hiatus génital est élargi.",
+        "À la poussée abdominale, une béance vulvaire apparaît facilement.",
+        "Les pessaires souples y sont souvent mal tolérés, expulsés ou mal positionnés.",
+        "Le guide privilégie alors un ancrage plus ferme : cube, donut, Gellhorn, ou pessaire à support central renforcé."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch2-cicatrice",
+      "vo": [
+        "Après une chirurgie, ou sur un périnée cicatriciel, la perte d'élasticité peut gêner la mise en place.",
+        "Il faut souvent essayer des tailles réduites, ou des formes malléables."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch2-reeducation",
+      "vo": [
+        "Quand la fonction du périnée est insuffisante, le guide propose une rééducation périnéale avant la pose, ou en parallèle.",
+        "Elle vise à restaurer une partie du soutien actif qui aide le pessaire à tenir ; nous y revenons dans la vidéo consacrée à la rééducation."
+      ],
+      "breath": 3.05
+    },
+    {
+      "id": "ch3-question",
+      "vo": [
+        "Troisième critère, à aborder directement : la patiente souhaite-t-elle garder une activité sexuelle vaginale ?"
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch3-oui",
+      "vo": [
+        "Si oui, le guide oriente vers des modèles souples et compressibles, de forme ouverte et de petite taille, qui laissent le canal vaginal accessible.",
+        "Ce sont l'anneau sans bouton central, ou certains dish fins.",
+        "Dans la majorité des cas, ces modèles permettent les rapports sans gêne majeure.",
+        "Certaines patientes ressentent pourtant une pression, une sécheresse ou une gêne mécanique.",
+        "Elles peuvent alors retirer le pessaire avant le rapport, si elles savent le faire seules."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch3-non",
+      "vo": [
+        "À l'inverse, les pessaires volumineux, pleins ou à bouton central proéminent obstruent en partie le canal vaginal.",
+        "Donut, Gellhorn, cube ou dish rigide sont donc généralement incompatibles avec les rapports.",
+        "Le guide les juge sûrs chez les patientes sans activité sexuelle vaginale, ou qui ne souhaitent pas de pénétration.",
+        "Le livre de Sandrine Galliac Alanbari propose pourtant le cube aux femmes jeunes et actives, en le retirant pour les rapports."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch3-message",
+      "vo": [
+        "Le message à transmettre : le pessaire n'empêche pas la sexualité, mais il peut en modifier certains aspects.",
+        "En cas d'atrophie ou de dyspareunie, le guide cite la rééducation périnéale ou un traitement local par œstrogènes pour améliorer la tolérance."
+      ],
+      "breath": 3.05
+    },
+    {
+      "id": "ch4-tableau",
+      "vo": [
+        "Le guide résume ces critères en quatre profils tissulaires.",
+        "Parois normo-toniques et morphologie régulière : modèles souples, anneau, dish, ou anneau avec support.",
+        "Parois relâchées et béance vulvaire : modèles à ventouse ou de comblement, cube ou donut.",
+        "Vagin court ou cavité peu profonde : petits diamètres, sans dispositif long.",
+        "Anatomie irrégulière ou post-opératoire : modèles malléables ou ajustables, et un essai sur mesure."
+      ],
+      "breath": 3.05
+    },
+    {
+      "id": "ch5-pessri",
+      "vo": [
+        "Ces orientations reposent sur l'expérience des auteurs : le guide ne cite pas d'essai comparatif.",
+        "Un essai randomisé, appelé PESSRI, a comparé deux modèles chez cent trente-quatre femmes, au stade médian trois.",
+        "Chaque patiente portait trois mois un anneau avec support, puis trois mois un Gellhorn, ou l'inverse.",
+        "Les symptômes s'amélioraient avec les deux pessaires, sans différence cliniquement significative entre eux."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch5-limite",
+      "vo": [
+        "Limite : un seul essai, trois mois par modèle, des données manquantes pour une partie des femmes, et aucun cube testé.",
+        "Le premier choix reste donc une hypothèse, que seul l'essai en cabinet peut confirmer."
+      ],
+      "breath": 1.0
+    },
+    {
+      "id": "retour",
+      "vo": [
+        "Revenons à la mallette d'essai.",
+        "Votre examen a donné la longueur du vagin, la tonicité du périnée et le projet de la patiente : ils désignent un premier modèle, pas un verdict."
+      ],
+      "breath": 1.0
+    },
+    {
+      "id": "a-retenir",
+      "vo": [
+        "Le premier pessaire se choisit sur trois critères, l'anatomie vaginale, la fonction du périnée et le projet sexuel de la patiente, puis l'essai tranche."
+      ],
+      "breath": 1.5
+    },
+    {
+      "id": "cta",
+      "vo": [
+        "Le guide Hey Lilie et Gyneas et la formation pratique à la pose de pessaires sont en lien sous la vidéo."
+      ],
+      "breath": 0.45
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "title": "Prolapsus génital : rééducation ou pessaire ?",
+  "audience": "kinésithérapeutes et sages-femmes",
+  "format": "réel 9:16 (Instagram, TikTok, Shorts)",
+  "question": "Prolapsus symptomatique : faut-il commencer par la rééducation ou par le pessaire ?",
+  "takeaway": "Pas l'un ou l'autre : le pessaire se propose à toute patiente symptomatique, et la rééducation aussi quand le prolapsus est modéré.",
+  "text_source": "sujets/prolapsus-genital-feminin-guide/reel.md (validé) ; brief.md, sources.md",
+  "sources": [
+    "Haute Autorité de Santé. Prolapsus génital de la femme : prise en charge thérapeutique. Recommandation de bonne pratique n° 329. Saint-Denis La Plaine : HAS ; 2021. https://www.has-sante.fr/jcms/p_3270984 (citée de seconde main)",
+    "Cheung RY, Lee JH, Lee LL, Chung TK, Chan SS. Vaginal pessary in women with symptomatic pelvic organ prolapse: a randomized controlled trial. Obstet Gynecol. 2016;128(1):73-80. doi:10.1097/AOG.0000000000001489",
+    "Bugge C, Adams EJ, Gopinath D, et al. Pessaries (mechanical devices) for managing pelvic organ prolapse in women. Cochrane Database Syst Rev. 2020;11:CD004010. doi:10.1002/14651858.CD004010.pub4",
+    "Bump RC, Mattiasson A, Bø K, et al. The standardization of terminology of female pelvic organ prolapse and pelvic floor dysfunction. Am J Obstet Gynecol. 1996;175(1):10-7. doi:10.1016/s0002-9378(96)70243-0",
+    "Galliac Alanbari S. Prolapsus génital : la RBP HAS 2021 pour kinés et SF. Hey Lilie. https://www.hey-lilie.fr/prolapsus-genital-feminin-guide-kine-rbp-has-2021-reco329/"
+  ],
+  "notes": [
+    "Texte de reel.md repris mot pour mot, une phrase par clip.",
+    "Seule adaptation de prononciation : « grade C » écrit « grade cé » dans la voix (note de la rédaction) ; l'écran montre « Grade C ».",
+    "Schéma simplifié : HLA.pelvis, copie locale assets/hl-pelvis-pessaire.js (pièce pessary, flèche de poussée, flèche de contre-appui) ; aucun dessin de la pose."
+  ],
+  "voice": {
+    "engine": "file",
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "UaGvaD7NWzU5mJNoUqoY",
+    "name": "Perle",
+    "tempo": 1.05
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "vo": [
+        "Sur l'ordonnance : rééducation périnéale, pour une sensation de boule vaginale.",
+        "Prolapsus symptomatique : faut-il commencer par la rééducation ou par le pessaire ?"
+      ],
+      "breath": 0.8
+    },
+    {
+      "id": "descente",
+      "vo": [
+        "Coupe sagittale, schéma simplifié : à l'effort, la pression abdominale pousse, et la paroi vaginale antérieure s'affaisse avec la vessie.",
+        "C'est une cystocèle, et son stade se mesure en centimètres par rapport à l'hymen."
+      ],
+      "breath": 0.6
+    },
+    {
+      "id": "pessaire",
+      "vo": [
+        "Premier soutien, passif : le pessaire, placé dans le vagin, retient la paroi qui descend.",
+        "La Haute Autorité de santé recommande de le proposer à toute patiente symptomatique, quels que soient son âge et le stade."
+      ],
+      "breath": 0.6
+    },
+    {
+      "id": "plancher",
+      "vo": [
+        "Second soutien, actif : le plancher pelvien se contracte, remonte, et fait contre-appui sous la vessie.",
+        "Dans le prolapsus modéré, la Haute Autorité de santé recommande aussi la rééducation en première intention, seule ou avec le pessaire."
+      ],
+      "breath": 0.7
+    },
+    {
+      "id": "preuve",
+      "vo": [
+        "Dans un essai de deux cent soixante-seize femmes, ajouter un pessaire à la rééducation améliorait davantage les symptômes à un an.",
+        "Limite : un seul essai, sans aveugle des patientes, et des recommandations de grade cé, donc un faible niveau de preuve."
+      ],
+      "breath": 0.8
+    },
+    {
+      "id": "retenir",
+      "vo": [
+        "Pas l'un ou l'autre : le pessaire se propose à toute patiente symptomatique, et la rééducation aussi quand le prolapsus est modéré."
+      ],
+      "breath": 0.6
+    },
+    {
+      "id": "cta",
+      "vo": [
+        "Enregistrez-le, et retrouvez la recommandation détaillée dans l'article Hey Lilie."
+      ]
+    }
+  ]
+}

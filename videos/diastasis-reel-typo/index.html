@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Diastasis : faut-il interdire les abdominaux ? (typographie cinétique) — Hey Lilie</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/vendor/CustomEase.min.js"></script>
+    <script src="assets/vendor/SplitText.min.js"></script>
+    <script src="assets/vendor/DrawSVGPlugin.min.js"></script>
+    <script src="assets/vendor/hl-motion.js"></script>
+    <style>
+/* @hl:css */
+/* Hey Lilie — motion kit (9:16 1080×1920 and 16:9 1920×1080)
+ * Tokens and type follow the Hey Lilie Design System (Claude Design):
+ *   one typeface, Neue Haas Grotesk Display, 55 Roman (400) + 65 Medium (500), nothing bolder;
+ *   sentence case everywhere (no uppercase labels), display tracking ~0, labels +0.02–0.03em;
+ *   violet #7A29FF on off-white #F6F8FB, deep #290A5C, soft #D2BAF7, tint #EDE8F7;
+ *   no other accent colour, no film grain.
+ * build.py inlines this file into index.html and rewrites the @font-face
+ * block when the Neue Haas files are present. Until then Inter Tight stands in.
+ */
+
+/* @hl-fonts:start */
+@font-face { font-family: "HL Display"; font-weight: 400; src: url("assets/fonts/nhg-display-55.otf") format("opentype"); }
+@font-face { font-family: "HL Display"; font-weight: 500 800; src: url("assets/fonts/nhg-display-65.otf") format("opentype"); }
+@font-face { font-family: "HL Text"; font-weight: 400; src: url("assets/fonts/nhg-display-55.otf") format("opentype"); }
+@font-face { font-family: "HL Text"; font-weight: 500 800; src: url("assets/fonts/nhg-display-65.otf") format("opentype"); }
+/* @hl-fonts:end */
+
+:root {
+  /* brand — Hey Lilie Design System tokens (tokens.css) */
+  --violet: #7a29ff;          /* --hl-purple */
+  --violet-700: #6a1fe5;      /* pressed purple */
+  --violet-500: #a46dff;      /* --hl-purple-bright */
+  --violet-300: #d2baf7;      /* --hl-purple-soft */
+  --violet-200: #d2baf7;
+  --violet-100: #ede8f7;      /* --hl-purple-tint */
+  --deep: #290a5c;            /* --hl-purple-deep */
+  --marker: #d2baf7;          /* highlighter behind ink: purple-soft */
+  --ink: #000000;             /* --hl-ink */
+  --ink-2: #262023;           /* --hl-graphite */
+  --ink-3: #999999;           /* --hl-grey-700 (fg-muted) */
+  --line: #ababab;            /* --hl-grey-500, strokes and rules */
+  --hair: #e5e7eb;            /* --hl-grey-300, table hairlines */
+  --paper: #f6f8fb;           /* --hl-grey-50, slide ground */
+  --alert: #7a29ff;           /* the DS has no warning hue: limits speak in violet */
+  --alert-line: #7a29ff;
+  --ok: #16a34a;
+  --no: #ef4444;
+
+  /* 9:16 grid — essentials stay inside x 90–940, y 285–1450 */
+  --m-left: 96px;
+  --m-right: 140px;
+  --safe-top: 300px;
+  --safe-bottom: 470px;
+
+  /* type scale for a phone held at arm's length */
+  --t-hero: 136px;
+  --t-h1: 104px;
+  --t-h2: 80px;
+  --t-lead: 52px;
+  --t-label: 40px;
+  --t-small: 34px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+body { font-family: "HL Text", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--paper); }
+
+/* ---------- world & camera ---------- */
+.world { position: absolute; left: 0; top: 0; width: 1080px; will-change: transform; }
+.frame { position: relative; width: 1080px; height: 1920px; }
+.safe { position: absolute; left: var(--m-left); right: var(--m-right); top: var(--safe-top); bottom: var(--safe-bottom); }
+
+/* ---------- texture: paper grain, jittered at 12 fps by HL.grain ---------- */
+.grain { position: absolute; inset: -120px; pointer-events: none; z-index: 50; opacity: 0.045; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 320px 320px; }
+.vignette { position: absolute; inset: 0; pointer-events: none; z-index: 49;
+  background: radial-gradient(120% 80% at 50% 45%, rgba(255,255,255,0) 60%, rgba(122,41,255,0.035) 100%); }
+
+/* ---------- chrome: brand mark + chapter (outside the world, never moves) ----------
+ * .chrome-bg is a paper band the world scrolls under, so moving text never
+ * collides with the brand mark during camera moves. */
+.chrome-bg { position: absolute; left: 0; right: 0; top: 0; height: 410px; z-index: 39; pointer-events: none;
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper) 76%, rgba(246, 248, 251, 0) 100%); }
+.chrome { position: absolute; left: var(--m-left); right: var(--m-right); top: 300px; z-index: 40;
+  display: flex; justify-content: space-between; align-items: baseline; }
+.mark { color: var(--ink); display: flex; align-items: center; }
+.mark svg { display: block; height: 52px; width: auto; }
+.mark i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--violet); margin: 0 5px; }
+.chapter { position: relative; height: 40px; overflow: hidden; min-width: 360px; text-align: right; }
+.chapter span { position: absolute; right: 0; top: 0; display: block; white-space: nowrap; font-family: "HL Text"; font-weight: 500;
+  font-size: 30px; letter-spacing: 0.02em; color: var(--ink-2); }
+.chapter b { color: var(--violet); font-weight: 500; margin-right: 12px; }
+
+/* ---------- type ---------- */
+.hero, .h1, .h2 { font-family: "HL Display"; font-weight: 500; color: var(--ink); }
+.hero { font-size: var(--t-hero); line-height: 1.12; letter-spacing: -0.01em; }
+.h1 { font-size: var(--t-h1); line-height: 1.12; letter-spacing: -0.005em; }
+.h2 { font-size: var(--t-h2); line-height: 1.12; letter-spacing: 0; }
+.lead { font-size: var(--t-lead); line-height: 1.2; font-weight: 400; color: var(--ink-2); letter-spacing: 0.005em; }
+.label { font-size: var(--t-label); line-height: 1.2; font-weight: 500; color: var(--ink); letter-spacing: 0.01em; }
+.small { font-size: var(--t-small); line-height: 1.3; font-weight: 400; color: var(--ink-2); letter-spacing: 0.01em; }
+.kicker { font-size: 30px; font-weight: 500; letter-spacing: 0.03em; color: var(--violet); }
+.v { color: var(--violet); }
+.dim { color: var(--ink-3); }
+
+/* masked line reveal — HL.lines wraps each line itself; this is for hand-built lines */
+.ml { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.ml > span { display: block; }
+
+/* highlighter & underline are BACKGROUNDS of an inline span, so they follow the
+ * text across line breaks (box-decoration-break: clone) and sit behind the ink.
+ *   <span class="hl">mot clé</span>     <span class="ul">mot clé</span>
+ * HL.mark / HL.under grow background-size from 0% to 100% — never set it in CSS.
+ * Keep them above the descender (≤ 88%): SplitText's line masks clip below it. */
+.hl, .ul { background-repeat: no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hl { background-image: linear-gradient(var(--marker), var(--marker)); background-position: 0 85%; background-size: 0% 62%;
+  padding: 0 0.05em; margin: 0 -0.05em; }
+.ul { background-image: linear-gradient(var(--ul, var(--violet)), var(--ul, var(--violet))); background-position: 0 86%; background-size: 0% 0.075em; }
+/* keeps a word and its asterisk together: <span class="nw">mot<sup class="ast">*</sup></span> */
+.nw { white-space: nowrap; }
+
+/* strike: <span class="st">mot<i class="st-bar"></i></span> */
+.st { position: relative; display: inline-block; }
+.st-bar { position: absolute; left: -0.04em; right: -0.04em; top: 52%; height: 0.09em; border-radius: 0.05em;
+  background: var(--ink); transform-origin: 0 50%; display: block; }
+
+/* ---------- the "Limite" footnote device (same every time) ----------
+ * <sup class="ast">*</sup> after the claim + .note at the bottom of the safe area */
+.ast { display: inline-block; color: var(--alert-line); font-weight: 500; font-size: 0.7em; vertical-align: super; line-height: 0; margin-left: 0.04em; }
+.note { position: absolute; left: 0; right: 0; bottom: 0; }
+.note-rule { display: block; height: 3px; width: 100%; background: var(--violet); transform-origin: 0 50%; margin-bottom: 26px; }
+.note-k { display: block; overflow: hidden; font-size: 30px; line-height: 1.2; font-weight: 500; letter-spacing: 0.03em; color: var(--violet); margin-bottom: 10px; }
+.note-k > span { display: block; }
+.note-t { font-size: 46px; line-height: 1.2; font-weight: 400; color: var(--ink); letter-spacing: 0.01em; }
+
+/* ---------- drawings ---------- */
+svg.draw { overflow: visible; }
+svg.draw .ink { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+svg.draw .ink-v { fill: none; stroke: var(--violet); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+svg.draw .ink-l { fill: none; stroke: var(--line); stroke-width: 4; stroke-linecap: round; }
+svg.draw .arc { fill: none; stroke-width: 36; }
+svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke-linecap: round; }
+.tag { position: absolute; font-size: var(--t-label); font-weight: 500; color: var(--ink); white-space: nowrap; letter-spacing: 0.01em; }
+
+/* /@hl:css */
+
+      /* ================================================================
+       * Kinetic typography variant of the diastasis reel. No schema: the
+       * words of the voice are the picture. Every word is a token (.tk) with
+       * a 100 px base size; the layout engine in the script places tokens in
+       * centred compositions and moves them (x, y, scale, colour) from one
+       * composition to the next, on the words of window.HL_CUES.
+       * Safe zone: essentials in x 96–984, y 300–1450.
+       * ================================================================ */
+      .card { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+      .tk { position: absolute; left: 0; top: 0; display: block; overflow: hidden; white-space: nowrap;
+        font-family: "HL Display"; font-weight: 500; font-size: 100px; line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); }
+      .tk > i { display: block; font-style: normal; }
+      .tk { padding: 0.22em 0.04em; margin: -0.22em 0 0 -0.04em; }
+      .tk.free { overflow: visible; }
+      .tk b { display: inline-block; font-weight: inherit; white-space: pre; }
+      /* the "Limite" device: always the same place, colour and motion */
+      .lrule { position: absolute; left: 96px; width: 888px; top: 0; height: 8px; background: var(--deep); }
+
+      /* takeover: "À retenir" on the DS bold radial, then the end card */
+      #take { position: absolute; inset: 0; z-index: 30; background: var(--violet); overflow: hidden; }
+      .glow { position: absolute; left: -260px; top: 200px; width: 1600px; height: 1600px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #a46dff 0%, #7a29ff 70%); }
+      .rg { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); }
+      .rg.r1 { left: 190px; top: 650px; width: 700px; height: 700px; border-color: rgba(255, 255, 255, 0.3); }
+      .rg.r2 { left: 40px; top: 500px; width: 1000px; height: 1000px; }
+      .rg.r3 { left: -160px; top: 300px; width: 1400px; height: 1400px; border-color: rgba(255, 255, 255, 0.12); }
+      #end { position: absolute; left: 0; right: 0; top: 520px; display: flex; flex-direction: column; align-items: center; gap: 64px; text-align: center; z-index: 12; }
+      #end-mark { color: #fff; }
+      #end-mark svg { display: block; height: 260px; width: auto; }
+      #end-save { display: flex; flex-direction: column; align-items: center; gap: 26px; }
+      #end-save svg { width: 80px; height: 80px; }
+      #end-save .k > span { font-family: "HL Display"; font-weight: 500; font-size: 76px; line-height: 1.14; color: #fff; }
+      #end-save .l > span { font-family: "HL Text"; font-weight: 400; font-size: 46px; line-height: 1.25; color: #fff; max-width: 860px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-hl-root data-composition-id="main" data-start="0" data-duration="76.017" data-width="1080" data-height="1920">
+
+      <!-- compositions are built by the script below (one .card per composition) -->
+      <div id="stage" class="layer" style="position:absolute;inset:0"></div>
+
+      <!-- ===== takeover: à retenir + end card ===== -->
+      <section id="take">
+        <div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i>
+        <div id="takestage" style="position:absolute;inset:0"></div>
+        <div id="end">
+          <div id="end-mark"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="hey lilie" viewBox="0 0 270 200" fill="none">
+  <path d="M 97.197 198.107 L 112.592 198.107 L 112.592 132.786 L 97.197 132.786 L 97.197 198.107 Z M 84.05 185.717 C 83.067 186.108 81.102 186.502 78.924 186.502 L 78.091 186.509 C 72.667 186.273 70.238 183.663 70.238 178.135 L 70.238 52.563 C 70.238 34.843 58.399 24.262 38.573 24.262 C 29.259 24.262 21.283 26.601 15.396 30.963 L 15.396 0 L 0 0 L 0 90.019 L 15.396 90.019 L 15.396 55.864 C 15.396 43.695 23.207 36.713 36.825 36.713 C 48.761 36.713 54.817 42.305 54.817 53.338 L 54.817 178.813 C 54.817 191.242 63.282 198.662 77.46 198.662 C 80.568 198.662 83.934 198.162 86.934 197.254 L 89.116 196.595 L 87.924 184.176 L 84.05 185.717 Z M 149.342 82.223 L 143.17 71.549 L 139.789 74.282 C 134.899 78.253 126.262 80.624 116.683 80.624 C 99.998 80.624 97.507 74.712 97.507 71.187 C 97.507 67.86 99.15 65.637 102.681 64.19 C 106.125 62.778 110.541 62.481 113.634 62.481 L 135.684 62.481 L 135.684 50.731 L 113.945 50.731 C 105.132 50.731 100.663 47.982 100.663 42.557 C 100.663 34.371 112.969 33.486 118.259 33.486 C 125.421 33.486 131.825 34.904 137.836 37.818 L 141.284 39.488 L 146.159 28.669 L 143.742 27.341 C 137.279 23.891 127.637 21.833 117.949 21.833 C 108.262 21.833 100.809 23.661 95.146 27.125 C 89.164 30.782 86 35.967 86 42.121 C 86 47.746 88.555 52.66 93.042 55.997 C 86.568 59.373 82.843 64.962 82.843 71.649 C 82.843 78.337 86.131 83.312 92.351 86.985 C 98.213 90.449 106.521 92.277 116.369 92.277 C 129.378 92.277 140.682 89.156 147.399 83.709 L 149.335 82.223 L 149.342 82.223 Z M 176.577 198.107 L 191.972 198.107 L 191.972 132.786 L 176.577 132.786 L 176.577 198.107 Z M 263.832 179.275 L 260.451 182.005 C 255.561 185.976 246.923 188.347 237.345 188.347 C 220.66 188.347 218.168 182.435 218.168 178.91 C 218.168 175.583 219.812 173.36 223.343 171.913 C 226.787 170.501 231.203 170.204 234.296 170.204 L 256.345 170.204 L 256.345 158.454 L 234.606 158.454 C 225.793 158.454 221.325 155.705 221.325 150.28 C 221.325 142.091 233.631 141.209 238.921 141.209 C 246.083 141.209 252.486 142.627 258.497 145.541 L 261.945 147.214 L 266.821 136.392 L 264.404 135.064 C 257.941 131.614 248.298 129.556 238.611 129.556 C 228.924 129.556 221.471 131.384 215.807 134.847 C 209.826 138.505 206.662 143.69 206.662 149.844 C 206.662 155.469 209.217 160.383 213.704 163.72 C 207.23 167.096 203.505 172.685 203.505 179.372 C 203.505 186.06 206.793 191.035 213.013 194.708 C 218.874 198.171 227.183 200 237.031 200 C 250.039 200 261.344 196.876 268.061 191.432 L 270 189.946 L 263.828 179.275 L 263.832 179.275 Z M 163.456 185.717 C 162.474 186.108 160.509 186.502 158.331 186.502 L 157.501 186.509 C 152.077 186.276 149.645 183.663 149.645 178.135 L 149.645 108.088 L 134.249 108.088 L 134.249 178.813 C 134.249 191.242 142.715 198.666 156.892 198.666 C 159.997 198.666 163.363 198.165 166.367 197.257 L 168.559 196.595 L 167.315 184.183 L 163.456 185.717 Z M 226.712 82.773 L 226.712 78.595 L 226.656 78.621 L 226.656 29.628 L 211.657 29.628 L 211.657 59.702 C 211.657 65.44 209.819 70.141 206.348 73.303 C 202.952 76.395 197.953 78.027 191.89 78.027 C 180.552 78.027 174.802 72.67 174.802 62.106 L 174.802 29.628 L 159.803 29.628 L 159.803 62.859 C 159.803 71.627 162.709 78.502 168.44 83.293 C 173.838 87.806 181.646 90.19 191.016 90.19 C 199.134 90.19 206.318 88.013 211.683 84.058 C 211.593 96.693 205.743 102.092 192.17 102.092 C 183.35 102.092 175.269 99.491 170.002 94.952 L 167.424 92.733 L 159.489 103.026 L 161.2 104.525 C 168.085 110.556 179.812 114.158 192.57 114.158 C 215.228 114.158 226.716 103.597 226.716 82.773 L 226.712 82.773 Z" fill="currentColor" fill-rule="nonzero"></path>
+</svg></div>
+          <div id="end-save">
+            <svg viewBox="0 0 80 80"><path id="bm" d="M22 10 H58 V70 L40 55 L22 70 Z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" /></svg>
+            <span class="ml k"><span>Enregistrez-le</span></span>
+            <span class="ml l"><span>Bilan complet et références :</span></span>
+            <span class="ml l"><span>l'article Hey Lilie</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- @hl:audio -->
+<audio id="vo-hook-0" src="assets/vo/t1.05/hook_0.wav" data-start="0.3" data-duration="2.369" data-track-index="9"></audio>
+<audio id="vo-hook-1" src="assets/vo/t1.05/hook_1.wav" data-start="2.919" data-duration="3.744" data-track-index="9"></audio>
+<audio id="vo-paroi-0" src="assets/vo/t1.05/paroi_0.wav" data-start="7.363" data-duration="4.806" data-track-index="9"></audio>
+<audio id="vo-paroi-1" src="assets/vo/t1.05/paroi_1.wav" data-start="12.419" data-duration="6.409" data-track-index="9"></audio>
+<audio id="vo-sonde-0" src="assets/vo/t1.05/sonde_0.wav" data-start="19.427" data-duration="5.495" data-track-index="9"></audio>
+<audio id="vo-sonde-1" src="assets/vo/t1.05/sonde_1.wav" data-start="25.172" data-duration="4.733" data-track-index="9"></audio>
+<audio id="vo-sonde-2" src="assets/vo/t1.05/sonde_2.wav" data-start="30.155" data-duration="4.435" data-track-index="9"></audio>
+<audio id="vo-essai-0" src="assets/vo/t1.05/essai_0.wav" data-start="35.29" data-duration="6.337" data-track-index="9"></audio>
+<audio id="vo-essai-1" src="assets/vo/t1.05/essai_1.wav" data-start="41.876" data-duration="4.502" data-track-index="9"></audio>
+<audio id="vo-essai-2" src="assets/vo/t1.05/essai_2.wav" data-start="46.628" data-duration="6.627" data-track-index="9"></audio>
+<audio id="vo-fonction-0" src="assets/vo/t1.05/fonction_0.wav" data-start="53.855" data-duration="6.788" data-track-index="9"></audio>
+<audio id="vo-retenir-0" src="assets/vo/t1.05/retenir_0.wav" data-start="61.343" data-duration="7.468" data-track-index="9"></audio>
+<audio id="vo-cta-0" src="assets/vo/t1.05/cta_0.wav" data-start="69.41" data-duration="4.807" data-track-index="9"></audio>
+<!-- /@hl:audio -->
+    </div>
+
+    <script>
+/* @hl:cues */
+window.HL_TOTAL = 76.017;
+window.HL_CUES = {"hook": [{"start": 0.3, "dur": 2.369, "words": [{"w": "Deux", "t": 0.3}, {"w": "doigts", "t": 0.563}, {"w": "d'écart,", "t": 0.932}, {"w": "et", "t": 1.488}, {"w": "plus", "t": 1.636}, {"w": "d'abdominaux.", "t": 1.883}]}, {"start": 2.919, "dur": 3.744, "words": [{"w": "Face", "t": 2.919}, {"w": "à", "t": 3.158}, {"w": "un", "t": 3.253}, {"w": "diastasis", "t": 3.397}, {"w": "des", "t": 3.874}, {"w": "grands", "t": 4.065}, {"w": "droits,", "t": 4.4}, {"w": "faut-il", "t": 4.887}, {"w": "vraiment", "t": 5.268}, {"w": "les", "t": 5.757}, {"w": "interdire?", "t": 5.975}]}], "paroi": [{"start": 7.363, "dur": 4.806, "words": [{"w": "Sur", "t": 7.363}, {"w": "une", "t": 7.569}, {"w": "coupe", "t": 7.776}, {"w": "transversale,", "t": 8.085}, {"w": "les", "t": 8.858}, {"w": "deux", "t": 9.051}, {"w": "grands", "t": 9.293}, {"w": "droits", "t": 9.631}, {"w": "sont", "t": 9.969}, {"w": "reliés", "t": 10.21}, {"w": "au", "t": 10.548}, {"w": "milieu", "t": 10.693}, {"w": "par", "t": 11.03}, {"w": "la", "t": 11.224}, {"w": "ligne", "t": 11.368}, {"w": "blanche.", "t": 11.658}]}, {"start": 12.419, "dur": 6.409, "words": [{"w": "Après", "t": 12.419}, {"w": "une", "t": 12.761}, {"w": "grossesse,", "t": 12.989}, {"w": "la", "t": 13.56}, {"w": "ligne", "t": 13.731}, {"w": "blanche", "t": 14.073}, {"w": "s'amincit", "t": 14.53}, {"w": "et", "t": 15.043}, {"w": "s'élargit:", "t": 15.214}, {"w": "les", "t": 16.027}, {"w": "grands", "t": 16.22}, {"w": "droits", "t": 16.556}, {"w": "s'écartent,", "t": 16.893}, {"w": "c'est", "t": 17.604}, {"w": "le", "t": 17.905}, {"w": "diastasis.", "t": 18.086}]}], "sonde": [{"start": 19.427, "dur": 5.495, "words": [{"w": "En", "t": 19.427}, {"w": "échographie,", "t": 19.593}, {"w": "chez", "t": 20.255}, {"w": "trente-huit", "t": 20.531}, {"w": "femmes", "t": 21.138}, {"w": "avec", "t": 21.524}, {"w": "un", "t": 21.8}, {"w": "diastasis,", "t": 21.965}, {"w": "le", "t": 22.628}, {"w": "relevé", "t": 22.766}, {"w": "de", "t": 23.088}, {"w": "tête", "t": 23.226}, {"w": "rapproche", "t": 23.457}, {"w": "les", "t": 23.917}, {"w": "grands", "t": 24.102}, {"w": "droits.", "t": 24.424}]}, {"start": 25.172, "dur": 4.733, "words": [{"w": "Le", "t": 25.172}, {"w": "rentrer", "t": 25.425}, {"w": "de", "t": 26.099}, {"w": "ventre", "t": 26.352}, {"w": "maximal,", "t": 26.942}, {"w": "à", "t": 27.788}, {"w": "l'inverse,", "t": 27.873}, {"w": "élargit", "t": 28.258}, {"w": "un", "t": 28.6}, {"w": "peu", "t": 28.729}, {"w": "l'écart", "t": 28.9}, {"w": "sous", "t": 29.199}, {"w": "l'ombilic.", "t": 29.413}]}, {"start": 30.155, "dur": 4.435, "words": [{"w": "Limite:", "t": 30.155}, {"w": "ce", "t": 31.009}, {"w": "sont", "t": 31.157}, {"w": "des", "t": 31.402}, {"w": "effets", "t": 31.598}, {"w": "immédiats,", "t": 31.942}, {"w": "dont", "t": 32.568}, {"w": "la", "t": 32.814}, {"w": "portée", "t": 32.961}, {"w": "clinique", "t": 33.306}, {"w": "reste", "t": 33.748}, {"w": "inconnue.", "t": 34.044}]}], "essai": [{"start": 35.29, "dur": 6.337, "words": [{"w": "Dans", "t": 35.29}, {"w": "un", "t": 35.57}, {"w": "essai", "t": 35.738}, {"w": "randomisé,", "t": 36.075}, {"w": "soixante-dix", "t": 36.753}, {"w": "femmes", "t": 37.358}, {"w": "avec", "t": 37.712}, {"w": "un", "t": 37.964}, {"w": "diastasis", "t": 38.115}, {"w": "ont", "t": 38.62}, {"w": "fait", "t": 38.822}, {"w": "douze", "t": 39.074}, {"w": "semaines", "t": 39.377}, {"w": "de", "t": 39.831}, {"w": "relevés", "t": 39.982}, {"w": "de", "t": 40.386}, {"w": "tête", "t": 40.537}, {"w": "et", "t": 40.79}, {"w": "de", "t": 40.941}, {"w": "curl-ups.", "t": 41.092}]}, {"start": 41.876, "dur": 4.502, "words": [{"w": "L'écart", "t": 41.876}, {"w": "n'a", "t": 42.364}, {"w": "ni", "t": 42.574}, {"w": "augmenté", "t": 42.783}, {"w": "ni", "t": 43.411}, {"w": "diminué,", "t": 43.62}, {"w": "et", "t": 44.417}, {"w": "la", "t": 44.571}, {"w": "force", "t": 44.725}, {"w": "abdominale", "t": 45.032}, {"w": "a", "t": 45.597}, {"w": "progressé.", "t": 45.699}]}, {"start": 46.628, "dur": 6.627, "words": [{"w": "Limite:", "t": 46.628}, {"w": "un", "t": 47.521}, {"w": "seul", "t": 47.669}, {"w": "essai,", "t": 47.916}, {"w": "six", "t": 48.369}, {"w": "à", "t": 48.569}, {"w": "douze", "t": 48.669}, {"w": "mois", "t": 48.969}, {"w": "après", "t": 49.22}, {"w": "l'accouchement,", "t": 49.52}, {"w": "sans", "t": 50.22}, {"w": "effet", "t": 50.47}, {"w": "sur", "t": 50.77}, {"w": "les", "t": 50.97}, {"w": "troubles", "t": 51.17}, {"w": "périnéaux", "t": 51.62}, {"w": "ni", "t": 52.121}, {"w": "sur", "t": 52.271}, {"w": "les", "t": 52.471}, {"w": "douleurs.", "t": 52.671}]}], "fonction": [{"start": 53.855, "dur": 6.788, "words": [{"w": "En", "t": 53.855}, {"w": "pratique,", "t": 54.042}, {"w": "on", "t": 54.752}, {"w": "suit", "t": 54.921}, {"w": "la", "t": 55.202}, {"w": "force,", "t": 55.37}, {"w": "le", "t": 55.707}, {"w": "bombement", "t": 55.876}, {"w": "de", "t": 56.437}, {"w": "la", "t": 56.606}, {"w": "ligne", "t": 56.774}, {"w": "blanche", "t": 57.111}, {"w": "à", "t": 57.561}, {"w": "l'effort", "t": 57.673}, {"w": "et", "t": 58.122}, {"w": "les", "t": 58.291}, {"w": "symptômes,", "t": 58.516}, {"w": "pas", "t": 59.376}, {"w": "seulement", "t": 59.518}, {"w": "les", "t": 59.874}, {"w": "centimètres.", "t": 60.016}]}], "retenir": [{"start": 61.343, "dur": 7.468, "words": [{"w": "Un", "t": 61.343}, {"w": "diastasis", "t": 61.603}, {"w": "n'interdit", "t": 62.469}, {"w": "pas,", "t": 63.335}, {"w": "à", "t": 63.681}, {"w": "lui", "t": 63.854}, {"w": "seul,", "t": 64.201}, {"w": "les", "t": 64.73}, {"w": "abdominaux:", "t": 64.88}, {"w": "on", "t": 65.292}, {"w": "rééduque", "t": 65.405}, {"w": "la", "t": 65.742}, {"w": "force", "t": 65.855}, {"w": "et", "t": 66.08}, {"w": "le", "t": 66.192}, {"w": "contrôle", "t": 66.305}, {"w": "du", "t": 66.643}, {"w": "tronc,", "t": 66.755}, {"w": "plus", "t": 67.189}, {"w": "que", "t": 67.425}, {"w": "l'écart", "t": 67.613}, {"w": "en", "t": 67.943}, {"w": "centimètres.", "t": 68.084}]}], "cta": [{"start": 69.41, "dur": 4.807, "words": [{"w": "Enregistrez-le,", "t": 69.41}, {"w": "et", "t": 70.352}, {"w": "retrouvez", "t": 70.506}, {"w": "le", "t": 71.017}, {"w": "bilan", "t": 71.17}, {"w": "complet", "t": 71.477}, {"w": "et", "t": 71.886}, {"w": "les", "t": 72.04}, {"w": "références", "t": 72.244}, {"w": "dans", "t": 72.807}, {"w": "l'article", "t": 73.062}, {"w": "Hey", "t": 73.522}, {"w": "Lilie.", "t": 73.727}]}]};
+/* /@hl:cues */
+    </script>
+    <script>
+      document.fonts.ready.then(() => {
+        gsap.config({ force3D: false });           // 2D transforms: scaled type stays crisp
+        const tl = gsap.timeline({ paused: true });
+        const H = HL;
+        H.use(tl);
+        const { cue, start } = H;
+        const $ = (s) => document.querySelector(s);
+
+        /* ================= kinetic type engine =================
+         * Token = one word or one short group, 100 px base, placed with x/y/scale.
+         * lay()   computes a centred composition (rows of tokens, sizes, colours)
+         * go()    moves the visible tokens of a card to a new composition
+         * show()  brings one token in on its word (rise, slam, pop, slide, grow)
+         * carry() hands a word over from one card to the next without a cut
+         * limite() the one "Limite" device, identical every time            */
+        const C = { ink: "#000000", ink2: "#262023", grey: "#999999", v: "#7a29ff", deep: "#290a5c",
+          w: "#ffffff", w2: "rgba(255, 255, 255, 0.8)" };
+        const LH = 1.3, MAXW = 830, CX = 540;
+        const cv = document.createElement("canvas").getContext("2d");
+        const met = (wt) => { cv.font = `${wt} 100px "HL Display"`; const m = cv.measureText("ÉHgpÇ");
+          return { A: m.fontBoundingBoxAscent / 100, D: m.fontBoundingBoxDescent / 100 }; };
+        const M = { 400: met(400), 500: met(500) };
+
+        function card(id, toks, parent = "#stage") {
+          const el = document.createElement("div");
+          el.className = "card"; el.id = id;
+          $(parent).appendChild(el);
+          const T = {};
+          for (const [k, text, chars] of toks) {
+            const o = document.createElement("span"); o.className = chars ? "tk free" : "tk";
+            const i = document.createElement("i");
+            if (chars) for (const ch of text) { const b = document.createElement("b"); b.textContent = ch; i.appendChild(b); }
+            else i.textContent = text;
+            o.appendChild(i); el.appendChild(o);
+            const w = {};
+            for (const wt of [400, 500]) { o.style.fontWeight = wt; w[wt] = o.getBoundingClientRect().width; }
+            o.style.fontWeight = "";
+            T[k] = { o, i, w, text, n: [...text].length, lsx: 0, vis: false, pose: null, ch: chars ? [...i.children] : null };
+          }
+          gsap.set(el.querySelectorAll(".tk"), { autoAlpha: 0, x: 0, y: 0, scale: 1, transformOrigin: "0% 0%" });
+          return { id, el, T, cur: {} };
+        }
+
+        /* rows: [{ k: [key | {k, s, c, wt, glue}], s, c, wt, gap, sp, pad, spread }] → pose per key */
+        function lay(cd, rows, o = {}) {
+          const R = rows.map((r) => {
+            let rs = r.s;
+            const items = r.k.map((e) => (typeof e === "string" ? { k: e } : { ...e }))
+              .map((e) => ({ ...e, s: e.s ?? rs, c: e.c ?? r.c ?? C.ink, wt: e.wt ?? r.wt ?? 500 }));
+            const tw = (e) => (cd.T[e.k].w[e.wt] + (cd.T[e.k].n - 1) * cd.T[e.k].lsx * 100) * e.s / 100;
+            const space = (e, j) => (j && !e.glue ? (r.sp ?? 0.26) * rs + (r.pad ?? 0) : 0);
+            const width = () => items.reduce((a, e, j) => a + tw(e) + space(e, j), 0);
+            let W = width();
+            const lim = r.spread ?? MAXW;
+            if (W > lim) { const f = lim / W; items.forEach((e) => (e.s *= f)); rs *= f; W = width(); }
+            const asc = Math.max(...items.map((e) => M[e.wt].A * e.s));
+            const desc = Math.max(...items.map((e) => M[e.wt].D * e.s));
+            return { r, rs, items, tw, space, W, asc, desc };
+          });
+          let H0 = 0;
+          R.forEach((x, j) => { H0 += x.asc + x.desc + (j ? (x.r.gap ?? 0.2 * Math.max(x.rs, R[j - 1].rs)) : 0); });
+          let y = o.top ?? (o.cy ?? 880) - H0 / 2;
+          const P = {};
+          R.forEach((x, j) => {
+            if (j) y += x.r.gap ?? 0.2 * Math.max(x.rs, R[j - 1].rs);
+            const base = y + x.asc;
+            let cx = CX - x.W / 2;
+            x.items.forEach((e, n) => {
+              const w = x.tw(e);
+              if (x.r.spread && x.items.length > 1) {
+                if (n === 0) cx = CX - x.r.spread / 2;
+                else if (n === x.items.length - 1) cx = CX + x.r.spread / 2 - w;
+                else cx = CX - w / 2;
+              } else cx += x.space(e, n);
+              const m = M[e.wt];
+              P[e.k] = { x: cx + ((cd.T[e.k].n - 1) * cd.T[e.k].lsx * e.s) / 2, y: base - m.A * e.s - (LH - m.A - m.D) * e.s / 2, sc: e.s / 100, s: e.s, c: e.c, wt: e.wt,
+                w, h: LH * e.s };
+              cx += w;
+            });
+            y = base + x.desc;
+          });
+          return P;
+        }
+        const at = (cd, P) => { cd.cur = { ...cd.cur, ...P }; return cd; };
+        const cen = (p, k) => ({ x: p.x + (p.w * (1 - k)) / 2, y: p.y + (p.h * (1 - k)) / 2, scale: p.sc * k });
+
+        function moveTo(tk, p, t, d = 0.6, ease = "hl.cam") {
+          if (tk.pose && tk.pose.wt !== p.wt) tl.set(tk.o, { fontWeight: p.wt }, t);
+          tl.to(tk.o, { x: p.x, y: p.y, scale: p.sc, color: p.c, duration: d, ease }, t);
+          tk.pose = p;
+        }
+        function sink(tk, t, d = 0.35) {
+          if (tk.ch) { tl.to(tk.o, { autoAlpha: 0, duration: d, ease: "hl.in" }, t); tk.vis = false; return; }
+          tl.to(tk.i, { yPercent: -112, duration: d, ease: "hl.in" }, t);
+          tl.set(tk.o, { autoAlpha: 0 }, t + d);
+          tl.set(tk.i, { yPercent: 0 }, t + d + 0.02);
+          tk.vis = false;
+        }
+        /** recompose: visible tokens glide to P; those absent from P leave first */
+        function go(cd, P, t, o = {}) {
+          cd.cur = P;
+          let n = 0;
+          for (const [k, tk] of Object.entries(cd.T)) if (tk.vis && !P[k]) sink(tk, t - (o.lead ?? 0.3) + 0.03 * n++);
+          for (const [k, tk] of Object.entries(cd.T)) if (tk.vis && P[k]) moveTo(tk, P[k], t, o.d ?? 0.6, o.ease);
+          cd.busy = t + (o.d ?? 0.6) - 0.08;
+        }
+        function out(cd, t, o = {}) {
+          let n = 0;
+          for (const tk of Object.values(cd.T)) if (tk.vis) sink(tk, t + (o.stagger ?? 0.03) * n++, o.d);
+        }
+        function show(cd, k, t, fx = "rise") {
+          const tk = cd.T[k], p = cd.cur[k];
+          if (!p) throw new Error(`no pose for ${cd.id}.${k}`);
+          tk.pose = p; tk.vis = true;
+          t = Math.max(t, cd.busy ?? 0);
+          tl.set(tk.o, { x: p.x, y: p.y, scale: p.sc, color: p.c, fontWeight: p.wt, autoAlpha: 1 }, t);
+          const to = { x: p.x, y: p.y, scale: p.sc };
+          const from = (v, d, ease) => tl.fromTo(tk.o, v, { ...to, duration: d, ease, immediateRender: false }, t);
+          const fade = (d = 0.14) => tl.fromTo(tk.o, { autoAlpha: 0 }, { autoAlpha: 1, duration: d, ease: "none", immediateRender: false }, t);
+          if (fx === "rise") tl.fromTo(tk.i, { yPercent: 112 }, { yPercent: 0, duration: 0.5, ease: "hl.text", immediateRender: false }, t);
+          else if (fx === "slam") { fade(0.12); from(cen(p, 0.58), 0.4, "power4.out"); }
+          else if (fx === "pop") { fade(0.18); from(cen(p, 0.62), 0.5, "hl.out"); }
+          else if (fx === "grow") { fade(0.2); from(cen(p, 0.45), 0.95, "hl.cam"); }
+          else if (fx === "left" || fx === "right") { fade(0.2); from({ ...to, x: p.x + (fx === "left" ? -150 : 150) }, 0.55, "hl.out"); }
+          else if (fx === "set") {}
+        }
+        function carry(a, ka, b, kb, t, d = 0.65) {
+          const A = a.T[ka], B = b.T[kb], p0 = A.pose, p = b.cur[kb];
+          tl.set(A.o, { autoAlpha: 0 }, t); A.vis = false;
+          tl.set(B.o, { x: p0.x, y: p0.y, scale: p0.sc, color: p0.c, fontWeight: p0.wt, autoAlpha: 1 }, t);
+          tl.to(B.o, { x: p.x, y: p.y, scale: p.sc, color: p.c, duration: d, ease: "hl.cam" }, t);
+          B.vis = true; B.pose = p;
+        }
+        /** letter-spacing change, kept centred (s'élargit) */
+        const spreadX = (tk, em) => (j) => (j - (tk.n - 1) / 2) * em * 100;
+        function track(cd, k, em, t, d = 0.9) {
+          const tk = cd.T[k], p = tk.pose;
+          tl.to(tk.ch, { x: spreadX(tk, em), duration: d, ease: "hl.cam" }, t);
+          tk.lsx = em; tk.pose = { ...p, w: p.w + (tk.n - 1) * em * p.s };
+        }
+        /** weight change on the word (s'amincit): a snap, re-centred */
+        function weight(cd, k, wt, t, c) {
+          const tk = cd.T[k], p = tk.pose;
+          const w = (tk.w[wt] + (tk.n - 1) * tk.lsx * 100) * p.sc;
+          const np = { ...p, wt, x: p.x + (p.w - w) / 2, w, c: c ?? p.c };
+          tl.set(tk.o, { fontWeight: wt, x: np.x }, t);
+          if (c) tl.to(tk.o, { color: c, duration: 0.5, ease: "hl.mark" }, t);
+          tk.pose = np;
+        }
+        /* "Limite": deep, 124 px, always at the top of the frame; the letters
+         * close in from a wide tracking while a deep rule crosses the frame. */
+        const LIM = { k: ["lim"], s: 124, c: C.deep };
+        function limite(cd, t) {
+          const tk = cd.T.lim, p = cd.cur.lim;
+          tk.vis = true; tk.pose = p;
+          tl.set(tk.o, { x: p.x, y: p.y, scale: p.sc, color: p.c, fontWeight: p.wt }, t);
+          tl.fromTo(tk.o, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25, ease: "none", immediateRender: false }, t);
+          tl.fromTo(tk.ch, { x: spreadX(tk, 0.5) }, { x: 0, duration: 0.75, ease: "hl.out", immediateRender: false }, t);
+          const rule = cd.el.querySelector(".lrule");
+          gsap.set(rule, { top: p.y + p.h + 6, scaleX: 0, transformOrigin: "50% 50%" });
+          tl.fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "hl.mark", immediateRender: false }, t + 0.08);
+          cd.rule = rule;
+        }
+        function limCard(id, toks) {
+          const cd = card(id, [["lim", "Limite", true], ...toks]);
+          const r = document.createElement("i"); r.className = "lrule"; cd.el.appendChild(r);
+          return cd;
+        }
+        const limPose = (cd) => lay(cd, [LIM], { top: 372 });
+        function outLim(cd, t) { out(cd, t); tl.to(cd.rule, { scaleX: 0, duration: 0.4, ease: "hl.in" }, t); }
+
+        /* =================== HOOK =================== */
+        // frame 0 is the thumbnail: "Deux doigts / d'écart," already set, giant
+        const hk = card("hk", [["deux", "Deux"], ["doigts", "doigts"], ["ecart", "d'écart,"], ["et", "et"], ["plus", "plus"],
+          ["d", "d'"], ["abdo", "abdominaux"], ["pt", "."]]);
+        at(hk, lay(hk, [{ k: ["deux", "doigts"], s: 170 }, { k: ["ecart"], s: 190, c: C.v }], { cy: 860 }));
+        show(hk, "deux", 0, "set"); show(hk, "doigts", 0, "set"); show(hk, "ecart", 0, "set");
+        const tEt = cue("hook", 0, "et");
+        go(hk, lay(hk, [{ k: ["deux", "doigts"], s: 72, c: C.grey }, { k: ["ecart"], s: 72, c: C.grey, gap: 0 },
+          { k: ["et", "plus"], s: 150 }, { k: ["d", { k: "abdo", c: C.v }, { k: "pt", glue: true }], s: 160, c: C.v, sp: 0 }], { cy: 880 }), tEt - 0.1, { d: 0.55 });
+        show(hk, "et", tEt + 0.05); show(hk, "plus", cue("hook", 0, "plus"));
+        const tAb = cue("hook", 0, "d'abdominaux");
+        show(hk, "d", tAb, "slam"); show(hk, "abdo", tAb, "slam"); show(hk, "pt", tAb, "slam");
+
+        // the question: "abdominaux" stays and the question is built around it
+        const q = card("q", [["dia", "Diastasis"], ["dgd", "des grands droits"], ["faut", "faut-il vraiment"], ["inter", "Interdire"], ["les", "les"],
+          ["abdo", "abdominaux"], ["qm", " ?"]]);
+        at(q, lay(q, [{ k: ["dia"], s: 170, c: C.deep }, { k: ["dgd"], s: 64, c: C.ink2, gap: 10 },
+          { k: ["faut"], s: 64, c: C.ink2, gap: 90 }, { k: ["inter"], s: 140, c: C.v, gap: 6 },
+          { k: ["les", "abdo", { k: "qm", glue: true }], s: 130, gap: 0 }], { cy: 860 }));
+        const q0 = start("hook", 1) - 0.1;
+        ["deux", "doigts", "ecart", "et", "plus"].forEach((k, n) => sink(hk.T[k], q0 + 0.12 + 0.03 * n));
+        sink(hk.T.d, q0 + 0.12, 0.25); sink(hk.T.pt, q0 + 0.12, 0.25);
+        carry(hk, "abdo", q, "abdo", q0 + 0.4, 0.6);
+        show(q, "dia", cue("hook", 1, "diastasis"), "slam");
+        show(q, "dgd", cue("hook", 1, "grands"));
+        show(q, "faut", cue("hook", 1, "faut-il"));
+        show(q, "qm", cue("hook", 1, "faut-il") + 0.15, "pop");
+        show(q, "les", cue("hook", 1, "les"));
+        show(q, "inter", cue("hook", 1, "interdire"), "slam");
+
+        /* =================== PAROI =================== */
+        const p0 = start("paroi") - 0.1;
+        out(q, p0 - 0.32);
+        const pa = card("pa", [["coupe", "Coupe transversale"], ["apres", "Après une grossesse"], ["deux", "Deux"], ["grands", "grands"],
+          ["droits", "droits"], ["relies", "reliés par la"], ["ligne", "ligne blanche", true], ["cest", "c'est le"], ["dia", "diastasis"]]);
+        at(pa, lay(pa, [{ k: ["coupe"], s: 64, c: C.ink2 }, { k: ["deux", "grands", "droits"], s: 128, gap: 80 },
+          { k: ["relies"], s: 72, c: C.ink2 }, { k: ["ligne"], s: 140, c: C.v }], { cy: 860 }));
+        show(pa, "coupe", p0);
+        show(pa, "deux", cue("paroi", 0, "deux"), "pop");
+        show(pa, "grands", cue("paroi", 0, "grands"), "pop");
+        show(pa, "droits", cue("paroi", 0, "droits"), "pop");
+        show(pa, "relies", cue("paroi", 0, "reliés"));
+        show(pa, "ligne", cue("paroi", 0, "ligne"), "slam");
+        // after pregnancy: the same words, the link loosens
+        const a0 = start("paroi", 1) - 0.1;
+        go(pa, lay(pa, [{ k: ["apres"], s: 64, c: C.ink2 }, { k: ["deux", "grands", "droits"], s: 128, gap: 80 },
+          { k: ["ligne"], s: 116, c: C.v, gap: 70 }], { cy: 860 }), a0, { d: 0.6 });
+        show(pa, "apres", a0 + 0.12);
+        weight(pa, "ligne", 400, cue("paroi", 1, "s'amincit"), C.deep);
+        track(pa, "ligne", 0.17, cue("paroi", 1, "s'élargit"), 0.9);
+        const tEc = cue("paroi", 1, "s'écartent");
+        go(pa, lay(pa, [{ k: ["apres"], s: 64, c: C.ink2 }, { k: ["grands", "droits"], s: 128, spread: 830, gap: 80 },
+          { k: [{ k: "ligne", wt: 400 }], s: 116, c: C.deep, gap: 50 }, { k: ["cest"], s: 64, c: C.ink2, gap: 70 },
+          { k: ["dia"], s: 170, c: C.deep, gap: 0 }], { cy: 870 }), tEc - 0.15, { d: 0.7 });
+        show(pa, "cest", cue("paroi", 1, "c'est"));
+        show(pa, "dia", cue("paroi", 1, "diastasis"), "slam");
+
+        /* =================== SONDE =================== */
+        const s0 = start("sonde") - 0.1;
+        out(pa, s0 - 0.3);
+        const so = card("so", [["echo", "En échographie"], ["n", "38"], ["femmes", "femmes"], ["avec", "avec un diastasis"],
+          ["releve", "Relevé de tête"], ["grands", "grands"], ["droits", "droits"], ["rentrer", "Rentrer de ventre"],
+          ["maximal", "maximal"], ["ecart", "l'écart"], ["ombilic", "sous l'ombilic"]]);
+        at(so, lay(so, [{ k: ["echo"], s: 64, c: C.ink2 }, { k: [{ k: "n", s: 420, c: C.v }, { k: "femmes", s: 110 }], s: 420, sp: 0.1, gap: 0 },
+          { k: ["avec"], s: 60, c: C.ink2, gap: 14 }], { cy: 860 }));
+        show(so, "echo", s0);
+        show(so, "n", cue("sonde", 0, "trente-huit"), "slam");
+        show(so, "femmes", cue("sonde", 0, "femmes"));
+        show(so, "avec", cue("sonde", 0, "avec"));
+        // the number climbs to the top and stays as the study's label
+        const top38 = { k: [{ k: "n", s: 150, c: C.v }, { k: "femmes", s: 64, c: C.ink2 }], s: 150, sp: 0.18 };
+        const tRe = cue("sonde", 0, "relevé");
+        go(so, lay(so, [top38, { k: ["releve"], s: 120, gap: 90 }, { k: ["grands", "droits"], s: 130, spread: 830, gap: 70 }], { cy: 820 }), tRe, { d: 0.6 });
+        show(so, "releve", tRe + 0.1);
+        show(so, "grands", cue("sonde", 0, "tête"), "right");
+        show(so, "droits", cue("sonde", 0, "tête"), "left");
+        // "rapproche": the two words come together
+        go(so, lay(so, [top38, { k: ["releve"], s: 120, gap: 90 }, { k: ["grands", "droits"], s: 130, c: C.v, gap: 70 }], { cy: 820 }),
+          cue("sonde", 0, "rapproche"), { d: 0.7 });
+        // drawing-in: the gap opens again, "l'écart" lands in it
+        const r0 = start("sonde", 1) - 0.1;
+        const drawIn = (open) => lay(so, [top38, { k: ["rentrer"], s: 104, gap: 90 }, { k: ["maximal"], s: 104, gap: 0 },
+          { k: open ? ["grands", { k: "ecart", s: 72, c: C.deep }, "droits"] : ["grands", "droits"], s: 130, pad: open ? 40 : 0, gap: 70 },
+          ...(open ? [{ k: ["ombilic"], s: 60, c: C.ink2, gap: 20 }] : [])], { cy: 830 });
+        go(so, drawIn(false), r0, { d: 0.6 });
+        show(so, "rentrer", r0 + 0.12);
+        show(so, "maximal", cue("sonde", 1, "maximal"));
+        go(so, drawIn(true), cue("sonde", 1, "élargit"), { d: 0.75 });
+        show(so, "ecart", cue("sonde", 1, "l'écart"), "pop");
+        show(so, "ombilic", cue("sonde", 1, "sous"));
+
+        /* =================== LIMITE 1 =================== */
+        const l0 = start("sonde", 2) - 0.1;
+        out(so, l0 - 0.3);
+        const l1 = limCard("lim1", [["eff", "Effets"], ["imm", "immédiats"], ["portee", "portée clinique"], ["inc", "inconnue"]]);
+        at(l1, { ...limPose(l1), ...lay(l1, [{ k: ["eff", "imm"], s: 120 }, { k: ["portee"], s: 80, c: C.ink2, gap: 90 },
+          { k: ["inc"], s: 150, c: C.deep, gap: 0 }], { cy: 960 }) });
+        limite(l1, l0);
+        show(l1, "eff", cue("sonde", 2, "effets"));
+        show(l1, "imm", cue("sonde", 2, "immédiats"));
+        show(l1, "portee", cue("sonde", 2, "portée"));
+        show(l1, "inc", cue("sonde", 2, "inconnue"), "slam");
+
+        /* =================== ESSAI =================== */
+        const e0 = start("essai") - 0.1;
+        outLim(l1, e0 - 0.3);
+        const es = card("es", [["essai", "Essai"], ["rand", "randomisé"], ["n70", "70"], ["femmes", "femmes"], ["n12", "12"], ["sem", "semaines"],
+          ["rel", "relevés de tête et curl-ups"], ["ecart", "L'écart"], ["ni1", "ni augmenté"], ["ni2", "ni diminué"],
+          ["force", "La force"], ["prog", "a progressé"]]);
+        at(es, lay(es, [{ k: ["essai", "rand"], s: 88 }, { k: [{ k: "n70", s: 420, c: C.v }, { k: "femmes", s: 110 }], s: 420, sp: 0.1, gap: 0 }], { cy: 860 }));
+        show(es, "essai", e0 + 0.2);
+        show(es, "rand", cue("essai", 0, "randomisé"));
+        show(es, "n70", cue("essai", 0, "soixante-dix"), "slam");
+        show(es, "femmes", cue("essai", 0, "femmes"));
+        const top70 = { k: [{ k: "n70", s: 150, c: C.v }, { k: "femmes", s: 64, c: C.ink2 }], s: 150, sp: 0.18 };
+        const tDz = cue("essai", 0, "douze");
+        go(es, lay(es, [top70, { k: ["n12"], s: 420, c: C.v, gap: 40 }, { k: ["sem"], s: 150, c: C.v, gap: 0 },
+          { k: ["rel"], s: 64, c: C.ink2, gap: 40 }], { cy: 840 }), tDz - 0.2, { d: 0.55, lead: 0.25 });
+        show(es, "n12", tDz, "slam");
+        show(es, "sem", cue("essai", 0, "semaines"));
+        show(es, "rel", cue("essai", 0, "relevés"));
+        // after 12 weeks: the gap does not move
+        const g0 = start("essai", 1) - 0.1;
+        const top12a = { k: ["n12"], s: 170, c: C.v }, top12b = { k: ["sem"], s: 80, c: C.v, gap: 0 };
+        go(es, lay(es, [top12a, top12b, { k: ["rel"], s: 52, c: C.ink2, gap: 10 }, { k: ["ecart"], s: 150, gap: 80 },
+          { k: ["ni1", "ni2"], s: 80, c: C.ink2, gap: 10 }], { cy: 840 }), g0 - 0.35, { d: 0.55, lead: 0.2 });
+        show(es, "ecart", g0 + 0.1);
+        show(es, "ni1", cue("essai", 1, "ni"), "left");
+        show(es, "ni2", cue("essai", 1, "ni", 2), "right");
+        // …and the strength grows: the gap line steps back, "a progressé" grows
+        const tFo = cue("essai", 1, "et");
+        go(es, lay(es, [top12a, top12b, { k: ["ecart"], s: 64, c: C.grey, gap: 60 }, { k: ["ni1", "ni2"], s: 52, c: C.grey, gap: 0 }, { k: ["force"], s: 150, gap: 110 },
+          { k: ["prog"], s: 160, c: C.v, gap: 0 }], { cy: 830 }), tFo, { d: 0.65 });
+        show(es, "force", cue("essai", 1, "force"));
+        show(es, "prog", cue("essai", 1, "progressé") - 0.1, "grow");
+
+        /* =================== LIMITE 2 =================== */
+        const m0 = start("essai", 2) - 0.1;
+        out(es, m0 - 0.3);
+        const l2 = limCard("lim2", [["seul", "Un seul essai"], ["six", "6"], ["a", "à"], ["douze", "12"], ["mois", "mois"],
+          ["apres", "après l'accouchement"], ["sans", "Sans effet sur"], ["trb", "troubles périnéaux"], ["ni", "ni douleurs"]]);
+        const months = (s) => ({ k: [{ k: "six", s, c: C.v }, { k: "a", s: s * 0.4, c: C.ink2 }, { k: "douze", s, c: C.v }, { k: "mois", s: s * 0.5 }], s, sp: 0.16 });
+        at(l2, { ...limPose(l2), ...lay(l2, [{ k: ["seul"], s: 110 }, { ...months(260), gap: 40 }, { k: ["apres"], s: 64, c: C.ink2, gap: 56 }], { cy: 960 }) });
+        limite(l2, m0);
+        show(l2, "seul", cue("essai", 2, "un"));
+        show(l2, "six", cue("essai", 2, "six"), "slam");
+        show(l2, "a", cue("essai", 2, "à"), "pop");
+        show(l2, "douze", cue("essai", 2, "douze"), "slam");
+        show(l2, "mois", cue("essai", 2, "mois"));
+        show(l2, "apres", cue("essai", 2, "après"));
+        const tSa = cue("essai", 2, "sans");
+        go(l2, { ...limPose(l2), ...lay(l2, [{ k: ["seul"], s: 64, c: C.ink2 }, { ...months(110), gap: 0 },
+          { k: ["sans"], s: 76, gap: 80 }, { k: ["trb"], s: 116, c: C.deep, gap: 10 }, { k: ["ni"], s: 116, c: C.deep, gap: 0 }], { cy: 980 }) }, tSa - 0.05, { d: 0.6 });
+        show(l2, "sans", tSa + 0.1);
+        show(l2, "trb", cue("essai", 2, "troubles"));
+        show(l2, "ni", cue("essai", 2, "ni"));
+
+        /* =================== FONCTION =================== */
+        const f0 = start("fonction") - 0.1;
+        outLim(l2, f0 - 0.3);
+        const fn = card("fn", [["prat", "En pratique, on suit"], ["force", "la force"], ["bomb", "le bombement"], ["lb", "de la ligne blanche à l'effort"],
+          ["sym", "les symptômes"], ["pas", "pas seulement"], ["cm", "les centimètres"]]);
+        const fnRows = (cmS, cmC) => [{ k: ["prat"], s: 64, c: C.ink2 }, { k: ["force"], s: 130, c: C.v, gap: 60 }, { k: ["bomb"], s: 130, gap: 14 },
+          { k: ["lb"], s: 54, c: C.ink2, gap: 6 }, { k: ["sym"], s: 130, gap: 30 }, { k: ["pas"], s: 60, c: C.ink2, gap: 60 }, { k: ["cm"], s: cmS, c: cmC, gap: 0 }];
+        at(fn, lay(fn, fnRows(96, C.ink), { cy: 860 }));
+        show(fn, "prat", f0 + 0.05);
+        show(fn, "force", cue("fonction", 0, "force"), "slam");
+        show(fn, "bomb", cue("fonction", 0, "bombement"), "slam");
+        show(fn, "lb", cue("fonction", 0, "ligne"));
+        show(fn, "sym", cue("fonction", 0, "symptômes"), "slam");
+        show(fn, "pas", cue("fonction", 0, "pas"));
+        show(fn, "cm", cue("fonction", 0, "les", 2));
+        // the centimetres stay, but shrink
+        go(fn, lay(fn, fnRows(60, C.grey), { cy: 860 }), cue("fonction", 0, "centimètres") + 0.35, { d: 0.6 });
+
+        /* =================== À RETENIR (takeover, once) =================== */
+        const t0 = start("retenir");
+        H.takeover("#take", t0 - 1.0, { x: 540, y: 880 });
+        tl.fromTo("#take .glow", { scale: 0.7 }, { scale: 1, duration: 1.6, ease: "hl.out" }, t0 - 1.0);
+        tl.fromTo("#take .rg", { scale: 0.55, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.6, ease: "hl.out", stagger: 0.08 }, t0 - 0.9);
+        tl.set("#fn", { autoAlpha: 0 }, t0 + 0.35);
+        const rk = card("rk", [["ret", "À retenir"]], "#takestage");
+        at(rk, lay(rk, [{ k: ["ret"], s: 60, c: C.w2 }], { top: 390 }));
+        show(rk, "ret", t0 - 0.2);
+        const r1 = card("r1", [["un", "Un diastasis"], ["ni", "n'interdit pas,"], ["seul", "à lui seul,"], ["abdo", "les abdominaux"]], "#takestage");
+        at(r1, lay(r1, [{ k: ["un"], s: 110, c: C.w }, { k: ["ni"], s: 150, c: C.w, gap: 10 }, { k: ["seul"], s: 72, c: C.w2, gap: 20 },
+          { k: ["abdo"], s: 120, c: C.w, gap: 20 }], { cy: 880 }));
+        show(r1, "un", cue("retenir", 0, "diastasis") - 0.15);
+        show(r1, "ni", cue("retenir", 0, "n'interdit"), "slam");
+        show(r1, "seul", cue("retenir", 0, "à"));
+        show(r1, "abdo", cue("retenir", 0, "les"));
+        const tRd = cue("retenir", 0, "rééduque");
+        out(r1, tRd - 0.35);
+        const r2 = card("r2", [["on", "On rééduque"], ["force", "la force"], ["ctrl", "et le contrôle"], ["plus", "plus que l'écart."]], "#takestage");
+        at(r2, lay(r2, [{ k: ["on"], s: 84, c: C.w }, { k: ["force"], s: 190, c: C.w, gap: 0 }, { k: ["ctrl"], s: 110, c: C.w, gap: 0 },
+          { k: ["plus"], s: 68, c: C.w2, gap: 60 }], { cy: 880 }));
+        show(r2, "on", tRd - 0.05);
+        show(r2, "force", cue("retenir", 0, "force"), "slam");
+        show(r2, "ctrl", cue("retenir", 0, "contrôle") - 0.1);
+        show(r2, "plus", cue("retenir", 0, "plus"));
+
+        /* =================== END CARD =================== */
+        const c0 = start("cta");
+        out(r2, c0 - 0.55);
+        out(rk, c0 - 0.55);
+        H.enter("#end-mark", c0 - 0.05, { y: 40 });
+        H.draw("#bm", cue("cta", 0, "enregistrez-le"), { d: 0.8 });
+        H.rise("#end-save .k > span", cue("cta", 0, "enregistrez-le") + 0.1);
+        H.rise("#end-save .l:nth-of-type(2) > span", cue("cta", 0, "bilan"));
+        H.rise("#end-save .l:nth-of-type(3) > span", cue("cta", 0, "l'article"));
+
+        window.__timelines["main"] = tl;
+      });
+    </script>
+  </body>
+</html>

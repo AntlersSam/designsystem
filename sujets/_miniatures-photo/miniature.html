@@ -1,0 +1,76 @@
+<!doctype html>
+<!--
+  Miniature YouTube « Lilie Décrypte » (1280×720), format photo + titre.
+  La photo (générée, présentatrice récurrente) est lue dans sujets/<slug>/publication/photo.jpg ;
+  le titre est posé ici en Neue Haas (polices lues dans le dossier d'un film, jamais copiées).
+  Paramètres : ?slug=<dossier sujet>&a=<début>&k=<mot clé>&b=<fin>
+  Rendu : node sujets/_miniatures-photo/render.cjs
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Miniature photo — Lilie Décrypte</title>
+<style>
+@font-face { font-family: "HL Display"; font-weight: 500; src: url("../../videos/diastasis-grands-droits-youtube/assets/fonts/nhg-display-65.otf") format("opentype"); }
+@font-face { font-family: "HL Text"; font-weight: 400; src: url("../../videos/diastasis-grands-droits-youtube/assets/fonts/nhg-display-55.otf") format("opentype"); }
+:root { --violet: #7a29ff; --deep: #290a5c; --lilac: #d2baf7; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1280px; height: 720px; overflow: hidden; background: #12052a; }
+body { font-family: "HL Display", sans-serif; font-weight: 500; -webkit-font-smoothing: antialiased; color: #fff; position: relative; }
+.photo { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.shade { position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(18,5,42,.97) 0%, rgba(18,5,42,.9) 36%, rgba(18,5,42,.4) 56%, rgba(18,5,42,0) 68%); }
+.grid { position: absolute; left: 0; top: 0; width: 760px; height: 720px; opacity: .5;
+  background-image: linear-gradient(rgba(210,186,247,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(210,186,247,.07) 1px, transparent 1px);
+  background-size: 40px 40px; -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 100%); mask-image: linear-gradient(90deg, #000 40%, transparent 100%); }
+.meta { position: absolute; left: 64px; top: 56px; display: flex; align-items: center; gap: 18px;
+  font-family: "HL Text", sans-serif; font-weight: 400; font-size: 22px; letter-spacing: .14em; text-transform: uppercase; color: var(--lilac); }
+.meta b { font-weight: 400; color: #fff; }
+.meta i { width: 44px; height: 1px; background: rgba(210,186,247,.6); }
+.kicker { position: absolute; left: 62px; top: 214px; font-size: 40px; letter-spacing: -0.01em; color: var(--lilac); }
+.kicker::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--violet);
+  box-shadow: 0 0 0 5px rgba(122,41,255,.3); margin-right: 18px; vertical-align: 8px; }
+h1 { position: absolute; left: 60px; top: 272px; width: 580px; font-size: 88px; line-height: 1.02; letter-spacing: -0.022em; word-spacing: 0.06em; }
+.rule { position: absolute; left: 64px; top: 560px; width: 420px; height: 14px;
+  border-left: 1px solid rgba(210,186,247,.7); border-right: 1px solid rgba(210,186,247,.7);
+  background: linear-gradient(rgba(210,186,247,.7), rgba(210,186,247,.7)) center / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, rgba(210,186,247,.45) 0 1px, transparent 1px 21px) bottom / 100% 6px no-repeat; }
+.cite { position: absolute; left: 64px; top: 590px; font-family: "HL Text", sans-serif; font-weight: 400; font-size: 23px;
+  letter-spacing: .01em; color: rgba(255,255,255,.82); }
+.cite span { color: var(--lilac); }
+.logo { position: absolute; right: 44px; bottom: 36px; width: 70px; color: #fff; opacity: .9; }
+.logo svg { display: block; width: 100%; height: auto; }
+.logo svg path { fill: currentColor; }
+</style>
+</head>
+<body>
+<div class="photo" id="photo"></div>
+<div class="shade"></div>
+<div class="grid"></div>
+<div class="meta"><b>Lilie Décrypte</b><i></i><span id="n"></span></div>
+<div class="kicker" id="kick"></div>
+<h1 id="t"></h1>
+<div class="rule"></div>
+<div class="cite" id="c"></div>
+<span class="logo" aria-label="hey lilie"></span>
+<script>
+  const q = new URLSearchParams(location.search);
+  const esc = (s) => (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const src = `../${q.get("slug")}/publication/photo.jpg`;
+  document.getElementById("photo").style.backgroundImage = `url("${src}")`;
+  document.getElementById("n").textContent = q.get("n");
+  document.getElementById("kick").textContent = q.get("k");
+  document.getElementById("t").innerHTML = esc(q.get("t"));
+  document.getElementById("c").innerHTML = `<span>Réf.</span> ${esc(q.get("c"))}`;
+  const h = document.getElementById("t");
+  const fit = () => { let fs = 88; h.style.fontSize = fs + "px";
+    while ((h.scrollWidth > 580 || h.offsetHeight > 280) && fs > 56) { fs -= 2; h.style.fontSize = fs + "px"; } };
+  const img = new Image(); const loaded = new Promise((r) => { img.onload = r; img.onerror = r; }); img.src = src;
+  const logo = fetch("../../videos/diastasis-grands-droits-youtube/index.html").then((r) => r.text()).then((t) => {
+    const svg = new DOMParser().parseFromString(t, "text/html").querySelector("#brand svg");
+    document.querySelector(".logo").innerHTML = svg.outerHTML;
+  });
+  Promise.all([document.fonts.ready, logo, loaded]).then(() => { fit(); document.body.dataset.ready = "1"; });
+</script>
+</body>
+</html>
