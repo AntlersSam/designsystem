@@ -91,6 +91,13 @@ temps de voix, l'ordre des plans, ni les polices NHG (sous licence, jamais
 committées). Chaque correction est **prouvée** : snapshot avant / après au
 même instant, regardé. Puis `hyperframes check .` doit passer.
 
+La **typographie** à l'écran est à toi aussi, car elle ne change pas le mot :
+apostrophe droite ' → typographique ’ (U+2019), espace insécable manquante,
+guillemets droits → « ». Corrige-la dans les éléments affichés seulement,
+**jamais** dans les arguments de `cue()` ni dans `script.json` (ils doivent
+garder l'apostrophe droite pour rester calés sur la voix). C'est un défaut
+bloquant : verdict À CORRIGER tant qu'il reste une apostrophe droite visible.
+
 Un défaut de texte, de chiffre ou de vocabulaire n'est pas à toi : remonte-le
 (« demande à la rédaction : … »).
 
