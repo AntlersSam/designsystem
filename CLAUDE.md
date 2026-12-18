@@ -14,6 +14,7 @@ musique ElevenLabs, rendus, commits).
 | `hl-reel` | réel Instagram 9:16, 60 à 90 s (aussi TikTok, Shorts) | `videos/<slug>-reel/` |
 | `hl-youtube` | vidéo YouTube 16:9, 4 à 7 min, structure Vox | `videos/<slug>-youtube/` |
 | `hl-publication` | fiche YouTube, miniature, légende et couverture du réel, liens hey-lilie.fr vérifiés | `sujets/<slug>/publication/` |
+| `hl-verification` | contrôle image par image (chevauchements, coupures, zones sûres, typo, fidélité au texte et au lexique, son), corrige la mise en page, verdict OK / À CORRIGER | le dossier du film (mise en page seulement) |
 
 Les deux réalisateurs s'appuient sur le skill `hey-lilie-motion` et le design
 system Hey Lilie (Claude Design). Les films déjà faits gardent leur dossier
@@ -32,8 +33,11 @@ system Hey Lilie (Claude Design). Les films déjà faits gardent leur dossier
    réalisateur repasse par `hl-redaction`, puis par l'utilisateur.
 5. **Voix, musique, rendu (orchestrateur)** : voix Perle `eleven_v4` via
    ElevenLabs (2 prises par clip, 4 pour l'accroche), `vo.py fetch/pick`,
-   `build.py`, QA de nouveau ; musique et effets ; rendu (2 au maximum en
-   même temps), `mix.py`, envoi du fichier.
+   `build.py`, QA de nouveau ; **`hl-verification` passe maquette** (un
+   agent par film, en parallèle) ; musique et effets ; rendu (2 au maximum en
+   même temps), `mix.py`, **`hl-verification` passe final** sur le fichier
+   mixé ; envoi seulement sur verdict OK. Tout film corrigé puis re-rendu
+   repasse en vérification finale.
 6. **Publication préparée** : lancer `hl-publication` sur le sujet (fiche
    YouTube, miniatures, légende Instagram, liens). L'orchestrateur dépose
    vidéos, miniatures et fiches dans le dossier Dropbox `/YouTube/<slug>/`.
