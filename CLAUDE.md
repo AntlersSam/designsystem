@@ -48,6 +48,10 @@ Plusieurs sujets à la fois : voir
 - Registre entre pairs, vouvoiement, vocabulaire clinique exact ; jamais un
   avis médical, jamais un contenu destiné aux patientes.
 - Toute affirmation a une source ; niveau de preuve et limites dits.
+- Ordre des sources : d'abord le livre de Sandrine Galliac Alanbari
+  (*Rééducation périnéale féminine*, Dunod) pour les termes et le
+  vocabulaire, puis les guides et recommandations, puis PubMed. Le texte du
+  livre est privé (`sujets/_sources-privees/livre/`, gitignoré).
 - Typographie française : espace insécable avant `? ! : ;`, guillemets « »,
   casse de phrase.
 - Polices Neue Haas sous licence : jamais committées (`.gitignore`).

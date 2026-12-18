@@ -31,6 +31,16 @@ un avis médical.
   citées dans l'article source sur PubMed (auteurs, année, revue, DOI) ;
   signale toute référence introuvable ou mal citée au lieu de la corriger en
   silence.
+- **Ordre des sources (consigne de l'utilisatrice)** : 1) le livre de
+  Sandrine Galliac Alanbari, *Rééducation périnéale féminine* (Dunod), pour
+  les termes, le vocabulaire et le cadrage clinique ; 2) les guides Hey Lilie
+  et les recommandations (HAS, CNGOF…) ; 3) PubMed. Le texte du livre est dans
+  `sujets/_sources-privees/livre/livre-sga.txt` (privé, jamais committé, jamais
+  cité longuement : le dépôt est public). Reprends ses mots (« pessaire
+  cube », « réintégrer le prolapsus », « pesanteur »…) plutôt que des
+  synonymes. Si une étude de bon niveau contredit le livre sur un fait, ne
+  tranche pas en silence : garde la formulation du livre ou nuance-la, et
+  signale l'écart dans `brief.md` pour l'utilisatrice.
 - **Vérification scientifique systématique (outils science)** : avant
   d'écrire, chaque chiffre, définition et recommandation passe par les
   outils science, jamais par la mémoire ni par l'article du blog seul.
