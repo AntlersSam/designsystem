@@ -219,10 +219,10 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
       <div class="ttl" id="t-n1"><div class="kk"><span class="ml"><span>Le repère du livre, par jour</span></span></div><h2 class="tt"><span class="nb">≈ 1,5 L</span> pour <span class="hl nb">5 à 7</span> mictions</h2></div>
       <div class="ttl" id="t-a0"><div class="kk"><span class="ml"><span>Calendrier 1</span></span></div><h2 class="tt">Elle boit <span class="hl">beaucoup</span></h2></div>
       <div class="ttl" id="t-a1"><div class="kk"><span class="ml"><span>Calendrier 1</span></span></div><h2 class="tt"><span class="hl">Gros volumes</span>, sans urgenturie</h2></div>
-      <div class="ttl" id="t-a2"><div class="kk"><span class="ml"><span>Calendrier 1</span></span></div><h2 class="tt">D'abord, corriger les <span class="hl">boissons</span></h2></div>
+      <div class="ttl" id="t-a2"><div class="kk"><span class="ml"><span>Calendrier 1</span></span></div><h2 class="tt">D’abord, corriger les <span class="hl">boissons</span></h2></div>
       <div class="ttl" id="t-b0"><div class="kk"><span class="ml"><span>Calendrier 2</span></span></div><h2 class="tt">Boissons dans le <span class="hl">repère</span></h2></div>
       <div class="ttl" id="t-b1"><div class="kk"><span class="ml"><span>Calendrier 2</span></span></div><h2 class="tt">Petits volumes, <span class="hl nb">urgenturie forte</span></h2></div>
-      <div class="ttl" id="t-b2"><div class="kk"><span class="ml"><span>Calendrier 2</span></span></div><h2 class="tt">Signal <span class="hl">avant</span> d'être pleine</h2></div>
+      <div class="ttl" id="t-b2"><div class="kk"><span class="ml"><span>Calendrier 2</span></span></div><h2 class="tt">Signal <span class="hl">avant</span> d’être pleine</h2></div>
       <div class="ttl" id="t-b3"><div class="kk"><span class="ml"><span>Orientation</span></span></div><h2 class="tt">Hyperactivité <span class="hl">vésicale</span></h2></div>
       <div class="ttl" id="t-lim"><div class="kk"><span class="ml"><span>Limite</span></span></div><h2 class="tt">Il oriente, sans <span class="hl">diagnostic</span></h2></div>
 
@@ -239,9 +239,9 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
       <!-- ===== takeover: à retenir + end card ===== -->
       <section id="take">
         <i class="rg r2" data-layout-allow-overflow></i><i class="rg r1"></i>
-        <div class="ttl" id="t-ret"><div class="kk"><span class="ml"><span>À retenir</span></span></div><h2 class="tt">Lisez <span class="ul">dans l'ordre</span></h2></div>
+        <div class="ttl" id="t-ret"><div class="kk"><span class="ml"><span>À retenir</span></span></div><h2 class="tt">Lisez <span class="ul">dans l’ordre</span></h2></div>
         <div id="ret-list">
-          <div class="it" id="ri-1"><span class="ml n"><span>1</span></span><span class="ml w"><span>Ce qu'elle boit</span></span></div>
+          <div class="it" id="ri-1"><span class="ml n"><span>1</span></span><span class="ml w"><span>Ce qu’elle boit</span></span></div>
           <div class="it" id="ri-2"><span class="ml n"><span>2</span></span><span class="ml w"><span>Le volume de chaque miction</span></span></div>
           <div class="it" id="ri-3"><span class="ml n"><span>3</span></span><span class="ml w"><span>Ce qui précède chaque fuite</span></span></div>
         </div>
@@ -251,7 +251,7 @@ svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke
 </svg></div>
           <div id="end-art">
             <span class="ml"><span>Modèle de feuille et consigne</span></span>
-            <span class="ml"><span>dans l'article Hey Lilie</span></span>
+            <span class="ml"><span>dans l’article Hey Lilie</span></span>
           </div>
           <div id="end-save">
             <svg viewBox="0 0 80 80"><path id="bm" d="M22 10 H58 V70 L40 55 L22 70 Z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" /></svg>
@@ -518,8 +518,8 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 3.825, "words": [{"w": "Huit", 
         const e0 = start("cta");
         H.sink("#t-ret .kk .ml > span", e0 - 0.7);
         H.linesOut("#t-ret .tt", e0 - 0.7);
-        H.sink("#ret-list .ml > span", e0 - 0.35, { stagger: 0.03 });
-        H.enter("#end-mark", e0 - 0.1, { y: 40 });   // official DS logo (stacked, currentColor)
+        H.sink("#ret-list .ml > span", e0 - 0.45, { stagger: 0.02 });   // list fully gone (≈ e0 + 0.12) before the logo shows
+        H.enter("#end-mark", e0 + 0.1, { y: 40 });   // was e0 - 0.1: the logo appeared over "Ce qu'elle boit"   // official DS logo (stacked, currentColor)
         H.rise("#end-art .ml:nth-child(1) > span", cue("cta", 0, "modèle"));
         H.rise("#end-art .ml:nth-child(2) > span", cue("cta", 0, "l'article"));
         tl.set("#end-save svg", { autoAlpha: 1 }, cue("cta", 0, "enregistrez"));

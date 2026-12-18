@@ -247,7 +247,7 @@
       // seat: rises from below the frame to just under the perineum
       const sy = lerp(1060, 888, s.sit);
       seatTop.setAttribute("d", `M380 ${sy.toFixed(1)} L940 ${sy.toFixed(1)}`);
-      seatFill.setAttribute("d", `M380 ${sy.toFixed(1)} L940 ${sy.toFixed(1)} L940 ${(sy + 90).toFixed(1)} L380 ${(sy + 90).toFixed(1)} Z`);
+      seatFill.setAttribute("d", `M380 ${sy.toFixed(1)} L940 ${sy.toFixed(1)} L940 ${(sy + 45).toFixed(1)} L380 ${(sy + 45).toFixed(1)} Z`);   // 45 (was 90): the block stays above the viewfinder's bottom corners
       seat.style.display = s.sit > 0.001 ? "" : "none";
       geom.seat = [660, sy];
       // pain spot on the sacro-coccygeal junction
