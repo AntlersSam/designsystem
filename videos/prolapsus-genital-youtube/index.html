@@ -762,7 +762,7 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 5.931, "words": [{"w": "Elle", 
         const rDn = txt(rG, 1080, 636, "au-dessous (+)", { anchor: "end", size: 32, color: INK2, weight: 400 });
         const BANDS = [[60, 259], [271, 389], [401, 551], [563, 650]];
         const bands = BANDS.map(([a, b]) => mk(rG, "rect", { x: 1150, y: a, width: 16, height: b - a, rx: 8, fill: TINT }));
-        const SL = [["Stade 1", "> 1 cm au-dessus"], ["Stade 2", "à 1 cm près"], ["Stade 3", "> 1 cm au-dessous"], ["Stade 4", "éversion presque complète"]];
+        const SL = [["Stade 1", "> 1 cm au-dessus"], ["Stade 2", "à 1 cm près"], ["Stade 3", "> 1 cm au-dessous"], ["Stade 4", "éversion presque complète"]];
         const sLab = SL.map(([n, d], i) => { const mid = (BANDS[i][0] + BANDS[i][1]) / 2, g = mk(rG, "g");
           txt(g, 1190, mid - 2, n, { anchor: "start", size: 40, color: VIOLET }); txt(g, 1190, mid + 34, d, { anchor: "start", size: 32, color: INK2, weight: 400 }); return g; });
         const MY = [Ycm(-2.6), Ycm(0), Ycm(2.2), Ycm(4.2)];
@@ -776,11 +776,11 @@ window.HL_CUES = {"hook": [{"start": 0.3, "dur": 5.931, "words": [{"w": "Elle", 
         const poT = [1290, 1510].map((x) => mk(rtG, "path", { d: `M${x} ${RTY - 22} L${x} ${RTY + 22}`, stroke: VIOLET, "stroke-width": 7, "stroke-linecap": "round" }));
         const poL = [["avant", 1290], ["après", 1510]].map(([s, x]) => txt(rtG, x, RTY - 46, s, { size: 34, color: VIOLET }));
         const poD = Array.from({ length: 10 }, (_, i) => mk(rtG, "circle", { cx: 548 + i * 56, cy: 520, r: 20, fill: "#ffffff", stroke: VIOLET, "stroke-width": 5 }));
-        const poTx = txt(rtG, 800, 610, "9 essais sur 10 : pas d'effet ajouté sur le prolapsus", { size: 38, color: INK2, weight: 400 });
+        const poTx = txt(rtG, 800, 610, "9 essais sur 10 : pas d’effet ajouté sur le prolapsus", { size: 38, color: INK2, weight: 400 });
         const al1 = txt(rtG, 1400, 500, "Douleur pelvienne", { size: 40, color: DEEP });
         const al2 = txt(rtG, 1400, 552, "Dyspareunie", { size: 40, color: DEEP });
         const alA = mk(rtG, "path", { d: "M1400 578 L1400 612 M1386 598 L1400 614 L1414 598", fill: "none", stroke: VIOLET, "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" });
-        const al3 = txt(rtG, 1400, 660, "Chirurgien d'abord", { size: 44, color: VIOLET });
+        const al3 = txt(rtG, 1400, 660, "Chirurgien d’abord", { size: 44, color: VIOLET });
 
         /* ---------- study sheets ---------- */
         const SHEETS = (svg, n, cols, x0, y0, px, py, w, h) => Array.from({ length: n }, (_, i) =>
