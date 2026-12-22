@@ -49,7 +49,8 @@ document.fonts.ready.then(() => {
   const ringY0 = K(ST + pB[1], [T.cu - 0.7, ST - 16, 1.2]);
   const donY = K(ST, [up.do, 4.9, ud]), donSq = K(0, [T.press, 1, 0.7], [T.dep - 0.1, 0, 0.9]), donRx = K(0.25, [D.do, 0.75, T.press - 0.35 - D.do], [T.press - 0.3, 1.5708, 0.9], [T.dep - 0.1, 0, 0.9]), donRz = K(0.05, [D.do, 0.5, T.press - 0.35 - D.do], [T.press - 0.3, 0.33, 0.9], [T.dep - 0.1, 0.1, 0.9]);
   const gelY = K(ST + 1.6, [up.ge, 7.0, ud]), gelRx = K(0.55, [T.tige - 0.4, -0.45, 1.2], [up.ge, 0.9, 0.7], [up.ge + 0.8, 0, 0.75]), gelRz = K(0.55, [T.tige - 0.4, 0.75, 1.2], [up.ge, 0, 0.8]);
-  const rinY = K(ST, [up.an, 5.1, ud], [T.sans + 0.2, 4.35, 1.3], [T.rel, 5.2, 0.9]), rinSq = K(0, [T.comp, 1, 0.7], [T.rep - 0.1, 0, 0.9]), rinRx = K(0.25, [D.an, 0.75, T.comp - 0.35 - D.an], [T.comp - 0.3, 1.5708, 0.9], [T.rep - 0.1, 0, 0.9]), rinRz = K(0.05, [D.an, 0.5, T.comp - 0.35 - D.an], [T.comp - 0.3, 0.33, 0.9], [T.rep - 0.1, 0.12, 0.9], [T.sans + 0.2, -0.02, 1.3], [T.rel, 0.12, 0.9]);
+  const ringOpen = up.an + 1.2;                               // il ne se rouvre qu’une fois en place
+  const rinY = K(ST, [up.an, 5.1, ud], [T.sans + 0.2, 4.35, 1.3], [T.rel, 5.2, 0.9]), rinSq = K(0, [T.comp, 1, 0.7], [ringOpen, 0, 0.9]), rinRx = K(0.25, [D.an, 0.75, T.comp - 0.35 - D.an], [T.comp - 0.3, 1.5708, 0.9], [ringOpen, 0, 0.9]), rinRz = K(0.05, [D.an, 0.5, T.comp - 0.35 - D.an], [T.comp - 0.3, 0.33, 0.9], [ringOpen, 0.12, 0.9], [T.sans + 0.2, -0.02, 1.3], [T.rel, 0.12, 0.9]);
   const pc = K(0, [T.st - 0.1, 1, 0.6], [T.mec, 0, 0.7]), ps = K(0, [T.cb - 0.1, 1, 0.6], [T.st - 0.1, 0, 0.6]);
   const RE = D.re + 0.85, cut = (d) => d + 1.0;              // objet précédent coupé une fois la caméra redescendue
 
@@ -74,7 +75,7 @@ document.fonts.ready.then(() => {
   function draw(t) {
     if (t < T.fin + 0.95) { const S = stateAt(t); E.render(S); const k = S.desc;
       put("#l-ves", E.project(-3.5 + 0.8 * k, 6.8 - 2.8 * k, 2.2)); put("#l-ute", E.project(-1.9, 11.2 - 2.7 * k, 2.2));
-      put("#l-lev", [815, 1312]); put("#l-com", E.project(lA[0], ST + lA[1], 0)); put("#l-sou", E.project(lB[0], ST + lB[1], 0)); }
+      put("#l-lev", [800, 1312]); put("#l-com", E.project(lA[0], ST + lA[1], 0)); put("#l-sou", E.project(lB[0], ST + lB[1], 0)); }
   }
   /* le rendu suit la tête de lecture, à chaque recherche d'image */
   const head = { _t: -1, get t() { return this._t; }, set t(v) { if (Math.abs(v - this._t) > 1e-5) { this._t = v; draw(v); } } };
@@ -84,7 +85,7 @@ document.fonts.ready.then(() => {
   gsap.set(["#cap", ".lab"], { autoAlpha: 0 });
   H.linesOut("#t-hook .tt", T.fall - 0.5);                                     // image 0 = vignette, titre déjà en place
   title("t-desc", T.fall - 0.1); H.fade("#l-ves", cue("hook", 0, "vessie"), 1, { d: 0.35 }); H.fade("#l-ute", cue("hook", 0, "utérus"), 1, { d: 0.35 });
-  H.fade("#cap", T.desc + 1.2, 1); H.fade(["#l-ves", "#l-ute", "#cap"], D.pr - 0.1, 0, { d: 0.3 });
+  H.fade("#cap", T.fall + 0.8, 1); H.fade(["#l-ves", "#l-ute", "#cap"], D.pr - 0.1, 0, { d: 0.3 });
   title("t-two", T.pr); H.fade("#l-com", T.com, 1, { d: 0.35 }); H.fade("#l-sou", T.sou, 1, { d: 0.35 }); H.fade(["#l-com", "#l-sou"], T.cu - 0.85, 0, { d: 0.3 });
   title("t-cube", T.cu); H.mark("#t-cube .hl", cue("cube", 0, "cube"));
   title("t-suc", T.cu1 + 0.1); H.mark("#t-suc .hl", cue("cube", 1, "ventouse"));
@@ -94,7 +95,7 @@ document.fonts.ready.then(() => {
   title("t-gel2", T.ge1 + 0.1); H.mark("#t-gel2 .hl", T.but);
   title("t-ann", T.an); H.mark("#t-ann .hl", T.an + 1.2);
   title("t-ann2", T.rep); title("t-ann3", T.sans + 0.1); H.fade("#l-lev", T.rel + 0.45, 1, { d: 0.35 }); H.fade("#l-lev", D.re + 0.05, 0, { d: 0.25 });
-  title("t-r1", T.re - 0.75); title("t-r2", T.req); title("t-r4", T.cb - 0.1); H.mark("#t-r4 .hl:first-child", T.cb + 0.45); H.mark("#t-r4 .hl:last-child", T.st + 0.1);
+  title("t-r1", T.re - 0.75); title("t-r2", T.req); title("t-r4", T.cb - 0.1); H.mark("#t-r4 .h-com", T.cb + 0.45); H.mark("#t-r4 .h-sou", T.st + 0.1);
   H.takeover("#take", T.fin, { x: 540, y: 1050 });
   tl.set(["#t-r4", "#gl"], { autoAlpha: 0 }, T.fin + 1.3);
   H.enter("#end-mark", T.fin + 0.7, { y: 40 }); H.rise("#end .ml > span", T.fin + 1.0);
@@ -102,7 +103,7 @@ document.fonts.ready.then(() => {
   /* ---------- son ---------- */
   for (const t of Object.values(D)) sfx("whoosh", t + 0.1, 0.5);
   for (const t of Object.values(up)) sfx("whoosh", t + 0.1, 0.7);
-  sfx("whoosh", T.desc, 0.6); sfx("pop", T.com, 0.6); sfx("pop", T.sou, 0.6); sfx("pop", T.adh + 0.45, 0.9); sfx("pop", T.dep + 0.3, 0.7); sfx("pop", T.but, 0.9); sfx("pop", T.rep + 0.3, 0.7); sfx("swell", T.rel - 0.2, 0.6); sfx("hit", T.fin + 0.2, 0.6);
+  sfx("whoosh", T.desc, 0.6); sfx("pop", T.com, 0.6); sfx("pop", T.sou, 0.6); sfx("pop", T.adh + 0.45, 0.9); sfx("pop", T.dep + 0.3, 0.7); sfx("pop", T.but, 0.9); sfx("pop", ringOpen + 0.3, 0.7); sfx("swell", T.rel - 0.2, 0.6); sfx("hit", T.fin + 0.2, 0.6);
   window.HL_T = T;
   window.__timelines["main"] = tl;
 });

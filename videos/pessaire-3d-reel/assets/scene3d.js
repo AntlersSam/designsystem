@@ -97,9 +97,11 @@ window.HL3D = (() => {
 
     /* ---------- releveurs : hamac, coupé au ras du plan, percé par le vagin ---------- */
     const LX = 90, LZ = 40, lg = new T.PlaneGeometry(1, 1, LX, LZ), lgB = lg.clone(), lEdge = new T.PlaneGeometry(1, 1, LX, 2);
-    const levM = clay(0xb9a5de); levM.onBeforeCompile = (s) => {
+    /* le trou suit le contour réel du vagin à chaque hauteur (texture : avant, arrière, largeur, médiane) */
+    const hole = new T.DataTexture(new Float32Array((NY + 1) * 4), NY + 1, 1, T.RGBAFormat, T.FloatType), holeL = { value: 8.4 };
+    const levM = clay(0xb9a5de); levM.onBeforeCompile = (s) => { s.uniforms.hole = { value: hole }; s.uniforms.holeL = holeL;
       s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vP;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvP = position;");
-      s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vP;").replace("#include <clipping_planes_fragment>", "if (length(vec2(vP.x/0.75, vP.z/1.75)) < 1.0) discard;"); };
+      s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vP;uniform sampler2D hole;uniform float holeL;").replace("#include <clipping_planes_fragment>", "vec4 hp=texture2D(hole,vec2((clamp((vP.y+.25)/(holeL+.4),0.,1.)*130.+.5)/131.,.5));float hx=vP.x-hp.w;if(length(vec2(vP.x/0.75,vP.z/1.75))<1.0||length(vec2(hx/((hx<0.?hp.x:hp.y)+.2),vP.z/(hp.z+.2)))<1.0)discard;"); };
     const levs = [lg, lgB, lEdge].map((g) => add(g, levM));
 
     /* ---------- pessaires ---------- */
@@ -149,6 +151,7 @@ window.HL3D = (() => {
       for (let it = 0; it < 3; it++) for (const P of prof) { let pr = P[0]; for (let j = 1; j < NY; j++) { const v = P[j]; P[j] = Math.max(P === M ? -9 : 0, (pr + 2 * v + P[j + 1]) / 4); pr = v; } }
       const off = [0, 1, 2, 3].map((s) => strips.slice(0, s).reduce((x, w) => x + w, 0) * (NY + 1));
       const put = (s, j, i, x, y, z) => { const k = (off[s] + j * strips[s] + i) * 3; cp[k] = x; cp[k + 1] = y; cp[k + 2] = z; };
+      for (let j = 0; j <= NY; j++) hole.image.data.set([A[j], B[j], C[j], M[j]], j * 4); hole.needsUpdate = true; holeL.value = L;
       const suck = S.cube.on ? S.suct : 0;
       for (let j = 0; j <= NY; j++) { const y = mix(y0, y1, j / NY), n = mix(1, 0.42, Q[j]), dq = clamp(1 - ((y - cubeY) / 1.5) ** 2), dim = suck * 0.42 * dq * dq * (Q[j] > 0 ? 1 : 0);
         const P = (th, e) => { const c = Math.cos(th), s = Math.sin(th), px = Math.sign(c) * Math.pow(Math.abs(c), n), pz = -Math.pow(Math.abs(s), n);
