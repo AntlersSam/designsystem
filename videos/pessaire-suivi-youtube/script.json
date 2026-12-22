@@ -1,0 +1,197 @@
+{
+  "title": "Suivi d'un pessaire : calendrier, signes d'alerte et œstrogènes locaux",
+  "format": "YouTube 16:9, 1920×1080",
+  "audience": "kinésithérapeutes et sages-femmes",
+  "series": "Lilie Décrypte — Pessaire, épisode 4",
+  "question": "Que surveiller chez une patiente qui porte un pessaire ?",
+  "answer": "Le suivi d'un pessaire suit un calendrier et trois niveaux d'alerte ; les complications graves viennent surtout d'un suivi interrompu.",
+  "sources": [
+    "Hey Lilie, Gyneas. Guide pratique du pessaire. Hey Lilie ; s. d. [version VF 3]. p. 33-35, 39-40",
+    "Zhou Y, Yin R, Zhang Y, et al. Effects of intravaginal conjugated oestrogen on pessary continuation for pelvic organ prolapse: multicentre, randomised, double blind, placebo controlled trial. BMJ. 2025;389:e084418. PMID 40578851"
+  ],
+  "voice": {
+    "engine": "placeholder",
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "UaGvaD7NWzU5mJNoUqoY",
+    "name": "Perle",
+    "tempo": 1.1
+  },
+  "scenes": [
+    {
+      "id": "ouverture",
+      "vo": [
+        "Une patiente de quatre-vingt-deux ans entre en maison de retraite ; dans son dossier, rien n'indique qu'elle porte un pessaire depuis deux ans.",
+        "Ce scénario, le guide le décrit comme l'origine des complications les plus graves.",
+        "Que surveiller chez une patiente qui porte un pessaire ?"
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "plan",
+      "vo": [
+        "Pour répondre, cinq étapes : le calendrier, trois niveaux de signes, le suivi perdu, la muqueuse sans œstrogènes, puis ce que montre un essai randomisé."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "ch1-dates",
+      "vo": [
+        "Selon le guide Hey Lilie et Gyneas, le premier contrôle a lieu sept à dix jours après la pose.",
+        "Le deuxième contrôle vient à un mois, puis un autre à trois mois.",
+        "Ensuite, le suivi devient régulier : tous les six mois si la tolérance est bonne.",
+        "Chez une patiente autonome, sans symptôme ni pathologie associée, une visite par an peut suffire."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch1-rapproche",
+      "vo": [
+        "À l'inverse, le suivi se resserre, toutes les six à huit semaines, chez les patientes âgées, fragiles ou dépendantes.",
+        "C'est le cas surtout quand elles ne gèrent pas seules le retrait et l'entretien du pessaire."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch1-objectifs",
+      "vo": [
+        "À chaque visite, cinq objectifs : vérifier la position du pessaire et évaluer la tolérance de la muqueuse.",
+        "Puis adapter le dispositif, renforcer l'éducation thérapeutique, et surveiller les signes d'alerte.",
+        "Le livre de Sandrine Galliac Alanbari ajoute un repère, changer le cube tous les deux à trois ans selon son usage.",
+        "Limite : ce calendrier est un repère de pratique, et le guide ne cite pas d'étude qui l'ait validé."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "ch2-frequents",
+      "vo": [
+        "Le guide classe les signes à surveiller en trois niveaux.",
+        "Premier niveau, fréquent et bénin : des sécrétions vaginales, une légère odeur, une irritation locale comme une brûlure superficielle.",
+        "Ces signes sont souvent transitoires ; ils justifient un nettoyage adapté, une lubrification, ou un œstrogène local si besoin.",
+        "Le pessaire n'a pas forcément à être retiré."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch2-moins-frequents",
+      "vo": [
+        "Deuxième niveau, moins fréquent : des douleurs pelviennes ou vaginales, une infection locale avec des pertes malodorantes, une vaginite.",
+        "S'y ajoutent les érosions visibles à l'examen, les saignements hors période de retrait, et les troubles nouveaux de la miction ou de la défécation.",
+        "Ces signes imposent un examen approfondi et l'arrêt temporaire du pessaire.",
+        "Parfois, ils conduisent à un traitement local ou à un changement de modèle."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch2-rares",
+      "vo": [
+        "Troisième niveau, exceptionnel mais grave : un pessaire incarcéré, une fistule vésico-vaginale ou recto-vaginale.",
+        "Le guide cite aussi l'incarcération de l'intestin grêle, un impact fécal sévère, et la pyélonéphrite secondaire."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "ch3-cause",
+      "vo": [
+        "Selon le guide, ces complications graves ont une cause commune : un suivi interrompu.",
+        "Une absence prolongée de suivi, la perte de contact avec le professionnel qui a posé le pessaire, une entrée en établissement, un relais qui ne se fait pas."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch3-facteurs",
+      "vo": [
+        "Chez la patiente âgée, le guide retient trois facteurs de risque.",
+        "Premier facteur : une atrophie vaginale sévère, non traitée.",
+        "Deuxième facteur : un changement de soignant, sans que l'information sur le pessaire soit transmise.",
+        "Troisième facteur : un changement de lieu de vie, entrée en établissement ou retour à domicile, sans continuité du suivi."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch3-transmettre",
+      "vo": [
+        "La parade est écrite : anticiper la coordination du suivi, et adresser un courrier explicite au médecin ou à l'équipe qui prend le relais.",
+        "Dans le dossier, notez le type de pessaire, la date de mise en place et les modalités de surveillance prévues."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "ch4-atrophie",
+      "vo": [
+        "À la ménopause, la baisse des œstrogènes amincit l'épithélium vaginal, qui perd son élasticité, s'assèche et saigne plus facilement.",
+        "Le glycogène local diminue, et le microbiote vaginal se modifie.",
+        "Cette muqueuse supporte moins bien le frottement et l'appui du pessaire.",
+        "Elle résiste moins aux infections, et s'expose davantage aux érosions et aux saignements, surtout sans surveillance."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch4-protocole",
+      "vo": [
+        "Le guide propose d'abord de réhydrater la muqueuse avec un hydratant vaginal non hormonal, pendant quinze jours à un mois.",
+        "C'est un avis des auteurs, pour éviter les brûlures d'un œstrogène appliqué sur une muqueuse trop sèche.",
+        "Le livre, lui, conseille simplement d'introduire le cube avec une crème aux œstrogènes chez la femme ménopausée.",
+        "Viennent ensuite les œstrogènes locaux, en crème, ovule ou anneau, chaque jour ou deux fois par semaine pendant deux à trois semaines.",
+        "Puis une à deux applications par semaine en entretien, avec un suivi médical et une réévaluation régulière des bénéfices et des risques."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch4-precautions",
+      "vo": [
+        "Après un cancer du sein hormonodépendant, le guide demande d'en discuter avec l'oncologue.",
+        "En cas de contre-indication ou de refus, il privilégie les hydratants non hormonaux au long cours, des pessaires souples de petite taille, et un suivi plus rapproché."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "ch5-essai",
+      "vo": [
+        "Les œstrogènes locaux aident-ils vraiment les femmes qui portent un pessaire ?",
+        "En deux mille vingt-cinq, un essai randomisé en double aveugle a inclus quatre cent vingt femmes ménopausées, porteuses d'un anneau.",
+        "Une crème d'œstrogènes conjugués était comparée à une crème placebo, chaque soir pendant deux semaines, puis deux fois par semaine pendant un an."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch5-resultats",
+      "vo": [
+        "À un an, la poursuite du pessaire avec satisfaction était la même dans les deux groupes, autour de quatre-vingt-sept pour cent.",
+        "En revanche, les pertes excessives, les érosions et les saignements étaient moins fréquents sous œstrogènes.",
+        "Les érosions ou ulcérations, par exemple, touchaient environ deux pour cent des femmes sous œstrogènes, contre près de sept pour cent sous placebo."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch5-limite",
+      "vo": [
+        "Limite : un seul essai, mené en Chine, avec des anneaux seulement, et sans l'étape de réhydratation proposée par le guide.",
+        "Les œstrogènes pourraient donc réduire les complications de la muqueuse, sans faire durer davantage le port du pessaire."
+      ],
+      "breath": 1.0
+    },
+    {
+      "id": "retour",
+      "vo": [
+        "Revenons à la patiente qui entre en maison de retraite.",
+        "Un courrier, la date de mise en place et un calendrier de contrôle rendent son pessaire visible à l'équipe qui prend le relais."
+      ],
+      "breath": 1.0
+    },
+    {
+      "id": "a-retenir",
+      "vo": [
+        "Le suivi d'un pessaire suit un calendrier et trois niveaux d'alerte ; les complications graves viennent surtout d'un suivi interrompu."
+      ],
+      "breath": 1.5
+    },
+    {
+      "id": "cta",
+      "vo": [
+        "Le guide Hey Lilie et Gyneas et la formation pratique à la pose de pessaires sont en lien sous la vidéo."
+      ],
+      "breath": 0.45
+    }
+  ]
+}

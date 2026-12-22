@@ -1,0 +1,75 @@
+{
+  "title": "Coccygodynie : que peut la thérapie manuelle ?",
+  "audience": "kinésithérapeutes et sages-femmes",
+  "question": "Face à une coccygodynie, que peut vraiment apporter la thérapie manuelle ?",
+  "sources": [
+    "Maigne JY, Chatellier G, Faou ML, Archambeau M. The treatment of chronic coccydynia with intrarectal manipulation: a randomized controlled study. Spine (Phila Pa 1976). 2006;31(18):E621-7. doi:10.1097/01.brs.0000231895.72380.64",
+    "Maigne JY, Guedj S, Straus C. Idiopathic coccygodynia: lateral roentgenograms in the sitting position and coccygeal discography. Spine (Phila Pa 1976). 1994;19(8):930-4. doi:10.1097/00007632-199404150-00011",
+    "Maigne JY, Tamalet B. Standardized radiologic protocol for the study of common coccygodynia and characteristics of the lesions observed in the sitting position. Spine (Phila Pa 1976). 1996;21(22):2588-93. doi:10.1097/00007632-199611150-00008",
+    "Galliac Alanbari S. Coccygodynie : traitement en kinésithérapie. Hey Lilie, mis à jour le 27 novembre 2026. https://www.hey-lilie.fr/coccygodynie-traitement-kine/"
+  ],
+  "voice": {
+    "engine": "file",
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "UaGvaD7NWzU5mJNoUqoY",
+    "name": "Perle",
+    "tempo": 1.05
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "vo": [
+        "Trois mois après un forceps, elle s'assoit sur une fesse et grimace en se relevant.",
+        "Face à une coccygodynie, que peut vraiment apporter la thérapie manuelle ?"
+      ],
+      "breath": 0.8
+    },
+    {
+      "id": "debout",
+      "vo": [
+        "Debout, le coccyx prolonge le sacrum, et le releveur de l'anus s'y attache.",
+        "Les clichés dynamiques, prescrits par le médecin, comparent le coccyx debout puis assis."
+      ],
+      "breath": 0.5
+    },
+    {
+      "id": "assis",
+      "vo": [
+        "Assise, il peut glisser en arrière : c'est la luxation postérieure.",
+        "Debout, il revient le plus souvent de lui-même : la luxation est dynamique."
+      ],
+      "breath": 0.7
+    },
+    {
+      "id": "main",
+      "vo": [
+        "La thérapie manuelle vise donc la douleur et la tension du releveur de l'anus.",
+        "Le geste est intrarectal : consentement éclairé, et pour le kiné, prescription médicale."
+      ],
+      "breath": 0.6
+    },
+    {
+      "id": "preuve",
+      "vo": [
+        "L'essai de référence compare trois séances de manipulation intrarectale à une physiothérapie externe, chez cent deux patients.",
+        "À un mois, les questionnaires s'améliorent davantage ; la part de bons résultats, elle, ne diffère pas significativement.",
+        "Essai ouvert, sans placebo : effet modeste, meilleur sur un coccyx stable et une douleur récente."
+      ],
+      "breath": 0.8
+    },
+    {
+      "id": "retenir",
+      "vo": [
+        "Rien ne montre que la thérapie manuelle remet le coccyx en place : elle peut soulager, modestement et à court terme, puis il faut savoir réorienter."
+      ],
+      "breath": 0.6
+    },
+    {
+      "id": "cta",
+      "vo": [
+        "Enregistrez-le, et retrouvez les drapeaux rouges dans l'article Hey Lilie."
+      ]
+    }
+  ]
+}

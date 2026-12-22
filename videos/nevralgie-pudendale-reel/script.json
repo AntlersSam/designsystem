@@ -1,0 +1,78 @@
+{
+  "title": "Névralgie pudendale : la reconnaître au cabinet",
+  "audience": "kinésithérapeutes et sages-femmes",
+  "question": "Comment reconnaître une névralgie pudendale au cabinet ?",
+  "sources": [
+    "Labat JJ, Riant T, Robert R, Amarenco G, Lefaucheur JP, Rigaud J. Diagnostic criteria for pudendal neuralgia by pudendal nerve entrapment (Nantes criteria). Neurourol Urodyn. 2008;27(4):306-10. doi:10.1002/nau.20505",
+    "Levesque A, Bautrant E, Quistrebert V, et al. Recommendations on the management of pudendal nerve entrapment syndrome: a formalised expert consensus. Eur J Pain. 2022;26(1):7-17. doi:10.1002/ejp.1861",
+    "Labat JJ, Riant T, Lassaux A, et al. Adding corticosteroids to the pudendal nerve block for pudendal neuralgia: a randomised, double-blind, controlled trial. BJOG. 2017;124(2):251-60. doi:10.1111/1471-0528.14222",
+    "Ploteau S, Perrouin-Verbe MA, Labat JJ, Riant T, Levesque A, Robert R. Anatomical variants of the pudendal nerve observed during a transgluteal surgical approach in a population of patients with pudendal neuralgia. Pain Physician. 2017;20(1):E137-43",
+    "Abreu-Mendes P, Baranowski AP, Berghmans B, et al. Myofascial pelvic pain: best orientation and clinical practice. Eur Urol Focus. 2023;9(1):172-7. doi:10.1016/j.euf.2022.07.007",
+    "Ahmed M, Zavridis P, Hadjiconstanti D, Zis P. The diagnosis and management of pudendal neuralgia. Pain Ther. 2026;15(1):97-129. doi:10.1007/s40122-025-00803-w",
+    "Galliac Alanbari S. Névralgie pudendale : critères de Nantes et rôle du kiné. Hey Lilie, mis à jour le 27 novembre 2026. https://www.hey-lilie.fr/nevralgie-pudendale-kine/"
+  ],
+  "voice": {
+    "engine": "file",
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "UaGvaD7NWzU5mJNoUqoY",
+    "name": "Perle",
+    "tempo": 1.05
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "vo": [
+        "Une brûlure de l'anus à la vulve, absente au réveil, qui monte dès qu'elle s'assoit.",
+        "Comment reconnaître une névralgie pudendale au cabinet ?"
+      ],
+      "breath": 0.7
+    },
+    {
+      "id": "nerf",
+      "vo": [
+        "Le nerf pudendal naît des racines sacrées deux à quatre et donne la sensibilité de l'anus au clitoris.",
+        "Il contourne l'épine sciatique, pris en pince entre le ligament sacro-épineux et le ligament sacro-tubéral."
+      ],
+      "breath": 0.5
+    },
+    {
+      "id": "assise",
+      "vo": [
+        "Assise, le nerf peut se comprimer contre le ligament sacro-tubéral : c'est le modèle du syndrome canalaire.",
+        "Dans ce modèle, couchée, la pression diminue, ce qui cadre avec une douleur qui ne réveille pas la nuit."
+      ],
+      "breath": 0.6
+    },
+    {
+      "id": "criteres",
+      "vo": [
+        "Les critères de Nantes sont d'abord quatre signes cliniques : territoire du nerf, aggravation assise, pas de réveil nocturne, pas de déficit sensitif objectif.",
+        "Le cinquième critère, un bloc anesthésique du nerf pudendal positif, est un geste médical guidé par l'imagerie.",
+        "Limite : c'est un consensus d'experts de deux mille huit, et sa précision diagnostique n'a pas été mesurée."
+      ],
+      "breath": 0.6
+    },
+    {
+      "id": "muscle",
+      "vo": [
+        "Au toucher pelvien, toujours avec consentement éclairé, cherchez des points gâchettes de l'obturateur interne et du releveur de l'anus.",
+        "Cette composante musculaire accompagne souvent la névralgie, et c'est sur elle que votre rééducation peut agir."
+      ],
+      "breath": 0.7
+    },
+    {
+      "id": "retenir",
+      "vo": [
+        "Les critères de Nantes orientent sans prouver : vous repérez le tableau et la composante musculaire, le médecin complète par le bloc anesthésique."
+      ],
+      "breath": 0.6
+    },
+    {
+      "id": "cta",
+      "vo": [
+        "Enregistrez-le, et retrouvez les critères d'exclusion et les signes d'alerte dans l'article Hey Lilie."
+      ]
+    }
+  ]
+}

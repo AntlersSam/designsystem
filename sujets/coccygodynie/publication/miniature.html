@@ -1,0 +1,80 @@
+<!doctype html>
+<!--
+  Miniature YouTube — Coccygodynie (1280×720). Deux variantes : #a (papier,
+  schéma du film) et #b (violet, anneaux). Rendu : node render.mjs (sert le
+  dépôt en local, Playwright, deviceScaleFactor 1, après document.fonts.ready).
+  Polices, logo et schéma référencés depuis les dossiers des films : rien
+  n'est copié ici (les polices Neue Haas sont sous licence).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Miniature — Coccygodynie</title>
+<script src="../../../videos/coccygodynie-youtube/assets/hl-anatomy-cx.js"></script>
+<style>
+@font-face { font-family: "HL Display"; font-weight: 500; src: url("../../../videos/coccygodynie-youtube/assets/fonts/nhg-display-65.otf") format("opentype"); }
+:root { --violet: #7a29ff; --deep: #290a5c; --paper: #f6f8fb; --ink: #0a0a0f; --tint: #ede8f7; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1280px; height: 720px; overflow: hidden; }
+body { font-family: "HL Display", sans-serif; font-weight: 500; -webkit-font-smoothing: antialiased; }
+.v { display: none; position: absolute; inset: 0; overflow: hidden; }
+body[data-v="a"] #va, body[data-v="b"] #vb { display: block; }
+.logo { position: absolute; width: 74px; height: 55px; background: currentColor;
+  -webkit-mask: url("../../../videos/coccygodynie-reel/assets/brand/logo-stacked-light.svg") center / contain no-repeat;
+          mask: url("../../../videos/coccygodynie-reel/assets/brand/logo-stacked-light.svg") center / contain no-repeat; }
+
+/* ---------- A : papier, le schéma du film ---------- */
+#va { background: var(--paper); color: var(--ink); }
+#va h1 { position: absolute; left: 70px; top: 150px; width: 620px; font-size: 118px; line-height: 0.98; letter-spacing: -0.025em; }
+#va h1 .k { color: var(--violet); }
+#va .tag { position: absolute; left: 74px; top: 568px; display: inline-flex; align-items: center; height: 58px; padding: 0 28px;
+  border-radius: 9999px; background: var(--tint); color: var(--deep); font-size: 32px; border: 2px solid rgba(122,41,255,.18); }
+#va svg { position: absolute; left: 650px; top: 20px; width: 640px; height: 680px; }
+#va .logo { right: 40px; bottom: 34px; color: var(--ink); }
+
+/* ---------- B : violet, anneaux ---------- */
+#vb { background: radial-gradient(120% 130% at 72% 40%, #8f4bff 0%, #7a29ff 38%, #4a17a6 72%, #290a5c 100%); color: #fff; }
+#vb i { position: absolute; border-radius: 50%; border: 2px solid rgba(255,255,255,.2); }
+#vb i.r1 { left: 760px; top: 70px; width: 580px; height: 580px; }
+#vb i.r2 { left: 640px; top: -50px; width: 820px; height: 820px; border-color: rgba(255,255,255,.13); }
+#vb i.r3 { left: 520px; top: -170px; width: 1060px; height: 1060px; border-color: rgba(255,255,255,.08); }
+#vb h1 { position: absolute; left: 76px; top: 150px; width: 1100px; font-size: 168px; line-height: 0.96; letter-spacing: -0.03em; }
+#vb h1 s { text-decoration: none; position: relative; }
+#vb h1 s::after { content: ""; position: absolute; left: -6px; right: -6px; top: 54%; height: 16px; border-radius: 8px; background: #fff; }
+#vb .sub { position: absolute; left: 80px; top: 540px; font-size: 60px; color: #d2baf7; letter-spacing: -0.01em; }
+#vb .logo { right: 44px; bottom: 36px; color: #fff; }
+</style>
+</head>
+<body data-v="a">
+
+<section class="v" id="va">
+  <h1>Le remettre <span class="k">en&nbsp;place&#8239;?</span></h1>
+  <span class="tag">Coccygodynie</span>
+  <svg id="sa" viewBox="150 190 860 914" aria-hidden="true"></svg>
+  <span class="logo" aria-label="hey lilie"></span>
+</section>
+
+<section class="v" id="vb">
+  <i class="r3"></i><i class="r2"></i><i class="r1"></i>
+  <h1>Remettre<br><s>en place</s>&#8239;?</h1>
+  <p class="sub">Coccygodynie</p>
+  <span class="logo" aria-label="hey lilie"></span>
+</section>
+
+<script>
+  const v = (location.hash || "#a").slice(1);
+  document.body.dataset.v = v;
+  // Le bassin assis du film, coccyx en luxation postérieure, douleur sacro-coccygienne.
+  const P = HLA.pelvis(document.getElementById("sa"), { prefix: "ma", state: { sit: 1, seat: 1, coccyx: 1, pain: 1 } });
+  const C = HLA.COL;
+  for (const [k, e] of Object.entries(P.parts)) {
+    if (["coccyx", "sacrum", "seat", "pain", "load"].includes(k)) continue;
+    e.style.opacity = 0.45;
+  }
+  P.part("coccyx").setAttribute("stroke", "#7a29ff");
+  P.part("coccyx").setAttribute("stroke-width", 30);
+  P.part("sacrum").setAttribute("stroke", "#d2baf7");
+  document.fonts.ready.then(() => { document.body.dataset.ready = "1"; });
+</script>
+</body>
+</html>

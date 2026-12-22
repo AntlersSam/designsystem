@@ -1,0 +1,1440 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Calendrier mictionnel — Hey Lilie</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/vendor/CustomEase.min.js"></script>
+    <script src="assets/vendor/SplitText.min.js"></script>
+    <script src="assets/vendor/DrawSVGPlugin.min.js"></script>
+    <script src="assets/vendor/hl-motion.js"></script>
+    <script src="assets/cal.js"></script>
+    <style>
+/* @hl:css */
+/* Hey Lilie — motion kit (9:16 1080×1920 and 16:9 1920×1080)
+ * Tokens and type follow the Hey Lilie Design System (Claude Design):
+ *   one typeface, Neue Haas Grotesk Display, 55 Roman (400) + 65 Medium (500), nothing bolder;
+ *   sentence case everywhere (no uppercase labels), display tracking ~0, labels +0.02–0.03em;
+ *   violet #7A29FF on off-white #F6F8FB, deep #290A5C, soft #D2BAF7, tint #EDE8F7;
+ *   no other accent colour, no film grain.
+ * build.py inlines this file into index.html and rewrites the @font-face
+ * block when the Neue Haas files are present. Until then Inter Tight stands in.
+ */
+
+/* @hl-fonts:start */
+@font-face { font-family: "HL Display"; font-weight: 400; src: url("assets/fonts/nhg-display-55.otf") format("opentype"); }
+@font-face { font-family: "HL Display"; font-weight: 500 800; src: url("assets/fonts/nhg-display-65.otf") format("opentype"); }
+@font-face { font-family: "HL Text"; font-weight: 400; src: url("assets/fonts/nhg-display-55.otf") format("opentype"); }
+@font-face { font-family: "HL Text"; font-weight: 500 800; src: url("assets/fonts/nhg-display-65.otf") format("opentype"); }
+/* @hl-fonts:end */
+
+:root {
+  /* brand — Hey Lilie Design System tokens (tokens.css) */
+  --violet: #7a29ff;          /* --hl-purple */
+  --violet-700: #6a1fe5;      /* pressed purple */
+  --violet-500: #a46dff;      /* --hl-purple-bright */
+  --violet-300: #d2baf7;      /* --hl-purple-soft */
+  --violet-200: #d2baf7;
+  --violet-100: #ede8f7;      /* --hl-purple-tint */
+  --deep: #290a5c;            /* --hl-purple-deep */
+  --marker: #d2baf7;          /* highlighter behind ink: purple-soft */
+  --ink: #000000;             /* --hl-ink */
+  --ink-2: #262023;           /* --hl-graphite */
+  --ink-3: #999999;           /* --hl-grey-700 (fg-muted) */
+  --line: #ababab;            /* --hl-grey-500, strokes and rules */
+  --hair: #e5e7eb;            /* --hl-grey-300, table hairlines */
+  --paper: #f6f8fb;           /* --hl-grey-50, slide ground */
+  --alert: #7a29ff;           /* the DS has no warning hue: limits speak in violet */
+  --alert-line: #7a29ff;
+  --ok: #16a34a;
+  --no: #ef4444;
+
+  /* 9:16 grid — essentials stay inside x 90–940, y 285–1450 */
+  --m-left: 96px;
+  --m-right: 140px;
+  --safe-top: 300px;
+  --safe-bottom: 470px;
+
+  /* type scale for a phone held at arm's length */
+  --t-hero: 136px;
+  --t-h1: 104px;
+  --t-h2: 80px;
+  --t-lead: 52px;
+  --t-label: 40px;
+  --t-small: 34px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+body { font-family: "HL Text", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--paper); }
+
+/* ---------- world & camera ---------- */
+.world { position: absolute; left: 0; top: 0; width: 1080px; will-change: transform; }
+.frame { position: relative; width: 1080px; height: 1920px; }
+.safe { position: absolute; left: var(--m-left); right: var(--m-right); top: var(--safe-top); bottom: var(--safe-bottom); }
+
+/* ---------- texture: paper grain, jittered at 12 fps by HL.grain ---------- */
+.grain { position: absolute; inset: -120px; pointer-events: none; z-index: 50; opacity: 0.045; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 320px 320px; }
+.vignette { position: absolute; inset: 0; pointer-events: none; z-index: 49;
+  background: radial-gradient(120% 80% at 50% 45%, rgba(255,255,255,0) 60%, rgba(122,41,255,0.035) 100%); }
+
+/* ---------- chrome: brand mark + chapter (outside the world, never moves) ----------
+ * .chrome-bg is a paper band the world scrolls under, so moving text never
+ * collides with the brand mark during camera moves. */
+.chrome-bg { position: absolute; left: 0; right: 0; top: 0; height: 410px; z-index: 39; pointer-events: none;
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper) 76%, rgba(246, 248, 251, 0) 100%); }
+.chrome { position: absolute; left: var(--m-left); right: var(--m-right); top: 300px; z-index: 40;
+  display: flex; justify-content: space-between; align-items: baseline; }
+.mark { color: var(--ink); display: flex; align-items: center; }
+.mark svg { display: block; height: 52px; width: auto; }
+.mark i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--violet); margin: 0 5px; }
+.chapter { position: relative; height: 40px; overflow: hidden; min-width: 360px; text-align: right; }
+.chapter span { position: absolute; right: 0; top: 0; display: block; white-space: nowrap; font-family: "HL Text"; font-weight: 500;
+  font-size: 30px; letter-spacing: 0.02em; color: var(--ink-2); }
+.chapter b { color: var(--violet); font-weight: 500; margin-right: 12px; }
+
+/* ---------- type ---------- */
+.hero, .h1, .h2 { font-family: "HL Display"; font-weight: 500; color: var(--ink); }
+.hero { font-size: var(--t-hero); line-height: 1.12; letter-spacing: -0.01em; }
+.h1 { font-size: var(--t-h1); line-height: 1.12; letter-spacing: -0.005em; }
+.h2 { font-size: var(--t-h2); line-height: 1.12; letter-spacing: 0; }
+.lead { font-size: var(--t-lead); line-height: 1.2; font-weight: 400; color: var(--ink-2); letter-spacing: 0.005em; }
+.label { font-size: var(--t-label); line-height: 1.2; font-weight: 500; color: var(--ink); letter-spacing: 0.01em; }
+.small { font-size: var(--t-small); line-height: 1.3; font-weight: 400; color: var(--ink-2); letter-spacing: 0.01em; }
+.kicker { font-size: 30px; font-weight: 500; letter-spacing: 0.03em; color: var(--violet); }
+.v { color: var(--violet); }
+.dim { color: var(--ink-3); }
+
+/* masked line reveal — HL.lines wraps each line itself; this is for hand-built lines */
+.ml { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.ml > span { display: block; }
+
+/* highlighter & underline are BACKGROUNDS of an inline span, so they follow the
+ * text across line breaks (box-decoration-break: clone) and sit behind the ink.
+ *   <span class="hl">mot clé</span>     <span class="ul">mot clé</span>
+ * HL.mark / HL.under grow background-size from 0% to 100% — never set it in CSS.
+ * Keep them above the descender (≤ 88%): SplitText's line masks clip below it. */
+.hl, .ul { background-repeat: no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hl { background-image: linear-gradient(var(--marker), var(--marker)); background-position: 0 85%; background-size: 0% 62%;
+  padding: 0 0.05em; margin: 0 -0.05em; }
+.ul { background-image: linear-gradient(var(--ul, var(--violet)), var(--ul, var(--violet))); background-position: 0 86%; background-size: 0% 0.075em; }
+/* keeps a word and its asterisk together: <span class="nw">mot<sup class="ast">*</sup></span> */
+.nw { white-space: nowrap; }
+
+/* strike: <span class="st">mot<i class="st-bar"></i></span> */
+.st { position: relative; display: inline-block; }
+.st-bar { position: absolute; left: -0.04em; right: -0.04em; top: 52%; height: 0.09em; border-radius: 0.05em;
+  background: var(--ink); transform-origin: 0 50%; display: block; }
+
+/* ---------- the "Limite" footnote device (same every time) ----------
+ * <sup class="ast">*</sup> after the claim + .note at the bottom of the safe area */
+.ast { display: inline-block; color: var(--alert-line); font-weight: 500; font-size: 0.7em; vertical-align: super; line-height: 0; margin-left: 0.04em; }
+.note { position: absolute; left: 0; right: 0; bottom: 0; }
+.note-rule { display: block; height: 3px; width: 100%; background: var(--violet); transform-origin: 0 50%; margin-bottom: 26px; }
+.note-k { display: block; overflow: hidden; font-size: 30px; line-height: 1.2; font-weight: 500; letter-spacing: 0.03em; color: var(--violet); margin-bottom: 10px; }
+.note-k > span { display: block; }
+.note-t { font-size: 46px; line-height: 1.2; font-weight: 400; color: var(--ink); letter-spacing: 0.01em; }
+
+/* ---------- drawings ---------- */
+svg.draw { overflow: visible; }
+svg.draw .ink { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+svg.draw .ink-v { fill: none; stroke: var(--violet); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+svg.draw .ink-l { fill: none; stroke: var(--line); stroke-width: 4; stroke-linecap: round; }
+svg.draw .arc { fill: none; stroke-width: 36; }
+svg.draw .ink-a { fill: none; stroke: var(--alert-line); stroke-width: 6; stroke-linecap: round; }
+.tag { position: absolute; font-size: var(--t-label); font-weight: 500; color: var(--ink); white-space: nowrap; letter-spacing: 0.01em; }
+
+/* /@hl:css */
+
+      /* ================================================================
+       * 16:9 house layout (YouTube, 1920 × 1080) — from videos/vessie-hyperactive
+       *   chrome      y 54            chapter pill (left) · brand mark (right)
+       *   title slot  y 104 → ~260    kicker 32 px + title 78 px, centred
+       *   schema      y 290 → 1010    #view: one window, the camera pans a world of boards
+       * ================================================================ */
+      html, body { width: 1920px; height: 1080px; }
+      .layer { position: absolute; inset: 0; }
+      .ttl { position: absolute; left: 160px; right: 160px; top: 104px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; z-index: 10; }
+      .kk { font-family: "HL Text"; font-weight: 500; font-size: 32px; letter-spacing: 0.03em; line-height: 1.2; color: var(--violet); }
+      .tt { font-family: "HL Display"; font-weight: 500; font-size: 78px; line-height: 1.12; letter-spacing: -0.005em; color: var(--ink); }
+      .a { color: var(--deep); }
+      .g { color: var(--ink-3); }
+
+      /* chrome */
+      .chrome { position: absolute; left: 96px; right: 96px; top: 54px; z-index: 40; display: flex; justify-content: space-between; align-items: center; }
+      .chapter { min-width: 700px; text-align: left; height: 52px; }
+      .chapter span { left: 0; right: auto; height: 52px; line-height: 52px; padding: 0 26px; border-radius: 9999px; background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.06); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); font-size: 30px; color: var(--ink); }
+      .mark svg { height: 54px; }
+
+      /* hook */
+      #hk-stack { position: absolute; left: 0; right: 0; top: 300px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+      #hk-stack .ml > span { font-family: "HL Display"; font-weight: 500; font-size: 120px; line-height: 1.12; letter-spacing: -0.01em; }
+      #hk-k { position: absolute; left: 0; right: 0; top: 200px; text-align: center; }
+      #hk-k .ml > span { font-family: "HL Text"; font-weight: 500; font-size: 36px; letter-spacing: 0.03em; color: var(--violet); }
+      #hk-svg { position: absolute; left: 0; top: 0; overflow: visible; }
+
+      /* plan */
+      #plan-list { position: absolute; left: 0; right: 0; top: 320px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+      #plan-list .row { width: 860px; display: flex; gap: 40px; align-items: baseline; }
+      #plan-list .ml > span { font-family: "HL Display"; font-weight: 500; font-size: 58px; line-height: 1.14; letter-spacing: 0; }
+      #plan-list .n { width: 90px; flex: none; }
+      #plan-list .n > span { color: var(--violet); font-size: 40px !important; }
+      #plan-ves { position: absolute; left: 160px; right: 160px; top: 560px; text-align: center; }
+      #plan-ves .ml > span { font-family: "HL Display"; font-weight: 500; font-size: 56px; line-height: 1.14; color: var(--ink-3); }
+
+      /* the schema window */
+      #art { position: absolute; inset: 0; z-index: 5; }
+      #view { position: absolute; left: 0; right: 0; top: 290px; height: 720px; overflow: hidden; }
+      #cam { position: absolute; left: 160px; top: 0; width: 1600px; height: 720px; }
+      #world { position: absolute; left: 0; top: 0; width: 14400px; height: 720px; }
+      .board { position: absolute; top: 0; width: 1600px; height: 720px; }
+      .board > svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      .board text { font-family: "HL Display"; font-weight: 500; }
+      .ab { position: absolute; }
+
+      /* items (title + sub) */
+      .it { display: flex; flex-direction: column; gap: 6px; }
+      .it b { font-family: "HL Display"; font-weight: 500; font-size: 48px; line-height: 1.12; color: var(--ink); }
+      .it i { font-style: normal; font-family: "HL Text"; font-weight: 400; font-size: 34px; line-height: 1.25; letter-spacing: 0.01em; color: var(--ink-2); }
+      .it i.a { color: var(--deep); }
+      .it.v b { color: var(--violet); }
+      .it.d b { color: var(--deep); }
+      .fl { display: flex; align-items: center; gap: 24px; font-family: "HL Display"; font-weight: 500; font-size: 46px; line-height: 1.15; color: var(--ink); }
+      .fl::before { content: ""; width: 18px; height: 18px; flex: none; border-radius: 50%; background: var(--violet); }
+      .fl.d::before { background: var(--deep); }
+      .src { font-family: "HL Text"; font-weight: 400; font-size: 32px; line-height: 1.25; color: var(--ink-3); letter-spacing: 0.01em; }
+      .big { font-family: "HL Display"; font-weight: 500; font-size: 120px; line-height: 1.05; color: var(--violet); letter-spacing: -0.01em; }
+      .lab { font-family: "HL Text"; font-weight: 400; font-size: 36px; line-height: 1.2; color: var(--ink); }
+
+      /* ch1 */
+      #sym-int { left: 0; top: 70px; width: 600px; }
+      #sym-q { left: 760px; top: 30px; width: 840px; display: flex; flex-direction: column; gap: 30px; }
+      #sym-q .q { font-family: "HL Display"; font-weight: 500; font-size: 56px; line-height: 1.12; color: var(--ink); }
+      #sym-q .q .v { color: var(--violet); }
+      #day-lb { left: 0; top: 150px; width: 1600px; height: 50px; }
+      .dl { position: absolute; font-family: "HL Text"; font-weight: 500; font-size: 34px; color: var(--ink-2); white-space: nowrap; }
+      #day-who { left: 0; top: 470px; width: 1600px; align-items: center; }
+      #fia-n { left: 0; top: 10px; display: flex; gap: 90px; align-items: flex-end; }
+      #fia-n .nb { display: flex; flex-direction: column; gap: 4px; }
+      #fia-src { left: 0; top: 230px; }
+      #fia-ok { left: 0; top: 330px; width: 900px; display: flex; flex-direction: column; gap: 26px; }
+      #fia-ok .it b::before { content: ""; display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: var(--violet); margin-right: 22px; vertical-align: 0.12em; }
+      #fia-ok .it i { padding-left: 40px; }
+      #cot { left: 1000px; top: 500px; width: 600px; }
+      #cot .sc { display: flex; gap: 22px; margin-top: 18px; }
+      #cot .sc span { width: 76px; height: 76px; border-radius: 50%; border: 3px solid var(--violet); display: flex; align-items: center; justify-content: center;
+        font-family: "HL Display"; font-weight: 500; font-size: 40px; color: var(--violet); }
+      #j-src { left: 0; top: 0; }
+      .jb { position: absolute; top: 80px; width: 360px; height: 150px; border-radius: 14px; background: var(--hair); display: flex; align-items: center; justify-content: center;
+        font-family: "HL Display"; font-weight: 500; font-size: 48px; color: var(--ink-3); }
+      .vb-l { position: absolute; left: 0; font-family: "HL Text"; font-weight: 500; font-size: 36px; color: var(--ink-2); }
+      .vb { position: absolute; left: 230px; height: 56px; border-radius: 10px; transform-origin: 0 50%; }
+      #v94 { left: 1270px; top: 470px; }
+      #pad-a { left: 120px; top: 120px; width: 600px; }
+      #pad-b { left: 900px; top: 120px; width: 640px; }
+      #pad-plus { left: 760px; top: 150px; font-family: "HL Display"; font-weight: 500; font-size: 90px; color: var(--violet); }
+      #pad-a .big, #pad-b .big { font-size: 96px; }
+
+      /* the sheet */
+      .sheet { position: absolute; left: 0; top: 30px; width: 1190px; height: 660px; background: #fff; border-radius: 6px; border: 1px solid rgba(0, 0, 0, 0.06); }
+      .sh-title { position: absolute; left: 28px; top: 22px; font-family: "HL Display"; font-weight: 500; font-size: 36px; line-height: 1.2; color: var(--ink); white-space: nowrap; }
+      .sh-ex { position: absolute; right: 28px; top: 26px; font-family: "HL Text"; font-weight: 500; font-size: 30px; line-height: 1.2; color: var(--ink-3); letter-spacing: 0.02em; }
+      .sh-h { position: absolute; height: 76px; display: flex; flex-direction: column; justify-content: flex-start; padding-top: 6px; }
+      .sh-h b { font-family: "HL Display"; font-weight: 500; font-size: 32px; line-height: 1.15; color: var(--ink); white-space: nowrap; }
+      .sh-h i { font-style: normal; font-family: "HL Text"; font-weight: 400; font-size: 30px; line-height: 1.15; color: var(--ink-3); white-space: nowrap; }
+      .sh-rule { position: absolute; left: 20px; right: 20px; height: 3px; background: var(--ink); transform-origin: 0 50%; }
+      .sh-line { position: absolute; left: 20px; right: 20px; height: 2px; background: var(--hair); }
+      .sh-line.tot-line { height: 3px; background: var(--ink); }
+      .sh-c { position: absolute; }
+      .sh-c .sv { position: absolute; left: 0; top: 10px; font-family: "HL Text"; font-weight: 400; font-size: 34px; line-height: 1.2; color: var(--ink); white-space: nowrap; letter-spacing: 0.01em; }
+      .sh-c.r7 .sv { font-weight: 500; }
+      .sh-night { position: absolute; left: 20px; right: 20px; background: var(--violet-100); }
+      .sh-hirow { position: absolute; left: 20px; right: 20px; background: var(--violet-100); }
+      .sh-lost { position: absolute; left: 20px; right: 20px; border: 3px dashed var(--deep); border-radius: 8px; }
+      .badge { position: absolute; top: 46px; width: 52px; height: 52px; border-radius: 50%; background: var(--violet); color: #fff; display: flex; align-items: center; justify-content: center;
+        font-family: "HL Display"; font-weight: 500; font-size: 32px; }
+      /* right panel of the sheet board */
+      .pn { position: absolute; left: 1250px; width: 350px; }
+      .pn .it b { font-size: 44px; }
+      .pn .it i { font-size: 32px; }
+      #gl-v { left: 1250px; top: 420px; width: 230px; text-align: center; }
+      #gl-v b { font-family: "HL Display"; font-weight: 500; font-size: 48px; color: var(--violet); }
+      .lg { display: flex; flex-direction: column; gap: 14px; }
+      .lg span { font-family: "HL Text"; font-weight: 400; font-size: 36px; line-height: 1.2; color: var(--ink-2); white-space: nowrap; }
+      .lg span b { font-family: "HL Display"; font-weight: 500; color: var(--violet); display: inline-block; min-width: 44px; }
+      .days { display: flex; flex-direction: column; gap: 18px; }
+      .days span { font-family: "HL Text"; font-weight: 500; font-size: 36px; color: var(--ink-2); padding-bottom: 8px; border-bottom: 4px solid var(--hair); width: 220px; }
+      .err { display: flex; flex-direction: column; gap: 4px; }
+      .err em { font-style: normal; font-family: "HL Text"; font-weight: 500; font-size: 30px; letter-spacing: 0.02em; color: var(--deep); }
+      .err b { font-family: "HL Display"; font-weight: 500; font-size: 42px; line-height: 1.12; color: var(--ink); }
+      .err.ok em { color: var(--violet); }
+      .err.ok b { color: var(--violet); }
+
+      /* compare boards */
+      .bh { position: absolute; display: flex; flex-direction: column; gap: 6px; }
+      .bh .k { font-family: "HL Text"; font-weight: 500; font-size: 30px; letter-spacing: 0.02em; color: var(--ink-3); }
+      .bh .n { font-family: "HL Display"; font-weight: 500; font-size: 52px; line-height: 1.12; color: var(--ink); }
+      .bt { position: absolute; font-family: "HL Display"; font-weight: 500; font-size: 44px; line-height: 1.12; white-space: nowrap; }
+
+      /* profiles */
+      .pf { position: absolute; top: 0; width: 370px; height: 720px; }
+      .pf .ph { position: absolute; left: 0; top: 0; width: 370px; }
+      .pf .ph .k { font-family: "HL Text"; font-weight: 500; font-size: 30px; letter-spacing: 0.02em; color: var(--violet); }
+      .pf .ph .n { font-family: "HL Display"; font-weight: 500; font-size: 46px; line-height: 1.12; color: var(--ink); margin-top: 4px; }
+      .pf .po { position: absolute; left: 0; top: 540px; width: 370px; font-family: "HL Display"; font-weight: 500; font-size: 38px; line-height: 1.15; color: var(--violet); }
+      .pf .po.d { color: var(--deep); }
+      .pf .pw { position: absolute; left: 0; top: 540px; width: 370px; font-family: "HL Text"; font-weight: 400; font-size: 34px; line-height: 1.25; color: var(--ink-2); }
+      #pf-legend { left: 0; top: 660px; width: 1600px; display: flex; justify-content: center; gap: 60px; }
+      #pf-legend span { font-family: "HL Text"; font-weight: 400; font-size: 30px; color: var(--ink-3); display: flex; align-items: center; gap: 14px; }
+      #pf-legend i { display: inline-block; }
+
+      /* alerte */
+      #al-a { left: 0; top: 10px; width: 720px; display: flex; flex-direction: column; gap: 26px; }
+      #al-b { left: 860px; top: 10px; width: 740px; display: flex; flex-direction: column; gap: 26px; }
+      .colk { font-family: "HL Text"; font-weight: 500; font-size: 32px; letter-spacing: 0.02em; color: var(--ink-3); }
+      #al-flow { left: 0; top: 440px; width: 1600px; }
+      #al-flow .rule { display: block; height: 3px; background: var(--ink); transform-origin: 0 50%; margin-bottom: 30px; }
+      #al-steps { display: flex; align-items: flex-start; gap: 40px; }
+      #al-steps .ar { font-family: "HL Display"; font-weight: 500; font-size: 44px; color: var(--violet); line-height: 1.12; white-space: nowrap; }
+
+      /* progrès */
+      #sp-items { left: 560px; top: 40px; width: 1040px; display: flex; flex-direction: column; gap: 40px; }
+      #sp-vid { display: flex; align-items: center; gap: 26px; }
+      #sp-vid svg { width: 64px; height: 64px; flex: none; }
+      #cmp-mid { left: 650px; top: 130px; width: 300px; display: flex; flex-direction: column; gap: 30px; text-align: center; }
+      #cmp-mid .eq { font-family: "HL Display"; font-weight: 500; font-size: 38px; line-height: 1.15; color: var(--ink); }
+      #cmp-mid .eq b { color: var(--violet); font-weight: 500; }
+      #cmp-cyc { left: 0; top: 590px; width: 1600px; text-align: center; }
+      #cmp-cyc b { font-family: "HL Display"; font-weight: 500; font-size: 44px; color: var(--ink); }
+
+      /* retour */
+      #fd-a { left: 40px; top: 600px; width: 600px; text-align: center; }
+      #fd-b { left: 760px; top: 600px; width: 840px; text-align: center; }
+      .fdl { font-family: "HL Display"; font-weight: 500; font-size: 42px; line-height: 1.12; }
+
+      /* the "Limite" footnote, placed per use */
+      .nbox { position: absolute; z-index: 8; }
+      .nbox .note-t { font-size: 38px; }
+
+      /* takeover: à retenir + end card — DS bold radial surface */
+      #take, .card { position: absolute; inset: 0; background: var(--violet); overflow: hidden; }
+      #take { z-index: 45; }
+      .glow { position: absolute; left: 410px; top: -10px; width: 1100px; height: 1100px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #a46dff 0%, #7a29ff 100%); }
+      .rg { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.18); }
+      .rg.r1 { left: 660px; top: 240px; width: 600px; height: 600px; border-color: rgba(255, 255, 255, 0.25); }
+      .rg.r2 { left: 580px; top: 160px; width: 760px; height: 760px; }
+      .rg.r3 { left: 420px; top: 0; width: 1080px; height: 1080px; border-color: rgba(255, 255, 255, 0.08); }
+      .card { z-index: 60; }
+      .cd-in { position: absolute; left: 160px; right: 160px; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; text-align: center; }
+      .pill { display: inline-flex; align-items: center; height: 60px; padding: 0 30px; border-radius: 9999px; background: #fff; color: #000;
+        font-family: "HL Text"; font-weight: 500; font-size: 30px; letter-spacing: 0.02em; }
+      .cd-t { font-family: "HL Display"; font-weight: 500; font-size: 132px; line-height: 1.12; letter-spacing: -0.01em; color: #fff; }
+      .cd-logo { color: #fff; }
+      .cd-logo svg { display: block; height: 300px; width: auto; }
+      #take .kk { color: rgba(255, 255, 255, 0.85); }
+      #take .tt { color: #fff; }
+      #ret { position: absolute; left: 160px; right: 160px; top: 400px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; }
+      #ret .n { font-family: "HL Display"; font-weight: 500; font-size: 40px; color: rgba(255, 255, 255, 0.75); }
+      #ret .w { font-family: "HL Display"; font-weight: 500; font-size: 84px; color: #fff; letter-spacing: -0.01em; }
+      #ret .d { font-family: "HL Text"; font-weight: 400; font-size: 38px; line-height: 1.25; color: rgba(255, 255, 255, 0.92); }
+      #ret .ret-rule { display: block; height: 4px; background: #fff; transform-origin: 0 50%; margin: 16px 0 22px; }
+      #end { position: absolute; left: 0; right: 0; top: 120px; display: flex; flex-direction: column; align-items: center; gap: 46px; text-align: center; }
+      #end-mark { color: #fff; }
+      #end-mark svg { display: block; height: 230px; width: auto; }
+      #end-f { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+      #end-f .k > span { font-family: "HL Text"; font-weight: 500; font-size: 32px; letter-spacing: 0.03em; color: rgba(255, 255, 255, 0.85); }
+      #end-f .f > span { font-family: "HL Display"; font-weight: 500; font-size: 58px; color: #fff; }
+      #end-f .l > span { font-family: "HL Text"; font-weight: 400; font-size: 36px; color: #fff; }
+      #end-f .gap { height: 18px; }
+      #end-rule { width: 520px; height: 4px; background: #fff; transform-origin: 50% 50%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-hl-root data-composition-id="main" data-start="0" data-duration="390.822" data-width="1920" data-height="1080">
+
+      <!-- ===== chrome ===== -->
+      <div class="chrome" id="chrome">
+        <div class="chapter">
+          <span><b>01</b>Un outil validé</span>
+          <span><b>02</b>La consigne</span>
+          <span><b>03</b>L'ordre de lecture</span>
+          <span><b>04</b>Quatre profils</span>
+          <span><b>05</b>Erreurs fréquentes</span>
+          <span><b>06</b>Suivre les progrès</span>
+        </div>
+        <div class="mark" id="brand"><svg role="img" aria-label="hey lilie" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 40" fill="none">
+  <path d="M 19.439 39.621 L 22.518 39.621 L 22.518 26.557 L 19.439 26.557 L 19.439 39.621 Z M 16.81 37.143 C 16.613 37.222 16.22 37.3 15.785 37.3 L 15.618 37.302 C 14.533 37.255 14.048 36.733 14.048 35.627 L 14.048 10.513 C 14.048 6.969 11.68 4.852 7.715 4.852 C 5.852 4.852 4.257 5.32 3.079 6.193 L 3.079 0 L 0 0 L 0 18.004 L 3.079 18.004 L 3.079 11.173 C 3.079 8.739 4.641 7.343 7.365 7.343 C 9.752 7.343 10.963 8.461 10.963 10.668 L 10.963 35.763 C 10.963 38.248 12.656 39.732 15.492 39.732 C 16.114 39.732 16.787 39.632 17.387 39.451 L 17.823 39.319 L 17.585 36.835 L 16.81 37.143 Z M 29.868 16.445 L 28.634 14.31 L 27.958 14.856 C 26.98 15.651 25.252 16.125 23.337 16.125 C 20 16.125 19.501 14.942 19.501 14.237 C 19.501 13.572 19.83 13.127 20.536 12.838 C 21.225 12.556 22.108 12.496 22.727 12.496 L 27.137 12.496 L 27.137 10.146 L 22.789 10.146 C 21.026 10.146 20.133 9.596 20.133 8.511 C 20.133 6.874 22.594 6.697 23.652 6.697 C 25.084 6.697 26.365 6.981 27.567 7.564 L 28.257 7.898 L 29.232 5.734 L 28.748 5.468 C 27.456 4.778 25.527 4.367 23.59 4.367 C 21.652 4.367 20.162 4.732 19.029 5.425 C 17.833 6.156 17.2 7.193 17.2 8.424 C 17.2 9.549 17.711 10.532 18.608 11.199 C 17.314 11.875 16.569 12.992 16.569 14.33 C 16.569 15.667 17.226 16.662 18.47 17.397 C 19.643 18.09 21.304 18.455 23.274 18.455 C 25.875 18.455 28.136 17.831 29.48 16.742 L 29.867 16.445 L 29.868 16.445 Z M 35.315 39.621 L 38.394 39.621 L 38.394 26.557 L 35.315 26.557 L 35.315 39.621 Z M 52.766 35.855 L 52.09 36.401 C 51.112 37.195 49.385 37.669 47.469 37.669 C 44.132 37.669 43.634 36.487 43.634 35.782 C 43.634 35.117 43.962 34.672 44.669 34.383 C 45.357 34.1 46.241 34.041 46.859 34.041 L 51.269 34.041 L 51.269 31.691 L 46.921 31.691 C 45.159 31.691 44.265 31.141 44.265 30.056 C 44.265 28.418 46.726 28.242 47.784 28.242 C 49.217 28.242 50.497 28.525 51.699 29.108 L 52.389 29.443 L 53.364 27.278 L 52.881 27.013 C 51.588 26.323 49.66 25.911 47.722 25.911 C 45.785 25.911 44.294 26.277 43.161 26.969 C 41.965 27.701 41.332 28.738 41.332 29.969 C 41.332 31.094 41.843 32.076 42.741 32.744 C 41.446 33.419 40.701 34.537 40.701 35.874 C 40.701 37.212 41.359 38.207 42.603 38.942 C 43.775 39.634 45.437 40 47.406 40 C 50.008 40 52.269 39.375 53.612 38.286 L 54 37.989 L 52.766 35.855 L 52.766 35.855 Z M 32.691 37.143 C 32.495 37.222 32.102 37.3 31.666 37.3 L 31.5 37.302 C 30.415 37.255 29.929 36.733 29.929 35.627 L 29.929 21.618 L 26.85 21.618 L 26.85 35.763 C 26.85 38.248 28.543 39.733 31.378 39.733 C 31.999 39.733 32.673 39.633 33.273 39.451 L 33.712 39.319 L 33.463 36.837 L 32.691 37.143 Z M 45.342 16.555 L 45.342 15.719 L 45.331 15.724 L 45.331 5.926 L 42.331 5.926 L 42.331 11.94 C 42.331 13.088 41.964 14.028 41.27 14.661 C 40.59 15.279 39.591 15.605 38.378 15.605 C 36.11 15.605 34.96 14.534 34.96 12.421 L 34.96 5.926 L 31.961 5.926 L 31.961 12.572 C 31.961 14.325 32.542 15.7 33.688 16.659 C 34.768 17.561 36.329 18.038 38.203 18.038 C 39.827 18.038 41.264 17.603 42.337 16.812 C 42.319 19.339 41.149 20.418 38.434 20.418 C 36.67 20.418 35.054 19.898 34 18.99 L 33.485 18.547 L 31.898 20.605 L 32.24 20.905 C 33.617 22.111 35.962 22.832 38.514 22.832 C 43.046 22.832 45.343 20.719 45.343 16.555 L 45.342 16.555 Z" fill="currentColor" fill-rule="nonzero"></path>
+</svg></div>
+      </div>
+
+      <!-- ===== hook ===== -->
+      <div id="hook" class="layer">
+        <div id="hk-k"><span class="ml"><span>Le calendrier mictionnel de votre patiente</span></span></div>
+        <div id="hk-stack">
+          <span class="ml"><span>Une feuille <span id="hk-pl">pliée.</span></span></span>
+          <span class="ml"><span>Des heures notées.</span></span>
+          <span class="ml"><span class="a">Aucun volume, rien la nuit.</span></span>
+        </div>
+        <svg id="hk-svg" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+      </div>
+
+      <!-- ===== plan ===== -->
+      <div id="plan" class="layer">
+        <div id="plan-list">
+          <div class="row"><span class="ml n"><span>01</span></span><span class="ml"><span>Un outil fiable</span></span></div>
+          <div class="row"><span class="ml n"><span>02</span></span><span class="ml"><span>La consigne à donner</span></span></div>
+          <div class="row"><span class="ml n"><span>03</span></span><span class="ml"><span>L'ordre de lecture</span></span></div>
+          <div class="row"><span class="ml n"><span>04</span></span><span class="ml"><span>Quatre profils typiques</span></span></div>
+          <div class="row"><span class="ml n"><span>05</span></span><span class="ml"><span>Les erreurs fréquentes</span></span></div>
+          <div class="row"><span class="ml n"><span>06</span></span><span class="ml"><span>Le suivi des progrès</span></span></div>
+        </div>
+        <div id="plan-ves"><span class="ml"><span>Vessie hyperactive&nbsp;: un outil parmi d'autres</span></span></div>
+      </div>
+
+      <!-- ===== titles (one slot) ===== -->
+      <div class="ttl" id="t-hk"><div class="kk"><span class="ml"><span>Calendrier mictionnel</span></span></div><h2 class="tt">Que lire en <span class="hl">premier</span>&nbsp;?</h2></div>
+      <div class="ttl" id="t-plan"><div class="kk"><span class="ml"><span>Au programme</span></span></div><h2 class="tt">De la consigne à la <span class="hl">lecture</span></h2></div>
+      <div class="ttl" id="t-plan2"><div class="kk"><span class="ml"><span>Après la vessie hyperactive</span></span></div><h2 class="tt">Ici, c'est le <span class="hl">sujet</span></h2></div>
+      <div class="ttl" id="t-sym"><div class="kk"><span class="ml"><span>Un outil validé</span></span></div><h2 class="tt">Un symptôme, pas un <span class="hl">diagnostic</span></h2></div>
+      <div class="ttl" id="t-q"><div class="kk"><span class="ml"><span>Ce que l'interrogatoire ne dit pas</span></span></div><h2 class="tt">Ce qu'il faut <span class="hl">mesurer</span></h2></div>
+      <div class="ttl" id="t-rel"><div class="kk"><span class="ml"><span>Calendrier mictionnel</span></span></div><h2 class="tt">24 heures, <span class="hl">nuit comprise</span></h2></div>
+      <div class="ttl" id="t-fia"><div class="kk"><span class="ml"><span>Une étude espagnole</span></span></div><h2 class="tt">Est-il <span class="hl">fiable</span>&nbsp;?</h2></div>
+      <div class="ttl" id="t-fia2"><div class="kk"><span class="ml"><span>Calendrier de 3 jours</span></span></div><h2 class="tt">Faisable et <span class="hl">reproductible</span></h2></div>
+      <div class="ttl" id="t-cot"><div class="kk"><span class="ml"><span>D'où l'intérêt</span></span></div><h2 class="tt">D'une cotation <span class="hl">précise</span></h2></div>
+      <div class="ttl" id="t-3j"><div class="kk"><span class="ml"><span>Une étude anglaise</span></span></div><h2 class="tt">Pourquoi <span class="hl">trois</span> jours&nbsp;?</h2></div>
+      <div class="ttl" id="t-94"><div class="kk"><span class="ml"><span>3 jours face à 4 jours</span></span></div><h2 class="tt"><span class="hl">94&nbsp;%</span> de la variance</h2></div>
+      <div class="ttl" id="t-pad"><div class="kk"><span class="ml"><span>En complément</span></span></div><h2 class="tt">Compter n'est pas <span class="hl">peser</span></h2></div>
+      <div class="ttl" id="t-feu"><div class="kk"><span class="ml"><span>La consigne</span></span></div><h2 class="tt">Du lever au <span class="hl">lever</span></h2></div>
+      <div class="ttl" id="t-jrs"><div class="kk"><span class="ml"><span>La consigne</span></span></div><h2 class="tt"><span class="hl">Trois</span> jours, le plus souvent</h2></div>
+      <div class="ttl" id="t-col"><div class="kk"><span class="ml"><span>À chaque miction</span></span></div><h2 class="tt">L'heure et le <span class="hl">volume</span></h2></div>
+      <div class="ttl" id="t-urg"><div class="kk"><span class="ml"><span>Urgenturie</span></span></div><h2 class="tt">Cotée de <span class="hl">0 à 3</span></h2></div>
+      <div class="ttl" id="t-fui"><div class="kk"><span class="ml"><span>Fuite</span></span></div><h2 class="tt">Une lettre pour la <span class="hl">circonstance</span></h2></div>
+      <div class="ttl" id="t-boi"><div class="kk"><span class="ml"><span>Boissons</span></span></div><h2 class="tt">Des <span class="hl">équivalences</span> simples</h2></div>
+      <div class="ttl" id="t-rem"><div class="kk"><span class="ml"><span>Remarques</span></span></div><h2 class="tt">Tout ce qui peut <span class="hl">aider</span></h2></div>
+      <div class="ttl" id="t-lig"><div class="kk"><span class="ml"><span>Le geste clé</span></span></div><h2 class="tt">La première ligne, <span class="hl">en séance</span></h2></div>
+      <div class="ttl" id="t-exp"><div class="kk"><span class="ml"><span>La consigne</span></span></div><h2 class="tt">Des données <span class="hl">exploitables</span></h2></div>
+      <div class="ttl" id="t-b1"><div class="kk"><span class="ml"><span>Premier temps</span></span></div><h2 class="tt">Les <span class="hl">boissons</span></h2></div>
+      <div class="ttl" id="t-b2"><div class="kk"><span class="ml"><span>Premier temps</span></span></div><h2 class="tt">Quantité, répartition, <span class="hl">nature</span></h2></div>
+      <div class="ttl" id="t-b3"><div class="kk"><span class="ml"><span>Selon le livre</span></span></div><h2 class="tt">Les excitants <span class="hl">vésicaux</span></h2></div>
+      <div class="ttl" id="t-v1"><div class="kk"><span class="ml"><span>Deuxième temps</span></span></div><h2 class="tt">Fréquence et <span class="hl">volume</span></h2></div>
+      <div class="ttl" id="t-v2"><div class="kk"><span class="ml"><span>Repère du livre</span></span></div><h2 class="tt">Environ <span class="hl">3 heures</span></h2></div>
+      <div class="ttl" id="t-v3"><div class="kk"><span class="ml"><span>Deuxième temps</span></span></div><h2 class="tt">Le jour, la <span class="hl">nuit</span>, le total</h2></div>
+      <div class="ttl" id="t-v4"><div class="kk"><span class="ml"><span>Exemple</span></span></div><h2 class="tt">Le nombre seul <span class="hl">trompe</span></h2></div>
+      <div class="ttl" id="t-f1"><div class="kk"><span class="ml"><span>Troisième temps</span></span></div><h2 class="tt">Ce qui <span class="hl">précède</span> la fuite</h2></div>
+      <div class="ttl" id="t-f2"><div class="kk"><span class="ml"><span>Troisième temps</span></span></div><h2 class="tt">Deux colonnes <span class="hl">croisées</span></h2></div>
+      <div class="ttl" id="t-p1"><div class="kk"><span class="ml"><span>Profil 1</span></span></div><h2 class="tt">Fuites à <span class="hl">l'effort</span></h2></div>
+      <div class="ttl" id="t-p2"><div class="kk"><span class="ml"><span>Profil 2</span></span></div><h2 class="tt">Petits volumes, <span class="hl">urgenturies</span></h2></div>
+      <div class="ttl" id="t-p3"><div class="kk"><span class="ml"><span>Profil 3</span></span></div><h2 class="tt">Mictions de <span class="hl">précaution</span></h2></div>
+      <div class="ttl" id="t-p4"><div class="kk"><span class="ml"><span>Profil 4</span></span></div><h2 class="tt">Les <span class="hl">apports</span> d'abord</h2></div>
+      <div class="ttl" id="t-p4b"><div class="kk"><span class="ml"><span>Profil 4</span></span></div><h2 class="tt">Dans ce cas, un <span class="hl">avis médical</span></h2></div>
+      <div class="ttl" id="t-al"><div class="kk"><span class="ml"><span>Ces profils orientent</span></span></div><h2 class="tt">Orienter, pas <span class="hl">diagnostiquer</span></h2></div>
+      <div class="ttl" id="t-al2"><div class="kk"><span class="ml"><span>Selon le livre</span></span></div><h2 class="tt">Écarter avant de <span class="hl">rééduquer</span></h2></div>
+      <div class="ttl" id="t-al3"><div class="kk"><span class="ml"><span>Au cabinet</span></span></div><h2 class="tt">D'abord la <span class="hl">bandelette</span></h2></div>
+      <div class="ttl" id="t-e0"><div class="kk"><span class="ml"><span>En pratique</span></span></div><h2 class="tt">Les erreurs de <span class="hl">remplissage</span></h2></div>
+      <div class="ttl" id="t-e1"><div class="kk"><span class="ml"><span>Erreur 1</span></span></div><h2 class="tt">Rempli de <span class="hl">mémoire</span></h2></div>
+      <div class="ttl" id="t-e2"><div class="kk"><span class="ml"><span>Erreur 2</span></span></div><h2 class="tt">Des volumes <span class="hl">à l'œil</span></h2></div>
+      <div class="ttl" id="t-e3"><div class="kk"><span class="ml"><span>Erreur 3</span></span></div><h2 class="tt">La nuit <span class="hl">oubliée</span></h2></div>
+      <div class="ttl" id="t-e4"><div class="kk"><span class="ml"><span>Erreur 4</span></span></div><h2 class="tt">Boire moins pour <span class="hl">moins fuir</span></h2></div>
+      <div class="ttl" id="t-e5"><div class="kk"><span class="ml"><span>Selon le livre</span></span></div><h2 class="tt">On ne réduit pas, on <span class="hl">répartit</span></h2></div>
+      <div class="ttl" id="t-s1"><div class="kk"><span class="ml"><span>Suivre les progrès</span></span></div><h2 class="tt">Un support de <span class="hl">rééducation</span></h2></div>
+      <div class="ttl" id="t-s2"><div class="kk"><span class="ml"><span>Rééducation vésicale</span></span></div><h2 class="tt">Allonger par <span class="hl">paliers</span></h2></div>
+      <div class="ttl" id="t-c1"><div class="kk"><span class="ml"><span>Mesurer les progrès</span></span></div><h2 class="tt">Un nouveau <span class="hl">calendrier</span></h2></div>
+      <div class="ttl" id="t-c2"><div class="kk"><span class="ml"><span>Pour comparer</span></span></div><h2 class="tt">Les <span class="hl">mêmes conditions</span></h2></div>
+      <div class="ttl" id="t-c3"><div class="kk"><span class="ml"><span>Selon le livre</span></span></div><h2 class="tt">Le <span class="hl">cycle</span> compte aussi</h2></div>
+      <div class="ttl" id="t-c4"><div class="kk"><span class="ml"><span>Sur le papier</span></span></div><h2 class="tt">Des progrès qui <span class="hl">motivent</span></h2></div>
+      <div class="ttl" id="t-lim"><div class="kk"><span class="ml"><span>Étude anglaise</span></span></div><h2 class="tt">Le suivi, testé en <span class="hl">pilote</span></h2></div>
+      <div class="ttl" id="t-r1"><div class="kk"><span class="ml"><span>Retour au début</span></span></div><h2 class="tt">La consigne <span class="hl">manquait</span></h2></div>
+      <div class="ttl" id="t-r2"><div class="kk"><span class="ml"><span>Avec la consigne</span></span></div><h2 class="tt">Une image <span class="hl">fiable</span></h2></div>
+
+      <!-- ===== the schema window: one camera, a world of boards ===== -->
+      <div id="art">
+        <div id="view"><div id="cam"><div id="world">
+
+          <!-- 0 · symptom → the 24 h record -->
+          <div class="board" id="b-sym" style="left:0">
+            <svg id="sym-svg" viewBox="0 0 1600 720" width="1600" height="720"></svg>
+            <div class="ab it" id="sym-int"><b>Interrogatoire</b><i class="a">ne donne pas ces données de façon fiable</i></div>
+            <div class="ab" id="sym-q">
+              <div class="q">Combien de <span class="v">mictions</span>&nbsp;?</div>
+              <div class="q">À quel <span class="v">volume</span>&nbsp;?</div>
+              <div class="q">Quelles <span class="v">circonstances</span>&nbsp;?</div>
+              <div class="q">Que <span class="v">boit</span>-elle&nbsp;?</div>
+            </div>
+            <div class="ab" id="day-lb">
+              <span class="dl" style="left:0">Lever</span>
+              <span class="dl" style="left:960px">Coucher</span>
+              <span class="dl" style="right:0">Lever du lendemain</span>
+            </div>
+            <div class="ab it" id="day-who"><b>Tenu par la patiente elle-même</b></div>
+          </div>
+
+          <!-- 1 · reliability (Jimenez-Cidre 2015) -->
+          <div class="board" id="b-fia" style="left:1600px">
+            <div class="ab" id="fia-n">
+              <div class="nb" id="fia-n1"><span class="big" id="n14">14</span><span class="lab">unités d'urologie fonctionnelle</span></div>
+              <div class="nb" id="fia-n2"><span class="big" id="n136">136</span><span class="lab">femmes</span></div>
+            </div>
+            <div class="ab src" id="fia-src">Jimenez-Cidre et al., 2015 · Espagne · calendrier de 3 jours</div>
+            <div class="ab" id="fia-ok">
+              <div class="it"><b>Faisable</b></div>
+              <div class="it"><b>Reproductible</b><i>test-retest à 15 jours · CCI 0,67 à 0,92</i></div>
+              <div class="it"><b>Cohérent avec les questionnaires</b><i>de symptômes</i></div>
+            </div>
+            <div class="ab" id="cot"><div class="colk">Urgenturie, cotée de 0 à 3</div><div class="sc"><span>0</span><span>1</span><span>2</span><span>3</span></div></div>
+          </div>
+
+          <!-- 2 · three days (Bright 2014) + pad test -->
+          <div class="board" id="b-3j" style="left:3200px">
+            <div class="ab src" id="j-src">Bright et al., 2014 · calendrier ICIQ</div>
+            <div class="ab src" id="j-src2" style="left:470px; top:0">· 264 patients, hommes et femmes</div>
+            <div class="jb" id="jb1" style="left:0">Jour 1</div>
+            <div class="jb" id="jb2" style="left:413px">Jour 2</div>
+            <div class="jb" id="jb3" style="left:826px">Jour 3</div>
+            <div class="jb" id="jb4" style="left:1240px">Jour 4</div>
+            <div class="vb-l" id="vbl4" style="top:318px">4 jours</div>
+            <div class="vb" id="vb4" style="top:310px; width:1000px; background: var(--line)"></div>
+            <div class="vb-l" id="vbl3" style="top:448px">3 jours</div>
+            <div class="vb" id="vb3" style="top:440px; width:940px; background: var(--violet)"></div>
+            <div class="ab it v" id="v94"><b>≥ <span id="n94">94</span> %</b><i>de la variance</i></div>
+            <div class="ab it" id="pad-a"><span class="big">Compte</span><b>Calendrier mictionnel</b><i>le nombre de fuites</i></div>
+            <div class="ab" id="pad-plus">+</div>
+            <div class="ab it" id="pad-b"><span class="big">Pèse</span><b>Pad test</b><i>la pesée des protections, en complément</i></div>
+          </div>
+
+          <!-- 3 · the sheet -->
+          <div class="board" id="b-sheet" style="left:4800px">
+            <div id="sheet-host"></div>
+            <svg id="sheet-svg" viewBox="0 0 1600 720" width="1600" height="720"></svg>
+            <div class="ab" id="gl-v"><b><span id="gl-n">0</span> mL</b><div class="lab g">verre mesureur</div></div>
+            <div class="pn days" id="days" style="top:80px"><span>Jour 1</span><span>Jour 2</span><span>Jour 3</span><span>Jour 4</span></div>
+            <div class="pn lg" id="lg-urg" style="top:100px"><span><b>0</b> aucune</span><span><b>3</b> forte</span></div>
+            <div class="pn lg" id="lg-fui" style="top:100px"><span><b>T</b> toux</span><span><b>I</b> impériosité</span><span><b>M</b> marche</span></div>
+            <div class="pn lg" id="lg-boi" style="top:100px"><span>un verre</span><span>une tasse</span><span>un bol</span><span>une canette</span></div>
+            <div class="pn it" id="lg-rem" style="top:100px"><i>par exemple, l'aspect des urines</i></div>
+            <div class="pn it v" id="lig-a" style="top:220px; left:1230px"><b>Avec elle</b><i>en séance</i></div>
+            <div class="badge" id="bd1" style="left:869px">1</div>
+            <div class="badge" id="bd2" style="left:222px">2</div>
+            <div class="badge" id="bd3" style="left:627px">3</div>
+            <div class="pn" id="pb" style="top:60px; display:flex; flex-direction:column; gap:34px">
+              <div class="it v" id="pb1"><b>≈ 1,5 L par jour</b><i>repère du livre · 20 °C · hors allaitement</i></div>
+              <div class="it" id="pb2"><b>À adapter</b><i>chaleur, sport</i></div>
+              <div class="it" id="pb3"><b>Répartition, nature</b></div>
+            </div>
+            <div class="pn it" id="pb4" style="top:60px"><b>Excitants vésicaux</b><i>selon le livre&nbsp;:</i><i class="exc"><span>café,</span> <span>thé,</span> <span>vin blanc,</span> <span>champagne</span></i></div>
+            <div class="pn" id="pv" style="top:60px; display:flex; flex-direction:column; gap:34px">
+              <div class="it v" id="pv1"><b>≈ 3 h</b><i>entre deux mictions</i></div>
+              <div class="it v" id="pv2"><b>5 à 7 par jour</b><i>repère du livre</i></div>
+              <div class="it" id="pv3"><b>Ici&nbsp;: 7</b><i>6 le jour, 1 la nuit</i></div>
+            </div>
+            <div class="pn" id="pf" style="top:60px; display:flex; flex-direction:column; gap:30px">
+              <div class="it" id="pf1"><b>Toux, marche, charge&nbsp;?</b></div>
+              <div class="it d" id="pf2"><b>Urgenturie juste avant&nbsp;?</b></div>
+            </div>
+            <div class="pn" id="pf-x" style="top:60px; display:flex; flex-direction:column; gap:34px">
+              <div class="it" id="px1"><b>T · urgenturie 0</b><i>→ à l'effort</i></div>
+              <div class="it d" id="px2"><b>I · urgenturie 3</b><i>→ par impériosité</i></div>
+            </div>
+            <div class="pn" id="er" style="top:40px; display:flex; flex-direction:column; gap:22px">
+              <div class="err" id="er1"><em>Erreur 1</em><b>De mémoire, le soir</b></div>
+              <div class="err" id="er2"><em>Erreur 2</em><b>À l'œil</b></div>
+              <div class="err" id="er3"><em>Erreur 3</em><b>La nuit oubliée</b></div>
+              <div class="err" id="er4"><em>Erreur 4</em><b><span class="st">Boire moins<i class="st-bar"></i></span></b></div>
+              <div class="err ok" id="er5"><em>Selon le livre</em><b>Répartir</b></div>
+            </div>
+          </div>
+
+          <!-- 4 · eight voids vs eight voids -->
+          <div class="board" id="b-cmp" style="left:6400px">
+            <svg id="cmp-svg" viewBox="0 0 1600 720" width="1600" height="720"></svg>
+            <div class="bh" id="ca-h" style="left:60px; top:0"><span class="k">Calendrier A · exemple</span><span class="n"><span id="na">8</span> mictions</span></div>
+            <div class="bh" id="cb-h" style="left:900px; top:0"><span class="k">Calendrier B · exemple</span><span class="n"><span id="nb">8</span> mictions</span></div>
+            <div class="bt" id="ca-t" style="left:60px; top:560px; color: var(--violet)">Gros volumes</div>
+            <div class="bt" id="cb-t" style="left:900px; top:560px; color: var(--deep)">Petits volumes</div>
+          </div>
+
+          <!-- 5 · four profiles -->
+          <div class="board" id="b-prof" style="left:8000px">
+            <svg id="prof-svg" viewBox="0 0 1600 720" width="1600" height="720"></svg>
+            <div class="pf" id="pf-1" style="left:0">
+              <div class="ph"><div class="k">Profil 1</div><div class="n">À l'effort</div></div>
+              <div class="po">→ incontinence urinaire d'effort</div>
+            </div>
+            <div class="pf" id="pf-2" style="left:410px">
+              <div class="ph"><div class="k">Profil 2</div><div class="n">Urgenturies</div></div>
+              <div class="po">→ hyperactivité vésicale</div>
+            </div>
+            <div class="pf" id="pf-3" style="left:820px">
+              <div class="ph"><div class="k">Profil 3</div><div class="n">Précaution</div></div>
+              <div class="pw" id="pw3">sans réelle envie</div>
+              <div class="po d" id="po3">→ signal à un volume plus faible</div>
+            </div>
+            <div class="pf" id="pf-4" style="left:1230px">
+              <div class="ph"><div class="k">Profil 4</div><div class="n">Apports</div></div>
+              <div class="pw" id="pw4">à corriger avant de conclure</div>
+              <div class="po d" id="po4">la nuit&nbsp;: production d'urine&nbsp;?</div>
+            </div>
+            <div class="ab" id="pf-legend">
+              <span><i style="width:18px; height:34px; border-radius:5px; background: var(--violet-300)"></i>volume de chaque miction</span>
+              <span><i style="width:20px; height:20px; border-radius:50%; background: var(--deep)"></i>urgenturie</span>
+              <span><i style="width:22px; height:22px; border-radius:50% 0 50% 50%; transform: rotate(-45deg); background: var(--deep)"></i>fuite</span>
+            </div>
+          </div>
+
+          <!-- 6 · red flags -->
+          <div class="board" id="b-al" style="left:9600px">
+            <div class="ab" id="al-a">
+              <div class="colk">Avis médical</div>
+              <div class="fl d">Hématurie</div>
+              <div class="fl d">Signes d'infection</div>
+              <div class="fl d">Résidu suspect</div>
+            </div>
+            <div class="ab" id="al-b">
+              <div class="colk">Avant de rééduquer une urgenturie, écarter</div>
+              <div class="fl">Une infection</div>
+              <div class="fl">Une pathologie vésicale</div>
+              <div class="fl">Une pathologie neurologique</div>
+            </div>
+            <div class="ab" id="al-flow"><i class="rule"></i>
+              <div id="al-steps">
+                <div class="it v" id="as1" style="width:420px"><b>Bandelette urinaire</b><i>au cabinet</i></div>
+                <div class="ar" id="as2">→ si douteuse</div>
+                <div class="it" id="as3" style="width:800px"><b>Examen cytobactériologique des urines</b><i>prescrit selon les règles de votre profession</i></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7 · follow-up -->
+          <div class="board" id="b-prog" style="left:11200px">
+            <svg id="prog-svg" viewBox="0 0 1600 720" width="1600" height="720"></svg>
+            <div class="ab" id="sp-items">
+              <div class="it" id="sp1"><b>Étudié avec la patiente</b></div>
+              <div class="it v" id="sp2"><b>Pour corriger son comportement mictionnel</b></div>
+              <div class="it" id="sp3"><b>Paliers&nbsp;: allonger peu à peu l'intervalle</b></div>
+              <div id="sp-vid"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#7a29ff"/><path d="M26 20 L46 32 L26 44 Z" fill="#fff"/></svg><div class="it"><i>Détaillé dans notre vidéo</i><b>Vessie hyperactive</b></div></div>
+            </div>
+            <div class="bh" id="pa-h" style="left:20px; top:0"><span class="k">Bilan · exemple</span><span class="n"><span>11</span> mictions</span></div>
+            <div class="bh" id="pb-h" style="left:980px; top:0"><span class="k">En cours de traitement · exemple</span><span class="n"><span>7</span> mictions</span></div>
+            <div class="ab" id="cmp-mid">
+              <div class="eq"><b>=</b> nombre de jours</div>
+              <div class="eq"><b>=</b> consigne</div>
+              <div class="eq"><b>=</b> journées comparables</div>
+            </div>
+            <div class="ab" id="cmp-cyc"><b>Cycle&nbsp;: vessie plus instable <span class="hl" id="cyc-hl">avant les règles</span></b></div>
+          </div>
+
+          <!-- 8 · back to the folded sheet -->
+          <div class="board" id="b-fold" style="left:12800px">
+            <svg id="fold-svg" viewBox="0 0 1600 720" width="1600" height="720"></svg>
+            <div class="ab" id="fd-a"><span class="fdl a">Sans volumes, sans la nuit</span></div>
+            <div class="ab" id="fd-b"><span class="fdl" style="color: var(--violet)">Consigne en séance · trois jours</span></div>
+          </div>
+
+        </div></div></div>
+
+        <!-- Limite footnotes (screen space) -->
+        <div class="nbox" id="nt-fia" style="left:1160px; width:600px; top:310px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">D'un observateur à l'autre, le nombre d'urgenturies concordait mal (CCI 0,45).</p></div>
+        <div class="nbox" id="nt-suivi" style="left:160px; width:1600px; top:830px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Suivre un changement&nbsp;: testé seulement en phase pilote (Bright, 2014).</p></div>
+      </div>
+
+      <!-- ===== takeover: à retenir + end card ===== -->
+      <section id="take">
+        <div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i>
+        <div class="ttl" id="t-ret"><div class="kk"><span class="ml"><span>À retenir</span></span></div><h2 class="tt">Lire dans l'ordre</h2></div>
+        <div id="ret">
+          <div class="rc"><div class="n">01</div><div class="w">Boissons</div><i class="ret-rule"></i><div class="d">ce que la patiente boit</div></div>
+          <div class="rc"><div class="n">02</div><div class="w">Volumes</div><i class="ret-rule"></i><div class="d">le volume de chaque miction</div></div>
+          <div class="rc"><div class="n">03</div><div class="w">Fuites</div><i class="ret-rule"></i><div class="d">ce qui précède chaque fuite</div></div>
+        </div>
+        <div id="end">
+          <div id="end-mark"><svg role="img" aria-label="hey lilie" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 200" fill="none">
+  <path d="M 97.197 198.107 L 112.592 198.107 L 112.592 132.786 L 97.197 132.786 L 97.197 198.107 Z M 84.05 185.717 C 83.067 186.108 81.102 186.502 78.924 186.502 L 78.091 186.509 C 72.667 186.273 70.238 183.663 70.238 178.135 L 70.238 52.563 C 70.238 34.843 58.399 24.262 38.573 24.262 C 29.259 24.262 21.283 26.601 15.396 30.963 L 15.396 0 L 0 0 L 0 90.019 L 15.396 90.019 L 15.396 55.864 C 15.396 43.695 23.207 36.713 36.825 36.713 C 48.761 36.713 54.817 42.305 54.817 53.338 L 54.817 178.813 C 54.817 191.242 63.282 198.662 77.46 198.662 C 80.568 198.662 83.934 198.162 86.934 197.254 L 89.116 196.595 L 87.924 184.176 L 84.05 185.717 Z M 149.342 82.223 L 143.17 71.549 L 139.789 74.282 C 134.899 78.253 126.262 80.624 116.683 80.624 C 99.998 80.624 97.507 74.712 97.507 71.187 C 97.507 67.86 99.15 65.637 102.681 64.19 C 106.125 62.778 110.541 62.481 113.634 62.481 L 135.684 62.481 L 135.684 50.731 L 113.945 50.731 C 105.132 50.731 100.663 47.982 100.663 42.557 C 100.663 34.371 112.969 33.486 118.259 33.486 C 125.421 33.486 131.825 34.904 137.836 37.818 L 141.284 39.488 L 146.159 28.669 L 143.742 27.341 C 137.279 23.891 127.637 21.833 117.949 21.833 C 108.262 21.833 100.809 23.661 95.146 27.125 C 89.164 30.782 86 35.967 86 42.121 C 86 47.746 88.555 52.66 93.042 55.997 C 86.568 59.373 82.843 64.962 82.843 71.649 C 82.843 78.337 86.131 83.312 92.351 86.985 C 98.213 90.449 106.521 92.277 116.369 92.277 C 129.378 92.277 140.682 89.156 147.399 83.709 L 149.335 82.223 L 149.342 82.223 Z M 176.577 198.107 L 191.972 198.107 L 191.972 132.786 L 176.577 132.786 L 176.577 198.107 Z M 263.832 179.275 L 260.451 182.005 C 255.561 185.976 246.923 188.347 237.345 188.347 C 220.66 188.347 218.168 182.435 218.168 178.91 C 218.168 175.583 219.812 173.36 223.343 171.913 C 226.787 170.501 231.203 170.204 234.296 170.204 L 256.345 170.204 L 256.345 158.454 L 234.606 158.454 C 225.793 158.454 221.325 155.705 221.325 150.28 C 221.325 142.091 233.631 141.209 238.921 141.209 C 246.083 141.209 252.486 142.627 258.497 145.541 L 261.945 147.214 L 266.821 136.392 L 264.404 135.064 C 257.941 131.614 248.298 129.556 238.611 129.556 C 228.924 129.556 221.471 131.384 215.807 134.847 C 209.826 138.505 206.662 143.69 206.662 149.844 C 206.662 155.469 209.217 160.383 213.704 163.72 C 207.23 167.096 203.505 172.685 203.505 179.372 C 203.505 186.06 206.793 191.035 213.013 194.708 C 218.874 198.171 227.183 200 237.031 200 C 250.039 200 261.344 196.876 268.061 191.432 L 270 189.946 L 263.828 179.275 L 263.832 179.275 Z M 163.456 185.717 C 162.474 186.108 160.509 186.502 158.331 186.502 L 157.501 186.509 C 152.077 186.276 149.645 183.663 149.645 178.135 L 149.645 108.088 L 134.249 108.088 L 134.249 178.813 C 134.249 191.242 142.715 198.666 156.892 198.666 C 159.997 198.666 163.363 198.165 166.367 197.257 L 168.559 196.595 L 167.315 184.183 L 163.456 185.717 Z M 226.712 82.773 L 226.712 78.595 L 226.656 78.621 L 226.656 29.628 L 211.657 29.628 L 211.657 59.702 C 211.657 65.44 209.819 70.141 206.348 73.303 C 202.952 76.395 197.953 78.027 191.89 78.027 C 180.552 78.027 174.802 72.67 174.802 62.106 L 174.802 29.628 L 159.803 29.628 L 159.803 62.859 C 159.803 71.627 162.709 78.502 168.44 83.293 C 173.838 87.806 181.646 90.19 191.016 90.19 C 199.134 90.19 206.318 88.013 211.683 84.058 C 211.593 96.693 205.743 102.092 192.17 102.092 C 183.35 102.092 175.269 99.491 170.002 94.952 L 167.424 92.733 L 159.489 103.026 L 161.2 104.525 C 168.085 110.556 179.812 114.158 192.57 114.158 C 215.228 114.158 226.716 103.597 226.716 82.773 L 226.712 82.773 Z" fill="currentColor" fill-rule="nonzero"></path>
+</svg></div>
+          <div id="end-rule"></div>
+          <div id="end-f">
+            <span class="ml k"><span>Le modèle de feuille</span></span>
+            <span class="ml f"><span>Dans l'article Hey Lilie</span></span>
+            <span class="ml k"><span>Formation</span></span>
+            <span class="ml f"><span>Rééducation périnéale féminine&nbsp;: les essentiels</span></span>
+            <span class="ml l"><span>Liens en description</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== chapter cards: DS bold-radial surface ===== -->
+      <section class="card" id="cd-id"><div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i><div class="cd-in" data-layout-allow-overlap><div class="cd-logo"><svg role="img" aria-label="hey lilie" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 200" fill="none">
+  <path d="M 97.197 198.107 L 112.592 198.107 L 112.592 132.786 L 97.197 132.786 L 97.197 198.107 Z M 84.05 185.717 C 83.067 186.108 81.102 186.502 78.924 186.502 L 78.091 186.509 C 72.667 186.273 70.238 183.663 70.238 178.135 L 70.238 52.563 C 70.238 34.843 58.399 24.262 38.573 24.262 C 29.259 24.262 21.283 26.601 15.396 30.963 L 15.396 0 L 0 0 L 0 90.019 L 15.396 90.019 L 15.396 55.864 C 15.396 43.695 23.207 36.713 36.825 36.713 C 48.761 36.713 54.817 42.305 54.817 53.338 L 54.817 178.813 C 54.817 191.242 63.282 198.662 77.46 198.662 C 80.568 198.662 83.934 198.162 86.934 197.254 L 89.116 196.595 L 87.924 184.176 L 84.05 185.717 Z M 149.342 82.223 L 143.17 71.549 L 139.789 74.282 C 134.899 78.253 126.262 80.624 116.683 80.624 C 99.998 80.624 97.507 74.712 97.507 71.187 C 97.507 67.86 99.15 65.637 102.681 64.19 C 106.125 62.778 110.541 62.481 113.634 62.481 L 135.684 62.481 L 135.684 50.731 L 113.945 50.731 C 105.132 50.731 100.663 47.982 100.663 42.557 C 100.663 34.371 112.969 33.486 118.259 33.486 C 125.421 33.486 131.825 34.904 137.836 37.818 L 141.284 39.488 L 146.159 28.669 L 143.742 27.341 C 137.279 23.891 127.637 21.833 117.949 21.833 C 108.262 21.833 100.809 23.661 95.146 27.125 C 89.164 30.782 86 35.967 86 42.121 C 86 47.746 88.555 52.66 93.042 55.997 C 86.568 59.373 82.843 64.962 82.843 71.649 C 82.843 78.337 86.131 83.312 92.351 86.985 C 98.213 90.449 106.521 92.277 116.369 92.277 C 129.378 92.277 140.682 89.156 147.399 83.709 L 149.335 82.223 L 149.342 82.223 Z M 176.577 198.107 L 191.972 198.107 L 191.972 132.786 L 176.577 132.786 L 176.577 198.107 Z M 263.832 179.275 L 260.451 182.005 C 255.561 185.976 246.923 188.347 237.345 188.347 C 220.66 188.347 218.168 182.435 218.168 178.91 C 218.168 175.583 219.812 173.36 223.343 171.913 C 226.787 170.501 231.203 170.204 234.296 170.204 L 256.345 170.204 L 256.345 158.454 L 234.606 158.454 C 225.793 158.454 221.325 155.705 221.325 150.28 C 221.325 142.091 233.631 141.209 238.921 141.209 C 246.083 141.209 252.486 142.627 258.497 145.541 L 261.945 147.214 L 266.821 136.392 L 264.404 135.064 C 257.941 131.614 248.298 129.556 238.611 129.556 C 228.924 129.556 221.471 131.384 215.807 134.847 C 209.826 138.505 206.662 143.69 206.662 149.844 C 206.662 155.469 209.217 160.383 213.704 163.72 C 207.23 167.096 203.505 172.685 203.505 179.372 C 203.505 186.06 206.793 191.035 213.013 194.708 C 218.874 198.171 227.183 200 237.031 200 C 250.039 200 261.344 196.876 268.061 191.432 L 270 189.946 L 263.828 179.275 L 263.832 179.275 Z M 163.456 185.717 C 162.474 186.108 160.509 186.502 158.331 186.502 L 157.501 186.509 C 152.077 186.276 149.645 183.663 149.645 178.135 L 149.645 108.088 L 134.249 108.088 L 134.249 178.813 C 134.249 191.242 142.715 198.666 156.892 198.666 C 159.997 198.666 163.363 198.165 166.367 197.257 L 168.559 196.595 L 167.315 184.183 L 163.456 185.717 Z M 226.712 82.773 L 226.712 78.595 L 226.656 78.621 L 226.656 29.628 L 211.657 29.628 L 211.657 59.702 C 211.657 65.44 209.819 70.141 206.348 73.303 C 202.952 76.395 197.953 78.027 191.89 78.027 C 180.552 78.027 174.802 72.67 174.802 62.106 L 174.802 29.628 L 159.803 29.628 L 159.803 62.859 C 159.803 71.627 162.709 78.502 168.44 83.293 C 173.838 87.806 181.646 90.19 191.016 90.19 C 199.134 90.19 206.318 88.013 211.683 84.058 C 211.593 96.693 205.743 102.092 192.17 102.092 C 183.35 102.092 175.269 99.491 170.002 94.952 L 167.424 92.733 L 159.489 103.026 L 161.2 104.525 C 168.085 110.556 179.812 114.158 192.57 114.158 C 215.228 114.158 226.716 103.597 226.716 82.773 L 226.712 82.773 Z" fill="currentColor" fill-rule="nonzero"></path>
+</svg></div><span class="pill">Calendrier mictionnel</span></div></section>
+      <section class="card" id="cd-01"><div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i><div class="cd-in" data-layout-allow-overlap><span class="pill">Chapitre 01</span><h2 class="cd-t">Un outil validé</h2></div></section>
+      <section class="card" id="cd-02"><div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i><div class="cd-in" data-layout-allow-overlap><span class="pill">Chapitre 02</span><h2 class="cd-t">La consigne</h2></div></section>
+      <section class="card" id="cd-03"><div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i><div class="cd-in" data-layout-allow-overlap><span class="pill">Chapitre 03</span><h2 class="cd-t">L'ordre de lecture</h2></div></section>
+      <section class="card" id="cd-04"><div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i><div class="cd-in" data-layout-allow-overlap><span class="pill">Chapitre 04</span><h2 class="cd-t">Quatre profils</h2></div></section>
+      <section class="card" id="cd-05"><div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i><div class="cd-in" data-layout-allow-overlap><span class="pill">Chapitre 05</span><h2 class="cd-t">Erreurs fréquentes</h2></div></section>
+      <section class="card" id="cd-06"><div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i><div class="cd-in" data-layout-allow-overlap><span class="pill">Chapitre 06</span><h2 class="cd-t">Suivre les progrès</h2></div></section>
+
+      <!-- @hl:audio -->
+<audio id="vo-hook-0" src="assets/vo/t1.08/hook_0.wav" data-start="0.3" data-duration="7.039" data-track-index="9"></audio>
+<audio id="vo-hook-1" src="assets/vo/t1.08/hook_1.wav" data-start="7.589" data-duration="3.931" data-track-index="9"></audio>
+<audio id="vo-hook-2" src="assets/vo/t1.08/hook_2.wav" data-start="11.77" data-duration="3.497" data-track-index="9"></audio>
+<audio id="vo-plan-0" src="assets/vo/t1.08/plan_0.wav" data-start="17.017" data-duration="8.893" data-track-index="9"></audio>
+<audio id="vo-plan-1" src="assets/vo/t1.08/plan_1.wav" data-start="26.16" data-duration="6.675" data-track-index="9"></audio>
+<audio id="vo-symptome-0" src="assets/vo/t1.08/symptome_0.wav" data-start="34.585" data-duration="7.268" data-track-index="9"></audio>
+<audio id="vo-symptome-1" src="assets/vo/t1.08/symptome_1.wav" data-start="42.103" data-duration="5.627" data-track-index="9"></audio>
+<audio id="vo-symptome-2" src="assets/vo/t1.08/symptome_2.wav" data-start="47.98" data-duration="5.712" data-track-index="9"></audio>
+<audio id="vo-fiabilite-0" src="assets/vo/t1.08/fiabilite_0.wav" data-start="54.143" data-duration="6.599" data-track-index="9"></audio>
+<audio id="vo-fiabilite-1" src="assets/vo/t1.08/fiabilite_1.wav" data-start="60.992" data-duration="6.814" data-track-index="9"></audio>
+<audio id="vo-fiabilite-2" src="assets/vo/t1.08/fiabilite_2.wav" data-start="68.056" data-duration="6.373" data-track-index="9"></audio>
+<audio id="vo-troisjours-0" src="assets/vo/t1.08/troisjours_0.wav" data-start="74.879" data-duration="7.264" data-track-index="9"></audio>
+<audio id="vo-troisjours-1" src="assets/vo/t1.08/troisjours_1.wav" data-start="82.393" data-duration="5.341" data-track-index="9"></audio>
+<audio id="vo-troisjours-2" src="assets/vo/t1.08/troisjours_2.wav" data-start="87.984" data-duration="7.862" data-track-index="9"></audio>
+<audio id="vo-feuille-0" src="assets/vo/t1.08/feuille_0.wav" data-start="97.595" data-duration="4.747" data-track-index="9"></audio>
+<audio id="vo-feuille-1" src="assets/vo/t1.08/feuille_1.wav" data-start="102.592" data-duration="5.195" data-track-index="9"></audio>
+<audio id="vo-colonnes-0" src="assets/vo/t1.08/colonnes_0.wav" data-start="108.237" data-duration="5.266" data-track-index="9"></audio>
+<audio id="vo-colonnes-1" src="assets/vo/t1.08/colonnes_1.wav" data-start="113.753" data-duration="2.971" data-track-index="9"></audio>
+<audio id="vo-colonnes-2" src="assets/vo/t1.08/colonnes_2.wav" data-start="116.974" data-duration="7.343" data-track-index="9"></audio>
+<audio id="vo-colonnes-3" src="assets/vo/t1.08/colonnes_3.wav" data-start="124.566" data-duration="6.376" data-track-index="9"></audio>
+<audio id="vo-colonnes-4" src="assets/vo/t1.08/colonnes_4.wav" data-start="131.193" data-duration="4.374" data-track-index="9"></audio>
+<audio id="vo-ligne-0" src="assets/vo/t1.08/ligne_0.wav" data-start="136.016" data-duration="4.379" data-track-index="9"></audio>
+<audio id="vo-ligne-1" src="assets/vo/t1.08/ligne_1.wav" data-start="140.645" data-duration="2.902" data-track-index="9"></audio>
+<audio id="vo-boissons-0" src="assets/vo/t1.08/boissons_0.wav" data-start="145.298" data-duration="8.006" data-track-index="9"></audio>
+<audio id="vo-boissons-1" src="assets/vo/t1.08/boissons_1.wav" data-start="153.554" data-duration="5.56" data-track-index="9"></audio>
+<audio id="vo-boissons-2" src="assets/vo/t1.08/boissons_2.wav" data-start="159.363" data-duration="5.266" data-track-index="9"></audio>
+<audio id="vo-volumes-0" src="assets/vo/t1.08/volumes_0.wav" data-start="165.08" data-duration="3.565" data-track-index="9"></audio>
+<audio id="vo-volumes-1" src="assets/vo/t1.08/volumes_1.wav" data-start="168.895" data-duration="5.334" data-track-index="9"></audio>
+<audio id="vo-volumes-2" src="assets/vo/t1.08/volumes_2.wav" data-start="174.479" data-duration="5.334" data-track-index="9"></audio>
+<audio id="vo-volumes-3" src="assets/vo/t1.08/volumes_3.wav" data-start="180.062" data-duration="6.385" data-track-index="9"></audio>
+<audio id="vo-fuites-0" src="assets/vo/t1.08/fuites_0.wav" data-start="186.897" data-duration="6.966" data-track-index="9"></audio>
+<audio id="vo-fuites-1" src="assets/vo/t1.08/fuites_1.wav" data-start="194.113" data-duration="5.933" data-track-index="9"></audio>
+<audio id="vo-effort-0" src="assets/vo/t1.08/effort_0.wav" data-start="201.796" data-duration="7.338" data-track-index="9"></audio>
+<audio id="vo-effort-1" src="assets/vo/t1.08/effort_1.wav" data-start="209.384" data-duration="3.128" data-track-index="9"></audio>
+<audio id="vo-hyper-0" src="assets/vo/t1.08/hyper_0.wav" data-start="212.962" data-duration="7.709" data-track-index="9"></audio>
+<audio id="vo-hyper-1" src="assets/vo/t1.08/hyper_1.wav" data-start="220.921" data-duration="2.83" data-track-index="9"></audio>
+<audio id="vo-precaution-0" src="assets/vo/t1.08/precaution_0.wav" data-start="224.202" data-duration="6.529" data-track-index="9"></audio>
+<audio id="vo-precaution-1" src="assets/vo/t1.08/precaution_1.wav" data-start="230.981" data-duration="5.19" data-track-index="9"></audio>
+<audio id="vo-apports-0" src="assets/vo/t1.08/apports_0.wav" data-start="236.621" data-duration="7.709" data-track-index="9"></audio>
+<audio id="vo-apports-1" src="assets/vo/t1.08/apports_1.wav" data-start="244.58" data-duration="6.314" data-track-index="9"></audio>
+<audio id="vo-apports-2" src="assets/vo/t1.08/apports_2.wav" data-start="251.144" data-duration="2.161" data-track-index="9"></audio>
+<audio id="vo-alerte-0" src="assets/vo/t1.08/alerte_0.wav" data-start="253.755" data-duration="8.081" data-track-index="9"></audio>
+<audio id="vo-alerte-1" src="assets/vo/t1.08/alerte_1.wav" data-start="262.086" data-duration="6.456" data-track-index="9"></audio>
+<audio id="vo-alerte-2" src="assets/vo/t1.08/alerte_2.wav" data-start="268.792" data-duration="7.268" data-track-index="9"></audio>
+<audio id="vo-remplissage-0" src="assets/vo/t1.08/remplissage_0.wav" data-start="277.81" data-duration="3.272" data-track-index="9"></audio>
+<audio id="vo-remplissage-1" src="assets/vo/t1.08/remplissage_1.wav" data-start="281.333" data-duration="6.001" data-track-index="9"></audio>
+<audio id="vo-remplissage-2" src="assets/vo/t1.08/remplissage_2.wav" data-start="287.583" data-duration="5.714" data-track-index="9"></audio>
+<audio id="vo-remplissage-3" src="assets/vo/t1.08/remplissage_3.wav" data-start="293.547" data-duration="4.598" data-track-index="9"></audio>
+<audio id="vo-boiremoins-0" src="assets/vo/t1.08/boiremoins_0.wav" data-start="298.594" data-duration="3.639" data-track-index="9"></audio>
+<audio id="vo-boiremoins-1" src="assets/vo/t1.08/boiremoins_1.wav" data-start="302.484" data-duration="5.637" data-track-index="9"></audio>
+<audio id="vo-support-0" src="assets/vo/t1.08/support_0.wav" data-start="309.87" data-duration="8.082" data-track-index="9"></audio>
+<audio id="vo-support-1" src="assets/vo/t1.08/support_1.wav" data-start="318.202" data-duration="6.824" data-track-index="9"></audio>
+<audio id="vo-comparer-0" src="assets/vo/t1.08/comparer_0.wav" data-start="325.476" data-duration="5.782" data-track-index="9"></audio>
+<audio id="vo-comparer-1" src="assets/vo/t1.08/comparer_1.wav" data-start="331.508" data-duration="5.417" data-track-index="9"></audio>
+<audio id="vo-comparer-2" src="assets/vo/t1.08/comparer_2.wav" data-start="337.175" data-duration="5.56" data-track-index="9"></audio>
+<audio id="vo-comparer-3" src="assets/vo/t1.08/comparer_3.wav" data-start="342.985" data-duration="2.75" data-track-index="9"></audio>
+<audio id="vo-comparer-4" src="assets/vo/t1.08/comparer_4.wav" data-start="345.985" data-duration="3.714" data-track-index="9"></audio>
+<audio id="vo-limite-0" src="assets/vo/t1.08/limite_0.wav" data-start="350.149" data-duration="6.373" data-track-index="9"></audio>
+<audio id="vo-retour-0" src="assets/vo/t1.08/retour_0.wav" data-start="357.521" data-duration="6.746" data-track-index="9"></audio>
+<audio id="vo-retour-1" src="assets/vo/t1.08/retour_1.wav" data-start="364.517" data-duration="5.561" data-track-index="9"></audio>
+<audio id="vo-retenir-0" src="assets/vo/t1.08/retenir_0.wav" data-start="370.529" data-duration="3.56" data-track-index="9"></audio>
+<audio id="vo-retenir-1" src="assets/vo/t1.08/retenir_1.wav" data-start="374.339" data-duration="5.782" data-track-index="9"></audio>
+<audio id="vo-cta-0" src="assets/vo/t1.08/cta_0.wav" data-start="380.57" data-duration="8.451" data-track-index="9"></audio>
+<!-- /@hl:audio -->
+    </div>
+
+    <script>
+/* @hl:cues */
+window.HL_TOTAL = 390.822;
+window.HL_CUES = {"hook": [{"start": 0.3, "dur": 7.039, "words": [{"w": "Votre", "t": 0.3}, {"w": "patiente", "t": 0.571}, {"w": "vous", "t": 0.977}, {"w": "rend", "t": 1.203}, {"w": "son", "t": 1.428}, {"w": "calendrier", "t": 1.609}, {"w": "mictionnel:", "t": 2.105}, {"w": "une", "t": 2.847}, {"w": "feuille", "t": 3.191}, {"w": "pliée,", "t": 3.878}, {"w": "des", "t": 4.394}, {"w": "heures", "t": 4.738}, {"w": "notées,", "t": 5.339}, {"w": "mais", "t": 6.192}, {"w": "aucun", "t": 6.321}, {"w": "volume,", "t": 6.476}, {"w": "et", "t": 6.656}, {"w": "rien", "t": 6.734}, {"w": "pour", "t": 6.863}, {"w": "la", "t": 6.992}, {"w": "nuit.", "t": 7.069}]}, {"start": 7.589, "dur": 3.931, "words": [{"w": "Ou", "t": 7.589}, {"w": "au", "t": 7.741}, {"w": "contraire,", "t": 7.894}, {"w": "trois", "t": 8.532}, {"w": "feuilles", "t": 8.803}, {"w": "complètes,", "t": 9.21}, {"w": "et", "t": 9.662}, {"w": "vous", "t": 9.797}, {"w": "ne", "t": 10.023}, {"w": "savez", "t": 10.159}, {"w": "pas", "t": 10.43}, {"w": "par", "t": 10.611}, {"w": "où", "t": 10.792}, {"w": "commencer.", "t": 10.928}]}, {"start": 11.77, "dur": 3.497, "words": [{"w": "Face", "t": 11.77}, {"w": "au", "t": 12.009}, {"w": "calendrier", "t": 12.152}, {"w": "mictionnel", "t": 12.677}, {"w": "de", "t": 13.201}, {"w": "votre", "t": 13.345}, {"w": "patiente,", "t": 13.631}, {"w": "que", "t": 14.203}, {"w": "lire", "t": 14.388}, {"w": "en", "t": 14.619}, {"w": "premier?", "t": 14.758}]}], "plan": [{"start": 17.017, "dur": 8.893, "words": [{"w": "Au", "t": 17.017}, {"w": "programme:", "t": 17.167}, {"w": "pourquoi", "t": 17.992}, {"w": "cet", "t": 18.391}, {"w": "outil", "t": 18.569}, {"w": "est", "t": 18.835}, {"w": "fiable,", "t": 19.013}, {"w": "la", "t": 19.547}, {"w": "consigne", "t": 19.688}, {"w": "à", "t": 20.111}, {"w": "donner,", "t": 20.205}, {"w": "l'ordre", "t": 20.749}, {"w": "de", "t": 21.15}, {"w": "lecture,", "t": 21.322}, {"w": "quatre", "t": 22.074}, {"w": "profils", "t": 22.423}, {"w": "typiques,", "t": 22.822}, {"w": "les", "t": 23.482}, {"w": "erreurs", "t": 23.661}, {"w": "fréquentes,", "t": 24.017}, {"w": "et", "t": 24.75}, {"w": "le", "t": 24.875}, {"w": "suivi", "t": 24.999}, {"w": "des", "t": 25.247}, {"w": "progrès.", "t": 25.413}]}, {"start": 26.16, "dur": 6.675, "words": [{"w": "Dans", "t": 26.16}, {"w": "notre", "t": 26.419}, {"w": "vidéo", "t": 26.729}, {"w": "sur", "t": 27.039}, {"w": "la", "t": 27.246}, {"w": "vessie", "t": 27.401}, {"w": "hyperactive,", "t": 27.763}, {"w": "le", "t": 28.488}, {"w": "calendrier", "t": 28.669}, {"w": "mictionnel", "t": 29.332}, {"w": "était", "t": 29.995}, {"w": "un", "t": 30.356}, {"w": "outil", "t": 30.537}, {"w": "parmi", "t": 30.898}, {"w": "d'autres.", "t": 31.26}, {"w": "Ici,", "t": 31.945}, {"w": "c'est", "t": 32.109}, {"w": "le", "t": 32.314}, {"w": "sujet.", "t": 32.436}]}], "symptome": [{"start": 34.585, "dur": 7.268, "words": [{"w": "L'incontinence", "t": 34.585}, {"w": "est", "t": 35.32}, {"w": "un", "t": 35.531}, {"w": "symptôme,", "t": 35.688}, {"w": "pas", "t": 36.36}, {"w": "un", "t": 36.579}, {"w": "diagnostic:", "t": 36.744}, {"w": "pour", "t": 37.644}, {"w": "la", "t": 37.875}, {"w": "comprendre,", "t": 38.013}, {"w": "il", "t": 38.519}, {"w": "faut", "t": 38.657}, {"w": "des", "t": 38.887}, {"w": "données", "t": 39.071}, {"w": "que", "t": 39.44}, {"w": "l'interrogatoire", "t": 39.624}, {"w": "ne", "t": 40.36}, {"w": "donne", "t": 40.499}, {"w": "pas", "t": 40.775}, {"w": "de", "t": 40.959}, {"w": "façon", "t": 41.097}, {"w": "fiable.", "t": 41.373}]}, {"start": 42.103, "dur": 5.627, "words": [{"w": "Combien", "t": 42.103}, {"w": "de", "t": 42.483}, {"w": "mictions,", "t": 42.625}, {"w": "réellement?", "t": 43.166}, {"w": "À", "t": 44.003}, {"w": "quel", "t": 44.107}, {"w": "volume?", "t": 44.368}, {"w": "Dans", "t": 44.978}, {"w": "quelles", "t": 45.201}, {"w": "circonstances", "t": 45.557}, {"w": "fuit-elle,", "t": 46.182}, {"w": "et", "t": 46.72}, {"w": "que", "t": 46.875}, {"w": "boit-elle?", "t": 47.081}]}, {"start": 47.98, "dur": 5.712, "words": [{"w": "Le", "t": 47.98}, {"w": "calendrier", "t": 48.13}, {"w": "mictionnel", "t": 48.678}, {"w": "est", "t": 49.226}, {"w": "un", "t": 49.425}, {"w": "relevé", "t": 49.575}, {"w": "tenu", "t": 49.924}, {"w": "par", "t": 50.173}, {"w": "la", "t": 50.372}, {"w": "patiente", "t": 50.522}, {"w": "elle-même,", "t": 50.97}, {"w": "sur", "t": 51.601}, {"w": "vingt-quatre", "t": 51.779}, {"w": "heures,", "t": 52.314}, {"w": "nuit", "t": 52.736}, {"w": "comprise.", "t": 53.014}]}], "fiabilite": [{"start": 54.143, "dur": 6.599, "words": [{"w": "Est-il", "t": 54.143}, {"w": "fiable?", "t": 54.539}, {"w": "Une", "t": 55.363}, {"w": "étude", "t": 55.558}, {"w": "espagnole,", "t": 55.85}, {"w": "menée", "t": 56.337}, {"w": "dans", "t": 56.63}, {"w": "quatorze", "t": 56.873}, {"w": "unités", "t": 57.312}, {"w": "d'urologie", "t": 57.653}, {"w": "fonctionnelle,", "t": 58.14}, {"w": "l'a", "t": 58.822}, {"w": "testé", "t": 58.968}, {"w": "chez", "t": 59.26}, {"w": "cent", "t": 59.504}, {"w": "trente-six", "t": 59.747}, {"w": "femmes.", "t": 60.235}]}, {"start": 60.992, "dur": 6.814, "words": [{"w": "Le", "t": 60.992}, {"w": "calendrier", "t": 61.131}, {"w": "de", "t": 61.641}, {"w": "trois", "t": 61.78}, {"w": "jours", "t": 62.058}, {"w": "s'est", "t": 62.336}, {"w": "montré", "t": 62.567}, {"w": "faisable,", "t": 62.892}, {"w": "reproductible", "t": 63.442}, {"w": "à", "t": 64.1}, {"w": "quinze", "t": 64.194}, {"w": "jours", "t": 64.523}, {"w": "d'intervalle,", "t": 64.805}, {"w": "et", "t": 65.369}, {"w": "cohérent", "t": 65.51}, {"w": "avec", "t": 65.933}, {"w": "les", "t": 66.168}, {"w": "questionnaires", "t": 66.356}, {"w": "de", "t": 67.061}, {"w": "symptômes.", "t": 67.202}]}, {"start": 68.056, "dur": 6.373, "words": [{"w": "Limite:", "t": 68.056}, {"w": "d'un", "t": 68.89}, {"w": "observateur", "t": 69.096}, {"w": "à", "t": 69.712}, {"w": "l'autre,", "t": 69.815}, {"w": "le", "t": 70.174}, {"w": "nombre", "t": 70.328}, {"w": "d'urgenturies", "t": 70.688}, {"w": "concordait", "t": 71.356}, {"w": "mal.", "t": 71.921}, {"w": "D'où", "t": 72.458}, {"w": "l'intérêt", "t": 72.667}, {"w": "d'une", "t": 73.135}, {"w": "cotation", "t": 73.395}, {"w": "précise.", "t": 73.864}]}], "troisjours": [{"start": 74.879, "dur": 7.264, "words": [{"w": "Pourquoi", "t": 74.879}, {"w": "trois", "t": 75.283}, {"w": "jours?", "t": 75.552}, {"w": "Une", "t": 76.174}, {"w": "étude", "t": 76.364}, {"w": "anglaise", "t": 76.649}, {"w": "de", "t": 77.076}, {"w": "validation,", "t": 77.219}, {"w": "publiée", "t": 77.741}, {"w": "en", "t": 78.121}, {"w": "deux", "t": 78.264}, {"w": "mille", "t": 78.501}, {"w": "quatorze", "t": 78.786}, {"w": "chez", "t": 79.214}, {"w": "des", "t": 79.451}, {"w": "hommes", "t": 79.641}, {"w": "et", "t": 79.974}, {"w": "des", "t": 80.116}, {"w": "femmes,", "t": 80.306}, {"w": "a", "t": 80.639}, {"w": "comparé", "t": 80.734}, {"w": "plusieurs", "t": 81.114}, {"w": "durées.", "t": 81.589}]}, {"start": 82.393, "dur": 5.341, "words": [{"w": "Trois", "t": 82.393}, {"w": "jours", "t": 82.663}, {"w": "rendaient", "t": 82.932}, {"w": "compte", "t": 83.382}, {"w": "d'au", "t": 83.696}, {"w": "moins", "t": 83.876}, {"w": "quatre-vingt-quatorze", "t": 84.146}, {"w": "pour", "t": 85.045}, {"w": "cent", "t": 85.27}, {"w": "de", "t": 85.494}, {"w": "la", "t": 85.629}, {"w": "variance", "t": 85.764}, {"w": "d'un", "t": 86.168}, {"w": "calendrier", "t": 86.348}, {"w": "de", "t": 86.843}, {"w": "quatre", "t": 86.977}, {"w": "jours.", "t": 87.292}]}, {"start": 87.984, "dur": 7.862, "words": [{"w": "Le", "t": 87.984}, {"w": "calendrier", "t": 88.131}, {"w": "mictionnel", "t": 88.671}, {"w": "compte", "t": 89.21}, {"w": "les", "t": 89.554}, {"w": "fuites,", "t": 89.75}, {"w": "sans", "t": 90.279}, {"w": "les", "t": 90.512}, {"w": "peser:", "t": 90.699}, {"w": "pour", "t": 91.37}, {"w": "quantifier", "t": 91.598}, {"w": "la", "t": 92.098}, {"w": "perte,", "t": 92.234}, {"w": "le", "t": 92.625}, {"w": "pad", "t": 92.794}, {"w": "test,", "t": 93.019}, {"w": "la", "t": 93.302}, {"w": "pesée", "t": 93.471}, {"w": "des", "t": 93.809}, {"w": "protections,", "t": 94.035}, {"w": "vient", "t": 94.832}, {"w": "en", "t": 95.083}, {"w": "complément.", "t": 95.209}]}], "feuille": [{"start": 97.595, "dur": 4.747, "words": [{"w": "Une", "t": 97.595}, {"w": "feuille", "t": 97.764}, {"w": "par", "t": 98.101}, {"w": "période", "t": 98.27}, {"w": "de", "t": 98.607}, {"w": "vingt-quatre", "t": 98.734}, {"w": "heures,", "t": 99.24}, {"w": "du", "t": 99.73}, {"w": "premier", "t": 99.869}, {"w": "lever", "t": 100.238}, {"w": "du", "t": 100.515}, {"w": "matin", "t": 100.653}, {"w": "jusqu'au", "t": 100.93}, {"w": "lever", "t": 101.299}, {"w": "du", "t": 101.576}, {"w": "lendemain.", "t": 101.715}]}, {"start": 102.592, "dur": 5.195, "words": [{"w": "Deux", "t": 102.592}, {"w": "à", "t": 102.872}, {"w": "quatre", "t": 102.984}, {"w": "jours,", "t": 103.377}, {"w": "pas", "t": 103.98}, {"w": "forcément", "t": 104.166}, {"w": "consécutifs.", "t": 104.631}, {"w": "Trois", "t": 105.631}, {"w": "jours", "t": 105.899}, {"w": "reste", "t": 106.167}, {"w": "le", "t": 106.436}, {"w": "format", "t": 106.57}, {"w": "le", "t": 106.883}, {"w": "plus", "t": 107.017}, {"w": "courant.", "t": 107.24}]}], "colonnes": [{"start": 108.237, "dur": 5.266, "words": [{"w": "À", "t": 108.237}, {"w": "chaque", "t": 108.342}, {"w": "miction,", "t": 108.709}, {"w": "la", "t": 109.227}, {"w": "patiente", "t": 109.377}, {"w": "note", "t": 109.825}, {"w": "l'heure", "t": 110.074}, {"w": "et", "t": 110.423}, {"w": "mesure", "t": 110.572}, {"w": "le", "t": 110.921}, {"w": "volume", "t": 111.071}, {"w": "en", "t": 111.419}, {"w": "millilitres,", "t": 111.569}, {"w": "avec", "t": 112.34}, {"w": "un", "t": 112.556}, {"w": "verre", "t": 112.686}, {"w": "mesureur.", "t": 112.946}]}, {"start": 113.753, "dur": 2.971, "words": [{"w": "Chaque", "t": 113.753}, {"w": "urgenturie", "t": 114.111}, {"w": "est", "t": 114.675}, {"w": "cotée,", "t": 114.879}, {"w": "de", "t": 115.421}, {"w": "zéro", "t": 115.642}, {"w": "à", "t": 116.011}, {"w": "trois.", "t": 116.158}]}, {"start": 116.974, "dur": 7.343, "words": [{"w": "Chaque", "t": 116.974}, {"w": "fuite", "t": 117.314}, {"w": "aussi,", "t": 117.606}, {"w": "avec", "t": 117.988}, {"w": "sa", "t": 118.421}, {"w": "circonstance", "t": 118.68}, {"w": "en", "t": 119.804}, {"w": "une", "t": 120.063}, {"w": "lettre:", "t": 120.409}, {"w": "T", "t": 121.373}, {"w": "pour", "t": 121.604}, {"w": "toux,", "t": 122.181}, {"w": "I", "t": 123.099}, {"w": "pour", "t": 123.164}, {"w": "impériosité,", "t": 123.326}, {"w": "M", "t": 123.716}, {"w": "pour", "t": 123.781}, {"w": "marche.", "t": 123.943}]}, {"start": 124.566, "dur": 6.376, "words": [{"w": "Les", "t": 124.566}, {"w": "boissons", "t": 124.753}, {"w": "sont", "t": 125.174}, {"w": "notées", "t": 125.408}, {"w": "en", "t": 125.735}, {"w": "volume,", "t": 125.876}, {"w": "avec", "t": 126.302}, {"w": "des", "t": 126.519}, {"w": "équivalences", "t": 126.692}, {"w": "simples:", "t": 127.255}, {"w": "un", "t": 127.909}, {"w": "verre,", "t": 128.392}, {"w": "une", "t": 129.508}, {"w": "tasse,", "t": 129.72}, {"w": "un", "t": 130.206}, {"w": "bol,", "t": 130.302}, {"w": "une", "t": 130.429}, {"w": "canette.", "t": 130.557}]}, {"start": 131.193, "dur": 4.374, "words": [{"w": "Une", "t": 131.193}, {"w": "colonne", "t": 131.38}, {"w": "de", "t": 131.753}, {"w": "remarques,", "t": 131.893}, {"w": "enfin,", "t": 132.464}, {"w": "pour", "t": 133.094}, {"w": "tout", "t": 133.28}, {"w": "ce", "t": 133.466}, {"w": "qui", "t": 133.577}, {"w": "peut", "t": 133.726}, {"w": "aider,", "t": 133.911}, {"w": "comme", "t": 134.274}, {"w": "l'aspect", "t": 134.557}, {"w": "des", "t": 134.934}, {"w": "urines.", "t": 135.122}]}], "ligne": [{"start": 136.016, "dur": 4.379, "words": [{"w": "Le", "t": 136.016}, {"w": "geste", "t": 136.169}, {"w": "qui", "t": 136.475}, {"w": "change", "t": 136.678}, {"w": "tout:", "t": 137.035}, {"w": "remplissez", "t": 137.591}, {"w": "la", "t": 138.102}, {"w": "première", "t": 138.242}, {"w": "ligne", "t": 138.66}, {"w": "avec", "t": 138.938}, {"w": "elle,", "t": 139.171}, {"w": "en", "t": 139.627}, {"w": "séance.", "t": 139.805}]}, {"start": 140.645, "dur": 2.902, "words": [{"w": "C'est", "t": 140.645}, {"w": "la", "t": 140.884}, {"w": "meilleure", "t": 141.027}, {"w": "façon", "t": 141.505}, {"w": "d'obtenir", "t": 141.791}, {"w": "des", "t": 142.221}, {"w": "données", "t": 142.412}, {"w": "exploitables.", "t": 142.795}]}], "boissons": [{"start": 145.298, "dur": 8.006, "words": [{"w": "Premier", "t": 145.298}, {"w": "temps:", "t": 145.704}, {"w": "les", "t": 146.196}, {"w": "boissons.", "t": 146.375}, {"w": "Le", "t": 147.129}, {"w": "repère", "t": 147.28}, {"w": "du", "t": 147.634}, {"w": "livre", "t": 147.785}, {"w": "de", "t": 148.089}, {"w": "Sandrine", "t": 148.24}, {"w": "Galliac", "t": 148.695}, {"w": "Alanbari", "t": 149.099}, {"w": "est", "t": 149.554}, {"w": "d'environ", "t": 149.756}, {"w": "un", "t": 150.211}, {"w": "litre", "t": 150.363}, {"w": "et", "t": 150.666}, {"w": "demi", "t": 150.817}, {"w": "par", "t": 151.07}, {"w": "jour,", "t": 151.272}, {"w": "à", "t": 151.631}, {"w": "vingt", "t": 151.735}, {"w": "degrés,", "t": 152.046}, {"w": "hors", "t": 152.603}, {"w": "allaitement.", "t": 152.76}]}, {"start": 153.554, "dur": 5.56, "words": [{"w": "À", "t": 153.554}, {"w": "adapter", "t": 153.669}, {"w": "à", "t": 154.131}, {"w": "la", "t": 154.247}, {"w": "chaleur", "t": 154.42}, {"w": "et", "t": 154.882}, {"w": "au", "t": 155.055}, {"w": "sport.", "t": 155.228}, {"w": "Regardez", "t": 155.805}, {"w": "aussi", "t": 156.19}, {"w": "leur", "t": 156.447}, {"w": "répartition", "t": 156.661}, {"w": "dans", "t": 157.174}, {"w": "la", "t": 157.388}, {"w": "journée,", "t": 157.517}, {"w": "et", "t": 158.192}, {"w": "leur", "t": 158.346}, {"w": "nature.", "t": 158.604}]}, {"start": 159.363, "dur": 5.266, "words": [{"w": "Le", "t": 159.363}, {"w": "livre", "t": 159.548}, {"w": "cite", "t": 159.918}, {"w": "le", "t": 160.227}, {"w": "café,", "t": 160.412}, {"w": "le", "t": 160.721}, {"w": "thé,", "t": 160.906}, {"w": "le", "t": 161.153}, {"w": "vin", "t": 161.338}, {"w": "blanc", "t": 161.584}, {"w": "et", "t": 161.955}, {"w": "le", "t": 162.14}, {"w": "champagne", "t": 162.325}, {"w": "comme", "t": 162.942}, {"w": "excitants", "t": 163.312}, {"w": "vésicaux.", "t": 163.929}]}], "volumes": [{"start": 165.08, "dur": 3.565, "words": [{"w": "Deuxième", "t": 165.08}, {"w": "temps:", "t": 165.535}, {"w": "la", "t": 165.959}, {"w": "fréquence", "t": 166.13}, {"w": "et", "t": 166.702}, {"w": "le", "t": 166.874}, {"w": "volume", "t": 167.045}, {"w": "de", "t": 167.445}, {"w": "chaque", "t": 167.617}, {"w": "miction.", "t": 168.017}]}, {"start": 168.895, "dur": 5.334, "words": [{"w": "Le", "t": 168.895}, {"w": "repère", "t": 169.055}, {"w": "du", "t": 169.429}, {"w": "livre:", "t": 169.589}, {"w": "environ", "t": 170.255}, {"w": "trois", "t": 170.635}, {"w": "heures", "t": 170.92}, {"w": "entre", "t": 171.252}, {"w": "deux", "t": 171.537}, {"w": "mictions,", "t": 171.774}, {"w": "soit", "t": 172.33}, {"w": "cinq", "t": 172.668}, {"w": "à", "t": 173.006}, {"w": "sept", "t": 173.141}, {"w": "par", "t": 173.479}, {"w": "jour.", "t": 173.749}]}, {"start": 174.479, "dur": 5.334, "words": [{"w": "Séparez", "t": 174.479}, {"w": "le", "t": 174.865}, {"w": "jour", "t": 175.009}, {"w": "et", "t": 175.25}, {"w": "la", "t": 175.395}, {"w": "nuit,", "t": 175.539}, {"w": "puis", "t": 175.999}, {"w": "lisez", "t": 176.257}, {"w": "le", "t": 176.566}, {"w": "volume", "t": 176.721}, {"w": "de", "t": 177.082}, {"w": "chaque", "t": 177.236}, {"w": "miction,", "t": 177.597}, {"w": "et", "t": 178.216}, {"w": "le", "t": 178.343}, {"w": "total", "t": 178.469}, {"w": "sur", "t": 178.722}, {"w": "vingt-quatre", "t": 178.891}, {"w": "heures.", "t": 179.397}]}, {"start": 180.062, "dur": 6.385, "words": [{"w": "Le", "t": 180.062}, {"w": "nombre", "t": 180.243}, {"w": "seul", "t": 180.667}, {"w": "trompe:", "t": 180.969}, {"w": "huit", "t": 181.681}, {"w": "mictions", "t": 181.929}, {"w": "de", "t": 182.375}, {"w": "gros", "t": 182.524}, {"w": "volume", "t": 182.772}, {"w": "et", "t": 183.119}, {"w": "huit", "t": 183.267}, {"w": "mictions", "t": 183.515}, {"w": "de", "t": 183.961}, {"w": "petit", "t": 184.11}, {"w": "volume", "t": 184.407}, {"w": "ne", "t": 184.754}, {"w": "racontent", "t": 184.903}, {"w": "pas", "t": 185.399}, {"w": "la", "t": 185.597}, {"w": "même", "t": 185.746}, {"w": "vessie.", "t": 185.993}]}], "fuites": [{"start": 186.897, "dur": 6.966, "words": [{"w": "Troisième", "t": 186.897}, {"w": "temps:", "t": 187.319}, {"w": "ce", "t": 187.869}, {"w": "qui", "t": 188.032}, {"w": "précède", "t": 188.249}, {"w": "chaque", "t": 188.682}, {"w": "fuite.", "t": 189.062}, {"w": "Une", "t": 189.705}, {"w": "toux,", "t": 189.895}, {"w": "une", "t": 190.326}, {"w": "marche,", "t": 190.537}, {"w": "un", "t": 190.906}, {"w": "port", "t": 191.064}, {"w": "de", "t": 191.328}, {"w": "charge?", "t": 191.487}, {"w": "Ou", "t": 192.181}, {"w": "une", "t": 192.312}, {"w": "urgenturie,", "t": 192.486}, {"w": "juste", "t": 193.184}, {"w": "avant?", "t": 193.408}]}, {"start": 194.113, "dur": 5.933, "words": [{"w": "La", "t": 194.113}, {"w": "colonne", "t": 194.281}, {"w": "des", "t": 194.728}, {"w": "circonstances,", "t": 194.951}, {"w": "croisée", "t": 195.733}, {"w": "avec", "t": 196.18}, {"w": "la", "t": 196.46}, {"w": "colonne", "t": 196.627}, {"w": "des", "t": 197.074}, {"w": "urgenturies,", "t": 197.298}, {"w": "oriente", "t": 197.968}, {"w": "déjà", "t": 198.415}, {"w": "le", "t": 198.695}, {"w": "type", "t": 198.862}, {"w": "d'incontinence.", "t": 199.142}]}], "effort": [{"start": 201.796, "dur": 7.338, "words": [{"w": "Premier", "t": 201.796}, {"w": "profil:", "t": 202.226}, {"w": "des", "t": 202.876}, {"w": "fuites", "t": 203.224}, {"w": "à", "t": 203.834}, {"w": "l'effort,", "t": 204.008}, {"w": "à", "t": 204.842}, {"w": "la", "t": 204.941}, {"w": "toux,", "t": 205.09}, {"w": "à", "t": 205.337}, {"w": "la", "t": 205.437}, {"w": "marche,", "t": 205.585}, {"w": "au", "t": 205.932}, {"w": "port", "t": 206.08}, {"w": "de", "t": 206.328}, {"w": "charge,", "t": 206.477}, {"w": "sans", "t": 206.823}, {"w": "urgenturie", "t": 207.071}, {"w": "ni", "t": 207.616}, {"w": "mictions", "t": 207.764}, {"w": "trop", "t": 208.21}, {"w": "fréquentes.", "t": 208.458}]}, {"start": 209.384, "dur": 3.128, "words": [{"w": "Orientation:", "t": 209.384}, {"w": "une", "t": 210.219}, {"w": "incontinence", "t": 210.474}, {"w": "urinaire", "t": 211.305}, {"w": "d'effort.", "t": 211.88}]}], "hyper": [{"start": 212.962, "dur": 7.709, "words": [{"w": "Deuxième", "t": 212.962}, {"w": "profil:", "t": 213.467}, {"w": "des", "t": 214.241}, {"w": "mictions", "t": 214.461}, {"w": "fréquentes,", "t": 214.956}, {"w": "de", "t": 215.56}, {"w": "petit", "t": 215.725}, {"w": "volume,", "t": 216.055}, {"w": "souvent", "t": 216.44}, {"w": "précédées", "t": 216.879}, {"w": "d'une", "t": 217.429}, {"w": "urgenturie,", "t": 217.704}, {"w": "parfois", "t": 218.476}, {"w": "avec", "t": 218.88}, {"w": "des", "t": 219.132}, {"w": "fuites", "t": 219.334}, {"w": "par", "t": 219.687}, {"w": "impériosité.", "t": 219.889}]}, {"start": 220.921, "dur": 2.83, "words": [{"w": "Orientation:", "t": 220.921}, {"w": "une", "t": 221.803}, {"w": "hyperactivité", "t": 222.072}, {"w": "vésicale.", "t": 223.016}]}], "precaution": [{"start": 224.202, "dur": 6.529, "words": [{"w": "Troisième", "t": 224.202}, {"w": "profil:", "t": 224.754}, {"w": "des", "t": 225.428}, {"w": "mictions", "t": 225.606}, {"w": "de", "t": 226.007}, {"w": "précaution,", "t": 226.141}, {"w": "avant", "t": 226.906}, {"w": "de", "t": 227.245}, {"w": "sortir", "t": 227.415}, {"w": "ou", "t": 227.811}, {"w": "au", "t": 227.981}, {"w": "réveil", "t": 228.15}, {"w": "nocturne", "t": 228.546}, {"w": "du", "t": 229.055}, {"w": "bébé,", "t": 229.225}, {"w": "sans", "t": 229.669}, {"w": "réelle", "t": 229.931}, {"w": "envie.", "t": 230.298}]}, {"start": 230.981, "dur": 5.19, "words": [{"w": "Selon", "t": 230.981}, {"w": "le", "t": 231.345}, {"w": "livre,", "t": 231.527}, {"w": "elles", "t": 232.001}, {"w": "habituent", "t": 232.289}, {"w": "la", "t": 232.769}, {"w": "vessie", "t": 232.913}, {"w": "à", "t": 233.249}, {"w": "donner", "t": 233.345}, {"w": "le", "t": 233.682}, {"w": "signal", "t": 233.826}, {"w": "à", "t": 234.162}, {"w": "un", "t": 234.258}, {"w": "volume", "t": 234.402}, {"w": "de", "t": 234.738}, {"w": "remplissage", "t": 234.882}, {"w": "plus", "t": 235.458}, {"w": "faible.", "t": 235.698}]}], "apports": [{"start": 236.621, "dur": 7.709, "words": [{"w": "Quatrième", "t": 236.621}, {"w": "profil:", "t": 237.179}, {"w": "des", "t": 237.828}, {"w": "boissons", "t": 238.047}, {"w": "irrégulières,", "t": 238.54}, {"w": "excessives,", "t": 239.379}, {"w": "ou", "t": 239.956}, {"w": "riches", "t": 240.113}, {"w": "en", "t": 240.48}, {"w": "excitants", "t": 240.637}, {"w": "vésicaux.", "t": 241.162}, {"w": "On", "t": 241.866}, {"w": "les", "t": 242.004}, {"w": "corrige", "t": 242.188}, {"w": "avant", "t": 242.556}, {"w": "de", "t": 242.832}, {"w": "conclure", "t": 242.97}, {"w": "quoi", "t": 243.384}, {"w": "que", "t": 243.614}, {"w": "ce", "t": 243.798}, {"w": "soit.", "t": 243.936}]}, {"start": 244.58, "dur": 6.314, "words": [{"w": "En", "t": 244.58}, {"w": "pratique,", "t": 244.763}, {"w": "des", "t": 245.407}, {"w": "mictions", "t": 245.603}, {"w": "de", "t": 246.044}, {"w": "nuit", "t": 246.19}, {"w": "nombreuses", "t": 246.435}, {"w": "et", "t": 246.973}, {"w": "de", "t": 247.12}, {"w": "gros", "t": 247.267}, {"w": "volume", "t": 247.512}, {"w": "évoquent", "t": 247.854}, {"w": "moins", "t": 248.295}, {"w": "la", "t": 248.588}, {"w": "vessie", "t": 248.735}, {"w": "que", "t": 249.078}, {"w": "la", "t": 249.274}, {"w": "production", "t": 249.42}, {"w": "d'urine", "t": 249.959}, {"w": "nocturne.", "t": 250.301}]}, {"start": 251.144, "dur": 2.161, "words": [{"w": "Dans", "t": 251.144}, {"w": "ce", "t": 251.445}, {"w": "cas,", "t": 251.626}, {"w": "c'est", "t": 251.867}, {"w": "un", "t": 252.168}, {"w": "avis", "t": 252.349}, {"w": "médical.", "t": 252.65}]}], "alerte": [{"start": 253.755, "dur": 8.081, "words": [{"w": "Ces", "t": 253.755}, {"w": "profils", "t": 253.974}, {"w": "orientent,", "t": 254.413}, {"w": "ils", "t": 255.144}, {"w": "ne", "t": 255.33}, {"w": "posent", "t": 255.471}, {"w": "pas", "t": 255.797}, {"w": "le", "t": 255.984}, {"w": "diagnostic.", "t": 256.124}, {"w": "Une", "t": 256.954}, {"w": "hématurie,", "t": 257.182}, {"w": "des", "t": 257.752}, {"w": "signes", "t": 257.98}, {"w": "d'infection", "t": 258.379}, {"w": "ou", "t": 259.006}, {"w": "un", "t": 259.177}, {"w": "résidu", "t": 259.348}, {"w": "suspect", "t": 259.746}, {"w": "imposent", "t": 260.202}, {"w": "un", "t": 260.715}, {"w": "avis", "t": 260.886}, {"w": "médical.", "t": 261.171}]}, {"start": 262.086, "dur": 6.456, "words": [{"w": "Avant", "t": 262.086}, {"w": "de", "t": 262.385}, {"w": "rééduquer", "t": 262.535}, {"w": "une", "t": 263.034}, {"w": "urgenturie,", "t": 263.233}, {"w": "le", "t": 263.894}, {"w": "livre", "t": 264.063}, {"w": "demande", "t": 264.402}, {"w": "d'écarter", "t": 264.853}, {"w": "une", "t": 265.362}, {"w": "infection,", "t": 265.587}, {"w": "une", "t": 266.152}, {"w": "pathologie", "t": 266.378}, {"w": "vésicale", "t": 266.999}, {"w": "ou", "t": 267.507}, {"w": "neurologique.", "t": 267.677}]}, {"start": 268.792, "dur": 7.268, "words": [{"w": "Une", "t": 268.792}, {"w": "bandelette", "t": 268.993}, {"w": "urinaire", "t": 269.545}, {"w": "au", "t": 269.997}, {"w": "cabinet,", "t": 270.147}, {"w": "puis", "t": 270.549}, {"w": "un", "t": 270.8}, {"w": "examen", "t": 270.95}, {"w": "cytobactériologique", "t": 271.302}, {"w": "des", "t": 272.306}, {"w": "urines", "t": 272.507}, {"w": "si", "t": 272.858}, {"w": "elle", "t": 273.008}, {"w": "est", "t": 273.259}, {"w": "douteuse,", "t": 273.46}, {"w": "prescrit", "t": 274.039}, {"w": "selon", "t": 274.402}, {"w": "les", "t": 274.644}, {"w": "règles", "t": 274.806}, {"w": "de", "t": 275.088}, {"w": "votre", "t": 275.209}, {"w": "profession.", "t": 275.451}]}], "remplissage": [{"start": 277.81, "dur": 3.272, "words": [{"w": "En", "t": 277.81}, {"w": "pratique,", "t": 277.952}, {"w": "les", "t": 278.38}, {"w": "mêmes", "t": 278.57}, {"w": "erreurs", "t": 278.854}, {"w": "de", "t": 279.234}, {"w": "remplissage", "t": 279.377}, {"w": "reviennent", "t": 279.946}, {"w": "souvent.", "t": 280.469}]}, {"start": 281.333, "dur": 6.001, "words": [{"w": "Un", "t": 281.333}, {"w": "calendrier", "t": 281.586}, {"w": "rempli", "t": 282.514}, {"w": "de", "t": 283.104}, {"w": "mémoire,", "t": 283.358}, {"w": "le", "t": 284.325}, {"w": "soir:", "t": 284.423}, {"w": "les", "t": 284.585}, {"w": "heures", "t": 284.715}, {"w": "s'arrondissent,", "t": 284.943}, {"w": "et", "t": 285.507}, {"w": "les", "t": 285.659}, {"w": "urgenturies", "t": 285.862}, {"w": "disparaissent.", "t": 286.47}]}, {"start": 287.583, "dur": 5.714, "words": [{"w": "Des", "t": 287.583}, {"w": "volumes", "t": 287.791}, {"w": "estimés", "t": 288.208}, {"w": "à", "t": 288.625}, {"w": "l'œil,", "t": 288.729}, {"w": "faute", "t": 288.99}, {"w": "de", "t": 289.302}, {"w": "verre", "t": 289.459}, {"w": "mesureur:", "t": 289.771}, {"w": "la", "t": 290.645}, {"w": "colonne", "t": 290.798}, {"w": "la", "t": 291.204}, {"w": "plus", "t": 291.357}, {"w": "utile", "t": 291.611}, {"w": "devient", "t": 291.916}, {"w": "la", "t": 292.322}, {"w": "moins", "t": 292.475}, {"w": "fiable.", "t": 292.779}]}, {"start": 293.547, "dur": 4.598, "words": [{"w": "La", "t": 293.547}, {"w": "nuit", "t": 293.74}, {"w": "oubliée,", "t": 294.061}, {"w": "alors", "t": 294.93}, {"w": "que", "t": 295.238}, {"w": "chaque", "t": 295.443}, {"w": "feuille", "t": 295.802}, {"w": "va", "t": 296.213}, {"w": "du", "t": 296.366}, {"w": "lever", "t": 296.52}, {"w": "au", "t": 296.828}, {"w": "lever", "t": 296.982}, {"w": "du", "t": 297.29}, {"w": "lendemain.", "t": 297.444}]}], "boiremoins": [{"start": 298.594, "dur": 3.639, "words": [{"w": "Et", "t": 298.594}, {"w": "la", "t": 298.72}, {"w": "patiente", "t": 298.846}, {"w": "qui", "t": 299.224}, {"w": "boit", "t": 299.392}, {"w": "moins", "t": 299.601}, {"w": "pendant", "t": 299.853}, {"w": "les", "t": 300.189}, {"w": "jours", "t": 300.357}, {"w": "de", "t": 300.609}, {"w": "relevé,", "t": 300.735}, {"w": "pour", "t": 301.235}, {"w": "moins", "t": 301.497}, {"w": "fuir.", "t": 301.812}]}, {"start": 302.484, "dur": 5.637, "words": [{"w": "Le", "t": 302.484}, {"w": "livre", "t": 302.628}, {"w": "le", "t": 302.916}, {"w": "rappelle:", "t": 303.06}, {"w": "on", "t": 303.801}, {"w": "ne", "t": 303.927}, {"w": "réduit", "t": 304.053}, {"w": "pas", "t": 304.348}, {"w": "les", "t": 304.517}, {"w": "boissons,", "t": 304.686}, {"w": "au", "t": 305.172}, {"w": "risque", "t": 305.333}, {"w": "d'infection.", "t": 305.71}, {"w": "On", "t": 306.429}, {"w": "les", "t": 306.58}, {"w": "répartit", "t": 306.782}, {"w": "régulièrement.", "t": 307.237}]}], "support": [{"start": 309.87, "dur": 8.082, "words": [{"w": "Le", "t": 309.87}, {"w": "calendrier", "t": 310.025}, {"w": "mictionnel", "t": 310.595}, {"w": "sert", "t": 311.165}, {"w": "ensuite", "t": 311.424}, {"w": "de", "t": 311.838}, {"w": "support", "t": 311.994}, {"w": "à", "t": 312.408}, {"w": "la", "t": 312.512}, {"w": "rééducation", "t": 312.667}, {"w": "comportementale:", "t": 313.289}, {"w": "vous", "t": 314.299}, {"w": "l'étudiez", "t": 314.538}, {"w": "avec", "t": 314.967}, {"w": "la", "t": 315.206}, {"w": "patiente", "t": 315.349}, {"w": "pour", "t": 315.778}, {"w": "corriger", "t": 316.017}, {"w": "son", "t": 316.446}, {"w": "comportement", "t": 316.637}, {"w": "mictionnel.", "t": 317.257}]}, {"start": 318.202, "dur": 6.824, "words": [{"w": "Le", "t": 318.202}, {"w": "principe", "t": 318.354}, {"w": "des", "t": 318.812}, {"w": "paliers,", "t": 319.015}, {"w": "qui", "t": 319.522}, {"w": "allongent", "t": 319.713}, {"w": "peu", "t": 320.19}, {"w": "à", "t": 320.381}, {"w": "peu", "t": 320.477}, {"w": "l'intervalle", "t": 320.668}, {"w": "entre", "t": 321.241}, {"w": "deux", "t": 321.528}, {"w": "mictions,", "t": 321.766}, {"w": "est", "t": 322.196}, {"w": "détaillé", "t": 322.387}, {"w": "dans", "t": 322.817}, {"w": "notre", "t": 323.056}, {"w": "vidéo", "t": 323.342}, {"w": "sur", "t": 323.629}, {"w": "la", "t": 323.82}, {"w": "vessie", "t": 323.963}, {"w": "hyperactive.", "t": 324.298}]}], "comparer": [{"start": 325.476, "dur": 5.782, "words": [{"w": "Pour", "t": 325.476}, {"w": "mesurer", "t": 325.72}, {"w": "les", "t": 326.11}, {"w": "progrès,", "t": 326.305}, {"w": "un", "t": 326.84}, {"w": "nouveau", "t": 326.972}, {"w": "calendrier", "t": 327.322}, {"w": "est", "t": 327.803}, {"w": "rempli", "t": 327.978}, {"w": "dans", "t": 328.285}, {"w": "les", "t": 328.503}, {"w": "mêmes", "t": 328.679}, {"w": "conditions,", "t": 328.941}, {"w": "en", "t": 329.603}, {"w": "cours", "t": 329.736}, {"w": "ou", "t": 330.002}, {"w": "en", "t": 330.136}, {"w": "fin", "t": 330.269}, {"w": "de", "t": 330.447}, {"w": "traitement.", "t": 330.58}]}, {"start": 331.508, "dur": 5.417, "words": [{"w": "Mêmes", "t": 331.508}, {"w": "conditions:", "t": 331.789}, {"w": "même", "t": 332.594}, {"w": "nombre", "t": 332.887}, {"w": "de", "t": 333.297}, {"w": "jours,", "t": 333.472}, {"w": "même", "t": 333.823}, {"w": "consigne,", "t": 334.116}, {"w": "et", "t": 334.795}, {"w": "si", "t": 334.944}, {"w": "possible,", "t": 335.093}, {"w": "des", "t": 335.539}, {"w": "journées", "t": 335.738}, {"w": "comparables.", "t": 336.185}]}, {"start": 337.175, "dur": 5.56, "words": [{"w": "Le", "t": 337.175}, {"w": "livre", "t": 337.314}, {"w": "rappelle", "t": 337.593}, {"w": "que", "t": 338.011}, {"w": "la", "t": 338.197}, {"w": "vessie", "t": 338.336}, {"w": "peut", "t": 338.661}, {"w": "être", "t": 338.893}, {"w": "plus", "t": 339.126}, {"w": "instable", "t": 339.358}, {"w": "à", "t": 339.776}, {"w": "certaines", "t": 339.869}, {"w": "périodes", "t": 340.333}, {"w": "du", "t": 340.751}, {"w": "cycle,", "t": 340.89}, {"w": "avant", "t": 341.397}, {"w": "les", "t": 341.648}, {"w": "règles", "t": 341.816}, {"w": "par", "t": 342.108}, {"w": "exemple.", "t": 342.276}]}, {"start": 342.985, "dur": 2.75, "words": [{"w": "Pensez-y", "t": 342.985}, {"w": "en", "t": 343.405}, {"w": "comparant", "t": 343.562}, {"w": "deux", "t": 344.087}, {"w": "calendriers", "t": 344.35}, {"w": "mictionnels.", "t": 344.979}]}, {"start": 345.985, "dur": 3.714, "words": [{"w": "Les", "t": 345.985}, {"w": "progrès,", "t": 346.24}, {"w": "posés", "t": 346.885}, {"w": "sur", "t": 347.222}, {"w": "le", "t": 347.447}, {"w": "papier,", "t": 347.615}, {"w": "motivent", "t": 348.008}, {"w": "aussi", "t": 348.514}, {"w": "la", "t": 348.851}, {"w": "patiente.", "t": 349.019}]}], "limite": [{"start": 350.149, "dur": 6.373, "words": [{"w": "Limite:", "t": 350.149}, {"w": "dans", "t": 351.033}, {"w": "l'étude", "t": 351.276}, {"w": "anglaise,", "t": 351.617}, {"w": "la", "t": 352.185}, {"w": "capacité", "t": 352.34}, {"w": "du", "t": 352.805}, {"w": "calendrier", "t": 352.96}, {"w": "à", "t": 353.529}, {"w": "suivre", "t": 353.632}, {"w": "un", "t": 353.994}, {"w": "changement", "t": 354.149}, {"w": "n'a", "t": 354.717}, {"w": "été", "t": 354.872}, {"w": "testée", "t": 355.079}, {"w": "qu'en", "t": 355.441}, {"w": "phase", "t": 355.699}, {"w": "pilote.", "t": 356.009}]}], "retour": [{"start": 357.521, "dur": 6.746, "words": [{"w": "Revenons", "t": 357.521}, {"w": "à", "t": 357.941}, {"w": "la", "t": 358.034}, {"w": "feuille", "t": 358.174}, {"w": "pliée", "t": 358.547}, {"w": "du", "t": 358.827}, {"w": "début.", "t": 358.967}, {"w": "Sans", "t": 359.516}, {"w": "volumes", "t": 359.778}, {"w": "et", "t": 360.197}, {"w": "sans", "t": 360.355}, {"w": "la", "t": 360.617}, {"w": "nuit,", "t": 360.774}, {"w": "elle", "t": 361.188}, {"w": "ne", "t": 361.404}, {"w": "permet", "t": 361.533}, {"w": "pas", "t": 361.835}, {"w": "de", "t": 362.007}, {"w": "conclure:", "t": 362.136}, {"w": "c'est", "t": 362.805}, {"w": "la", "t": 363.021}, {"w": "consigne", "t": 363.151}, {"w": "qui", "t": 363.541}, {"w": "manquait.", "t": 363.714}]}, {"start": 364.517, "dur": 5.561, "words": [{"w": "Avec", "t": 364.517}, {"w": "une", "t": 364.773}, {"w": "consigne", "t": 364.977}, {"w": "donnée", "t": 365.438}, {"w": "en", "t": 365.796}, {"w": "séance,", "t": 365.949}, {"w": "trois", "t": 366.41}, {"w": "jours", "t": 366.691}, {"w": "de", "t": 366.972}, {"w": "calendrier", "t": 367.113}, {"w": "mictionnel", "t": 367.628}, {"w": "donnent", "t": 368.143}, {"w": "une", "t": 368.518}, {"w": "image", "t": 368.705}, {"w": "fiable", "t": 368.986}, {"w": "de", "t": 369.314}, {"w": "la", "t": 369.454}, {"w": "vessie.", "t": 369.595}]}], "retenir": [{"start": 370.529, "dur": 3.56, "words": [{"w": "À", "t": 370.529}, {"w": "retenir:", "t": 370.672}, {"w": "lisez", "t": 371.585}, {"w": "le", "t": 371.914}, {"w": "calendrier", "t": 372.079}, {"w": "mictionnel", "t": 372.683}, {"w": "dans", "t": 373.287}, {"w": "l'ordre.", "t": 373.561}]}, {"start": 374.339, "dur": 5.782, "words": [{"w": "D'abord", "t": 374.339}, {"w": "ce", "t": 374.703}, {"w": "que", "t": 374.859}, {"w": "la", "t": 375.067}, {"w": "patiente", "t": 375.222}, {"w": "boit,", "t": 375.69}, {"w": "puis", "t": 376.145}, {"w": "le", "t": 376.41}, {"w": "volume", "t": 376.57}, {"w": "de", "t": 376.941}, {"w": "chaque", "t": 377.101}, {"w": "miction,", "t": 377.473}, {"w": "puis", "t": 378.144}, {"w": "ce", "t": 378.42}, {"w": "qui", "t": 378.586}, {"w": "précède", "t": 378.807}, {"w": "chaque", "t": 379.248}, {"w": "fuite.", "t": 379.635}]}], "cta": [{"start": 380.57, "dur": 8.451, "words": [{"w": "Le", "t": 380.57}, {"w": "modèle", "t": 380.714}, {"w": "de", "t": 381.048}, {"w": "feuille", "t": 381.192}, {"w": "est", "t": 381.575}, {"w": "dans", "t": 381.766}, {"w": "l'article", "t": 382.005}, {"w": "Hé", "t": 382.436}, {"w": "Lilie.", "t": 382.579}, {"w": "Et", "t": 383.1}, {"w": "pour", "t": 383.262}, {"w": "pratiquer", "t": 383.532}, {"w": "le", "t": 384.073}, {"w": "bilan", "t": 384.235}, {"w": "urinaire,", "t": 384.559}, {"w": "retrouvez", "t": 385.045}, {"w": "la", "t": 385.586}, {"w": "formation«", "t": 385.748}, {"w": "Rééducation", "t": 386.288}, {"w": "périnéale", "t": 386.937}, {"w": "féminine:", "t": 387.477}, {"w": "les", "t": 387.963}, {"w": "essentiels", "t": 388.179}, {"w": "».", "t": 388.774}]}]};
+/* /@hl:cues */
+    </script>
+    <script>
+/* @film:start */
+/* Calendrier mictionnel — the film's timeline (inlined into index.html by assemble.py). */
+document.fonts.ready.then(() => {
+  const tl = gsap.timeline({ paused: true });
+  const H = HL;
+  H.use(tl);
+  const { cue, start, end } = H;
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => gsap.utils.toArray(s);
+  const title = H.titles();
+  const { mk, C } = CAL;
+
+  /* ---------- sound design: cues collected here, mixed after render ---------- */
+  const SFX = (window.HL_SFX = []);
+  const sfx = (n, t, g = 1) => SFX.push([n, +t.toFixed(3), g]);
+  const T = (id, t) => { title(id, t); sfx("whoosh", t - 0.35, 0.35); };
+  const M = (sel, t) => { H.mark(sel, t); sfx("marker", t, 0.5); };
+  const IN = (sel, t, o = {}) => { H.enter(sel, t, { y: 20, ...o }); sfx("pop", t, o.g ?? 0.4); };
+  const OUT = (sel, t, o = {}) => H.exit(sel, t, { y: -12, ...o });
+  const NOTE = (sel, t) => { tl.set(sel, { autoAlpha: 1 }, t); H.note(sel, t); sfx("marker", t, 0.35); };
+  const NOTEOUT = (sel, t) => { H.noteOut(sel, t); tl.set(sel, { autoAlpha: 0 }, t + 0.9); };
+  const TC = (id, s) => { title(null, s - 0.9); T(id, s); };
+
+  /* ---------- music: sections restarted on each card (103.36 BPM, 4-bar blocks of 9.288 s from 0.60 s) ---------- */
+  const BLOCK = (k) => +(0.6 + k * 9.288).toFixed(3);
+  sfx("@music", 0, 0);
+  gsap.set(".card", { autoAlpha: 0 });
+  function CARD(sel, s, block) {
+    const el = $(sel), t = s - 1.62;
+    tl.set(el, { autoAlpha: 1, yPercent: 0 }, t);
+    tl.fromTo(el, { clipPath: "circle(0px at 960px 540px)" }, { clipPath: "circle(1150px at 960px 540px)", duration: 0.55, ease: "hl.cam", immediateRender: false }, t);
+    tl.fromTo(el.querySelector(".glow"), { scale: 0.7 }, { scale: 1, duration: 1.3, ease: "hl.out", immediateRender: false }, t);
+    tl.fromTo(el.querySelectorAll(".rg"), { scale: 0.55, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.3, ease: "hl.out", stagger: 0.07, immediateRender: false }, t + 0.05);
+    const logo = el.querySelector(".cd-logo"), ttl = el.querySelector(".cd-t");
+    if (logo) H.enter(logo, t + 0.12, { y: 30 });
+    H.enter(el.querySelector(".pill"), t + (logo ? 0.3 : 0.16), { y: 24 });
+    if (ttl) H.lines(ttl, t + 0.24);
+    tl.to(el, { yPercent: -100, duration: 0.42, ease: "power3.in" }, s - 0.5);
+    tl.set(el, { autoAlpha: 0 }, s - 0.06);
+    sfx("riser", t - 0.95, 0.7); sfx("hit", t, 1); sfx("@music", t, BLOCK(block)); sfx("whoosh", s - 0.5, 0.6);
+  }
+
+  /* ---------- world camera: boards side by side, the camera pans ---------- */
+  const boards = $$(".board");
+  boards.forEach((b, i) => gsap.set(b, { visibility: i ? "hidden" : "visible" }));
+  let curB = 0;
+  function go(i, t, d = 1.3) {
+    const p = curB;
+    tl.set(boards[i], { visibility: "visible" }, t);
+    tl.to("#world", { x: -1600 * i, duration: d, ease: "hl.cam" }, t);
+    if (p !== i) tl.set(boards[p], { visibility: "hidden" }, t + d);
+    curB = i;
+    sfx("whoosh", t, 0.8);
+  }
+
+  /* ---------- schemas ---------- */
+  // hook: three complete sheets
+  const hk = $("#hk-svg");
+  const hkS = [400, 790, 1180].map((x) => CAL.mini(hk, x, 400, { w: 340, h: 450, rows: 9 }).g);
+  // ch1: the 24 h band
+  const sy = $("#sym-svg");
+  const band = mk(sy, "g", { id: "band" });
+  const dayR = mk(band, "rect", { x: 0, y: 230, width: 1067, height: 140, rx: 14, fill: C.hair });
+  const nightR = mk(band, "rect", { x: 1079, y: 230, width: 521, height: 140, rx: 14, fill: C.tint });
+  const dayT = mk(band, "text", { x: 40, y: 315, "font-size": 40, fill: C.ink3 }); dayT.textContent = "Jour";
+  const nightT = mk(band, "text", { x: 1119, y: 315, "font-size": 40, fill: C.violet }); nightT.textContent = "Nuit comprise";
+  // the sheet
+  const SH = CAL.sheet($("#sheet-host"));
+  const G = CAL.glass($("#sheet-svg"), 1290, 70);
+  const GS = H.state(G.s, G.draw);
+  // eight vs eight
+  const cs = $("#cmp-svg");
+  const BA = CAL.bars(cs, { x: 60, y: 140, w: 640, h: 360, vols: [330, 300, 350, 280, 320, 300, 340, 310], bw: 58 });
+  const BB = CAL.bars(cs, { x: 900, y: 140, w: 640, h: 360, vols: [110, 80, 120, 90, 100, 70, 110, 90], bw: 58 });
+  // four profiles
+  const ps = $("#prof-svg");
+  const PX = [0, 410, 820, 1230];
+  const PR = [
+    CAL.bars(ps, { x: PX[0] + 10, y: 150, w: 350, h: 240, vols: [300, 280, 320, 260, 300, 290], leak: { 1: "T", 4: "M" }, bw: 40 }),
+    CAL.bars(ps, { x: PX[1] + 10, y: 150, w: 350, h: 240, vols: [120, 90, 150, 100, 80, 130, 110, 90, 120, 100], urg: [0, 1, 3, 4, 6, 7, 9], leak: { 2: "I", 7: "I" }, gap: 10 }),
+    CAL.bars(ps, { x: PX[2] + 10, y: 150, w: 350, h: 240, vols: [280, 60, 250, 50, 300, 70, 260], prec: [1, 3, 5], bw: 36 }),
+    CAL.bars(ps, { x: PX[3] + 10, y: 150, w: 350, h: 240, vols: [250, 300, 280, 260, 400, 380, 420], night: 4, bw: 36 }),
+  ];
+  // precaution: the "signal" threshold as a dotted line of small marks
+  const sig = mk(ps, "g", { id: "sig" });
+  const P3 = PR[2];
+  for (let x = P3.x0 - 10; x < P3.x0 + P3.span + 10; x += 22) mk(sig, "rect", { x, y: -3, width: 12, height: 6, rx: 3, fill: C.deep });
+  const sigT = mk(sig, "text", { x: P3.x0 + P3.span + 10, y: -16, "text-anchor": "end", "font-size": 32, fill: C.deep }); sigT.textContent = "signal";
+  const SG = H.state({ ml: 300 }, (s) => sig.setAttribute("transform", `translate(0 ${P3.base - (s.ml / P3.max) * P3.h})`));
+  // follow-up
+  const pg = $("#prog-svg");
+  const spMini = CAL.mini(pg, 40, 60, { w: 420, h: 520, rows: 9 });
+  const BP = CAL.bars(pg, { x: 20, y: 150, w: 600, h: 340, vols: [120, 90, 150, 100, 80, 130, 110, 90, 120, 100, 140], urg: [0, 1, 3, 4, 6, 8, 9], gap: 12 });
+  const BQ = CAL.bars(pg, { x: 980, y: 150, w: 600, h: 340, vols: [250, 220, 280, 240, 260, 230, 270], urg: [2], bw: 56 });
+  // the folded sheet, then three complete days
+  const fs = $("#fold-svg");
+  const fold = CAL.mini(fs, 110, 40, { w: 460, h: 520, rows: 9, folded: true, head: C.line, cells: (r, k) => k === 0 && r < 5 });
+  const holes = mk(fs, "g", { id: "holes" });
+  // the empty volume column and the empty night, outlined in deep
+  [[fold.x + 0.24 * fold.w, fold.top, 0.18 * fold.w, 5 * fold.rh], [fold.x + 12, fold.top + 6 * fold.rh, fold.w - 24, 3 * fold.rh - 6]].forEach(([x, y, w, h]) =>
+    mk(holes, "rect", { x, y: y + 4, width: w, height: h - 8, rx: 8, fill: "none", stroke: C.deep, "stroke-width": 4, "stroke-dasharray": "10 8" }));
+  const three = [800, 1065, 1330].map((x) => CAL.mini(fs, x, 120, { w: 230, h: 400, rows: 9 }).g);
+
+  /* ---------- initial states ---------- */
+  gsap.set("#art", { clipPath: "circle(0px at 960px 650px)" });
+  gsap.set(["#chrome .mark", "#chrome .chapter span", ".nbox", ".board .ab", ".board .pn", ".badge", "#sym-q .q", "#fia-ok .it", "#cot .sc span", ".jb", ".vb", ".vb-l",
+    ".lg span", ".days span", "#pb .it", "#pv .it", "#pf .it", "#pf-x .it", "#er .err", ".pf .ph", ".pf .po", ".pf .pw", "#al-a > *", "#al-b > *", "#al-steps > *",
+    "#sp-items > *", "#cmp-mid .eq", "#plan-ves .ml > span", "#hk-k .ml > span", ".bh", ".bt"], { autoAlpha: 0 });
+  gsap.set([...hkS, band, G.g, sig, spMini.g, BA.g, BB.g, ...PR.map((p) => p.g), BP.g, BQ.g, fold.g, holes, ...three], { autoAlpha: 0 });
+  gsap.set([SH.el, SH.title, SH.ex, ...SH.head, SH.night, SH.hiRow, SH.lost], { autoAlpha: 0 });
+  gsap.set(SH.rule, { scaleX: 0 });
+  const allCells = [...SH.rows.flatMap((r) => r.cells), ...SH.total.cells];
+  allCells.forEach((c) => gsap.set(c.vars, { autoAlpha: 0 }));
+  gsap.set([...SH.rows.map((r) => r.line), SH.total.line], { autoAlpha: 0 });
+
+  const cell = (r, k) => (r === 7 ? SH.total.cells[k] : SH.rows[r].cells[k]);
+  const fill = (r, k, t) => { const c = cell(r, k); if (c.vars[0].textContent) H.enter(c.vars[0], t, { y: 12, d: 0.5 }); };
+  const fillRow = (r, t, gap = 0.08) => { for (let k = 0; k < 6; k++) fill(r, k, t + k * gap); tl.set(SH.rows[r].line, { autoAlpha: 1 }, t); };
+  const swap = (r, k, v, t) => {
+    const c = cell(r, k);
+    if (c.vars[c.cur].textContent) tl.to(c.vars[c.cur], { autoAlpha: 0, y: -10, duration: 0.25, ease: "hl.in" }, t);
+    if (c.vars[v] && c.vars[v].textContent) tl.fromTo(c.vars[v], { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "hl.out", immediateRender: false }, t + 0.22);
+    c.cur = v;
+  };
+  const colEls = (k) => [SH.head[k], ...SH.rows.map((r) => r.cells[k]), SH.total.cells[k]];
+  function focus(cols, t) {
+    for (let k = 0; k < 6; k++) {
+      const on = cols.includes(k);
+      tl.to(colEls(k), { opacity: on ? 1 : 0.22, duration: 0.5, ease: "hl.mark" }, t);
+      tl.to(SH.head[k].querySelector("b"), { color: on && cols.length < 6 ? "#7a29ff" : "#000000", duration: 0.5, ease: "hl.mark" }, t);
+    }
+  }
+  const tint = (els, color, t, st = 0.08) => tl.to(els, { color, duration: 0.4, ease: "hl.mark", stagger: st }, t);
+  const rowY = (r) => SH.ROW0 + r * SH.ROW_H;
+  const grow = (B, t, o = {}) => {
+    tl.set(B.g, { autoAlpha: 1 }, t);
+    tl.fromTo(B.rects, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: o.d ?? 0.7, ease: "hl.out", stagger: o.st ?? 0.06, immediateRender: false }, t);
+    tl.fromTo(B.baseL, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.6, ease: "hl.mark", immediateRender: false }, t);
+    if (B.nightRect) tl.set(B.nightRect, { autoAlpha: 0 }, t);
+    if (B.urg.length + B.leaks.length) gsap.set([...B.urg, ...B.leaks], { autoAlpha: 0 });
+  };
+  const pops = (els, t, st = 0.1) => { tl.fromTo(els, { autoAlpha: 0, scale: 0, transformOrigin: "50% 50%" }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "hl.out", stagger: st, immediateRender: false }, t); sfx("pop", t, 0.35); };
+
+  /* =================== HOOK =================== */
+  gsap.set("#hk-stack .ml:nth-child(1) > span", { autoAlpha: 1, yPercent: 0 });
+  sfx("hit", 0.25, 0.45);
+  H.rise("#hk-k .ml > span", cue("hook", 0, "calendrier")); sfx("pop", cue("hook", 0, "calendrier"), 0.35);
+  tl.to("#hk-pl", { color: "#7a29ff", duration: 0.5, ease: "hl.mark" }, cue("hook", 0, "pliée"));
+  H.rise("#hk-stack .ml:nth-child(2) > span", cue("hook", 0, "heures")); sfx("pop", cue("hook", 0, "heures"), 0.5);
+  H.rise("#hk-stack .ml:nth-child(3) > span", cue("hook", 0, "aucun")); sfx("drop", cue("hook", 0, "aucun"), 0.7);
+  H.sink(["#hk-k .ml > span", "#hk-stack .ml > span"], cue("hook", 1, "trois") - 0.55, { stagger: 0.04, d: 0.35 });
+  hkS.forEach((g, i) => { H.enter(g, cue("hook", 1, "trois") - 0.1 + i * 0.18, { y: 60 }); sfx("pop", cue("hook", 1, "trois") + i * 0.18, 0.4); });
+  // "par où commencer": the three sheets slide apart a little, nothing to hold on to
+  hkS.forEach((g, i) => tl.to(g, { x: (i - 1) * 40, y: [16, -10, 22][i], duration: 1.0, ease: "hl.cam" }, cue("hook", 1, "commencer")));
+  T("t-hk", start("hook", 2));
+  M("#t-hk .hl", cue("hook", 2, "premier"));
+
+  /* =================== PLAN =================== */
+  const p0 = start("plan");
+  CARD("#cd-id", p0, 2);
+  TC("t-plan", p0);
+  H.exit(hkS, p0 - 1.62, { y: 0, d: 0.3 });
+  tl.set("#hook", { autoAlpha: 0 }, p0 - 1.0);
+  ["fiable", "consigne", "l'ordre", "quatre", "erreurs", "suivi"].forEach((w, i) => {
+    const t = cue("plan", 0, w);
+    H.rise($$(`#plan-list .row:nth-child(${i + 1}) .ml > span`), t, { stagger: 0.06 }); sfx("pop", t, 0.4);
+  });
+  const p1 = start("plan", 1);
+  H.sink("#plan-list .ml > span", p1 + 0.1, { stagger: 0.02 });
+  H.rise("#plan-ves .ml > span", cue("plan", 1, "vessie"));
+  H.sink("#plan-ves .ml > span", cue("plan", 1, "ici") - 0.45);
+  T("t-plan2", cue("plan", 1, "calendrier"));
+  M("#t-plan2 .hl", cue("plan", 1, "sujet"));
+
+  /* =================== CH 1 · UN OUTIL VALIDÉ =================== */
+  const s1 = start("symptome");
+  CARD("#cd-01", s1, 4);
+  tl.set("#art", { clipPath: "circle(1500px at 960px 650px)" }, s1 - 1.0);
+  tl.set(["#hook", "#plan"], { autoAlpha: 0 }, s1 - 1.0);
+  TC("t-sym", s1);
+  H.chapter(0, s1 - 1.2);
+  H.enter("#chrome .mark", s1 + 0.3, { y: 0 });
+  M("#t-sym .hl", cue("symptome", 0, "diagnostic"));
+  tl.set("#sym-int", { autoAlpha: 1 }, s1);
+  gsap.set(["#sym-int b", "#sym-int i"], { autoAlpha: 0 });
+  IN("#sym-int b", cue("symptome", 0, "comprendre"));
+  IN("#sym-int i", cue("symptome", 0, "l'interrogatoire"));
+  const q1 = start("symptome", 1);
+  T("t-q", q1);
+  tl.set("#sym-q", { autoAlpha: 1 }, q1);
+  ["combien", "volume", "circonstances", "boit"].forEach((w, i) => IN(`#sym-q .q:nth-child(${i + 1})`, cue("symptome", 1, w)));
+  const q2 = start("symptome", 2);
+  OUT(["#sym-int", "#sym-q"], q2 - 0.4);
+  T("t-rel", q2);
+  tl.set(band, { autoAlpha: 1 }, cue("symptome", 2, "relevé"));
+  tl.fromTo(dayR, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.9, ease: "hl.cam", immediateRender: false }, cue("symptome", 2, "relevé"));
+  tl.fromTo(dayT, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, immediateRender: false }, cue("symptome", 2, "relevé") + 0.5);
+  gsap.set([nightR, nightT], { autoAlpha: 0 });
+  IN("#day-who", cue("symptome", 2, "patiente"));
+  IN("#day-lb", cue("symptome", 2, "vingt-quatre"));
+  tl.fromTo(nightR, { autoAlpha: 0, scaleX: 0, transformOrigin: "0% 50%" }, { autoAlpha: 1, scaleX: 1, duration: 0.7, ease: "hl.cam", immediateRender: false }, cue("symptome", 2, "nuit"));
+  tl.to(nightR, { attr: { fill: C.violet }, duration: 0.5, ease: "hl.mark" }, cue("symptome", 2, "comprise"));
+  tl.to(nightT, { autoAlpha: 1, fill: "#ffffff", duration: 0.5 }, cue("symptome", 2, "comprise"));
+  M("#t-rel .hl", cue("symptome", 2, "comprise"));
+
+  // reliability
+  const f0 = start("fiabilite");
+  OUT([band, "#day-who", "#day-lb"], f0 - 0.5);
+  go(1, f0 - 0.4);
+  T("t-fia", f0);
+  M("#t-fia .hl", cue("fiabilite", 0, "fiable"));
+  IN("#fia-src", cue("fiabilite", 0, "espagnole"));
+  tl.set("#fia-n", { autoAlpha: 1 }, f0);
+  gsap.set(["#fia-n1", "#fia-n2"], { autoAlpha: 0 });
+  IN("#fia-n1", cue("fiabilite", 0, "quatorze")); H.count("#n14", 14, cue("fiabilite", 0, "quatorze"));
+  IN("#fia-n2", cue("fiabilite", 0, "cent")); H.count("#n136", 136, cue("fiabilite", 0, "cent"));
+  const f1 = start("fiabilite", 1);
+  T("t-fia2", f1);
+  tl.set("#fia-ok", { autoAlpha: 1 }, f1);
+  ["faisable", "reproductible", "cohérent"].forEach((w, i) => IN(`#fia-ok .it:nth-child(${i + 1})`, cue("fiabilite", 1, w)));
+  M("#t-fia2 .hl", cue("fiabilite", 1, "reproductible"));
+  const f2 = start("fiabilite", 2);
+  T("t-cot", f2);
+  NOTE("#nt-fia", cue("fiabilite", 2, "limite"));
+  tl.to("#fia-ok", { opacity: 0.35, duration: 0.5 }, cue("fiabilite", 2, "observateur"));
+  IN("#cot", cue("fiabilite", 2, "d'où") - 0.2);
+  pops($$("#cot .sc span"), cue("fiabilite", 2, "cotation"), 0.12);
+  tl.to("#cot .sc span", { backgroundColor: "#7a29ff", color: "#ffffff", duration: 0.3, ease: "hl.mark", stagger: 0.18 }, cue("fiabilite", 2, "précise"));
+  M("#t-cot .hl", cue("fiabilite", 2, "précise"));
+
+  // three days
+  const j0 = start("troisjours");
+  NOTEOUT("#nt-fia", j0 - 0.9);
+  go(2, j0 - 0.3);
+  T("t-3j", j0);
+  M("#t-3j .hl", cue("troisjours", 0, "trois"));
+  IN("#j-src", cue("troisjours", 0, "anglaise"));
+  IN("#j-src2", cue("troisjours", 0, "hommes"));
+  ["#jb1", "#jb2", "#jb3", "#jb4"].forEach((s, i) => IN(s, cue("troisjours", 0, "comparé") + i * 0.15, { g: 0.3 }));
+  tl.to(["#jb1", "#jb2", "#jb3"], { backgroundColor: "#7a29ff", color: "#ffffff", duration: 0.5, ease: "hl.mark", stagger: 0.1 }, cue("troisjours", 0, "durées") + 0.5);
+  const j1 = start("troisjours", 1);
+  T("t-94", j1);
+  tl.to("#jb4", { opacity: 0.4, duration: 0.5 }, j1);
+  IN(["#vbl4", "#vbl3"], j1 + 0.1);
+  tl.set("#vb4", { autoAlpha: 1 }, j1 + 0.2);
+  tl.fromTo("#vb4", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "hl.mark", immediateRender: false }, j1 + 0.2);
+  tl.set("#vb3", { autoAlpha: 1 }, cue("troisjours", 1, "compte"));
+  tl.fromTo("#vb3", { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: "hl.mark", immediateRender: false }, cue("troisjours", 1, "compte"));
+  IN("#v94", cue("troisjours", 1, "quatre"));
+  H.count("#n94", 94, cue("troisjours", 1, "quatre"));
+  M("#t-94 .hl", cue("troisjours", 1, "variance"));
+  tl.to("#vbl4", { color: "#7a29ff", duration: 0.4 }, cue("troisjours", 1, "quatre", 2));
+  const j2 = start("troisjours", 2);
+  OUT(["#j-src", "#j-src2", "#jb1", "#jb2", "#jb3", "#jb4", "#vbl4", "#vbl3", "#vb4", "#vb3", "#v94"], j2 - 0.45, { stagger: 0.02 });
+  T("t-pad", j2);
+  IN("#pad-a", cue("troisjours", 2, "compte"));
+  M("#t-pad .hl", cue("troisjours", 2, "peser"));
+  IN("#pad-plus", cue("troisjours", 2, "quantifier"));
+  IN("#pad-b", cue("troisjours", 2, "pad"));
+
+  /* =================== CH 2 · LA CONSIGNE =================== */
+  const s2 = start("feuille");
+  CARD("#cd-02", s2, 11);
+  go(3, s2 - 1.3);
+  TC("t-feu", s2);
+  H.chapter(1, s2 - 1.2);
+  H.enter(SH.el, s2 + 0.1, { y: 30 });
+  H.rise(SH.title.querySelector(".ml > span"), cue("feuille", 0, "lever"));
+  tl.set(SH.title, { autoAlpha: 1 }, cue("feuille", 0, "lever"));
+  M("#t-feu .hl", cue("feuille", 0, "lendemain"));
+  tl.to(SH.rule, { scaleX: 1, duration: 0.8, ease: "hl.mark" }, cue("feuille", 0, "lendemain") + 0.3);
+  const d1 = start("feuille", 1);
+  T("t-jrs", d1);
+  tl.set("#days", { autoAlpha: 1 }, d1);
+  IN($$("#days span").slice(0, 2), cue("feuille", 1, "deux"), { stagger: 0.12 });
+  IN($$("#days span").slice(2, 4), cue("feuille", 1, "quatre"), { stagger: 0.12 });
+  tl.to($$("#days span").slice(0, 3), { color: "#7a29ff", borderBottomColor: "#7a29ff", duration: 0.5, ease: "hl.mark", stagger: 0.1 }, cue("feuille", 1, "trois"));
+  tl.to($$("#days span")[3], { opacity: 0.35, duration: 0.5 }, cue("feuille", 1, "trois"));
+  M("#t-jrs .hl", cue("feuille", 1, "trois"));
+  tl.to($$("#days span"), { x: (i) => [0, 30, 10, 40][i], duration: 0.8, ease: "hl.cam" }, cue("feuille", 1, "consécutifs"));
+
+  // columns
+  const c0 = start("colonnes");
+  OUT("#days", c0 - 0.4);
+  T("t-col", c0);
+  IN(SH.head[0], cue("colonnes", 0, "l'heure"));
+  fill(0, 0, cue("colonnes", 0, "l'heure") + 0.3);
+  H.rise(SH.ex.querySelector(".ml > span"), cue("colonnes", 0, "l'heure") + 0.3);
+  tl.set(SH.ex, { autoAlpha: 1 }, cue("colonnes", 0, "l'heure") + 0.3);
+  IN(SH.head[1], cue("colonnes", 0, "volume"));
+  M("#t-col .hl", cue("colonnes", 0, "volume"));
+  tl.set(G.g, { autoAlpha: 1 }, cue("colonnes", 0, "millilitres") - 0.2);
+  tl.fromTo(G.g, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: "hl.out", immediateRender: false }, cue("colonnes", 0, "millilitres") - 0.2);
+  GS.to({ ml: 350 }, cue("colonnes", 0, "verre"), 1.3, "hl.mark");
+  IN("#gl-v", cue("colonnes", 0, "millilitres"));
+  H.count("#gl-n", 350, cue("colonnes", 0, "verre"), { d: 1.3 });
+  fill(0, 1, cue("colonnes", 0, "verre") + 1.2);
+  const c1 = start("colonnes", 1);
+  T("t-urg", c1);
+  OUT([G.g, "#gl-v"], c1 - 0.3);
+  IN(SH.head[2], cue("colonnes", 1, "urgenturie"));
+  tl.set("#lg-urg", { autoAlpha: 1 }, cue("colonnes", 1, "cotée"));
+  IN($$("#lg-urg span"), cue("colonnes", 1, "cotée"), { stagger: 0.35 });
+  fill(0, 2, cue("colonnes", 1, "trois"));
+  M("#t-urg .hl", cue("colonnes", 1, "trois"));
+  const c2 = start("colonnes", 2);
+  T("t-fui", c2);
+  OUT("#lg-urg", c2);
+  IN(SH.head[3], cue("colonnes", 2, "fuite"));
+  fill(0, 3, cue("colonnes", 2, "fuite") + 0.3);
+  M("#t-fui .hl", cue("colonnes", 2, "circonstance"));
+  tl.set("#lg-fui", { autoAlpha: 1 }, cue("colonnes", 2, "toux") - 0.2);
+  ["toux", "impériosité", "marche"].forEach((w, i) => IN(`#lg-fui span:nth-child(${i + 1})`, cue("colonnes", 2, w) - 0.2));
+  tl.set(SH.rows[0].line, { autoAlpha: 1 }, cue("colonnes", 2, "lettre"));
+  fill(1, 0, cue("colonnes", 2, "lettre")); fill(1, 1, cue("colonnes", 2, "lettre") + 0.1); fill(1, 2, cue("colonnes", 2, "lettre") + 0.2);
+  fill(1, 3, cue("colonnes", 2, "impériosité"));
+  const c3 = start("colonnes", 3);
+  T("t-boi", c3);
+  OUT("#lg-fui", c3 - 0.3);
+  IN(SH.head[4], cue("colonnes", 3, "boissons"));
+  fill(0, 4, cue("colonnes", 3, "volume")); fill(1, 4, cue("colonnes", 3, "volume") + 0.2);
+  M("#t-boi .hl", cue("colonnes", 3, "équivalences"));
+  tl.set("#lg-boi", { autoAlpha: 1 }, cue("colonnes", 3, "verre") - 0.2);
+  ["verre", "tasse", "bol", "canette"].forEach((w, i) => IN(`#lg-boi span:nth-child(${i + 1})`, cue("colonnes", 3, w) - 0.15));
+  const c4 = start("colonnes", 4);
+  T("t-rem", c4);
+  OUT("#lg-boi", c4);
+  IN(SH.head[5], cue("colonnes", 4, "remarques"));
+  fill(0, 5, cue("colonnes", 4, "aider")); fill(1, 5, cue("colonnes", 4, "aider") + 0.25);
+  tl.set(SH.rows[1].line, { autoAlpha: 1 }, cue("colonnes", 4, "aider"));
+  M("#t-rem .hl", cue("colonnes", 4, "aider"));
+  IN("#lg-rem", cue("colonnes", 4, "l'aspect"));
+
+  // the first line, with her, in session: push in → read → pull back
+  const l0 = start("ligne");
+  OUT("#lg-rem", l0 + 0.2);
+  T("t-lig", l0);
+  const tZ = cue("ligne", 0, "remplissez") - 0.3;
+  tl.to("#cam", { scale: 1.2, transformOrigin: `300px ${30 + rowY(0) + 29}px`, duration: 1.3, ease: "hl.cam" }, tZ);
+  sfx("whoosh", tZ, 0.5);
+  tl.fromTo(SH.hiRow, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: "hl.mark", immediateRender: false }, cue("ligne", 0, "première"));
+  M("#t-lig .hl", cue("ligne", 0, "séance"));
+  IN("#lig-a", cue("ligne", 0, "elle"));
+  const l1 = start("ligne", 1);
+  T("t-exp", l1);
+  OUT("#lig-a", l1 - 0.3);
+  tl.to("#cam", { scale: 1, duration: 1.3, ease: "hl.cam" }, l1 - 0.1);
+  tl.to(SH.hiRow, { autoAlpha: 0, duration: 0.5 }, l1);
+  for (let r = 2; r < 7; r++) fillRow(r, cue("ligne", 1, "meilleure") + (r - 2) * 0.45, 0.06);
+  sfx("pop", cue("ligne", 1, "meilleure"), 0.35);
+  M("#t-exp .hl", cue("ligne", 1, "exploitables"));
+
+  /* =================== CH 3 · L'ORDRE DE LECTURE =================== */
+  const s3 = start("boissons");
+  CARD("#cd-03", s3, 6);
+  TC("t-b1", s3);
+  H.chapter(2, s3 - 1.2);
+  tl.set(SH.title, { autoAlpha: 0 }, s3 - 1.0);
+  tl.set(SH.rows[6].line, { autoAlpha: 1 }, s3 - 1.0);
+  IN("#bd1", cue("boissons", 0, "boissons"), { g: 0.5 });
+  focus([4], cue("boissons", 0, "boissons"));
+  M("#t-b1 .hl", cue("boissons", 0, "boissons"));
+  tl.set(["#pb", "#pv", "#pf", "#pf-x"], { autoAlpha: 1 }, s3);
+  IN("#pb1", cue("boissons", 0, "litre"));
+  tl.set(SH.total.line, { autoAlpha: 1 }, cue("boissons", 0, "litre"));
+  fill(7, 0, cue("boissons", 0, "litre") + 0.3); fill(7, 4, cue("boissons", 0, "litre") + 0.4);
+  const b1 = start("boissons", 1);
+  T("t-b2", b1);
+  IN("#pb2", cue("boissons", 1, "chaleur"));
+  IN("#pb3", cue("boissons", 1, "répartition"));
+  const drinkCells = SH.rows.slice(0, 6).map((r) => r.cells[4].vars[0]);
+  tint(drinkCells, "#7a29ff", cue("boissons", 1, "répartition"), 0.12);
+  tint(drinkCells, "#000000", cue("boissons", 1, "nature") - 0.1, 0);
+  tint([cell(0, 4).vars[0], cell(3, 4).vars[0]], "#7a29ff", cue("boissons", 1, "nature"), 0.15);
+  M("#t-b2 .hl", cue("boissons", 1, "nature"));
+  const b2 = start("boissons", 2);
+  OUT("#pb .it", b2 - 0.4, { stagger: 0.03 });
+  T("t-b3", b2);
+  gsap.set("#pb4 .exc span", { autoAlpha: 0 });
+  gsap.set(["#pb4 b", "#pb4 i"], { autoAlpha: 1 });
+  IN("#pb4", cue("boissons", 2, "cite"));
+  ["café", "thé", "vin", "champagne"].forEach((w) => tl.fromTo(`#pb4 .exc span:nth-child(${["café", "thé", "vin", "champagne"].indexOf(w) + 1})`, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, immediateRender: false }, cue("boissons", 2, w)));
+  M("#t-b3 .hl", cue("boissons", 2, "excitants"));
+
+  const v0 = start("volumes");
+  OUT("#pb4", v0 - 0.4);
+  T("t-v1", v0);
+  OUT("#bd1", v0 + 0.2);
+  IN("#bd2", cue("volumes", 0, "deuxième"), { g: 0.5 });
+  focus([0, 1], cue("volumes", 0, "fréquence"));
+  tint(drinkCells, "#000000", cue("volumes", 0, "fréquence"), 0);
+  M("#t-v1 .hl", cue("volumes", 0, "volume"));
+  const v1 = start("volumes", 1);
+  T("t-v2", v1);
+  IN("#pv1", cue("volumes", 1, "trois"));
+  M("#t-v2 .hl", cue("volumes", 1, "trois"));
+  IN("#pv2", cue("volumes", 1, "cinq"));
+  const v2 = start("volumes", 2);
+  T("t-v3", v2);
+  tl.fromTo(SH.night, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: "hl.mark", immediateRender: false }, cue("volumes", 2, "nuit"));
+  M("#t-v3 .hl", cue("volumes", 2, "nuit"));
+  IN("#pv3", cue("volumes", 2, "nuit") + 0.2);
+  tint(SH.rows.map((r) => r.cells[1].vars[0]), "#7a29ff", cue("volumes", 2, "volume"), 0.1);
+  fill(7, 1, cue("volumes", 2, "total"));
+  tint([cell(7, 1).vars[0]], "#7a29ff", cue("volumes", 2, "total") + 0.5, 0);
+  // eight voids, two bladders
+  const v3 = start("volumes", 3);
+  OUT("#pv .it", v3 - 0.3, { stagger: 0.03 });
+  go(4, v3 - 0.4);
+  T("t-v4", v3);
+  M("#t-v4 .hl", cue("volumes", 3, "trompe"));
+  IN(["#ca-h", "#cb-h"], cue("volumes", 3, "huit"), { stagger: 0.25 });
+  H.count("#na", 8, cue("volumes", 3, "huit")); H.count("#nb", 8, cue("volumes", 3, "huit") + 0.25);
+  grow(BA, cue("volumes", 3, "gros"));
+  IN("#ca-t", cue("volumes", 3, "gros") + 0.3);
+  grow(BB, cue("volumes", 3, "petit"));
+  IN("#cb-t", cue("volumes", 3, "petit") + 0.3);
+  tl.to(BA.rects, { attr: { fill: C.violet }, duration: 0.5, ease: "hl.mark", stagger: 0.03 }, cue("volumes", 3, "racontent"));
+  tl.to(BB.rects, { attr: { fill: C.deep }, duration: 0.5, ease: "hl.mark", stagger: 0.03 }, cue("volumes", 3, "vessie"));
+  sfx("marker", cue("volumes", 3, "vessie"), 0.4);
+
+  // what precedes each leak
+  const u0 = start("fuites");
+  go(3, u0 - 0.6);
+  T("t-f1", u0);
+  OUT("#bd2", u0);
+  IN("#bd3", cue("fuites", 0, "troisième"), { g: 0.5 });
+  tint(SH.rows.map((r) => r.cells[1].vars[0]).concat([cell(7, 1).vars[0]]), "#000000", u0, 0);
+  focus([2, 3], cue("fuites", 0, "précède"));
+  M("#t-f1 .hl", cue("fuites", 0, "précède"));
+  tl.set(SH.hiRow, { y: rowY(3) - rowY(0) }, cue("fuites", 0, "toux") - 0.1);
+  tl.fromTo(SH.hiRow, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, immediateRender: false }, cue("fuites", 0, "toux"));
+  IN("#pf1", cue("fuites", 0, "toux"));
+  tl.to(SH.hiRow, { y: rowY(1) - rowY(0), duration: 0.8, ease: "hl.cam" }, cue("fuites", 0, "urgenturie"));
+  IN("#pf2", cue("fuites", 0, "urgenturie"));
+  const u1 = start("fuites", 1);
+  OUT("#pf .it", u1 - 0.35, { stagger: 0.03 });
+  T("t-f2", u1);
+  tl.to(SH.hiRow, { y: rowY(3) - rowY(0), duration: 0.8, ease: "hl.cam" }, cue("fuites", 1, "croisée"));
+  IN("#px1", cue("fuites", 1, "croisée"));
+  M("#t-f2 .hl", cue("fuites", 1, "croisée"));
+  tl.to(SH.hiRow, { y: rowY(1) - rowY(0), duration: 0.8, ease: "hl.cam" }, cue("fuites", 1, "urgenturies"));
+  IN("#px2", cue("fuites", 1, "urgenturies"));
+
+  /* =================== CH 4 · QUATRE PROFILS =================== */
+  const s4 = start("effort");
+  CARD("#cd-04", s4, 8);
+  go(5, s4 - 1.3);
+  TC("t-p1", s4);
+  H.chapter(3, s4 - 1.2);
+  tl.set(".pf", { autoAlpha: 1 }, s4 - 1.0);
+  const pf = (i) => `#pf-${i + 1}`;
+  const P = (i, t, wGrow) => { IN(`${pf(i)} .ph`, t); grow(PR[i], wGrow); };
+  P(0, s4 + 0.1, cue("effort", 0, "fuites"));
+  M("#t-p1 .hl", cue("effort", 0, "l'effort"));
+  pops([PR[0].leaks[0]], cue("effort", 0, "toux")); pops([PR[0].leaks[1]], cue("effort", 0, "marche"));
+  IN("#pf-legend", cue("effort", 0, "urgenturie"));
+  IN(`${pf(0)} .po`, cue("effort", 1, "orientation"));
+  const h0 = start("hyper");
+  T("t-p2", h0);
+  tl.to(pf(0), { opacity: 0.35, duration: 0.5 }, h0);
+  tl.to(PR[0].g, { opacity: 0.35, duration: 0.5 }, h0);
+  P(1, h0 + 0.1, cue("hyper", 0, "fréquentes"));
+  pops(PR[1].urg, cue("hyper", 0, "urgenturie"), 0.06);
+  M("#t-p2 .hl", cue("hyper", 0, "urgenturie"));
+  pops(PR[1].leaks, cue("hyper", 0, "impériosité"), 0.2);
+  IN(`${pf(1)} .po`, cue("hyper", 1, "orientation"));
+  const r0 = start("precaution");
+  T("t-p3", r0);
+  tl.to([pf(1), PR[1].g], { opacity: 0.35, duration: 0.5 }, r0);
+  IN(`${pf(2)} .ph`, r0 + 0.1);
+  tl.set(PR[2].g, { autoAlpha: 1 }, r0 + 0.3);
+  tl.fromTo(PR[2].baseL, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.6, ease: "hl.mark", immediateRender: false }, r0 + 0.3);
+  const big3 = PR[2].rects.filter((_, i) => ![1, 3, 5].includes(i)), small3 = PR[2].rects.filter((_, i) => [1, 3, 5].includes(i));
+  tl.fromTo(big3, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.7, ease: "hl.out", stagger: 0.06, immediateRender: false }, r0 + 0.3);
+  tl.fromTo(small3, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.6, ease: "hl.out", stagger: 0.15, immediateRender: false }, cue("precaution", 0, "précaution"));
+  sfx("pop", cue("precaution", 0, "précaution"), 0.4);
+  M("#t-p3 .hl", cue("precaution", 0, "précaution"));
+  IN("#pw3", cue("precaution", 0, "sans"));
+  const r1 = start("precaution", 1);
+  OUT("#pw3", cue("precaution", 1, "signal") - 0.4);
+  tl.fromTo(sig, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, immediateRender: false }, cue("precaution", 1, "signal"));
+  SG.to({ ml: 140 }, cue("precaution", 1, "volume"), 1.4, "hl.cam");
+  sfx("whoosh", cue("precaution", 1, "volume"), 0.3);
+  IN("#po3", cue("precaution", 1, "faible"));
+  const a0 = start("apports");
+  T("t-p4", a0);
+  OUT("#pf-legend", a0 - 0.3);
+  tl.to([pf(2), PR[2].g, sig], { opacity: 0.35, duration: 0.5 }, a0);
+  P(3, a0 + 0.1, cue("apports", 0, "irrégulières"));
+  M("#t-p4 .hl", cue("apports", 0, "excessives"));
+  IN("#pw4", cue("apports", 0, "corrige"));
+  const a1 = start("apports", 1);
+  tl.fromTo(PR[3].nightRect, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, ease: "hl.mark", immediateRender: false }, cue("apports", 1, "mictions"));
+  tl.to(PR[3].rects.slice(4), { attr: { fill: C.deep }, duration: 0.5, ease: "hl.mark", stagger: 0.1 }, cue("apports", 1, "nombreuses"));
+  sfx("marker", cue("apports", 1, "nombreuses"), 0.4);
+  OUT("#pw4", start("apports", 1));
+  IN("#po4", cue("apports", 1, "production"));
+  const a2 = start("apports", 2);
+  T("t-p4b", a2);
+  M("#t-p4b .hl", cue("apports", 2, "avis"));
+  // overview: the four profiles orient, they do not diagnose
+  const al0 = start("alerte");
+  T("t-al", al0);
+  tl.to([pf(0), pf(1), pf(2), ...PR.map((p) => p.g), sig], { opacity: 1, duration: 0.5 }, al0);
+  M("#t-al .hl", cue("alerte", 0, "diagnostic"));
+  go(6, cue("alerte", 0, "hématurie") - 0.9);
+  tl.set("#al-a", { autoAlpha: 1 }, cue("alerte", 0, "hématurie") - 0.9);
+  IN("#al-a .colk", cue("alerte", 0, "hématurie") - 0.3);
+  ["hématurie", "signes", "résidu"].forEach((w, i) => IN(`#al-a .fl:nth-child(${i + 2})`, cue("alerte", 0, w)));
+  const al1 = start("alerte", 1);
+  T("t-al2", al1);
+  tl.set("#al-b", { autoAlpha: 1 }, al1);
+  IN("#al-b .colk", al1 + 0.2);
+  ["infection", "vésicale", "neurologique"].forEach((w, i) => IN(`#al-b .fl:nth-child(${i + 2})`, cue("alerte", 1, w)));
+  M("#t-al2 .hl", cue("alerte", 1, "rééduquer"));
+  const al2 = start("alerte", 2);
+  T("t-al3", al2);
+  tl.set("#al-flow", { autoAlpha: 1 }, al2);
+  tl.fromTo("#al-flow .rule", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "hl.mark", immediateRender: false }, al2);
+  IN("#as1", cue("alerte", 2, "bandelette"));
+  M("#t-al3 .hl", cue("alerte", 2, "bandelette"));
+  IN("#as2", cue("alerte", 2, "douteuse") - 0.2);
+  IN("#as3", cue("alerte", 2, "examen"));
+  tl.to(["#al-a", "#al-b"], { opacity: 0.35, duration: 0.5 }, cue("alerte", 2, "examen"));
+
+  /* =================== CH 5 · ERREURS FRÉQUENTES =================== */
+  const s5 = start("remplissage");
+  CARD("#cd-05", s5, 13);
+  go(3, s5 - 1.3);
+  TC("t-e0", s5);
+  H.chapter(4, s5 - 1.2);
+  // the sheet comes back clean: every column, no badge, no highlight
+  const tR = s5 - 1.0;
+  tl.set(["#bd3", "#pf-x", SH.hiRow, SH.night], { autoAlpha: 0 }, tR);
+  for (let k = 0; k < 6; k++) { tl.set(colEls(k), { opacity: 1 }, tR); tl.set(SH.head[k].querySelector("b"), { color: "#000000" }, tR); }
+  tl.set([cell(0, 4).vars[0], cell(3, 4).vars[0], ...SH.rows.map((r) => r.cells[1].vars[0])], { color: "#000000" }, tR);
+  tl.set("#er", { autoAlpha: 1 }, tR);
+  M("#t-e0 .hl", cue("remplissage", 0, "remplissage"));
+  const e1 = start("remplissage", 1);
+  T("t-e1", e1);
+  IN("#er1", cue("remplissage", 1, "mémoire"));
+  M("#t-e1 .hl", cue("remplissage", 1, "mémoire"));
+  for (let r = 0; r < 6; r++) swap(r, 0, 1, cue("remplissage", 1, "s'arrondissent") + r * 0.1);
+  for (let r = 0; r < 6; r++) swap(r, 2, 1, cue("remplissage", 1, "disparaissent") + r * 0.1);
+  sfx("pop", cue("remplissage", 1, "s'arrondissent"), 0.3); sfx("pop", cue("remplissage", 1, "disparaissent"), 0.3);
+  const e2 = start("remplissage", 2);
+  T("t-e2", e2);
+  IN("#er2", cue("remplissage", 2, "volumes"));
+  M("#t-e2 .hl", cue("remplissage", 2, "l'œil"));
+  for (let r = 0; r < 6; r++) { swap(r, 1, 1, cue("remplissage", 2, "l'œil") + r * 0.1); tl.set(cell(r, 1).vars[1], { color: C.deep }, cue("remplissage", 2, "l'œil")); }
+  swap(7, 1, 1, cue("remplissage", 2, "fiable") - 0.3);
+  tl.set(cell(7, 1).vars[1], { color: C.deep }, cue("remplissage", 2, "fiable"));
+  const e3 = start("remplissage", 3);
+  T("t-e3", e3);
+  IN("#er3", cue("remplissage", 3, "nuit"));
+  tl.to(SH.rows[6].cells, { opacity: 0, duration: 0.5, ease: "hl.in" }, cue("remplissage", 3, "oubliée"));
+  tl.fromTo(SH.lost, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, immediateRender: false }, cue("remplissage", 3, "oubliée") + 0.3);
+  M("#t-e3 .hl", cue("remplissage", 3, "oubliée"));
+  const m0 = start("boiremoins");
+  T("t-e4", m0);
+  IN("#er4", cue("boiremoins", 0, "boit"));
+  for (let r = 0; r < 6; r++) swap(r, 4, 1, cue("boiremoins", 0, "moins") + r * 0.1);
+  swap(7, 4, 1, cue("boiremoins", 0, "fuir"));
+  M("#t-e4 .hl", cue("boiremoins", 0, "fuir"));
+  const m1 = start("boiremoins", 1);
+  T("t-e5", m1);
+  H.strike("#er4 .st", cue("boiremoins", 1, "réduit"));
+  sfx("marker", cue("boiremoins", 1, "réduit"), 0.4);
+  tl.to("#er4", { opacity: 0.45, duration: 0.4 }, cue("boiremoins", 1, "d'infection"));
+  IN("#er5", cue("boiremoins", 1, "répartit"));
+  for (let r = 0; r < 6; r++) swap(r, 4, 2, cue("boiremoins", 1, "répartit") + r * 0.12);
+  swap(7, 4, 2, cue("boiremoins", 1, "régulièrement"));
+  M("#t-e5 .hl", cue("boiremoins", 1, "répartit"));
+
+  /* =================== CH 6 · SUIVRE LES PROGRÈS =================== */
+  const s6 = start("support");
+  CARD("#cd-06", s6, 9);
+  go(7, s6 - 1.3);
+  TC("t-s1", s6);
+  H.chapter(5, s6 - 1.2);
+  H.enter(spMini.g, s6 + 0.2, { y: 30 });
+  tl.set("#sp-items", { autoAlpha: 1 }, s6);
+  IN("#sp1", cue("support", 0, "l'étudiez"));
+  IN("#sp2", cue("support", 0, "corriger"));
+  M("#t-s1 .hl", cue("support", 0, "rééducation"));
+  const sp1 = start("support", 1);
+  T("t-s2", sp1);
+  IN("#sp3", cue("support", 1, "paliers"));
+  M("#t-s2 .hl", cue("support", 1, "paliers"));
+  IN("#sp-vid", cue("support", 1, "détaillé"));
+  const k0 = start("comparer");
+  OUT([spMini.g, "#sp-items"], k0 - 0.45);
+  T("t-c1", k0);
+  IN("#pa-h", k0 + 0.2);
+  grow(BP, k0 + 0.3, { st: 0.04 });
+  pops(BP.urg, k0 + 1.0, 0.05);
+  M("#t-c1 .hl", cue("comparer", 0, "calendrier"));
+  IN("#pb-h", cue("comparer", 0, "nouveau"));
+  grow(BQ, cue("comparer", 0, "nouveau") + 0.2);
+  pops(BQ.urg, cue("comparer", 0, "conditions"));
+  const k1 = start("comparer", 1);
+  T("t-c2", k1);
+  tl.set("#cmp-mid", { autoAlpha: 1 }, k1);
+  ["jours", "consigne", "comparables"].forEach((w, i) => IN(`#cmp-mid .eq:nth-child(${i + 1})`, cue("comparer", 1, w) - 0.2));
+  M("#t-c2 .hl", cue("comparer", 1, "conditions"));
+  const k2 = start("comparer", 2);
+  T("t-c3", k2);
+  IN("#cmp-cyc", cue("comparer", 2, "cycle") - 0.2);
+  M("#t-c3 .hl", cue("comparer", 2, "cycle"));
+  tl.to("#cmp-mid", { opacity: 0.35, duration: 0.5 }, cue("comparer", 2, "règles"));
+  M("#cyc-hl", cue("comparer", 3, "pensez"));
+  tl.to("#cmp-mid", { opacity: 1, duration: 0.5 }, cue("comparer", 3, "comparant"));
+  tl.to(["#pa-h .k", "#pb-h .k"], { color: "#7a29ff", duration: 0.5, ease: "hl.mark", stagger: 0.15 }, cue("comparer", 3, "calendriers"));
+  const k4 = start("comparer", 4);
+  T("t-c4", k4);
+  tl.to(["#cmp-cyc"], { opacity: 0.35, duration: 0.5 }, k4);
+  tl.to(BQ.rects, { attr: { fill: C.violet }, duration: 0.5, ease: "hl.mark", stagger: 0.06 }, cue("comparer", 4, "papier"));
+  tl.to("#pb-h .n", { color: "#7a29ff", duration: 0.5 }, cue("comparer", 4, "papier"));
+  sfx("marker", cue("comparer", 4, "papier"), 0.4);
+  M("#t-c4 .hl", cue("comparer", 4, "motivent"));
+  // limit
+  const lm = start("limite");
+  OUT(["#cmp-cyc", "#cmp-mid"], lm - 0.4);
+  T("t-lim", lm);
+  NOTE("#nt-suivi", cue("limite", 0, "limite") + 0.2);
+  tl.to(BQ.rects, { opacity: 0.4, duration: 0.6, ease: "hl.mark", stagger: 0.04 }, cue("limite", 0, "capacité"));
+  M("#t-lim .hl", cue("limite", 0, "pilote"));
+
+  /* =================== FIN · RETOUR =================== */
+  const rt = start("retour");
+  NOTEOUT("#nt-suivi", rt - 0.9);
+  go(8, rt - 0.5);
+  tl.set(["#chrome .chapter span"], { autoAlpha: 0 }, rt);
+  T("t-r1", rt);
+  H.enter(fold.g, cue("retour", 0, "feuille"), { y: 40 }); sfx("pop", cue("retour", 0, "feuille"), 0.4);
+  tl.fromTo(holes, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, immediateRender: false }, cue("retour", 0, "volumes"));
+  IN("#fd-a", cue("retour", 0, "volumes"));
+  tl.fromTo(fold.g, { rotation: 0 }, { rotation: -3, svgOrigin: "340 300", duration: 0.8, ease: "hl.cam", immediateRender: false }, cue("retour", 0, "conclure"));
+  M("#t-r1 .hl", cue("retour", 0, "manquait"));
+  const rt1 = start("retour", 1);
+  T("t-r2", rt1);
+  tl.to([fold.g, holes, "#fd-a"], { opacity: 0.35, duration: 0.5 }, rt1);
+  IN("#fd-b", cue("retour", 1, "consigne"));
+  three.forEach((g, i) => { H.enter(g, cue("retour", 1, "trois") + i * 0.2, { y: 50 }); sfx("pop", cue("retour", 1, "trois") + i * 0.2, 0.35); });
+  M("#t-r2 .hl", cue("retour", 1, "fiable"));
+
+  /* =================== À RETENIR =================== */
+  const rr = start("retenir");
+  H.takeover("#take", rr - 1.0, { x: 960, y: 640 });
+  sfx("swell", rr - 1.2, 0.8);
+  sfx("hit", rr - 1.0, 0.8); sfx("@music", rr - 1.0, BLOCK(16));
+  tl.fromTo("#take .glow", { scale: 0.7 }, { scale: 1, duration: 1.6, ease: "hl.out" }, rr - 1.0);
+  tl.fromTo("#take .rg", { scale: 0.55, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.6, ease: "hl.out", stagger: 0.08 }, rr - 0.9);
+  tl.set(["#art", "#chrome", "#t-r2"], { autoAlpha: 0 }, rr + 0.4);
+  gsap.set(["#ret .rc > *"], { autoAlpha: 0 });
+  H.rise("#t-ret .kk .ml > span", rr);
+  H.lines("#t-ret .tt", rr + 0.1);
+  ["boit", "volume", "précède"].forEach((w, k) => {
+    const t = cue("retenir", 1, w) - 0.2, rc = `#ret .rc:nth-child(${k + 1})`;
+    H.enter(`${rc} .n, ${rc} .w`, cue("retenir", 0, "l'ordre") + k * 0.3, { y: 24, stagger: 0.06 });
+    tl.set(`${rc} .ret-rule`, { autoAlpha: 1 }, t + 0.2);
+    tl.fromTo(`${rc} .ret-rule`, { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "hl.mark" }, t + 0.2);
+    H.enter(`${rc} .d`, t + 0.35, { y: 16 });
+    sfx("pop", t, 0.5);
+  });
+
+  /* =================== END CARD =================== */
+  const en0 = start("cta");
+  H.sink("#t-ret .kk .ml > span", en0 - 0.6);
+  H.linesOut("#t-ret .tt", en0 - 0.6);
+  H.exit(["#ret .rc > *"], en0 - 0.6, { y: -16, stagger: 0.02 });
+  H.enter("#end-mark", en0 - 0.05, { y: 40 });
+  sfx("hit", en0 - 0.05, 0.6);
+  tl.fromTo("#end-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "hl.mark" }, cue("cta", 0, "modèle"));
+  H.rise("#end-f .ml:nth-child(1) > span", cue("cta", 0, "modèle"));
+  H.rise("#end-f .ml:nth-child(2) > span", cue("cta", 0, "l'article"));
+  H.rise("#end-f .ml:nth-child(3) > span", cue("cta", 0, "pratiquer"));
+  H.rise("#end-f .ml:nth-child(4) > span", cue("cta", 0, "formation") + 0.15);
+  H.rise("#end-f .ml:nth-child(5) > span", cue("cta", 0, "essentiels"));
+
+  window.__timelines["main"] = tl;
+});
+
+/* @film:end */
+    </script>
+  </body>
+</html>

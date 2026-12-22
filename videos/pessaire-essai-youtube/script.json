@@ -1,0 +1,173 @@
+{
+  "title": "L'essai d'un pessaire en cabinet",
+  "format": "YouTube 16:9, 1920×1080",
+  "audience": "kinésithérapeutes et sages-femmes",
+  "series": "Lilie Décrypte · Pessaire, vidéo 3",
+  "question": "Comment se déroule l'essai d'un pessaire en cabinet ?",
+  "answer": "Un essai réussi tient en trois vérifications : le pessaire reste en place à l'effort, il ne fait pas mal, et il réduit le prolapsus, sous une hygiène stricte.",
+  "sources": [
+    "Galliac Alanbari S. Rééducation périnéale féminine. Paris, Dunod, 2019. Chapitre 8, La place du pessaire en rééducation.",
+    "Hey Lilie, Gyneas. Guide pratique du pessaire. Hey Lilie ; s. d. [version VF 3]. p. 6, 30-33, 44."
+  ],
+  "voice": {
+    "engine": "placeholder",
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "UaGvaD7NWzU5mJNoUqoY",
+    "name": "Perle",
+    "tempo": 1.08
+  },
+  "scenes": [
+    {
+      "id": "ouverture",
+      "vo": [
+        "Le premier modèle est choisi, la patiente est installée, et elle vous demande : est-ce que ça va faire mal ?",
+        "Avant le geste, pendant le geste, après le geste : le guide ne laisse rien au hasard.",
+        "Comment se déroule l'essai d'un pessaire en cabinet ?"
+      ],
+      "breath": 3.1
+    },
+    {
+      "id": "plan",
+      "vo": [
+        "Pour répondre, cinq temps : informer, protéger, poser, vérifier, puis transmettre."
+      ],
+      "breath": 3.6
+    },
+    {
+      "id": "ch1-informer",
+      "vo": [
+        "Selon le guide Hey Lilie et Gyneas, l'essai commence par une explication, avant tout geste.",
+        "Vous présentez le rôle du pessaire, puis le déroulement de l'essai : la position, la mise en place, les sensations normales ou inhabituelles.",
+        "Vous décrivez aussi les précautions d'hygiène prises pour la protéger : gants, protège-sonde, matériel désinfecté.",
+        "Enfin, vous la rassurez sur le dispositif et sur les bénéfices attendus.",
+        "Pour le guide, cette transparence renforce la confiance et implique la patiente dans sa prise en charge."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch1-installer",
+      "vo": [
+        "La patiente est installée en position gynécologique, sur la table d'examen.",
+        "L'ambiance est calme, et un drap ou un paréo préserve sa pudeur."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "ch2-materiel",
+      "vo": [
+        "Deuxième temps, l'hygiène, que le guide place au même rang que la rigueur clinique.",
+        "Le pessaire d'essai sert à plusieurs patientes : il est désinfecté au minimum à un niveau intermédiaire, voire à un haut niveau.",
+        "Et quand c'est possible, il est stérilisé."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch2-protege-sonde",
+      "vo": [
+        "Avant la mise en place, ce pessaire d'essai est recouvert d'un protège-sonde neuf et intact.",
+        "Le lubrifiant s'applique ensuite sur le protège-sonde.",
+        "Associé à la désinfection, le protège-sonde évite la contamination croisée, surtout quand plusieurs modèles sont essayés à la suite."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "ch3-choix",
+      "vo": [
+        "Troisième temps, la pose.",
+        "À partir de l'examen et des mesures, vous présélectionnez un ou plusieurs modèles susceptibles de convenir."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch3-inserer",
+      "vo": [
+        "Le prolapsus est d'abord réintégré, comme le rappelle le livre de Sandrine Galliac Alanbari.",
+        "Le pessaire est comprimé quand son modèle le permet, puis introduit délicatement en suivant l'axe postérieur du vagin.",
+        "Le guide insiste : sans force et sans douleur, en adaptant la compression pour ne pas traumatiser les tissus.",
+        "Une fois en place, le pessaire est ajusté pour épouser la cavité vaginale et soutenir les structures descendues."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "ch4-repos-poussee",
+      "vo": [
+        "Quatrième temps, la vérification, d'abord au repos, puis pendant une poussée.",
+        "Vous observez si le pessaire reste en place, et s'il réduit le prolapsus."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch4-debout",
+      "vo": [
+        "Puis la patiente se lève, marche, et fait quelques mouvements du quotidien.",
+        "Elle effectue une poussée abdominale, et décrit ce qu'elle ressent : gêne, pression, confort, envie d'uriner."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch4-criteres",
+      "vo": [
+        "Le guide retient trois critères de réussite.",
+        "Premier critère : le pessaire ne s'expulse pas à l'effort.",
+        "Deuxième critère : il ne provoque ni douleur ni gêne majeure.",
+        "Pour le livre, une fois en place, le pessaire doit même être oublié.",
+        "Troisième critère : il réduit efficacement le prolapsus.",
+        "Si l'un des trois manque, vous essayez une autre taille, un autre modèle ou une autre position, dans les mêmes conditions d'hygiène."
+      ],
+      "breath": 2.75
+    },
+    {
+      "id": "ch5-apres",
+      "vo": [
+        "Le bon modèle trouvé, vous retirez le protège-sonde, et le pessaire choisi est prescrit à la patiente.",
+        "Le pessaire d'essai est ensuite désinfecté : à l'autoclave à cent trente-quatre degrés, ou lavé à l'eau et au savon puis désinfecté à froid.",
+        "Il est ensuite bien séché."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch5-consignes",
+      "vo": [
+        "Reste l'éducation de la patiente, que le guide juge essentielle.",
+        "Vous lui expliquez le retrait, le nettoyage et la remise en place, ainsi que les signes de complication à surveiller.",
+        "À domicile, le pessaire se lave à l'eau tiède et au savon doux, puis sèche à l'air libre.",
+        "La patiente vérifie qu'il ne présente ni fissure ni changement de couleur du silicone.",
+        "Pour le cube, le livre conseille un port progressif, quelques heures au début, puis toute la journée, retiré le soir.",
+        "Au retrait, un doigt décolle d'abord l'effet ventouse contre la paroi, avant de tirer doucement sur le fil."
+      ],
+      "breath": 0.45
+    },
+    {
+      "id": "ch5-qui",
+      "vo": [
+        "Qui pose le pessaire ? Selon le guide, les kinésithérapeutes formés à la pelvi-périnéologie peuvent, dans certains cas et selon leur formation, le prescrire et le poser en autonomie.",
+        "Le guide le rappelle lui-même : il ne remplace pas une formation pratique.",
+        "Limite : ce déroulé est une pratique d'experts, et le guide ne cite pas d'étude qui le compare à une autre façon de faire."
+      ],
+      "breath": 1.0
+    },
+    {
+      "id": "retour",
+      "vo": [
+        "Revenons à la question de votre patiente : est-ce que ça va faire mal ?",
+        "Le guide répond par la méthode : une mise en place sans force ni douleur, et un essai validé seulement si le pessaire tient, soulage et ne gêne pas."
+      ],
+      "breath": 1.0
+    },
+    {
+      "id": "a-retenir",
+      "vo": [
+        "Un essai réussi tient en trois vérifications : le pessaire reste en place à l'effort, il ne fait pas mal, et il réduit le prolapsus, sous une hygiène stricte."
+      ],
+      "breath": 1.5
+    },
+    {
+      "id": "cta",
+      "vo": [
+        "Pour apprendre le geste sur modèles anatomiques, la formation pratique à la pose de pessaires et le guide sont en lien sous la vidéo."
+      ],
+      "breath": 1.5
+    }
+  ]
+}

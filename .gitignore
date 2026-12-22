@@ -1,0 +1,22 @@
+node_modules/
+videos/*/snapshots/
+videos/*/renders/
+videos/*/out/
+*.mp4
+.DS_Store
+
+# licensed brand fonts (Neue Haas Grotesk) — never commit
+*.otf
+**/assets/fonts/nhg-*
+videos/*/.hyperframes/
+videos/*/.qa/
+videos/*/.frames/
+videos/*/assets/sfx/takes/music_*.mp3
+videos/*/assets/vo/t*/
+
+# placeholder voice of films in progress (final takes are committed by the orchestrator)
+videos/*-reel/assets/vo/
+videos/*-youtube/assets/vo/
+__pycache__/
+sujets/_sources-privees/
+out-livraison/

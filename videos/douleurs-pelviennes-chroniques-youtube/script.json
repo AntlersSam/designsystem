@@ -1,0 +1,272 @@
+{
+  "title": "Douleur pelvienne chronique : par quoi commencer ?",
+  "format": "YouTube 16:9, 1920×1080",
+  "audience": "kinésithérapeutes et sages-femmes",
+  "question": "Douleur pelvienne chronique : par quoi commencer en rééducation ?",
+  "answer": "On commence par la douleur, pas par le muscle : écarter les drapeaux rouges, puis apprendre au plancher pelvien à se relâcher, avant tout renforcement.",
+  "sources": [
+    "Galliac Alanbari S. Rééducation périnéale féminine. 2e éd. Paris : Dunod ; 2026. Chap. 12, Douleurs pelviennes chroniques (seconde main, pages à fournir)",
+    "Ahangari A. Pain Physician. 2014;17(2):E141-7",
+    "Nabi MY, et al. Front Med (Lausanne). 2022;9:914356",
+    "Malykhina AP. Neuroscience. 2007;149(3):660-72",
+    "Labat JJ, et al. Neurourol Urodyn. 2008;27(4):306-10 (critères de Nantes)",
+    "Talasz H, et al. Int Urogynecol J. 2011;22(1):61-8",
+    "Abreu-Mendes P, et al. Eur Urol Focus. 2023;9(1):172-7",
+    "Bouhassira D, et al. Pain. 2005;114(1-2):29-36 (DN4)",
+    "Paras ML, et al. JAMA. 2009;302(5):550-61",
+    "Can G, et al. Pain Med. 2026;27(1):95-103",
+    "Abril-Coello R, et al. Int J Gynaecol Obstet. 2023;162(1):233-43",
+    "Babazadeh-Zavieh SS, et al. Complement Med Res. 2023;30(2):161-73",
+    "ACOG Practice Bulletin 218. Obstet Gynecol. 2020;135(3):e98-e109",
+    "CNGOF. Charte de la consultation en gynécologie ou en obstétrique. 2021"
+  ],
+  "voice": {
+    "engine": "file",
+    "provider": "elevenlabs",
+    "model": "eleven_v4",
+    "voice_id": "UaGvaD7NWzU5mJNoUqoY",
+    "name": "Perle",
+    "tempo": 1.1,
+    "sec_per_char": 0.05
+  },
+  "scenes": [
+    {
+      "id": "ouverture",
+      "vo": [
+        "Elle a mal au bas-ventre depuis deux ans, assise, au travail, pendant les rapports.",
+        "Trois consultations, une échographie normale, et une ordonnance : rééducation périnéale.",
+        "Douleur pelvienne chronique : par quoi commencer en rééducation ?"
+      ],
+      "breath": 2.3
+    },
+    {
+      "id": "plan",
+      "vo": [
+        "Au programme : ce que recouvre ce terme, ce qu'il faut trier, et comment la douleur s'amplifie.",
+        "Puis ce qu'on cherche au bilan, par quoi commencer, et ce que disent les preuves."
+      ],
+      "breath": 2.3
+    },
+    {
+      "id": "definition",
+      "vo": [
+        "Une douleur pelvienne chronique, c'est une douleur du pelvis, non cyclique, présente depuis au moins six mois.",
+        "Elle est assez sévère pour limiter la vie quotidienne, ou pour amener à consulter."
+      ],
+      "breath": 0.35
+    },
+    {
+      "id": "prevalence",
+      "vo": [
+        "Selon une revue systématique de deux mille quatorze, elle toucherait entre environ six et vingt-sept pour cent des femmes.",
+        "Limite : cette revue ne repose que sur sept études, aux définitions variables."
+      ],
+      "breath": 0.35
+    },
+    {
+      "id": "causes",
+      "vo": [
+        "Les causes sont gynécologiques, digestives, urologiques, musculo-squelettiques, neurologiques ou vasculaires.",
+        "Et elles s'additionnent souvent : endométriose, syndrome de l'intestin irritable et syndrome douloureux vésical se croisent chez une même patiente.",
+        "Une méta-analyse d'études observationnelles estime que le syndrome de l'intestin irritable est environ trois fois plus fréquent en cas d'endométriose."
+      ],
+      "breath": 0.35
+    },
+    {
+      "id": "sensibilisation-croisee",
+      "vo": [
+        "Une hypothèse, surtout étudiée chez l'animal : vessie, intestin et utérus partagent des voies nerveuses dans la moelle épinière.",
+        "L'inflammation d'un organe pourrait ainsi rendre ses voisins hypersensibles : c'est la sensibilisation croisée."
+      ],
+      "breath": 2.3
+    },
+    {
+      "id": "role",
+      "vo": [
+        "Identifier la cause relève du bilan médical spécialisé : gynécologue, gastro-entérologue, urologue, algologue.",
+        "Votre rôle : évaluer les dysfonctions, et repérer ce qui doit être réorienté.",
+        "Le cadre d'accès et de prescription diffère entre kinésithérapeutes et sages-femmes : vérifiez le vôtre."
+      ],
+      "breath": 0.35
+    },
+    {
+      "id": "drapeaux-rouges",
+      "vo": [
+        "Certains signes, les drapeaux rouges, imposent une réorientation médicale urgente, avant toute rééducation.",
+        "Une douleur pelvienne aiguë avec fièvre, des saignements inhabituels, une altération de l'état général.",
+        "Mais aussi un déficit neurologique, ou une masse pelvienne nouvelle."
+      ],
+      "breath": 0.35
+    },
+    {
+      "id": "nantes",
+      "vo": [
+        "Autre tableau à savoir évoquer : la névralgie pudendale, une brûlure ou une décharge de l'anus au clitoris.",
+        "Les critères de Nantes la décrivent : douleur dans le territoire du nerf pudendal, aggravée en position assise.",
+        "Elle ne réveille pas la nuit, et l'examen ne retrouve pas de déficit sensitif objectif.",
+        "Le cinquième critère, un bloc anesthésique du nerf pudendal positif, est un geste médical.",
+        "Limite : ces critères viennent d'un consensus d'experts, pas d'une étude de précision diagnostique."
+      ],
+      "breath": 0.35
+    },
+    {
+      "id": "drapeaux-jaunes",
+      "vo": [
+        "Restent les drapeaux jaunes : catastrophisme, évitement, contexte professionnel difficile.",
+        "Ils ne contre-indiquent rien, mais appellent une prise en charge pluridisciplinaire, avec un soutien psychologique."
+      ],
+      "breath": 2.3
+    },
+    {
+      "id": "seuil",
+      "vo": [
+        "Imaginez une alarme dont on aurait baissé le seuil : elle sonne pour un rien.",
+        "C'est la sensibilisation périphérique : le seuil des nocicepteurs s'abaisse."
+      ],
+      "breath": 0.35
+    },
+    {
+      "id": "sensibilisation-centrale",
+      "vo": [
+        "Puis la moelle épinière amplifie ce signal : c'est la sensibilisation centrale.",
+        "La zone douloureuse s'étend, et un simple effleurement devient douloureux : c'est l'allodynie.",
+        "Le système nerveux autonome, souvent déséquilibré, entretient le cercle : sommeil perturbé, fatigue, stress mal régulé."
+      ],
+      "breath": 0.35
+    },
+    {
+      "id": "consequence",
+      "vo": [
+        "Conséquence pratique : l'intensité de la douleur ne renseigne plus sur l'étendue des lésions.",
+        "Si vous retrouvez une allodynie au bilan, orientez-vous vers une désensibilisation progressive, pas vers des mobilisations intensives.",
+        "Schéma simplifié : ces mécanismes sont des modèles, encore discutés dans le détail."
+      ],
+      "breath": 2.3
+    },
+    {
+      "id": "respiration",
+      "vo": [
+        "À l'inspiration, le diaphragme descend, et le plancher pelvien descend avec lui en se relâchant.",
+        "À l'expiration, les deux remontent ensemble : une petite étude en imagerie par résonance magnétique dynamique l'a montré chez huit femmes."
+      ],
+      "breath": 0.35
+    },
+    {
+      "id": "en-garde",
+      "vo": [
+        "Chez la patiente douloureuse, le plancher pelvien reste souvent en garde : c'est l'hypertonie défensive.",
+        "À l'inspiration, il ne descend plus : cette contraction persistante signe un schéma dysfonctionnel.",
+        "L'obturateur interne et le piriforme se contractent souvent aussi, et la patiente a du mal à relâcher."
+      ],
+      "breath": 0.35
+    },
+    {
+      "id": "autour",
+      "vo": [
+        "Autour, on cherche une respiration thoracique haute, une hyperlordose, et la peur de bouger, la kinésiophobie."
+      ],
+      "breath": 0.35
+    },
+    {
+      "id": "outils",
+      "vo": [
+        "Côté outils : une échelle numérique de douleur, une échelle de catastrophisme, et si besoin le questionnaire douleur neuropathique en quatre questions.",
+        "L'examen périnéal, s'il a lieu, vient après un consentement explicite, et cherche le relâchement, les points gâchettes, la sensibilité."
+      ],
+      "breath": 0.35
+    },
+    {
+      "id": "consentement",
+      "vo": [
+        "Une méta-analyse associe les antécédents de violences sexuelles à des diagnostics plus fréquents de douleur pelvienne chronique.",
+        "L'examen endocavitaire n'est donc jamais un passage obligé, et la patiente peut l'arrêter à tout moment."
+      ],
+      "breath": 2.3
+    },
+    {
+      "id": "education",
+      "vo": [
+        "Premier pilier : l'éducation à la douleur, pour déconstruire l'idée que douleur égale lésion.",
+        "L'écoute et la décision partagée comptent aussi : selon l'ouvrage de Sandrine Galliac Alanbari, la relation a un effet propre sur la douleur."
+      ],
+      "breath": 0.35
+    },
+    {
+      "id": "relachement",
+      "vo": [
+        "Deuxième pilier : le relâchement avant le renforcement, qui n'est pas l'objectif par défaut.",
+        "On apprend d'abord au plancher pelvien à descendre à l'inspiration, en respiration diaphragmatique lente.",
+        "Le biofeedback, par sonde, électromyographie de surface ou simple guidage verbal et tactile, sert à apprendre à relâcher.",
+        "C'est un outil d'apprentissage : une fois la prise de conscience acquise, on s'en sépare."
+      ],
+      "breath": 0.35
+    },
+    {
+      "id": "gradation",
+      "vo": [
+        "Troisième pilier : la gradation, avec des techniques par ordre croissant d'intensité.",
+        "Chaque marche reste sous le seuil douloureux : mieux vaut sous-stimuler que le dépasser.",
+        "L'activité physique aérobie, modérée et progressive, complète le travail : on admet qu'elle élève les seuils douloureux."
+      ],
+      "breath": 0.35
+    },
+    {
+      "id": "objectifs",
+      "vo": [
+        "Les objectifs se fixent avec la patiente et portent sur la fonction : reprendre une activité, mieux dormir.",
+        "Et la coordination avec le médecin, le psychologue ou l'algologue reste un facteur d'efficacité majeur."
+      ],
+      "breath": 2.3
+    },
+    {
+      "id": "endometriose",
+      "vo": [
+        "Dans l'endométriose, une méta-analyse de deux mille vingt-six a regroupé huit études, soit quatre cent trente-trois patientes.",
+        "Les techniques de kinésithérapie semblent réduire la douleur d'environ deux points sur dix, par rapport aux groupes contrôles.",
+        "Limite : certitude faible selon la grille GRADE, techniques très hétérogènes, et suivis souvent courts.",
+        "Une méta-analyse de deux mille vingt-trois va dans le même sens, mais mélange kinésithérapie, yoga et éducation."
+      ],
+      "breath": 0.35
+    },
+    {
+      "id": "autres-tableaux",
+      "vo": [
+        "Pour les autres tableaux, les essais de haute qualité propres à la kinésithérapie restent peu nombreux.",
+        "Les choix reposent alors sur la physiologie de la douleur, les données disponibles et l'expérience clinique."
+      ],
+      "breath": 0.35
+    },
+    {
+      "id": "tens",
+      "vo": [
+        "La neurostimulation électrique transcutanée pourrait soulager modestement, d'après des essais surtout menés dans la dysménorrhée primaire.",
+        "Elle reste un complément : elle facilite le travail, elle ne le remplace pas.",
+        "Ondes de choc et radiofréquence : les données restent insuffisantes pour un usage systématique dans l'endométriose."
+      ],
+      "breath": 0.8
+    },
+    {
+      "id": "retour",
+      "vo": [
+        "Revenons à notre patiente, et à son ordonnance de rééducation périnéale.",
+        "Par quoi commencer ? Pas par le renforcement, mais par le tri, l'explication et le relâchement."
+      ],
+      "breath": 1.0
+    },
+    {
+      "id": "a-retenir",
+      "vo": [
+        "À retenir : on commence par la douleur, pas par le muscle.",
+        "Écarter les drapeaux rouges, puis apprendre au plancher pelvien à se relâcher, avant tout renforcement."
+      ],
+      "breath": 0.35
+    },
+    {
+      "id": "cta",
+      "vo": [
+        "Pour aller plus loin, de l'endométriose à la congestion pelvienne, la formation Hey Lilie sur les douleurs pelviennes chroniques est en description."
+      ],
+      "breath": 0.35
+    }
+  ]
+}

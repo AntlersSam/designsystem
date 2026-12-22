@@ -1,0 +1,48 @@
+<!doctype html>
+<!--
+  Couverture du réel — Diastasis des grands droits (1080×1920). Texte dans la zone sûre
+  (ni les 250 px du haut, ni les 400 px du bas ; centre lisible en recadrage
+  1:1 et 4:5 de la grille du profil). Schéma du réel (HLA.paroi local au
+  réel), logo du film. Rendu : node sujets/diastasis-grands-droits/publication/render.cjs
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Couverture du réel — Diastasis des grands droits</title>
+<script src="../../../videos/diastasis-grands-droits-reel/assets/vendor/gsap.min.js"></script>
+<script src="../../../videos/diastasis-grands-droits-reel/assets/vendor/hl-anatomy.js"></script>
+<script src="../../../videos/diastasis-grands-droits-reel/assets/hl-paroi.js"></script>
+<style>
+@font-face { font-family: "HL Display"; font-weight: 500; src: url("../../../videos/diastasis-grands-droits-reel/assets/fonts/nhg-display-65.otf") format("opentype"); }
+:root { --violet: #7a29ff; --deep: #290a5c; --paper: #f6f8fb; --ink: #0a0a0f; --tint: #ede8f7; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+body { font-family: "HL Display", sans-serif; font-weight: 500; color: var(--ink); -webkit-font-smoothing: antialiased; position: relative; }
+.kick { position: absolute; left: 0; right: 0; top: 410px; text-align: center; }
+.kick span { display: inline-flex; align-items: center; height: 76px; padding: 0 38px; border-radius: 9999px; background: var(--tint);
+  color: var(--deep); font-size: 40px; border: 2px solid rgba(122,41,255,.18); }
+h1 { position: absolute; left: 60px; right: 60px; top: 540px; text-align: center; font-size: 132px; line-height: 1.0; letter-spacing: -0.025em; }
+h1 .k { color: var(--violet); }
+svg.schema { position: absolute; left: 40px; top: 860px; width: 1000px; height: 724px; }
+.logo { position: absolute; left: 50%; top: 290px; width: 96px; margin-left: -48px; color: var(--ink); }
+.logo svg { display: block; width: 100%; height: auto; }
+.logo svg path { fill: currentColor; }
+</style>
+</head>
+<body>
+  <p class="kick"><span>Diastasis des grands droits</span></p>
+  <h1><span class="k">Interdire</span> les abdominaux&#8239;?</h1>
+  <svg class="schema" id="sc" viewBox="0 0 1000 724" aria-hidden="true"></svg>
+  <span class="logo" aria-label="hey lilie"></span>
+<script>
+  // Le schéma du réel : coupe transversale, ligne blanche élargie (diastasis).
+  HLA.paroi(document.getElementById("sc"), { prefix: "cv", state: { gap: 1 } });
+  const logo = fetch("../../../videos/diastasis-grands-droits-reel/index.html").then((r) => r.text()).then((t) => {
+    const d = new DOMParser().parseFromString(t, "text/html");
+    const svg = d.querySelector("svg[aria-label='hey lilie']");
+    document.querySelector(".logo").innerHTML = svg.outerHTML;
+  });
+  Promise.all([document.fonts.ready, logo]).then(() => { document.body.dataset.ready = "1"; });
+</script>
+</body>
+</html>

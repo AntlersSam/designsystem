@@ -1,0 +1,516 @@
+
+      /* ================================================================
+       * 16:9 house layout (YouTube, 1920 × 1080) — after videos/vessie-hyperactive
+       *   chrome      y 54            chapter (left) · brand mark (right)
+       *   title slot  y 104 → ~260    kicker 32 px + title 78 px, centred
+       *   schema      y 290 → 1010    #view: one window, the camera pans a world of boards
+       * ================================================================ */
+      html, body { width: 1920px; height: 1080px; }
+      .layer { position: absolute; inset: 0; }
+      .ttl { position: absolute; left: 160px; right: 160px; top: 104px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; z-index: 10; }
+      .kk { font-family: "HL Text"; font-weight: 500; font-size: 32px; letter-spacing: 0.03em; line-height: 1.2; color: var(--violet); }
+      .tt { font-family: "HL Display"; font-weight: 500; font-size: 78px; line-height: 1.14; letter-spacing: -0.005em; color: var(--ink); }
+      .a { color: var(--deep); }
+      .g { color: var(--ink-3); }
+
+      /* chrome */
+      .chrome { position: absolute; left: 96px; right: 96px; top: 54px; z-index: 40; display: flex; justify-content: space-between; align-items: center; }
+      .chapter { min-width: 760px; text-align: left; height: 52px; }
+      .chapter span { left: 0; right: auto; height: 52px; line-height: 52px; padding: 0 26px; border-radius: 9999px; background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.06); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); font-size: 30px; color: var(--ink); }
+      .mark svg { height: 54px; }
+
+      /* hook */
+      #hk-stack { position: absolute; left: 0; right: 0; top: 150px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+      #hk-stack .ml > span { font-family: "HL Display"; font-weight: 500; font-size: 104px; line-height: 1.16; letter-spacing: -0.01em; }
+      #hk-cube { position: absolute; left: 760px; top: 470px; width: 400px; height: 300px; overflow: visible; }
+      #hk-cap { position: absolute; left: 0; right: 0; top: 820px; display: flex; justify-content: center; }
+
+      /* plan */
+      #plan-list { position: absolute; left: 0; right: 0; top: 330px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+      #plan-list .row { width: 980px; display: flex; gap: 40px; align-items: baseline; }
+      #plan-list .ml > span { font-family: "HL Display"; font-weight: 500; font-size: 60px; line-height: 1.16; letter-spacing: 0; }
+      #plan-list .n { width: 90px; flex: none; }
+      #plan-list .n > span { color: var(--violet); font-size: 40px !important; }
+
+      /* the schema window */
+      #art { position: absolute; inset: 0; z-index: 5; }
+      #view { position: absolute; left: 0; right: 0; top: 290px; height: 720px; overflow: hidden; }
+      #cam { position: absolute; left: 160px; top: 0; width: 1600px; height: 720px; }
+      #world { position: absolute; left: 0; top: 0; width: 8000px; height: 720px; }
+      .board { position: absolute; top: 0; width: 1600px; height: 720px; }
+      .board svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      .board text { font-family: "HL Display"; font-weight: 500; }
+      .ab { position: absolute; }
+      #ring { position: absolute; left: 740px; top: 343px; width: 700px; height: 700px; border-radius: 50%; border: 6px solid var(--violet); z-index: 6; }
+      .cap { font-family: "HL Text"; font-weight: 400; font-size: 30px; letter-spacing: 0.01em; color: var(--ink-3); white-space: nowrap; }
+
+      /* side column of the living schema (board 0) */
+      .side { position: absolute; left: 1040px; top: 20px; width: 560px; display: flex; flex-direction: column; gap: 26px; }
+      .it { display: flex; flex-direction: column; gap: 6px; }
+      .it b { font-family: "HL Display"; font-weight: 500; font-size: 46px; line-height: 1.14; color: var(--ink); }
+      .it i { font-style: normal; font-family: "HL Text"; font-weight: 400; font-size: 34px; line-height: 1.25; letter-spacing: 0.01em; color: var(--ink-2); }
+      .it.v b, .it b.v { color: var(--violet); }
+      .it b.a { color: var(--deep); }
+      .it b.st { position: relative; display: inline-block; align-self: flex-start; color: var(--ink-3); }
+      .pill { display: inline-flex; align-items: center; height: 60px; padding: 0 30px; border-radius: 9999px; background: #fff; color: #000;
+        border: 1px solid rgba(0, 0, 0, 0.06); font-family: "HL Text"; font-weight: 500; font-size: 30px; letter-spacing: 0.02em; white-space: nowrap; }
+      .pill.vs { background: var(--violet-100); color: var(--deep); border: 1px solid rgba(122, 41, 255, 0.18); }
+      .side .pill { align-self: flex-start; }
+      .tags { display: flex; gap: 14px; flex-wrap: wrap; }
+      .row3 { display: flex; align-items: center; gap: 22px; }
+      .row3 .bar { display: block; width: 90px; height: 20px; border-radius: 10px; flex: none; }
+      .row3 b { font-family: "HL Display"; font-weight: 500; font-size: 44px; line-height: 1.14; }
+      .row3 i { font-style: normal; font-family: "HL Text"; font-size: 32px; color: var(--ink-2); }
+      .num-l { display: flex; align-items: baseline; gap: 20px; }
+      .num-l .n { font-family: "HL Display"; font-weight: 500; font-size: 36px; color: var(--violet); width: 46px; flex: none; }
+
+      /* device sheets (side column, chapters 3–4) */
+      .dv { position: absolute; left: 1040px; top: 0; width: 560px; }
+      .dv svg.pic { position: relative; display: block; width: 300px; height: 190px; overflow: visible; }
+      .dv .dn { font-family: "HL Display"; font-weight: 500; font-size: 60px; line-height: 1.14; color: var(--violet); margin-top: 10px; }
+      .dv .dl { position: absolute; left: 0; top: 290px; width: 560px; display: flex; flex-direction: column; gap: 20px; }
+      .dv .dl .it b { font-size: 42px; }
+      .dv .dl .it i { font-size: 32px; }
+
+      /* board 1 · the balance */
+      .bl-t { font-family: "HL Display"; font-weight: 500; }
+
+      /* board 2 · the guide's summary */
+      #qt { left: 0; top: 40px; width: 1600px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+      #qt .q1 { font-family: "HL Display"; font-weight: 500; font-size: 64px; line-height: 1.14; color: var(--ink-3); position: relative; display: inline-block; }
+      #qt .q2 { font-family: "HL Display"; font-weight: 500; font-size: 64px; line-height: 1.14; color: var(--violet); }
+      #qt .q3 { font-family: "HL Text"; font-weight: 400; font-size: 40px; line-height: 1.25; color: var(--ink-2); }
+      #qt .src { font-family: "HL Text"; font-weight: 400; font-size: 30px; color: var(--ink-3); margin-top: 12px; }
+
+      /* board 3 · Cochrane */
+      .hd { left: 0; top: 0; display: flex; flex-direction: column; gap: 6px; white-space: nowrap; }
+      .hd .nm { font-family: "HL Display"; font-weight: 500; font-size: 50px; line-height: 1.14; color: var(--violet); }
+      .hd .src { font-family: "HL Text"; font-weight: 400; font-size: 32px; line-height: 1.25; color: var(--ink-2); }
+      .num { position: absolute; font-family: "HL Display"; font-weight: 500; font-size: 96px; color: var(--ink); line-height: 1; }
+      .num-c { position: absolute; font-family: "HL Text"; font-weight: 400; font-size: 32px; color: var(--ink-2); }
+      #co-res { left: 860px; top: 150px; width: 740px; display: flex; flex-direction: column; gap: 28px; }
+
+      /* board 4 · the two logics (table) */
+      .col { position: absolute; top: 0; width: 760px; }
+      .col .ch { font-family: "HL Display"; font-weight: 500; font-size: 60px; line-height: 1.14; color: var(--violet); }
+      .col .cs { font-family: "HL Text"; font-weight: 400; font-size: 32px; color: var(--ink-2); margin-top: 4px; }
+      .col .rule { display: block; height: 4px; background: var(--violet); transform-origin: 0 50%; margin: 18px 0 8px; }
+      .tr { position: relative; height: 118px; border-bottom: 2px solid var(--hair); display: flex; align-items: center; gap: 24px; }
+      .tr svg.mini { position: relative; width: 120px; height: 76px; flex: none; overflow: visible; }
+      .tr b { font-family: "HL Display"; font-weight: 500; font-size: 46px; line-height: 1.14; color: var(--ink); width: 220px; flex: none; }
+      .tr .pill { height: 54px; font-size: 30px; padding: 0 20px; }
+
+      /* the "Limite" footnote, placed per use */
+      .nbox { position: absolute; z-index: 8; }
+      .nbox .note-t { font-size: 38px; }
+
+      /* takeover: à retenir + end card (DS bold radial surface) */
+      #take, .card { position: absolute; inset: 0; background: var(--violet); overflow: hidden; }
+      #take { z-index: 45; }
+      .glow { position: absolute; left: 410px; top: -10px; width: 1100px; height: 1100px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #a46dff 0%, #7a29ff 100%); }
+      .rg { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.18); }
+      .rg.r1 { left: 660px; top: 240px; width: 600px; height: 600px; border-color: rgba(255, 255, 255, 0.25); }
+      .rg.r2 { left: 580px; top: 160px; width: 760px; height: 760px; }
+      .rg.r3 { left: 420px; top: 0; width: 1080px; height: 1080px; border-color: rgba(255, 255, 255, 0.08); }
+      .card { z-index: 60; }
+      .cd-in { position: absolute; left: 160px; right: 160px; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; text-align: center; }
+      .card .pill { border: none; }
+      .cd-t { font-family: "HL Display"; font-weight: 500; font-size: 132px; line-height: 1.14; letter-spacing: -0.01em; color: #fff; }
+      .cd-logo { color: #fff; }
+      .cd-logo svg { display: block; height: 300px; width: auto; }
+      #take .kk { color: rgba(255, 255, 255, 0.85); }
+      #take .tt { color: #fff; }
+      #ret { position: absolute; left: 220px; right: 220px; top: 400px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 100px; }
+      #ret .n { font-family: "HL Display"; font-weight: 500; font-size: 40px; color: rgba(255, 255, 255, 0.75); }
+      #ret .w { font-family: "HL Display"; font-weight: 500; font-size: 88px; line-height: 1.14; color: #fff; letter-spacing: -0.01em; }
+      #ret .d { font-family: "HL Text"; font-weight: 400; font-size: 42px; line-height: 1.25; color: rgba(255, 255, 255, 0.92); }
+      #ret .ret-rule { display: block; height: 4px; background: #fff; transform-origin: 0 50%; margin: 16px 0 22px; }
+      #ret-f { position: absolute; left: 0; right: 0; top: 880px; display: flex; justify-content: center; }
+      #ret-x { position: absolute; left: 0; right: 0; top: 470px; text-align: center; }
+      #ret-x .st { font-family: "HL Display"; font-weight: 500; font-size: 64px; line-height: 1.14; color: rgba(255, 255, 255, 0.92); }
+      #ret-x .st-bar { background: #fff; }
+      #ret-f .pill { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); height: 64px; font-size: 32px; }
+      #end { position: absolute; left: 0; right: 0; top: 150px; display: flex; flex-direction: column; align-items: center; gap: 50px; text-align: center; }
+      #end-mark { color: #fff; }
+      #end-mark svg { display: block; height: 240px; width: auto; }
+      #end-f { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+      #end-f .k > span { font-family: "HL Text"; font-weight: 500; font-size: 32px; letter-spacing: 0.03em; color: rgba(255, 255, 255, 0.85); }
+      #end-f .f > span { font-family: "HL Display"; font-weight: 500; font-size: 60px; color: #fff; }
+      #end-f .l > span { font-family: "HL Text"; font-weight: 400; font-size: 40px; color: #fff; }
+      #end-rule { width: 520px; height: 4px; background: #fff; transform-origin: 50% 50%; }
+    </style>
+  </head>
+  <body style="width:1920px; height:1080px">
+    <div id="root" data-hl-root data-composition-id="main" data-start="0" data-duration="438.332" data-width="1920" data-height="1080">
+
+      <!-- pictograms of the seven models (redrawn from the guide's descriptions, no product photo) -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <symbol id="pk-cube" viewBox="0 0 300 190">
+            <path d="M 96 118 C 70 150 40 150 26 176 C 70 186 140 180 190 160" fill="none" stroke="#262023" stroke-width="3"/>
+            <path d="M 70 52 L 120 24 L 236 24 L 186 52 Z" fill="#d2baf7" stroke="#7a29ff" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M 186 52 L 236 24 L 236 128 L 186 156 Z" fill="#cdb4f5" stroke="#7a29ff" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M 70 52 Q 128 64 186 52 Q 174 104 186 156 Q 128 144 70 156 Q 82 104 70 52 Z" fill="#ede8f7" stroke="#7a29ff" stroke-width="6" stroke-linejoin="round"/>
+            <ellipse cx="128" cy="104" rx="26" ry="24" fill="#d2baf7" stroke="#7a29ff" stroke-width="3"/>
+            <ellipse cx="153" cy="38" rx="24" ry="8" fill="#ede8f7" stroke="#7a29ff" stroke-width="3"/>
+            <ellipse cx="211" cy="90" rx="9" ry="22" fill="#ede8f7" stroke="#7a29ff" stroke-width="3"/>
+          </symbol>
+          <symbol id="pk-donut" viewBox="0 0 300 190">
+            <ellipse cx="150" cy="100" rx="122" ry="76" fill="#ede8f7" stroke="#7a29ff" stroke-width="6"/>
+            <ellipse cx="150" cy="96" rx="36" ry="21" fill="#f6f8fb" stroke="#7a29ff" stroke-width="5"/>
+            <path d="M 60 118 Q 150 168 240 118" fill="none" stroke="#d2baf7" stroke-width="5" stroke-linecap="round"/>
+          </symbol>
+          <symbol id="pk-gell" viewBox="0 0 300 190">
+            <ellipse cx="150" cy="148" rx="118" ry="32" fill="#ede8f7" stroke="#7a29ff" stroke-width="6"/>
+            <path d="M 132 140 L 132 66 L 168 66 L 168 140" fill="#ede8f7" stroke="#7a29ff" stroke-width="6" stroke-linejoin="round"/>
+            <circle cx="150" cy="44" r="32" fill="#ede8f7" stroke="#7a29ff" stroke-width="6"/>
+          </symbol>
+          <symbol id="pk-ring" viewBox="0 0 300 190">
+            <ellipse cx="150" cy="96" rx="124" ry="78" fill="none" stroke="#7a29ff" stroke-width="22"/>
+            <ellipse cx="150" cy="96" rx="124" ry="78" fill="none" stroke="#ede8f7" stroke-width="12"/>
+          </symbol>
+          <symbol id="pk-rsup" viewBox="0 0 300 190">
+            <ellipse cx="150" cy="96" rx="112" ry="70" fill="#ede8f7" stroke="none"/>
+            <circle cx="110" cy="80" r="10" fill="#f6f8fb" stroke="#7a29ff" stroke-width="3"/><circle cx="190" cy="80" r="10" fill="#f6f8fb" stroke="#7a29ff" stroke-width="3"/>
+            <circle cx="110" cy="114" r="10" fill="#f6f8fb" stroke="#7a29ff" stroke-width="3"/><circle cx="190" cy="114" r="10" fill="#f6f8fb" stroke="#7a29ff" stroke-width="3"/>
+            <ellipse cx="150" cy="96" rx="124" ry="78" fill="none" stroke="#7a29ff" stroke-width="22"/>
+            <ellipse cx="150" cy="96" rx="124" ry="78" fill="none" stroke="#ede8f7" stroke-width="12"/>
+          </symbol>
+          <symbol id="pk-dish" viewBox="0 0 300 190">
+            <ellipse cx="150" cy="108" rx="128" ry="52" fill="#ede8f7" stroke="#7a29ff" stroke-width="10"/>
+            <ellipse cx="150" cy="108" rx="96" ry="34" fill="none" stroke="#d2baf7" stroke-width="4"/>
+            <ellipse cx="150" cy="94" rx="30" ry="18" fill="#d2baf7" stroke="#7a29ff" stroke-width="5"/>
+            <circle cx="80" cy="110" r="7" fill="#f6f8fb" stroke="#7a29ff" stroke-width="3"/><circle cx="220" cy="110" r="7" fill="#f6f8fb" stroke="#7a29ff" stroke-width="3"/>
+          </symbol>
+          <symbol id="pk-hodge" viewBox="0 0 300 190">
+            <path d="M 70 20 C 120 34 170 6 222 22 C 236 70 222 120 240 158 C 196 186 110 186 64 162 C 92 120 60 66 70 20 Z" fill="none" stroke="#7a29ff" stroke-width="16" stroke-linejoin="round"/>
+            <path d="M 70 20 C 120 34 170 6 222 22 C 236 70 222 120 240 158 C 196 186 110 186 64 162 C 92 120 60 66 70 20 Z" fill="none" stroke="#ede8f7" stroke-width="6" stroke-linejoin="round"/>
+          </symbol>
+          <symbol id="pk-gehr" viewBox="0 0 300 190">
+            <path d="M 40 176 L 40 110 C 40 40 120 22 170 26 C 230 30 262 70 262 112 L 262 176 L 222 176 L 222 116 C 222 84 200 64 168 64 C 120 64 82 84 82 116 L 82 176 Z" fill="#ede8f7" stroke="#7a29ff" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M 82 116 C 82 84 120 64 168 64" fill="none" stroke="#d2baf7" stroke-width="5"/>
+          </symbol>
+        </defs>
+      </svg>
+
+      <!-- ===== chrome ===== -->
+      <div class="chrome" id="chrome">
+        <div class="chapter">
+          <span><b>01</b>Deux systèmes qui cèdent</span>
+          <span><b>02</b>Rééquilibrer les forces</span>
+          <span><b>03</b>Combler</span>
+          <span><b>04</b>Soutenir</span>
+          <span><b>05</b>L’incontinence démasquée</span>
+        </div>
+        {{MARK}}
+      </div>
+
+      <!-- ===== cold open ===== -->
+      <div id="hook" class="layer">
+        <div id="hk-stack">
+          <span class="ml"><span><span class="hl" id="hk-age">68 ans</span>.</span></span>
+          <span class="ml"><span>Une <span class="hl" id="hk-bv">boule</span> dans le vagin.</span></span>
+        </div>
+        <svg id="hk-cube" viewBox="0 0 300 190"><use href="#pk-cube"/></svg>
+        <div id="hk-cap"><span class="pill vs" id="hk-p">Un petit cube de silicone</span></div>
+      </div>
+
+      <!-- ===== plan ===== -->
+      <div id="plan" class="layer">
+        <div id="plan-list">
+          <div class="row"><span class="ml n"><span>01</span></span><span class="ml"><span>Deux systèmes qui cèdent</span></span></div>
+          <div class="row"><span class="ml n"><span>02</span></span><span class="ml"><span>Rééquilibrer les forces</span></span></div>
+          <div class="row"><span class="ml n"><span>03</span></span><span class="ml"><span>Combler</span></span></div>
+          <div class="row"><span class="ml n"><span>04</span></span><span class="ml"><span>Soutenir</span></span></div>
+          <div class="row"><span class="ml n"><span>05</span></span><span class="ml"><span>L’incontinence démasquée</span></span></div>
+        </div>
+      </div>
+
+      <!-- ===== titles (one slot) ===== -->
+      <div class="ttl" id="t-hk1"><div class="kk"><span class="ml"><span>Contre une vessie ou un utérus qui descend</span></span></div><h2 class="tt">Quelques <span class="hl">centimètres</span></h2></div>
+      <div class="ttl" id="t-hk2"><div class="kk"><span class="ml"><span>Comment un pessaire tient-il un prolapsus&nbsp;?</span></span></div><h2 class="tt">Comblement ou <span class="hl">soutien</span>&nbsp;?</h2></div>
+      <div class="ttl" id="t-plan"><div class="kk"><span class="ml"><span>Au programme</span></span></div><h2 class="tt">Cinq étapes</h2></div>
+      <div class="ttl" id="t-2s"><div class="kk"><span class="ml"><span>Guide Hey Lilie × Gyneas</span></span></div><h2 class="tt">Deux systèmes <span class="hl">complémentaires</span></h2></div>
+      <div class="ttl" id="t-pp"><div class="kk"><span class="ml"><span>Premier système · le soutènement</span></span></div><h2 class="tt">Le <span class="hl">plancher pelvien</span></h2></div>
+      <div class="ttl" id="t-or"><div class="kk"><span class="ml"><span>La fente urogénitale</span></span></div><h2 class="tt">Une zone plus <span class="hl">vulnérable</span></h2></div>
+      <div class="ttl" id="t-3p"><div class="kk"><span class="ml"><span>Plancher pelvien</span></span></div><h2 class="tt">Trois <span class="hl">plans</span></h2></div>
+      <div class="ttl" id="t-ea"><div class="kk"><span class="ml"><span>Plan profond</span></span></div><h2 class="tt">Les releveurs, <span class="hl">trois muscles</span></h2></div>
+      <div class="ttl" id="t-su"><div class="kk"><span class="ml"><span>Second système</span></span></div><h2 class="tt">La <span class="hl">suspension</span></h2></div>
+      <div class="ttl" id="t-dy"><div class="kk"><span class="ml"><span>Ligaments</span></span></div><h2 class="tt">Une suspension <span class="hl">dynamique</span></h2></div>
+      <div class="ttl" id="t-de"><div class="kk"><span class="ml"><span>Quand les deux systèmes s’altèrent</span></span></div><h2 class="tt">Le <span class="hl">prolapsus</span></h2></div>
+      <div class="ttl" id="t-fa"><div class="kk"><span class="ml"><span>Selon le guide</span></span></div><h2 class="tt">Les facteurs <span class="hl">cités</span></h2></div>
+      <div class="ttl" id="t-ve"><div class="kk"><span class="ml"><span>En descendant</span></span></div><h2 class="tt">Un vagin plus <span class="hl">vertical</span></h2></div>
+      <div class="ttl" id="t-fn"><div class="kk"><span class="ml"><span>À l’effort</span></span></div><h2 class="tt">Pressions et <span class="hl">fonctions</span></h2></div>
+      <div class="ttl" id="t-ge"><div class="kk"><span class="ml"><span>La gêne</span></span></div><h2 class="tt">Une <span class="hl">statique</span> modifiée</h2></div>
+      <div class="ttl" id="t-pq"><div class="kk"><span class="ml"><span>Classification POP-Q</span></span></div><h2 class="tt">Voir notre <span class="hl">vidéo HAS</span></h2></div>
+      <div class="ttl" id="t-ba"><div class="kk"><span class="ml"><span>Imaginez</span></span></div><h2 class="tt">Une <span class="hl">balance</span></h2></div>
+      <div class="ttl" id="t-ba2"><div class="kk"><span class="ml"><span>De l’autre côté</span></span></div><h2 class="tt">Les forces de <span class="hl">soutien</span></h2></div>
+      <div class="ttl" id="t-ba3"><div class="kk"><span class="ml"><span>Dans le prolapsus</span></span></div><h2 class="tt">La balance <span class="hl">penche</span></h2></div>
+      <div class="ttl" id="t-ba4"><div class="kk"><span class="ml"><span>Le pessaire</span></span></div><h2 class="tt">Rétablir <span class="hl">l’équilibre</span></h2></div>
+      <div class="ttl" id="t-ac1"><div class="kk"><span class="ml"><span>1 · Prendre appui</span></span></div><h2 class="tt">Un point <span class="hl">d’ancrage</span></h2></div>
+      <div class="ttl" id="t-ac2"><div class="kk"><span class="ml"><span>2 · Replacer</span></span></div><h2 class="tt">Les organes <span class="hl">remontent</span></h2></div>
+      <div class="ttl" id="t-ac3"><div class="kk"><span class="ml"><span>3 · Détendre</span></span></div><h2 class="tt">Moins de <span class="hl">tension</span></h2></div>
+      <div class="ttl" id="t-ac4"><div class="kk"><span class="ml"><span>4 · Selon le guide</span></span></div><h2 class="tt">Certaines <span class="hl">fuites d’effort</span></h2></div>
+      <div class="ttl" id="t-li1"><div class="kk"><span class="ml"><span>Le guide le résume</span></span></div><h2 class="tt">Restaurer une <span class="hl">fonction</span></h2></div>
+      <div class="ttl" id="t-li2"><div class="kk"><span class="ml"><span>Limite</span></span></div><h2 class="tt">Un <span class="hl">modèle</span></h2></div>
+      <div class="ttl" id="t-co1"><div class="kk"><span class="ml"><span>Sur les symptômes</span></span></div><h2 class="tt">Revue Cochrane, <span class="hl">2020</span></h2></div>
+      <div class="ttl" id="t-co2"><div class="kk"><span class="ml"><span>Pessaire seul</span></span></div><h2 class="tt">Un effet <span class="hl">incertain</span></h2></div>
+      <div class="ttl" id="t-lo"><div class="kk"><span class="ml"><span>Pour rétablir l’équilibre</span></span></div><h2 class="tt">Deux <span class="hl">logiques</span></h2></div>
+      <div class="ttl" id="t-cb"><div class="kk"><span class="ml"><span>Comblement</span></span></div><h2 class="tt">Occuper <span class="hl">l’espace</span></h2></div>
+      <div class="ttl" id="t-cu1"><div class="kk"><span class="ml"><span>Comblement</span></span></div><h2 class="tt">Le <span class="hl">cube</span></h2></div>
+      <div class="ttl" id="t-cu2"><div class="kk"><span class="ml"><span>Le cube</span></span></div><h2 class="tt">Un effet <span class="hl">ventouse</span></h2></div>
+      <div class="ttl" id="t-cu2b"><div class="kk"><span class="ml"><span>Selon le livre de S. Galliac Alanbari</span></span></div><h2 class="tt">Même avec des releveurs <span class="hl">insuffisants</span></h2></div>
+      <div class="ttl" id="t-cu3"><div class="kk"><span class="ml"><span>Le cube</span></span></div><h2 class="tt">Un fil pour le <span class="hl">retirer</span></h2></div>
+      <div class="ttl" id="t-cu4"><div class="kk"><span class="ml"><span>Le cube</span></span></div><h2 class="tt">Chaque jour, <span class="hl">par la patiente</span></h2></div>
+      <div class="ttl" id="t-cu5"><div class="kk"><span class="ml"><span>Le cube</span></span></div><h2 class="tt">Première intention <span class="hl">selon le guide</span></h2></div>
+      <div class="ttl" id="t-do1"><div class="kk"><span class="ml"><span>Comblement</span></span></div><h2 class="tt">Le <span class="hl">donut</span></h2></div>
+      <div class="ttl" id="t-do2"><div class="kk"><span class="ml"><span>Le donut</span></span></div><h2 class="tt">Comprimé, puis <span class="hl">déployé</span></h2></div>
+      <div class="ttl" id="t-do3"><div class="kk"><span class="ml"><span>Le donut</span></span></div><h2 class="tt">Un retrait <span class="hl">plus délicat</span></h2></div>
+      <div class="ttl" id="t-ge1"><div class="kk"><span class="ml"><span>Comblement</span></span></div><h2 class="tt">Le <span class="hl">Gellhorn</span></h2></div>
+      <div class="ttl" id="t-ge2"><div class="kk"><span class="ml"><span>Le Gellhorn</span></span></div><h2 class="tt">Une <span class="hl">butée</span></h2></div>
+      <div class="ttl" id="t-ge3"><div class="kk"><span class="ml"><span>Le Gellhorn</span></span></div><h2 class="tt">Posé par <span class="hl">le professionnel</span></h2></div>
+      <div class="ttl" id="t-an0"><div class="kk"><span class="ml"><span>Soutien</span></span></div><h2 class="tt">S’appuyer sur <span class="hl">la périphérie</span></h2></div>
+      <div class="ttl" id="t-an1"><div class="kk"><span class="ml"><span>Soutien</span></span></div><h2 class="tt"><span class="hl">L’anneau</span></h2></div>
+      <div class="ttl" id="t-an2"><div class="kk"><span class="ml"><span>Ni ventouse, ni ancrage central</span></span></div><h2 class="tt">Des releveurs <span class="hl">efficaces</span></h2></div>
+      <div class="ttl" id="t-an3"><div class="kk"><span class="ml"><span>L’anneau</span></span></div><h2 class="tt">Avec ou sans <span class="hl">support</span></h2></div>
+      <div class="ttl" id="t-di1"><div class="kk"><span class="ml"><span>Soutien</span></span></div><h2 class="tt">Le <span class="hl">dish</span></h2></div>
+      <div class="ttl" id="t-di2"><div class="kk"><span class="ml"><span>En cas d’incontinence</span></span></div><h2 class="tt">Vers l’urètre <span class="hl">proximal</span></h2></div>
+      <div class="ttl" id="t-ho1"><div class="kk"><span class="ml"><span>Soutien</span></span></div><h2 class="tt">Le <span class="hl">Hodge</span></h2></div>
+      <div class="ttl" id="t-ho2"><div class="kk"><span class="ml"><span>Le Hodge</span></span></div><h2 class="tt">Pour les vagins <span class="hl">profonds</span></h2></div>
+      <div class="ttl" id="t-gh"><div class="kk"><span class="ml"><span>Soutien</span></span></div><h2 class="tt">Le <span class="hl">Gehrung</span></h2></div>
+      <div class="ttl" id="t-tb"><div class="kk"><span class="ml"><span>Hodge et Gehrung</span></span></div><h2 class="tt">Posés par <span class="hl">le professionnel</span></h2></div>
+      <div class="ttl" id="t-pe1"><div class="kk"><span class="ml"><span>Cystocèle importante</span></span></div><h2 class="tt">Un urètre <span class="hl">coudé</span></h2></div>
+      <div class="ttl" id="t-pe2"><div class="kk"><span class="ml"><span>Selon le guide</span></span></div><h2 class="tt">L’effet <span class="hl">pelote</span></h2></div>
+      <div class="ttl" id="t-pe3"><div class="kk"><span class="ml"><span>Le coude ferme l’urètre</span></span></div><h2 class="tt">Une insuffisance <span class="hl">masquée</span></h2></div>
+      <div class="ttl" id="t-dm1"><div class="kk"><span class="ml"><span>Le pessaire remonte la vessie</span></span></div><h2 class="tt">L’urètre se <span class="hl">redresse</span></h2></div>
+      <div class="ttl" id="t-dm2"><div class="kk"><span class="ml"><span>Insuffisance sphinctérienne</span></span></div><h2 class="tt">L’incontinence <span class="hl">démasquée</span></h2></div>
+      <div class="ttl" id="t-dm3"><div class="kk"><span class="ml"><span>Pour les auteurs du guide</span></span></div><h2 class="tt">Proposer la <span class="hl">chirurgie</span></h2></div>
+      <div class="ttl" id="t-dm3b"><div class="kk"><span class="ml"><span>Selon le livre de S. Galliac Alanbari</span></span></div><h2 class="tt">Anneau ou pessaire <span class="hl">urétral</span></h2></div>
+      <div class="ttl" id="t-dm4"><div class="kk"><span class="ml"><span>Pendant l’essai</span></span></div><h2 class="tt">Le moment de <span class="hl">repérer</span></h2></div>
+      <div class="ttl" id="t-rt1"><div class="kk"><span class="ml"><span>Revenons à votre patiente</span></span></div><h2 class="tt">Le petit <span class="hl">cube</span></h2></div>
+      <div class="ttl" id="t-rt2"><div class="kk"><span class="ml"><span>Il ne répare rien</span></span></div><h2 class="tt">Il comble, <span class="hl">tant qu’elle le porte</span></h2></div>
+
+      <!-- ===== the schema window: one camera, a world of boards ===== -->
+      <div id="art">
+        <div id="view"><div id="cam"><div id="world" data-layout-allow-overflow>
+
+          <!-- 0 · the living pelvis (sagittal) -->
+          <div class="board" id="b-pv" style="left:0">
+            <svg id="schema" viewBox="-40 150 1867 840" width="1600" height="720"><g id="pv-wrap"></g></svg>
+            <div class="ab cap h0" id="cap-pv" style="left:1040px; top:676px">Coupe sagittale · schéma simplifié</div>
+
+            <div class="side" id="sd-2s">
+              <div class="it h0"><b class="v">Soutènement</b><i>le plancher pelvien</i></div>
+              <div class="it h0"><b class="v">Suspension</b><i>les ligaments</i></div>
+            </div>
+            <div class="side" id="sd-fl">
+              <div class="it h0"><b>Muscles et fascias</b><i>tendus en hamac, du pubis au sacrum</i></div>
+            </div>
+            <div class="side" id="sd-pl">
+              <div class="row3 h0"><i class="bar" style="background:#d2baf7"></i><b>Superficiel</b></div>
+              <div class="row3 h0"><i class="bar" style="background:#a46dff"></i><b>Moyen</b></div>
+              <div class="row3 h0"><i class="bar" style="background:#7a29ff"></i><b>Profond</b></div>
+              <span class="pill vs h0">Releveurs de l’anus</span>
+            </div>
+            <div class="side" id="sd-ea">
+              <div class="it h0"><b class="v">Releveurs de l’anus</b><i>structure principale du plancher</i></div>
+              <div class="num-l h0"><span class="n">1</span><div class="it"><b>Ilio-coccygien</b></div></div>
+              <div class="num-l h0"><span class="n">2</span><div class="it"><b>Pubo-viscéral</b></div></div>
+              <div class="num-l h0"><span class="n">3</span><div class="it"><b>Pubo-rectal</b></div></div>
+            </div>
+            <div class="side" id="sd-dy">
+              <div class="it h0"><b class="v">Suspension dynamique</b><i>une mobilité physiologique</i></div>
+            </div>
+            <div class="side" id="sd-de">
+              <div class="it h0"><b class="a">Prolapsus</b><i>descente dans l’axe du vagin</i></div>
+            </div>
+            <div class="side" id="sd-fa">
+              <div class="tags">
+                <span class="pill h0">Âge</span><span class="pill h0">Accouchements</span><span class="pill h0">Ménopause</span>
+                <span class="pill h0">Hyperpressions abdominales chroniques</span><span class="pill h0">Tissu conjonctif</span>
+              </div>
+            </div>
+            <div class="side" id="sd-ve">
+              <div class="it h0"><b class="a">Vagin plus vertical</b><i>l’axe se redresse</i></div>
+              <div class="it h0"><b class="a">Pression sur les parois</b></div>
+            </div>
+            <div class="side" id="sd-fn">
+              <div class="it h0"><b class="a">Pressions à l’effort</b><i>une gestion modifiée</i></div>
+              <div class="tags"><span class="pill h0">Urinaire</span><span class="pill h0">Digestive</span><span class="pill h0">Sexuelle</span></div>
+            </div>
+            <div class="side" id="sd-ge">
+              <div class="it h0"><b>Statique modifiée</b></div>
+              <div class="it h0"><b>Tension ligamentaire</b></div>
+              <div class="it h0"><b>Compression des tissus</b></div>
+            </div>
+            <div class="side" id="sd-pq">
+              <span class="pill vs h0">Voir aussi</span>
+              <div class="it h0"><b>Prolapsus génital&nbsp;: rééducation ou pessaire en premier&nbsp;?</b><i>Classification POP-Q, recommandation HAS 2021</i></div>
+            </div>
+            <div class="side" id="sd-ac">
+              <div class="num-l h0"><span class="n">1</span><div class="it"><b class="v">S’appuyer</b><i>paroi vaginale, releveurs</i></div></div>
+              <div class="num-l h0"><span class="n">2</span><div class="it"><b class="v">Replacer les organes</b></div></div>
+              <div class="num-l h0"><span class="n">3</span><div class="it"><b class="v">Détendre</b><i>ligaments et muscles</i></div></div>
+              <div class="num-l h0"><span class="n">4</span><div class="it"><b class="v">Réduire certaines IUE</b><i>associées au prolapsus</i></div></div>
+            </div>
+            <div class="side" id="sd-cb">
+              <div class="it h0"><b class="v">Comblement</b><i>occuper l’espace vaginal</i></div>
+              <div class="it h0"><b>Par le volume</b><i>s’opposer à la descente</i></div>
+            </div>
+            <div class="side" id="sd-pe">
+              <div class="it h0"><b class="a">Effet pelote</b><i>coudure de l’urètre</i></div>
+              <span class="pill vs h0">Cystocèle ≥ stade 3 · guide, fig. 6</span>
+              <div class="it h0"><b class="a">Insuffisance sphinctérienne</b><i>masquée par le coude</i></div>
+            </div>
+            <div class="side" id="sd-dm">
+              <div class="it h0"><b class="v">Vessie remontée</b><i>l’urètre se redresse</i></div>
+              <div class="it h0"><b class="a">IUE démasquée</b><i>incontinence urinaire d’effort</i></div>
+            </div>
+            <div class="side" id="sd-dm2">
+              <div class="it h0"><b>Proposer la chirurgie</b><i>avis des auteurs du guide</i></div>
+              <div class="it h0"><b class="v">Anneau ou pessaire urétral</b><i>proposition du livre</i></div>
+              <span class="pill vs h0">Le choix relève du médecin</span>
+            </div>
+            <div class="side" id="sd-dm3">
+              <div class="it h0"><b class="v">Poussée</b><i>demandée pendant l’essai</i></div>
+              <div class="it h0"><b class="v">Ressenti</b><i>envie d’uriner comprise</i></div>
+              <span class="pill vs h0">Guide, p.&nbsp;32</span>
+            </div>
+            <div class="side" id="sd-rt">
+              <div class="it h0"><b class="st" id="rt-st">Ne répare pas<i class="st-bar"></i></b><i>ni les ligaments, ni le plancher</i></div>
+              <div class="it h0"><b class="v">Comble le vagin</b></div>
+              <div class="it h0"><b class="v">Tient par effet ventouse</b></div>
+              <div class="it h0"><b>Tant qu’elle le porte</b></div>
+            </div>
+
+            <!-- device sheets -->
+            <div class="dv" id="dv-cube"><svg class="pic h0" viewBox="0 0 300 190"><use href="#pk-cube"/></svg><div class="dn h0">Cube</div>
+              <div class="dl" id="dl-cu1"><div class="it h0"><b>Bloc plein en silicone</b><i>sur chaque face, un creux concave<br>percé de trous</i></div></div>
+              <div class="dl" id="dl-cu2"><div class="it h0"><b class="v">Effet ventouse</b><i>adhère sur une grande surface</i></div><div class="it h0"><b class="g">Pas un simple appui</b></div></div>
+              <div class="dl" id="dl-cu2b"><div class="it h0"><b class="v">Parois rapprochées</b><i>par la ventouse</i></div><div class="it h0"><b>Tient même si les releveurs sont insuffisants</b></div></div>
+              <div class="dl" id="dl-cu3"><div class="it h0"><b>Un fil de retrait</b><i>ne pas le laisser longtemps en place</i></div></div>
+              <div class="dl" id="dl-cu4"><div class="it h0"><b>Mis en place et retiré<br>chaque jour</b><i>selon ses activités</i></div><span class="pill vs h0">Autogestion possible</span></div>
+              <div class="dl" id="dl-cu5"><span class="pill vs h0">Position d’experts du guide</span><div class="it h0"><b class="g">Sans étude citée</b></div></div>
+            </div>
+            <div class="dv" id="dv-donut"><svg class="pic h0" viewBox="0 0 300 190"><use href="#pk-donut"/></svg><div class="dn h0">Donut</div>
+              <div class="dl" id="dl-do1"><div class="it h0"><b>Anneau épaissi et plein</b><i>comble davantage</i></div></div>
+              <div class="dl" id="dl-do2"><div class="it h0"><b>Comprimé pour l’introduire</b><i>puis il se déploie</i></div></div>
+              <div class="dl" id="dl-do3"><div class="it h0"><b class="a">Retrait plus délicat</b><i>surtout si les parois sont fragiles</i></div></div>
+            </div>
+            <div class="dv" id="dv-gell"><svg class="pic h0" viewBox="0 0 300 190"><use href="#pk-gell"/></svg><div class="dn h0">Gellhorn</div>
+              <div class="dl" id="dl-ge1"><div class="it h0"><b>Disque aplati</b></div><div class="it h0"><b>Tige et bouton</b></div></div>
+              <div class="dl" id="dl-ge2"><div class="it h0"><b class="v">Butée</b><i>contre le col ou la voûte</i></div></div>
+              <div class="dl" id="dl-ge3"><div class="it h0"><b>Stabilité forte</b></div><span class="pill vs h0">Posé et retiré par le professionnel</span></div>
+            </div>
+            <div class="dv" id="dv-ring"><svg class="pic h0" viewBox="0 0 300 190"><use href="#pk-ring"/></svg><div class="dn h0">Anneau</div>
+              <div class="dl" id="dl-an1"><div class="it h0"><b>Souple et compressible</b><i>tend les parois antérieure et postérieure</i></div></div>
+              <div class="dl" id="dl-an2"><span class="pill vs h0">Releveurs efficaces nécessaires</span></div>
+              <div class="dl" id="dl-an3"><div class="it h0"><b>Avec ou sans support</b><i>sans support&nbsp;: canal vaginal libre</i></div></div>
+            </div>
+            <div class="dv" id="dv-rsup"><svg class="pic h0" viewBox="0 0 300 190" style="position:absolute; left:0; top:0"><use href="#pk-rsup"/></svg></div>
+            <div class="dv" id="dv-dish"><svg class="pic h0" viewBox="0 0 300 190"><use href="#pk-dish"/></svg><div class="dn h0">Dish</div>
+              <div class="dl" id="dl-di1"><div class="it h0"><b>Une assiette</b><i>plus plat et plus rigide que l’anneau</i></div></div>
+              <div class="dl" id="dl-di2"><div class="it h0"><b class="v">Bouton central</b><i>vers l’urètre proximal</i></div></div>
+            </div>
+            <div class="dv" id="dv-hodge"><svg class="pic h0" viewBox="0 0 300 190"><use href="#pk-hodge"/></svg><div class="dn h0">Hodge</div>
+              <div class="dl" id="dl-ho1"><div class="it h0"><b>Rigide</b><i>barre contre le col ou le fond vaginal</i></div></div>
+              <div class="dl" id="dl-ho2"><div class="it h0"><b>Vagin profond</b></div><div class="it h0"><b>Anneau qui ne tient pas</b></div><div class="it h0"><b class="a">Muqueuse sèche</b><i>moins bien toléré</i></div></div>
+            </div>
+            <div class="dv" id="dv-gehr"><svg class="pic h0" viewBox="0 0 300 190"><use href="#pk-gehr"/></svg><div class="dn h0">Gehrung</div>
+              <div class="dl" id="dl-gh1"><div class="it h0"><b>En U, malléable</b><i>sous la vessie, en arrière de l’utérus</i></div><span class="pill vs h0">Prolapsus combinés</span></div>
+            </div>
+          </div>
+
+          <!-- 1 · the balance -->
+          <div class="board" id="b-ba" style="left:1600px">
+            <svg id="ba-svg" viewBox="0 0 1600 720" width="1600" height="720"></svg>
+          </div>
+
+          <!-- 2 · the guide's summary -->
+          <div class="board" id="b-qt" style="left:3200px">
+            <div class="ab" id="qt">
+              <span class="q1 h0" id="qt1">Il ne guérit pas l’anatomie<i class="st-bar"></i></span>
+              <span class="q2 h0" id="qt2">il restaure une fonction</span>
+              <span class="q3 h0" id="qt3">en diminuant les contraintes mécaniques</span>
+              <span class="src h0" id="qt4">Guide pratique du pessaire, p.&nbsp;17</span>
+            </div>
+          </div>
+
+          <!-- 3 · Cochrane 2020 -->
+          <div class="board" id="b-co" style="left:4800px">
+            <div class="ab hd h0" id="co-head"><span class="nm">Bugge et al., 2020</span><span class="src">Revue Cochrane · 4 essais</span></div>
+            <svg id="co-svg" viewBox="0 0 1600 720" width="1600" height="720"></svg>
+            <div class="num h0" id="co-n" style="left:40px; top:560px">478</div>
+            <div class="num-c h0" id="co-nc" style="left:250px; top:612px">femmes</div>
+            <div class="ab" id="co-res">
+              <div class="it h0"><b>Pessaire seul ou rien</b><i class="a">effet incertain sur les symptômes</i></div>
+              <span class="pill vs h0" style="align-self:flex-start">Certitude très faible</span>
+            </div>
+          </div>
+
+          <!-- 4 · two logics -->
+          <div class="board" id="b-tb" style="left:6400px">
+            <div class="col" id="col-a" style="left:0">
+              <div class="ch h0">Combler</div><div class="cs h0">le vagin</div><i class="rule h0"></i>
+              <div class="tr h0"><svg class="mini" viewBox="0 0 300 190"><use href="#pk-cube"/></svg><b>Cube</b><span class="pill vs">Autogestion possible</span></div>
+              <div class="tr h0"><svg class="mini" viewBox="0 0 300 190"><use href="#pk-donut"/></svg><b>Donut</b></div>
+              <div class="tr h0"><svg class="mini" viewBox="0 0 300 190"><use href="#pk-gell"/></svg><b>Gellhorn</b><span class="pill">Professionnel</span></div>
+            </div>
+            <div class="col" id="col-b" style="left:840px">
+              <div class="ch h0">Soutenir</div><div class="cs h0">ses parois</div><i class="rule h0"></i>
+              <div class="tr h0"><svg class="mini" viewBox="0 0 300 190"><use href="#pk-ring"/></svg><b>Anneau</b><span class="pill vs">Autogestion possible</span></div>
+              <div class="tr h0"><svg class="mini" viewBox="0 0 300 190"><use href="#pk-dish"/></svg><b>Dish</b></div>
+              <div class="tr h0"><svg class="mini" viewBox="0 0 300 190"><use href="#pk-hodge"/></svg><b>Hodge</b><span class="pill">Professionnel</span></div>
+              <div class="tr h0"><svg class="mini" viewBox="0 0 300 190"><use href="#pk-gehr"/></svg><b>Gehrung</b><span class="pill">Professionnel</span></div>
+            </div>
+          </div>
+
+        </div></div></div>
+        <div id="ring"></div>
+
+        <!-- Limite footnotes (screen space) -->
+        <div class="nbox" id="nt-mo" style="left:260px; width:1400px; top:800px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Un modèle mécanique, décrit par le guide sans étude biomécanique à l’appui.</p></div>
+        <div class="nbox" id="nt-cu" style="left:1200px; width:560px; top:830px"><i class="note-rule"></i><span class="note-k"><span>Limite</span></span><p class="note-t">Une position d’experts.</p></div>
+      </div>
+
+      <!-- ===== takeover: à retenir + end card ===== -->
+      <section id="take">
+        <div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i>
+        <div class="ttl" id="t-ret"><div class="kk"><span class="ml"><span>À retenir</span></span></div><h2 class="tt">Il rééquilibre les forces</h2></div>
+        <div id="ret">
+          <div class="rc"><div class="n">01</div><div class="w">Combler</div><i class="ret-rule"></i><div class="d">le vagin · cube, donut, Gellhorn</div></div>
+          <div class="rc"><div class="n">02</div><div class="w">Soutenir</div><i class="ret-rule"></i><div class="d">ses parois · anneau, dish,<br>Hodge, Gehrung</div></div>
+        </div>
+        <div id="ret-x"><span class="st" id="ret-st">Ne répare pas les tissus<i class="st-bar"></i></span></div>
+        <div id="ret-f"><span class="pill" id="ret-p">Le mécanisme guide le choix du modèle</span></div>
+        <div id="end">
+          <div id="end-mark">{{LOGO}}</div>
+          <div id="end-rule"></div>
+          <div id="end-f">
+            <span class="ml k"><span>En lien sous la vidéo</span></span>
+            <span class="ml f"><span>Guide pratique du pessaire · Hey Lilie × Gyneas</span></span>
+            <span class="ml l"><span>et la formation Pratique à la pose de pessaires</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== chapter cards (Vox act breaks) ===== -->
+      <section class="card" id="cd-id"><div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i><div class="cd-in"><div class="cd-logo">{{LOGO}}</div><span class="pill">Lilie Décrypte · Le pessaire</span></div></section>
+      <section class="card" id="cd-01"><div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i><div class="cd-in"><span class="pill">Chapitre 01</span><h2 class="cd-t">Deux systèmes qui cèdent</h2></div></section>
+      <section class="card" id="cd-02"><div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i><div class="cd-in"><span class="pill">Chapitre 02</span><h2 class="cd-t">Rééquilibrer les forces</h2></div></section>
+      <section class="card" id="cd-03"><div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i><div class="cd-in"><span class="pill">Chapitre 03</span><h2 class="cd-t">Combler</h2></div></section>
+      <section class="card" id="cd-04"><div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i><div class="cd-in"><span class="pill">Chapitre 04</span><h2 class="cd-t">Soutenir</h2></div></section>
+      <section class="card" id="cd-05"><div class="glow" data-layout-allow-overflow></div><i class="rg r1" data-layout-allow-overflow></i><i class="rg r2" data-layout-allow-overflow></i><i class="rg r3" data-layout-allow-overflow></i><div class="cd-in"><span class="pill">Chapitre 05</span><h2 class="cd-t">L’incontinence démasquée</h2></div></section>
+
+      <!-- @hl:audio -->
+      <!-- /@hl:audio -->
+    </div>
+
+    <script>
+/* @hl:cues */
+/* /@hl:cues */
+    </script>
+    <script src="assets/film.js"></script>
+  </body>
+</html>

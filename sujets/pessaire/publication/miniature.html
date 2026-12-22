@@ -1,0 +1,216 @@
+<!doctype html>
+<!--
+  Miniatures YouTube « Lilie Décrypte », série Le pessaire (1280×720).
+  Même gabarit que sujets/_miniatures-photo/miniature.html (bloc texte à gauche,
+  N°, surtitre, titre, réglet, référence, logo), mais le visuel de droite vient
+  des films : coupe sagittale (assets/hl-anatomy-*.js du film) ou pessaires
+  (videos/pessaire-choix-youtube/assets/hl-pessaires.js), passés en tons clairs
+  sur le fond nuit violet. Aucune anatomie redessinée ici.
+  Paramètres : ?ep=1…5&v=a|b
+  Polices et logo lus dans le dossier des films (jamais copiés).
+  Rendu : node sujets/pessaire/publication/render.cjs (depuis la racine du dépôt)
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Miniature — Lilie Décrypte, Le pessaire</title>
+<style>
+@font-face { font-family: "HL Display"; font-weight: 500; src: url("../../../videos/pessaire-mecanisme-youtube/assets/fonts/nhg-display-65.otf") format("opentype"); }
+@font-face { font-family: "HL Text"; font-weight: 400; src: url("../../../videos/pessaire-mecanisme-youtube/assets/fonts/nhg-display-55.otf") format("opentype"); }
+:root { --violet: #7a29ff; --deep: #290a5c; --lilac: #d2baf7; --night: #12052a; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--night); }
+body { font-family: "HL Display", sans-serif; font-weight: 500; -webkit-font-smoothing: antialiased; color: #fff; position: relative; }
+
+/* fond : nuit violette, halo et anneaux des cartons, côté visuel */
+.bg { position: absolute; inset: 0;
+  background: radial-gradient(circle at 960px 380px, rgba(122,41,255,.55) 0, rgba(80,26,170,.32) 230px, rgba(41,10,92,.18) 420px, rgba(18,5,42,0) 640px), var(--night); }
+.rg { position: absolute; left: 960px; top: 380px; border-radius: 50%; border: 1px solid rgba(210,186,247,.16); transform: translate(-50%, -50%); }
+.rg.r1 { width: 380px; height: 380px; } .rg.r2 { width: 560px; height: 560px; border-color: rgba(210,186,247,.11); }
+.rg.r3 { width: 760px; height: 760px; border-color: rgba(210,186,247,.07); }
+.shade { position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(18,5,42,.97) 0%, rgba(18,5,42,.9) 36%, rgba(18,5,42,.35) 52%, rgba(18,5,42,0) 62%); }
+.grid { position: absolute; left: 0; top: 0; width: 760px; height: 720px; opacity: .5;
+  background-image: linear-gradient(rgba(210,186,247,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(210,186,247,.07) 1px, transparent 1px);
+  background-size: 40px 40px; -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 100%); mask-image: linear-gradient(90deg, #000 40%, transparent 100%); }
+
+/* bloc texte : identique au gabarit Lilie Décrypte */
+.meta { position: absolute; left: 64px; top: 56px; display: flex; align-items: center; gap: 18px;
+  font-family: "HL Text", sans-serif; font-weight: 400; font-size: 22px; letter-spacing: .14em; text-transform: uppercase; color: var(--lilac); }
+.meta b { font-weight: 400; color: #fff; }
+.meta i { width: 44px; height: 1px; background: rgba(210,186,247,.6); }
+.kicker { position: absolute; left: 62px; top: 214px; font-size: 40px; letter-spacing: -0.01em; color: var(--lilac); white-space: nowrap; }
+.kicker::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--violet);
+  box-shadow: 0 0 0 5px rgba(122,41,255,.3); margin-right: 18px; vertical-align: 8px; }
+h1 { position: absolute; left: 60px; top: 272px; width: 580px; font-size: 88px; line-height: 1.02; letter-spacing: -0.022em; word-spacing: 0.06em; }
+.rule { position: absolute; left: 64px; top: 560px; width: 420px; height: 14px;
+  border-left: 1px solid rgba(210,186,247,.7); border-right: 1px solid rgba(210,186,247,.7);
+  background: linear-gradient(rgba(210,186,247,.7), rgba(210,186,247,.7)) center / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, rgba(210,186,247,.45) 0 1px, transparent 1px 21px) bottom / 100% 6px no-repeat; }
+.cite { position: absolute; left: 64px; top: 590px; width: 540px; font-family: "HL Text", sans-serif; font-weight: 400; font-size: 23px;
+  line-height: 1.3; letter-spacing: .01em; color: rgba(255,255,255,.82); }
+.cite span { color: var(--lilac); }
+.logo { position: absolute; right: 44px; bottom: 36px; width: 70px; color: #fff; opacity: .9; }
+.logo svg { display: block; width: 100%; height: auto; }
+.logo svg path { fill: currentColor; }
+
+/* visuel */
+#vis { position: absolute; left: 600px; top: 0; width: 680px; height: 720px; }
+#vis svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.cap { font-family: "HL Text", sans-serif; font-weight: 400; letter-spacing: .02em; }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<i class="rg r1"></i><i class="rg r2"></i><i class="rg r3"></i>
+<div id="vis"></div>
+<div class="shade"></div>
+<div class="grid"></div>
+<div class="meta"><b>Lilie Décrypte</b><i></i><span id="n"></span></div>
+<div class="kicker" id="kick"></div>
+<h1 id="t"></h1>
+<div class="rule"></div>
+<div class="cite" id="c"></div>
+<span class="logo" aria-label="hey lilie"></span>
+<script>
+const NB = "\u00a0";
+const GUIDE = "Guide pratique du pessaire, Hey Lilie × Gyneas";
+/* Un film par épisode : textes de la miniature (ils complètent le titre YouTube, ne le répètent pas),
+   lib d'anatomie du film, visuel A (recommandé) et B. */
+const EP = {
+  1: { film: "pessaire-mecanisme-youtube", lib: "hl-anatomy-pm.js", k: "Le mécanisme", t: `Combler ou soutenir`,
+       c: `${GUIDE}, p.${NB}11-23 · Bugge 2020, Cochrane`,
+       a: { type: "pair", items: [["cube", "Comblement"], ["ring", "Soutien"]] },
+       b: { type: "schema", state: { cube: 1, hold: 1 }, cap: "Coupe sagittale · cube en place" } },
+  2: { film: "pessaire-choix-youtube", lib: "hl-anatomy-pc.js", k: "Le choix du modèle", t: `Anatomie, périnée, sexualité`,
+       c: `${GUIDE}, p.${NB}26-28 · Cundiff 2007, essai randomisé`,
+       a: { type: "grid", items: [["ring", "Anneau"], ["cube", "Cube"], ["donut", "Donut"], ["gell", "Gellhorn"]] },
+       b: { type: "schema", state: { pessary: 1, hold: 1 }, cap: "Coupe sagittale · anneau en place" } },
+  3: { film: "pessaire-essai-youtube", lib: "hl-anatomy-pe.js", k: "L’essai en cabinet", t: `Trois critères de réussite`,
+       c: `${GUIDE}, p.${NB}30-33`,
+       a: { type: "checks", kind: "support", items: ["Tient à l’effort", "Sans douleur", "Réduit le prolapsus"] },
+       b: { type: "schema", state: { pessary: 1, hold: 1 }, cap: "Coupe sagittale · anneau en place" } },
+  4: { film: "pessaire-suivi-youtube", lib: "hl-anatomy-pr.js", k: "Le suivi", t: `Calendrier et signes d’alerte`,
+       c: `${GUIDE}, p.${NB}33-40 · Zhou 2025, BMJ`,
+       a: { type: "rail", items: ["J7-10", "1 mois", "3 mois", "6 mois"] },
+       b: { type: "schema", state: { pessary: 1, hold: 1 }, cap: "Coupe sagittale · anneau en place" } },
+  5: { film: "pessaire-reeducation-youtube", lib: "hl-anatomy-pe.js", k: "Le rôle du kiné", t: `Évaluer, rééduquer, rendre autonome`,
+       c: `${GUIDE}, p.${NB}26-27, 37-38, 44 · TOPSY 2023`,
+       a: { type: "schema", state: { pessary: 1, hold: 1, lift: 1, support: 1 }, cap: "Coupe sagittale · anneau, plancher contracté" },
+       b: { type: "pair", items: [["ring", "Pessaire"], ["floor", "Rééducation"]] } },
+};
+const q = new URLSearchParams(location.search);
+const ep = EP[q.get("ep") || "1"], V = ep[q.get("v") === "b" ? "b" : "a"];
+const FILM = `../../../videos/${ep.film}`;
+const esc = (s) => (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+document.getElementById("n").textContent = `Le pessaire · ép.${NB}${q.get("ep") || "1"}`;
+document.getElementById("kick").textContent = ep.k;
+document.getElementById("t").innerHTML = esc(ep.t);
+document.getElementById("c").innerHTML = `<span>Réf.</span> ${esc(ep.c)}`;
+
+const NS = "http://www.w3.org/2000/svg";
+const mk = (p, tag, a = {}) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); p.appendChild(e); return e; };
+const load = (src) => new Promise((r, j) => { const s = document.createElement("script"); s.src = src; s.onload = r; s.onerror = j; document.head.appendChild(s); });
+const vis = document.getElementById("vis");
+const LIL = "#d2baf7", VIO = "#9b5cff";
+
+/* tons du film (fond papier) → tons clairs sur fond nuit */
+const DARK = {
+  "#f2f0f7": "rgba(210,186,247,0.12)", "#c4bfd3": "rgba(210,186,247,0.55)", "#ffffff": "rgba(255,255,255,0.10)",
+  "#d1d5db": "rgba(255,255,255,0.38)", "#a39db5": "rgba(210,186,247,0.7)", "#d9d5e3": "rgba(210,186,247,0.35)",
+  "#e3dfec": "rgba(210,186,247,0.22)", "#7a29ff": VIO, "#efe6ff": "rgba(122,41,255,0.45)", "#b48cff": "#b48cff",
+  "#290a5c": LIL, "#ababab": "rgba(255,255,255,0.3)", "#0a0a0f": "#ffffff", "#ede8f7": "rgba(210,186,247,0.18)",
+  "#b9b3c9": "rgba(210,186,247,0.75)", "#6b7280": "rgba(255,255,255,0.6)", "#262023": "#ffffff", "#999999": "rgba(255,255,255,0.5)",
+};
+function darken(root) {
+  root.querySelectorAll("*").forEach((e) => ["fill", "stroke"].forEach((a) => {
+    const v = (e.getAttribute(a) || "").toLowerCase();
+    if (DARK[v]) e.setAttribute(a, DARK[v]);
+  }));
+}
+const glow = (svg) => {
+  const d = mk(svg, "defs"); const f = mk(d, "filter", { id: "glow", x: "-50%", y: "-50%", width: "200%", height: "200%" });
+  mk(f, "feGaussianBlur", { stdDeviation: 10, result: "b" }); const m = mk(f, "feMerge"); mk(m, "feMergeNode", { in: "b" }); mk(m, "feMergeNode", { in: "SourceGraphic" });
+};
+const caption = (svg, x, y, s, o = {}) => { const t = mk(svg, "text", { x, y, "text-anchor": o.anchor || "middle", "font-size": o.size || 24,
+  fill: o.color || LIL, class: "cap", "font-family": o.display ? "HL Display, sans-serif" : "HL Text, sans-serif", "font-weight": o.display ? 500 : 400 }); t.textContent = s; return t; };
+
+/* pessaire du film (hl-pessaires.js) en tons clairs ; on = violet */
+function device(svg, kind, x, y, r, on) {
+  const g = HLP.draw(svg, kind, { x, y, r });
+  g.querySelectorAll("[data-k]").forEach((e) => {
+    const k = e.dataset.k;
+    e.setAttribute("stroke", on ? "#b48cff" : LIL);
+    if (k === "f") e.setAttribute("fill", on ? "rgba(122,41,255,0.42)" : "rgba(210,186,247,0.10)");
+    if (k === "h") e.setAttribute("fill", "#1a0a3a");
+  });
+  if (on) g.setAttribute("filter", "url(#glow)");
+  return g;
+}
+
+async function build() {
+  const W = 680, H = 720;
+  if (V.type === "schema") {
+    await load(`${FILM}/assets/${ep.lib}`);
+    // zone anatomique des schémas : x 150-810, y 160-880 (voir l'en-tête de la lib)
+    const svg = mk(vis, "svg", { width: W, height: H, viewBox: "60 90 860 960" });
+    glow(svg);
+    const P = HLA.pelvis(mk(svg, "g"), { prefix: "pv", state: V.state }); P.draw();
+    darken(svg);
+    const dev = svg.querySelector("#pv-dev"); if (dev) dev.setAttribute("filter", "url(#glow)");
+    const fl = svg.querySelector("#pv-floor"); if (fl) fl.setAttribute("filter", "url(#glow)");
+    const cap = mk(vis, "svg", { width: W, height: H }); caption(cap, 636, 76, V.cap, { size: 20, anchor: "end", color: "rgba(210,186,247,0.8)" });
+  } else {
+    await load(`../../../videos/pessaire-choix-youtube/assets/hl-pessaires.js`);
+    const svg = mk(vis, "svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}` }); glow(svg);
+    if (V.type === "pair") {
+      V.items.forEach(([kind, lab], i) => {
+        const x = i ? 520 : 250, y = 360;
+        if (kind === "floor") {
+          // le plancher pelvien du film n'est pas redessiné : un arc violet, symbole de la contraction (comme les flèches de soutien du film)
+          const p = mk(svg, "path", { d: `M${x - 130} ${y - 40} Q${x} ${y + 120} ${x + 130} ${y - 40}`, fill: "none", stroke: VIO, "stroke-width": 16, "stroke-linecap": "round", filter: "url(#glow)" });
+          [-60, 0, 60].forEach((dx) => mk(svg, "path", { d: `M${x + dx} ${y + 80} L${x + dx} ${y + 10} M${x + dx - 18} ${y + 30} L${x + dx} ${y + 10} L${x + dx + 18} ${y + 30}`, fill: "none", stroke: LIL, "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+        } else device(svg, kind, x, y, 105, i === 0);
+        caption(svg, x, y + 175, lab, { size: 30, display: true, color: i === 0 ? "#fff" : LIL });
+      });
+      mk(svg, "line", { x1: 385, y1: 250, x2: 385, y2: 500, stroke: "rgba(210,186,247,0.35)", "stroke-width": 1.5 });
+    } else if (V.type === "grid") {
+      const P = [[245, 250], [495, 250], [245, 510], [495, 510]];
+      V.items.forEach(([kind, lab], i) => {
+        const [x, y] = P[i]; device(svg, kind, x, y - 18, 82, i === 0);
+        caption(svg, x, y + 98, lab, { size: 26, display: true, color: i === 0 ? "#fff" : LIL });
+      });
+    } else if (V.type === "checks") {
+      const cx = 370, cy = 330; device(svg, V.kind, cx, cy, 128, true);
+      const Y = [560, 560, 560], X = [165, 370, 560];
+      V.items.forEach((lab, i) => {
+        const x = X[i], y = Y[i] - 70;
+        mk(svg, "circle", { cx: x, cy: y, r: 24, fill: "rgba(122,41,255,0.5)", stroke: "#b48cff", "stroke-width": 3 });
+        mk(svg, "path", { d: `M${x - 10} ${y + 1} L${x - 3} ${y + 9} L${x + 11} ${y - 8}`, fill: "none", stroke: "#fff", "stroke-width": 4.5, "stroke-linecap": "round", "stroke-linejoin": "round" });
+        caption(svg, x, y + 60, lab, { size: 22, color: "#fff" });
+      });
+    } else if (V.type === "rail") {
+      device(svg, "ring", 370, 245, 92, true);
+      const y = 470, X = [130, 290, 450, 610];
+      mk(svg, "line", { x1: X[0], y1: y, x2: X[3] + 40, y2: y, stroke: "rgba(210,186,247,0.5)", "stroke-width": 3 });
+      mk(svg, "path", { d: `M${X[3] + 30} ${y - 10} L${X[3] + 44} ${y} L${X[3] + 30} ${y + 10}`, fill: "none", stroke: "rgba(210,186,247,0.5)", "stroke-width": 3, "stroke-linecap": "round" });
+      V.items.forEach((lab, i) => {
+        mk(svg, "circle", { cx: X[i], cy: y, r: i === 0 ? 15 : 12, fill: i === 0 ? VIO : "#1a0a3a", stroke: "#b48cff", "stroke-width": 4, filter: i === 0 ? "url(#glow)" : "" });
+        caption(svg, X[i], y + 62, lab, { size: 32, display: true, color: "#fff" });
+      });
+    }
+  }
+}
+
+const h = document.getElementById("t");
+const fit = () => { let fs = 88; h.style.fontSize = fs + "px";
+  while ((h.scrollWidth > 580 || h.offsetHeight > 280) && fs > 56) { fs -= 2; h.style.fontSize = fs + "px"; } };
+const logo = fetch(`${FILM}/index.html`).then((r) => r.text()).then((t) => {
+  const svg = new DOMParser().parseFromString(t, "text/html").querySelector("#brand svg");
+  document.querySelector(".logo").innerHTML = svg.outerHTML;
+});
+Promise.all([document.fonts.ready, logo, build()]).then(() => { fit(); document.body.dataset.ready = "1"; })
+  .catch((e) => { console.error(e); document.body.dataset.ready = "1"; });
+</script>
+</body>
+</html>
