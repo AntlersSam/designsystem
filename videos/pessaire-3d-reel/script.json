@@ -1,0 +1,74 @@
+{
+ "title": "Pessaires en 3D : combler ou soutenir",
+ "format": "Réel 9:16, essai de format 3D",
+ "note": "Textes et voix repris de videos/pessaire-mecanisme-youtube (validés).",
+ "sources": [
+  "Hey Lilie, Gyneas. Guide pratique du pessaire. Hey Lilie ; s. d. [version VF 3]. p. 8, 11-12, 15-23, 32",
+  "Galliac Alanbari S. Rééducation périnéale féminine. Paris : Dunod ; 2019. Chap. 8, La place du pessaire en rééducation, et chap. 11, Rééducation des prolapsus",
+  "Bugge C, Adams EJ, Gopinath D, Stewart F, Dembinsky M, Sobiesuo P, Kearney R. Pessaries (mechanical devices) for managing pelvic organ prolapse in women. Cochrane Database Syst Rev. 2020;11(11):CD004010. doi:10.1002/14651858.CD004010.pub4 (PMID 33207004)"
+ ],
+ "voice": {
+  "engine": "file",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "voice_id": "UaGvaD7NWzU5mJNoUqoY",
+  "name": "Perle",
+  "tempo": 1.08
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "breath": 1.5,
+   "vo": [
+    "Comment un objet de quelques centimètres peut-il retenir une vessie ou un utérus qui descend ?"
+   ]
+  },
+  {
+   "id": "principe",
+   "breath": 0.6,
+   "vo": [
+    "Pour rétablir l'équilibre, les pessaires suivent deux logiques : combler le vagin, ou soutenir ses parois."
+   ]
+  },
+  {
+   "id": "cube",
+   "breath": 0.8,
+   "vo": [
+    "Le cube est un bloc plein en silicone, dont chaque face porte un creux concave, percé de trous.",
+    "Ces creux font ventouse : le cube adhère à la muqueuse vaginale sur une grande surface, et non par simple appui."
+   ]
+  },
+  {
+   "id": "donut",
+   "breath": 0.8,
+   "vo": [
+    "Le donut ressemble à un anneau épaissi et plein, qui comble davantage l'espace vaginal.",
+    "On le comprime pour l'introduire, puis il se déploie et s'appuie largement sur les parois."
+   ]
+  },
+  {
+   "id": "gellhorn",
+   "breath": 0.8,
+   "vo": [
+    "Le Gellhorn associe un disque aplati et une tige centrale terminée par un bouton.",
+    "Le disque fait butée contre le col ou contre la voûte vaginale, et la tige descend vers l'entrée du vagin."
+   ]
+  },
+  {
+   "id": "anneau",
+   "breath": 0.8,
+   "vo": [
+    "Les pessaires de soutien, eux, s'appuient sur la périphérie du vagin.",
+    "L'anneau, souple et compressible, reprend sa forme une fois en place et tend les parois antérieure et postérieure.",
+    "Sans effet ventouse ni ancrage central, l'anneau a besoin de releveurs efficaces pour rester en place."
+   ]
+  },
+  {
+   "id": "retenir",
+   "breath": 2.6,
+   "vo": [
+    "Le pessaire ne répare pas les tissus : il rééquilibre les forces, en comblant le vagin ou en soutenant ses parois, et ce mécanisme guide le choix du modèle."
+   ]
+  }
+ ]
+}
